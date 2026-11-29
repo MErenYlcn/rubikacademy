@@ -21,235 +21,262 @@
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
 <style>
+/* ============ Timer — tasarım ============ */
 [hidden] { display: none !important; }
+:root {
+    --t-bg: #0b0d16; --t-bg2: #141a2e; --t-card: rgba(255,255,255,.045); --t-card2: rgba(255,255,255,.075); --t-line: rgba(255,255,255,.08);
+    --t-text: #eef0f7; --t-soft: #9aa1b8; --t-mute: #6b7290; --t-acc: #7c6cff; --t-acc2: #a99bff; --t-acc-ink: #fff;
+    --t-ok: #4ade80; --t-bad: #f87171; --t-hold: #ef4444; --t-ready: #22c55e; --t-insp: #f59e0b; --t-pb: #fbbf24;
+    --t-glow: 0 0 0 1px var(--t-line), 0 10px 30px rgba(0,0,0,.25);
+}
+html:not(.dark-mode) {
+    --t-bg: #eef1f8; --t-bg2: #e3e8f4; --t-card: rgba(255,255,255,.78); --t-card2: #fff; --t-line: rgba(20,24,40,.09);
+    --t-text: #151a2c; --t-soft: #5b627a; --t-mute: #8b91a7; --t-acc: #5b4bff; --t-acc2: #5b4bff;
+    --t-ok: #16a34a; --t-bad: #dc2626; --t-pb: #d97706; --t-glow: 0 0 0 1px var(--t-line), 0 8px 24px rgba(20,24,40,.08);
+}
 html, body.tm-body { height: 100%; }
-body.tm-body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; box-sizing: border-box; }
-body.tm-body footer, body.tm-body .bg-glow { display: none !important; }
-body.tm-body .navbar { position: relative; padding-top: 8px; padding-bottom: 8px; flex-shrink: 0; }
-:root { --tm-ok: #16a34a; --tm-bad: #dc2626; --tm-hold: #ef4444; --tm-ready: #22c55e; --tm-insp: #f59e0b; --tm-pb: #f59e0b; }
-html.dark-mode { --tm-ok: #4ade80; --tm-bad: #f87171; }
+body.tm-body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; box-sizing: border-box; margin: 0;
+    background: radial-gradient(120% 80% at 50% -10%, var(--t-bg2), var(--t-bg) 60%) fixed, var(--t-bg); background-image: radial-gradient(120% 80% at 50% -10%, var(--t-bg2), var(--t-bg) 60%); color: var(--t-text); font-family: Inter, system-ui, sans-serif; }
+body.tm-body > .navbar, body.tm-body footer, body.tm-body .bg-glow { display: none !important; }
+.tm-main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 12px 16px 14px; gap: 10px; position: relative; isolation: isolate; }
+.tm-ico { width: 18px; height: 18px; flex-shrink: 0; }
+.tm-ico svg, svg.tm-ico { width: 18px; height: 18px; display: block; }
 
-.tm-main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 10px 12px 12px; gap: 10px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; border-radius: 11px; border: var(--card-bw) solid var(--card-border); background: var(--surface); color: var(--text); font: 800 13px Inter, sans-serif; cursor: pointer; box-shadow: var(--shadow-sm); white-space: nowrap; }
-.btn:hover { background: var(--surface-soft); }
-.btn.primary { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; }
-.btn.danger { color: var(--tm-bad); }
-.btn.on { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; }
-.btn:disabled { opacity: .45; cursor: default; }
-select.btn { padding-right: 8px; }
-.panel { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 16px; box-shadow: var(--shadow-sm); }
+/* düğmeler */
+.btn, .tm-ib { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 12px; border: 0; background: var(--t-card); color: var(--t-text); font: 600 13.5px Inter, sans-serif; cursor: pointer; white-space: nowrap; box-shadow: 0 0 0 1px var(--t-line); transition: background .15s, color .15s, transform .1s; -webkit-tap-highlight-color: transparent; }
+.btn:hover, .tm-ib:hover { background: var(--t-card2); }
+.btn:active, .tm-ib:active { transform: scale(.97); }
+.btn.primary, .btn.on, .tm-ib.on { background: var(--t-acc); color: var(--t-acc-ink); box-shadow: none; }
+.btn.danger { color: var(--t-bad); }
+.btn:disabled, .tm-ib:disabled { opacity: .35; cursor: default; transform: none; }
+.tm-ib { width: 38px; padding: 0; }
 
 /* kilit */
-.tm-lock { margin: auto; text-align: center; max-width: 420px; padding: 34px 22px; }
-.tm-lock .ic { font-size: 42px; margin-bottom: 8px; }
-.tm-lock b { display: block; font-size: 19px; color: var(--text); margin-bottom: 6px; }
-.tm-lock p { color: var(--text-soft); font-size: 15px; line-height: 1.6; }
+.tm-lock { margin: auto; text-align: center; max-width: 420px; padding: 36px 26px; background: var(--t-card); border-radius: 22px; box-shadow: var(--t-glow); }
+.tm-lock .ic { font-size: 40px; margin-bottom: 10px; }
+.tm-lock b { display: block; font-size: 19px; margin-bottom: 6px; }
+.tm-lock p { color: var(--t-soft); font-size: 15px; line-height: 1.6; } .tm-lock a { color: var(--t-acc2); }
 
 #tmApp { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
 
-/* üst araç çubuğu */
-.tm-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.tm-bar .sp { flex: 1; }
+/* üst çubuk */
+.tm-top { display: flex; align-items: center; gap: 10px; }
+.tm-back { display: inline-flex; align-items: center; gap: 8px; color: var(--t-text); text-decoration: none; font: 800 15px Inter, sans-serif; padding-right: 4px; }
+.tm-back img { width: 30px; height: 30px; border-radius: 9px; }
+.tm-pill { display: flex; align-items: center; background: var(--t-card); border-radius: 14px; box-shadow: var(--t-glow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); min-width: 0; }
+.tm-pill > * + * { border-left: 1px solid var(--t-line); }
+.tm-sel { appearance: none; -webkit-appearance: none; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa1b8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; color: var(--t-text); font: 700 14px Inter, sans-serif; height: 42px; padding: 0 30px 0 14px; cursor: pointer; min-width: 0; text-overflow: ellipsis; }
+.tm-sel:focus-visible { outline: 2px solid var(--t-acc); outline-offset: -2px; border-radius: 12px; }
+.tm-sel option { background: var(--t-bg2); color: var(--t-text); }
+.tm-pill .tm-ib { box-shadow: none; background: transparent; border-radius: 0; height: 42px; width: 42px; }
+.tm-pill .tm-ib:first-child { border-radius: 14px 0 0 14px; } .tm-pill .tm-ib:last-child { border-radius: 0 14px 14px 0; }
+.tm-pill .tm-ib:hover { background: var(--t-card2); }
+.tm-pill .tm-ib.on { background: var(--t-acc); color: #fff; }
+.tm-top .sp { flex: 1; }
+.tm-top .tm-hw { height: 42px; border-radius: 14px; }
+
+/* hedef */
+.tm-goal { display: flex; align-items: center; gap: 12px; font: 700 12.5px Inter, sans-serif; color: var(--t-soft); cursor: pointer; padding: 0 4px; }
+.tm-goalbar { flex: 1; height: 5px; border-radius: 99px; background: var(--t-line); overflow: hidden; }
+.tm-goalbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--t-acc), var(--t-ok)); border-radius: 99px; transition: width .4s; }
 
 /* karıştırma */
-.tm-scrwrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.tm-scr { font: 600 var(--scr-size, 22px)/1.45 "JetBrains Mono", monospace; color: var(--text); text-align: center; word-spacing: 3px; max-width: 1100px; padding: 0 6px; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; }
-.tm-scr.clickable { cursor: pointer; }
-.tm-scr.locked::before { content: "🔒 "; }
-.tm-scr.mega { white-space: pre; text-align: left; font-size: calc(var(--scr-size, 22px) * .72); }
+.tm-scrwrap { display: flex; justify-content: center; padding: 4px 0 0; }
+.tm-scr { font: 500 var(--scr-size, 22px)/1.5 "JetBrains Mono", monospace; color: var(--t-text); opacity: .92; text-align: center; word-spacing: 4px; letter-spacing: .3px; max-width: 1000px; padding: 0 8px; overflow-wrap: anywhere; max-height: 28vh; overflow: auto; }
+.tm-scr.clickable { cursor: pointer; } .tm-scr.clickable:hover { opacity: 1; }
+.tm-scr.locked { color: var(--t-acc2); }
+.tm-scr.mega { white-space: pre; text-align: left; font-size: calc(var(--scr-size, 22px) * .74); }
 
-/* süre */
-.tm-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.tm-time { font: 700 var(--time-size, 120px)/1 "JetBrains Mono", monospace; color: var(--text); letter-spacing: -2px; font-variant-numeric: tabular-nums; transition: color .08s; }
-.tm-time small { font-size: .62em; }
-.tm-time.hold { color: var(--tm-hold); }
-.tm-time.ready { color: var(--tm-ready); }
-.tm-time.insp { color: var(--tm-insp); }
-.tm-time.pb { color: var(--tm-pb); }
-.tm-sub { min-height: 22px; font: 700 15px "JetBrains Mono", monospace; color: var(--text-soft); display: flex; gap: 10px; align-items: center; }
-.tm-sub .up { color: var(--tm-bad); } .tm-sub .down { color: var(--tm-ok); }
-.tm-pbtag { background: var(--tm-pb); color: #1f1300; font: 900 12px Inter, sans-serif; padding: 3px 8px; border-radius: 999px; letter-spacing: .5px; }
-.tm-hint { color: var(--text-soft); font-size: 13px; font-weight: 600; min-height: 18px; text-align: center; }
-.tm-manual { display: flex; gap: 6px; }
-.tm-manual input { width: min(320px, 70vw); font: 700 38px "JetBrains Mono", monospace; text-align: center; padding: 8px 12px; border-radius: 14px; border: var(--card-bw) solid var(--card-border); background: var(--surface); color: var(--text); }
+/* süre alanı */
+.tm-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.tm-time { font: 600 var(--time-size, 136px)/1 "JetBrains Mono", monospace; color: var(--t-text); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; text-shadow: 0 2px 18px rgba(0,0,0,.25); transition: color .08s, transform .18s ease; }
+.tm-time .dec { font-size: .66em; letter-spacing: -0.02em; }
+.tm-time.hold { color: var(--t-hold); } .tm-time.ready { color: var(--t-ready); } .tm-time.insp { color: var(--t-insp); } .tm-time.pb { color: var(--t-pb); }
+body.tm-running .tm-time { transform: scale(1.04); }
+.tm-phase { min-height: 18px; font: 600 14px "JetBrains Mono", monospace; color: var(--t-soft); }
+.tm-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; min-height: 30px; }
+.tm-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 10px; background: var(--t-card); box-shadow: 0 0 0 1px var(--t-line); font: 700 13px "JetBrains Mono", monospace; color: var(--t-soft); }
+.tm-chip.up { color: var(--t-bad); } .tm-chip.down { color: var(--t-ok); }
+.tm-chip.pb { background: var(--t-pb); color: #2a1a00; box-shadow: none; font-family: Inter, sans-serif; font-weight: 800; }
+.tm-chip.warm { color: #fb923c; font-family: Inter, sans-serif; }
+.tm-chip .btn { height: 24px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+.tm-short { font: 600 13.5px Inter, sans-serif; color: var(--t-acc2); text-align: center; }
+.tm-hint { color: var(--t-mute); font-size: 13px; font-weight: 500; min-height: 18px; text-align: center; }
+.tm-warmnote { font: 700 12.5px Inter, sans-serif; color: #fb923c; background: rgba(249,115,22,.12); padding: 5px 12px; border-radius: 999px; }
+.tm-manual { display: flex; gap: 8px; }
+.tm-manual input { width: min(340px, 72vw); font: 600 40px "JetBrains Mono", monospace; text-align: center; padding: 10px 14px; border-radius: 16px; border: 0; box-shadow: 0 0 0 1px var(--t-line); background: var(--t-card); color: var(--t-text); }
+.tm-manual input:focus { outline: 2px solid var(--t-acc); }
+.tm-manual .btn { height: auto; padding: 0 20px; font-size: 20px; }
 
-/* işlemler */
-.tm-actions { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+/* işlem çubuğu */
+.tm-actions { display: flex; justify-content: center; }
+.tm-actions .tm-pill .btn { box-shadow: none; background: transparent; border-radius: 0; height: 42px; gap: 6px; }
+.tm-actions .tm-pill .btn:first-child { border-radius: 14px 0 0 14px; } .tm-actions .tm-pill .btn:last-child { border-radius: 0 14px 14px 0; }
+.tm-actions .tm-pill .btn:hover { background: var(--t-card2); }
+.tm-actions .tm-pill .btn.on { background: var(--t-acc); color: #fff; }
+.tm-actions .tm-pill .btn.danger { color: var(--t-bad); }
 
-/* alt paneller */
-.tm-bottom { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(240px, 1.1fr) minmax(220px, 1fr); gap: 10px; height: clamp(170px, 30vh, 300px); flex-shrink: 0; }
-.tm-pn { display: flex; flex-direction: column; min-height: 0; padding: 10px; }
-.tm-pn h3 { font: 800 12px Inter, sans-serif; letter-spacing: .6px; text-transform: uppercase; color: var(--text-soft); margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
+/* modüller */
+.tm-bottom { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 12px; height: clamp(190px, 31vh, 320px); flex-shrink: 0; }
+.tm-pn { display: flex; flex-direction: column; min-height: 0; padding: 12px 12px 10px; background: var(--t-card); border-radius: 18px; box-shadow: var(--t-glow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.tm-pn h3 { font: 700 11.5px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--t-mute); margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
 .tm-pn h3 .sp { flex: 1; }
-.tm-pn h3 button { border: 0; background: var(--surface-soft); color: var(--text); font: 800 11px Inter, sans-serif; padding: 3px 8px; border-radius: 7px; cursor: pointer; text-transform: none; letter-spacing: 0; }
-.tm-pn h3 button.on { background: var(--ui-accent); color: var(--ui-accent-text); }
-.tm-scroll { flex: 1; min-height: 0; overflow: auto; }
+.tm-pn h3 small { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.tm-seg { display: inline-flex; background: var(--t-line); border-radius: 9px; padding: 2px; gap: 2px; }
+.tm-seg button { border: 0; background: transparent; color: var(--t-soft); font: 700 11.5px Inter, sans-serif; padding: 4px 10px; border-radius: 7px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.tm-seg button.on { background: var(--t-card2); color: var(--t-text); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.tm-pn h3 select { appearance: none; -webkit-appearance: none; border: 0; background: var(--t-line); color: var(--t-text); font: 700 11.5px Inter, sans-serif; padding: 4px 10px; border-radius: 8px; text-transform: none; letter-spacing: 0; cursor: pointer; }
+.tm-scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; }
 
-.tm-list { width: 100%; border-collapse: collapse; font: 600 13px "JetBrains Mono", monospace; }
-.tm-list td { padding: 4px 6px; border-bottom: 1px solid var(--card-border); color: var(--text); }
-.tm-list td.n { color: var(--text-soft); width: 1%; white-space: nowrap; }
-.tm-list td.a { color: var(--text-soft); }
-.tm-list tr { cursor: pointer; }
-.tm-list tr:hover td { background: var(--surface-soft); }
-.tm-list td.pb { color: var(--tm-pb); font-weight: 800; }
-.tm-empty { color: var(--text-soft); font-size: 13px; text-align: center; padding: 14px 6px; }
+.tm-list { width: 100%; border-collapse: separate; border-spacing: 0 3px; font: 500 13.5px "JetBrains Mono", monospace; }
+.tm-list thead th { font: 700 10.5px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--t-mute); text-align: left; padding: 0 8px 4px; }
+.tm-list td { padding: 6px 8px; color: var(--t-text); background: var(--t-line); }
+.tm-list td:first-child { border-radius: 9px 0 0 9px; } .tm-list td:last-child { border-radius: 0 9px 9px 0; }
+.tm-list td.n { color: var(--t-mute); width: 1%; white-space: nowrap; font-size: 12px; }
+.tm-list td.a { color: var(--t-soft); cursor: zoom-in; }
+.tm-list tr { cursor: pointer; } .tm-list tr:hover td { background: var(--t-card2); }
+.tm-list td.pb { color: var(--t-pb); font-weight: 700; } .tm-list td.pbb { font-weight: 800; }
+.tm-empty { color: var(--t-mute); font-size: 13px; text-align: center; padding: 16px 6px; }
 
-.tm-stats { width: 100%; border-collapse: collapse; font: 600 13px "JetBrains Mono", monospace; }
-.tm-stats th { text-align: right; font: 800 11px Inter, sans-serif; color: var(--text-soft); padding: 3px 6px; }
+.tm-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+.tm-tile { background: var(--t-line); border-radius: 12px; padding: 9px 8px; text-align: center; cursor: pointer; transition: background .15s; }
+.tm-tile:hover { background: var(--t-card2); }
+.tm-tile small { display: block; font: 700 10.5px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--t-mute); margin-bottom: 3px; }
+.tm-tile b { font: 700 18px "JetBrains Mono", monospace; color: var(--t-text); }
+.tm-stats { width: 100%; border-collapse: collapse; font: 500 12.5px "JetBrains Mono", monospace; }
+.tm-stats th { text-align: right; font: 700 10.5px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--t-mute); padding: 2px 8px 4px; }
 .tm-stats th:first-child { text-align: left; }
-.tm-stats td { text-align: right; padding: 4px 6px; color: var(--text); border-bottom: 1px solid var(--card-border); }
-.tm-stats td:first-child { text-align: left; font-family: Inter, sans-serif; font-weight: 800; color: var(--text-soft); }
-.tm-stats td.best { color: var(--tm-pb); }
-.tm-count { font: 700 12px Inter, sans-serif; color: var(--text-soft); margin-top: 6px; }
+.tm-stats td { text-align: right; padding: 5px 8px; color: var(--t-text); border-top: 1px solid var(--t-line); }
+.tm-stats td:first-child { text-align: left; font-family: Inter, sans-serif; font-weight: 700; color: var(--t-soft); }
+.tm-stats td.best { color: var(--t-pb); }
+.tm-stats tr.clk { cursor: pointer; } .tm-stats tr.clk:hover td { background: var(--t-line); }
+.tm-count { font: 600 12px Inter, sans-serif; color: var(--t-mute); margin-top: 6px; }
 
 .tm-viz { flex: 1; min-height: 0; display: grid; place-items: center; }
 .tm-viz svg { max-width: 100%; max-height: 100%; }
 .tm-chart { width: 100%; height: 100%; display: block; }
 
 /* çözerken odak */
-body.tm-solving .tm-hide-solving { visibility: hidden; }
+body.tm-solving .tm-hide-solving { visibility: hidden; opacity: 0; }
+.tm-hide-solving { transition: opacity .15s; }
 body.tm-solving.tm-hidetime .tm-time { visibility: hidden; }
 
 /* modal */
-.tm-modal { position: fixed; inset: 0; z-index: 1500; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+.tm-modal { position: fixed; inset: 0; z-index: 1500; background: rgba(5,7,14,.6); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; }
 .tm-modal.open { display: flex; }
-.tm-dlg { width: min(560px, 100%); max-height: 88dvh; overflow: auto; background: var(--surface); border-radius: 20px; padding: 18px 18px 16px; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
-.tm-dlg h2 { font-size: 19px; font-weight: 850; color: var(--text); margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+.tm-dlg { width: min(580px, 100%); max-height: 88dvh; overflow: auto; background: var(--t-bg2); color: var(--t-text); border-radius: 22px; padding: 20px; box-shadow: 0 0 0 1px var(--t-line), 0 30px 80px rgba(0,0,0,.5); }
+html:not(.dark-mode) .tm-dlg { background: #fff; }
+.tm-dlg.wide { width: min(780px, 100%); }
+.tm-dlg h2 { font: 800 19px Inter, sans-serif; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
 .tm-dlg h2 .sp { flex: 1; }
-.tm-dlg h4 { font: 900 11.5px Inter, sans-serif; letter-spacing: .8px; text-transform: uppercase; color: var(--text-soft); margin: 16px 0 6px; }
-.tm-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--card-border); color: var(--text); font-size: 14px; }
-.tm-row label { flex: 1; cursor: pointer; }
-.tm-row label small { display: block; color: var(--text-soft); font-size: 12px; font-weight: 500; margin-top: 2px; }
-.tm-row select, .tm-row input[type=number] { font: 700 13px Inter, sans-serif; padding: 6px 8px; border-radius: 9px; border: var(--card-bw) solid var(--card-border); background: var(--surface-soft); color: var(--text); }
-.tm-row input[type=range] { width: 130px; }
-.tm-row input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ui-accent); }
-.tm-detail-t { font: 800 44px "JetBrains Mono", monospace; color: var(--text); }
-.tm-detail-s { font: 600 15px/1.5 "JetBrains Mono", monospace; color: var(--text); background: var(--surface-soft); padding: 10px 12px; border-radius: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
-.tm-dlg-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
-.tm-dlg textarea { width: 100%; min-height: 60px; border-radius: 12px; border: var(--card-bw) solid var(--card-border); background: var(--surface-soft); color: var(--text); padding: 8px 10px; font: 500 14px Inter, sans-serif; resize: vertical; box-sizing: border-box; }
-.tm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.tm-chips .btn { padding: 5px 10px; font-size: 12.5px; }
+.tm-dlg h2 .btn { width: 36px; height: 36px; padding: 0; }
+.tm-dlg h4 { font: 700 11px Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--t-mute); margin: 18px 0 6px; }
+.tm-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--t-line); font-size: 14px; }
+.tm-row label { flex: 1; cursor: pointer; font-weight: 600; }
+.tm-row label small { display: block; color: var(--t-soft); font-size: 12px; font-weight: 500; margin-top: 2px; line-height: 1.45; }
+.tm-row select, .tm-row input[type=number], .tm-row input:not([type]) { font: 600 13px Inter, sans-serif; padding: 7px 10px; border-radius: 10px; border: 0; box-shadow: 0 0 0 1px var(--t-line); background: var(--t-card); color: var(--t-text); }
+.tm-row select option { background: var(--t-bg2); }
+.tm-row input[type=range] { width: 130px; accent-color: var(--t-acc); }
+.tm-row input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 42px; height: 24px; border-radius: 99px; background: var(--t-line); position: relative; cursor: pointer; flex-shrink: 0; transition: background .15s; }
+.tm-row input[type=checkbox]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.tm-row input[type=checkbox]:checked { background: var(--t-acc); }
+.tm-row input[type=checkbox]:checked::after { transform: translateX(18px); }
+.tm-detail-t { font: 700 46px "JetBrains Mono", monospace; letter-spacing: -0.03em; }
+.tm-detail-s { font: 500 14.5px/1.6 "JetBrains Mono", monospace; background: var(--t-card); box-shadow: 0 0 0 1px var(--t-line); padding: 12px 14px; border-radius: 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.tm-dlg-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.tm-dlg textarea { width: 100%; min-height: 64px; border-radius: 14px; border: 0; box-shadow: 0 0 0 1px var(--t-line); background: var(--t-card); color: var(--t-text); padding: 10px 12px; font: 500 14px Inter, sans-serif; resize: vertical; box-sizing: border-box; }
+.tm-dlg .tm-chips { justify-content: flex-start; }
+.tm-dlg .tm-chips .btn { height: 34px; }
 
-.tm-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--surface); padding: 9px 16px; border-radius: 12px; font: 700 13.5px Inter, sans-serif; z-index: 1600; opacity: 0; transition: opacity .2s; pointer-events: none; }
-.tm-toast.show { opacity: 1; }
+.tm-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tm-kpis div { background: var(--t-card); box-shadow: 0 0 0 1px var(--t-line); border-radius: 14px; padding: 10px 12px; }
+.tm-kpis small { display: block; font: 700 10.5px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--t-mute); }
+.tm-kpis b { font: 700 18px "JetBrains Mono", monospace; }
+.tm-hm svg { width: 100%; height: auto; }
+.tm-hm .hm0 { fill: var(--t-line); } .tm-hm .hm1 { fill: #fdba74; } .tm-hm .hm2 { fill: #fb923c; } .tm-hm .hm3 { fill: #f97316; } .tm-hm .hm4 { fill: #c2410c; }
+.tm-bars { display: flex; align-items: flex-end; gap: 3px; height: 110px; }
+.tm-bcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 3px; min-width: 0; }
+.tm-bcol i { display: block; width: 100%; background: linear-gradient(180deg, var(--t-acc2), var(--t-acc)); border-radius: 5px 5px 2px 2px; min-height: 2px; }
+.tm-bcol span { font: 600 10px "JetBrains Mono", monospace; color: var(--t-soft); }
+.tm-bcol small { font: 600 9.5px Inter, sans-serif; color: var(--t-mute); height: 12px; }
+.tm-evrow { display: grid; grid-template-columns: 120px 1fr 46px; align-items: center; gap: 10px; padding: 5px 0; font: 600 13px Inter, sans-serif; }
+.tm-evrow i { display: block; height: 8px; background: linear-gradient(90deg, var(--t-acc), var(--t-acc2)); border-radius: 99px; min-width: 3px; }
+.tm-evrow b { text-align: right; font-family: "JetBrains Mono", monospace; }
+
+.tm-toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 10px); background: var(--t-text); color: var(--t-bg); padding: 10px 16px; border-radius: 12px; font: 700 13.5px Inter, sans-serif; z-index: 1600; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+.tm-toast.show { opacity: 1; transform: translate(-50%, 0); }
 #tmConfetti { position: fixed; inset: 0; pointer-events: none; z-index: 1400; }
+
+/* hazır arka planlar */
+body[data-bg]:not([data-bg="none"]) .tm-main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5; background-size: 200% 200%; animation: tmBg 24s ease-in-out infinite alternate; }
+body[data-bg="aurora"] .tm-main::before { background-image: radial-gradient(55% 45% at 20% 15%, rgba(34,197,94,.35), transparent 70%), radial-gradient(50% 45% at 80% 25%, rgba(124,108,255,.45), transparent 70%), radial-gradient(60% 50% at 50% 95%, rgba(236,72,153,.28), transparent 70%); }
+body[data-bg="galaxy"] .tm-main::before { background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent), radial-gradient(1px 1px at 85% 15%, #fff, transparent), radial-gradient(60% 60% at 70% 40%, rgba(147,51,234,.4), transparent 70%), radial-gradient(50% 50% at 25% 70%, rgba(59,130,246,.35), transparent 70%); background-size: 250px 250px, 300px 300px, 220px 220px, 280px 280px, 200% 200%, 200% 200%; }
+body[data-bg="horizon"] .tm-main::before { background-image: linear-gradient(180deg, transparent 55%, rgba(236,72,153,.3) 78%, rgba(249,115,22,.35)), repeating-linear-gradient(90deg, rgba(236,72,153,.14) 0 1px, transparent 1px 64px); }
+body[data-bg="liquid"] .tm-main::before { background-image: radial-gradient(40% 40% at 30% 40%, rgba(124,108,255,.8), transparent 70%), radial-gradient(35% 35% at 70% 60%, rgba(34,211,238,.55), transparent 70%), radial-gradient(30% 30% at 50% 20%, rgba(244,63,94,.45), transparent 70%); filter: blur(40px); }
+body[data-bg="bokeh"] .tm-main::before { background-image: radial-gradient(circle at 15% 25%, rgba(250,204,21,.3) 0 40px, transparent 42px), radial-gradient(circle at 75% 35%, rgba(96,165,250,.3) 0 60px, transparent 62px), radial-gradient(circle at 40% 75%, rgba(244,114,182,.26) 0 50px, transparent 52px), radial-gradient(circle at 85% 80%, rgba(52,211,153,.26) 0 35px, transparent 37px); }
+@keyframes tmBg { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+body.tm-bgstill .tm-main::before, body.tm-running .tm-main::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .tm-main::before { animation: none !important; } body.tm-running .tm-time { transform: none; } }
 
 /* mobil */
 .tm-mtabs { display: none; }
 @media (max-width: 860px) {
-    body.tm-body .navbar { padding-top: 5px; padding-bottom: 5px; }
-    .tm-main { padding: 6px 8px 8px; gap: 6px; }
-    #tmApp { gap: 6px; }
-    .tm-scr { font-size: calc(var(--scr-size, 22px) * .82); max-height: 22vh; }
-    .tm-time { font-size: calc(var(--time-size, 120px) * .72); }
-    .tm-bottom { grid-template-columns: 1fr; height: clamp(150px, 30vh, 240px); }
-    .tm-bottom > .tm-pn { display: none; }
-    .tm-bottom > .tm-pn.mon { display: flex; }
-    .tm-mtabs { display: flex; gap: 4px; justify-content: center; }
-    .tm-mtabs button { border: 0; background: var(--surface-soft); color: var(--text-soft); font: 800 12px Inter, sans-serif; padding: 6px 12px; border-radius: 9px; cursor: pointer; }
-    .tm-mtabs button.on { background: var(--ui-accent); color: var(--ui-accent-text); }
-    .tm-bar .btn { padding: 7px 9px; font-size: 12.5px; }
-    .tm-bar .lbl { display: none; }
-    .tm-bar { flex-wrap: wrap; row-gap: 5px; }
-    .tm-bar select.btn { flex: 1 1 0; min-width: 0; max-width: none; text-overflow: ellipsis; }
-    .tm-bar .sp { flex-basis: 100%; height: 0; }
-    .tm-bar #tmInput, .tm-bar #tmFsBtn { display: none; }
-    .tm-bar .btn:not(select) { flex: 1 1 0; }
-    .tm-actions { flex-wrap: nowrap; gap: 4px; }
-    .tm-actions .btn { flex: 1 1 0; padding: 8px 4px; min-width: 0; }
+    .tm-main { padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); gap: 8px; }
+    #tmApp { gap: 8px; }
+    .tm-top { flex-wrap: wrap; gap: 8px; }
+    .tm-back span { display: none; }
+    .tm-top .tm-pill.sel { order: 3; flex: 1 1 100%; }
+    .tm-top .tm-pill.sel .tm-sel { flex: 1 1 0; font-size: 13px; padding: 0 24px 0 10px; background-position: right 7px center; }
+    .tm-top .sp { flex: 1; }
+    .tm-top #tmInput, .tm-top #tmFsBtn { display: none; }
+    .tm-scr { font-size: calc(var(--scr-size, 22px) * .8); max-height: 20vh; }
+    .tm-time { font-size: min(calc(var(--time-size, 136px) * .7), 22vw); }
+    .tm-actions .tm-pill { width: 100%; }
+    .tm-actions .tm-pill .btn { flex: 1 1 0; padding: 0 4px; min-width: 0; }
     .tm-actions .lbl2 { display: none; }
+    .tm-bottom { grid-template-columns: 1fr; height: clamp(150px, 29vh, 250px); }
+    .tm-bottom > .tm-pn { display: none; } .tm-bottom > .tm-pn.mon { display: flex; }
+    .tm-mtabs { display: flex; justify-content: center; }
+    .tm-kpis { grid-template-columns: repeat(2, 1fr); }
+    .tm-tiles b { font-size: 15px; }
 }
-@media (max-height: 560px) and (orientation: landscape) {
-    .tm-bottom { height: 120px; }
-    .tm-time { font-size: calc(var(--time-size, 120px) * .6); }
-}
-/* yeni öğeler */
-.tm-goal { display: flex; align-items: center; gap: 10px; font: 700 12.5px Inter, sans-serif; color: var(--text-soft); cursor: pointer; padding: 0 2px; }
-.tm-goalbar { flex: 1; height: 6px; border-radius: 99px; background: var(--surface-soft); overflow: hidden; }
-.tm-goalbar i { display: block; height: 100%; width: 0; background: var(--tm-ok); border-radius: 99px; transition: width .3s; }
-.tm-warmnote { font: 800 12.5px Inter, sans-serif; color: #f97316; background: rgba(249,115,22,.12); padding: 4px 10px; border-radius: 999px; }
-.tm-phase { min-height: 18px; font: 700 14px "JetBrains Mono", monospace; color: var(--text-soft); }
-.tm-short { min-height: 0; font: 700 13.5px Inter, sans-serif; color: var(--ui-accent); text-align: center; }
-.tm-list thead th { position: sticky; top: 0; background: var(--surface); font: 800 10.5px Inter, sans-serif; color: var(--text-soft); text-align: left; padding: 2px 6px 4px; }
-.tm-list td.a { cursor: zoom-in; }
-.tm-list td.pbb { font-weight: 900; }
-.tm-stats tr.clk { cursor: pointer; } .tm-stats tr.clk:hover td { background: var(--surface-soft); }
-.tm-pn h3 select { border: 0; background: var(--surface-soft); color: var(--text); font: 800 11px Inter, sans-serif; padding: 3px 6px; border-radius: 7px; text-transform: none; letter-spacing: 0; }
-.tm-dlg.wide { width: min(760px, 100%); }
-.tm-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.tm-kpis div { background: var(--surface-soft); border-radius: 12px; padding: 8px 10px; }
-.tm-kpis small { display: block; font: 800 11px Inter, sans-serif; color: var(--text-soft); }
-.tm-kpis b { font: 800 17px "JetBrains Mono", monospace; color: var(--text); }
-.tm-hm svg { width: 100%; height: auto; }
-.tm-hm .hm0 { fill: var(--surface-soft); } .tm-hm .hm1 { fill: #fdba74; } .tm-hm .hm2 { fill: #fb923c; } .tm-hm .hm3 { fill: #f97316; } .tm-hm .hm4 { fill: #c2410c; }
-.tm-bars { display: flex; align-items: flex-end; gap: 3px; height: 110px; }
-.tm-bcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 2px; min-width: 0; }
-.tm-bcol i { display: block; width: 100%; background: var(--ui-accent); border-radius: 4px 4px 0 0; min-height: 1px; }
-.tm-bcol span { font: 700 10px "JetBrains Mono", monospace; color: var(--text-soft); }
-.tm-bcol small { font: 700 9.5px Inter, sans-serif; color: var(--text-soft); height: 12px; }
-.tm-evrow { display: grid; grid-template-columns: 110px 1fr 46px; align-items: center; gap: 8px; padding: 4px 0; font: 700 13px Inter, sans-serif; color: var(--text); }
-.tm-evrow i { display: block; height: 10px; background: var(--ui-accent); border-radius: 99px; min-width: 2px; }
-.tm-evrow b { text-align: right; font-family: "JetBrains Mono", monospace; }
-@media (max-width: 860px) { .tm-kpis { grid-template-columns: repeat(2, 1fr); } .tm-bar #tmInput { max-width: 30vw; } }
-
-/* hazır arka planlar (temanın vurgu rengini kullanır) */
-body[data-bg]:not([data-bg="none"]) .tm-main { position: relative; isolation: isolate; }
-body[data-bg]:not([data-bg="none"]) .tm-main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55; background-size: 200% 200%; animation: tmBg 22s ease-in-out infinite alternate; }
-body[data-bg="aurora"] .tm-main::before { background-image: radial-gradient(60% 50% at 20% 20%, rgba(34,197,94,.45), transparent 70%), radial-gradient(50% 45% at 80% 30%, rgba(99,102,241,.45), transparent 70%), radial-gradient(60% 50% at 50% 90%, rgba(236,72,153,.35), transparent 70%); }
-body[data-bg="galaxy"] .tm-main::before { background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent), radial-gradient(1px 1px at 85% 15%, #fff, transparent), radial-gradient(60% 60% at 70% 40%, rgba(147,51,234,.45), transparent 70%), radial-gradient(50% 50% at 25% 70%, rgba(59,130,246,.4), transparent 70%); background-size: 250px 250px, 300px 300px, 220px 220px, 280px 280px, 200% 200%, 200% 200%; }
-body[data-bg="horizon"] .tm-main::before { background-image: linear-gradient(180deg, transparent 55%, rgba(236,72,153,.35) 75%, rgba(249,115,22,.4)), repeating-linear-gradient(90deg, rgba(236,72,153,.18) 0 1px, transparent 1px 60px); }
-body[data-bg="liquid"] .tm-main::before { background-image: radial-gradient(40% 40% at 30% 40%, var(--ui-accent), transparent 70%), radial-gradient(35% 35% at 70% 60%, rgba(34,211,238,.6), transparent 70%), radial-gradient(30% 30% at 50% 20%, rgba(244,63,94,.5), transparent 70%); filter: blur(30px); }
-body[data-bg="bokeh"] .tm-main::before { background-image: radial-gradient(circle at 15% 25%, rgba(250,204,21,.35) 0 40px, transparent 42px), radial-gradient(circle at 75% 35%, rgba(96,165,250,.35) 0 60px, transparent 62px), radial-gradient(circle at 40% 75%, rgba(244,114,182,.3) 0 50px, transparent 52px), radial-gradient(circle at 85% 80%, rgba(52,211,153,.3) 0 35px, transparent 37px); }
-@keyframes tmBg { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
-body.tm-bgstill .tm-main::before, body.tm-running .tm-main::before { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { body .tm-main::before { animation: none !important; } }
+@media (max-height: 560px) and (orientation: landscape) { .tm-bottom { height: 120px; } .tm-time { font-size: calc(var(--time-size, 136px) * .55); } }
 </style>
 </head>
 <body class="tm-body">
 
-<header class="navbar">
-    <a href="/" class="nav-logo">
-        <img class="nav-logo-mark" src="/RubikAcademyLogo.png" alt="Rubik Academy">
-        <span class="nav-logo-text">Timer</span>
-    </a>
-    <div class="nav-right">
-        <nav class="nav-links">
-            <a href="/" data-i18n="navHome">Ana Sayfa</a>
-            <a href="/icerikler" class="active" data-i18n="navContent">İçerikler</a>
-        </nav>
-        <button class="dark-mode-btn" id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
-    </div>
-</header>
-
 <main class="tm-main">
-<section class="panel tm-lock" id="tmLock">
+<section class="tm-lock" id="tmLock">
     <div class="ic">🔒</div>
     <b id="tmLockT">Kontrol ediliyor…</b>
     <p id="tmLockP">Bu sayfa şu an yalnızca geliştiricilere açık.</p>
 </section>
 
 <div id="tmApp" hidden>
-    <div class="tm-bar tm-hide-solving">
-        <select class="btn" id="tmEvent" aria-label="Etkinlik"></select>
-        <select class="btn" id="tmSub333" aria-label="3x3 karıştırma türü" hidden></select>
-        <select class="btn" id="tmSession" aria-label="Oturum"></select>
-        <button type="button" class="btn" id="tmSessBtn" title="Oturumları yönet">🗂️<span class="lbl"> Oturum</span></button>
+    <div class="tm-top tm-hide-solving">
+        <a href="/icerikler" class="tm-back" title="İçeriklere dön"><img src="/RubikAcademyLogo.png" alt=""><span>Timer</span></a>
+        <div class="tm-pill sel">
+            <select class="tm-sel" id="tmEvent" aria-label="Etkinlik"></select>
+            <select class="tm-sel" id="tmSub333" aria-label="3x3 karıştırma türü" hidden></select>
+            <select class="tm-sel" id="tmSession" aria-label="Oturum"></select>
+            <button type="button" class="tm-ib" id="tmSessBtn" title="Oturumları yönet"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+        </div>
         <span class="sp"></span>
-        <select class="btn" id="tmInput" aria-label="Giriş türü" title="Giriş türü">
-            <option value="keyboard">⌨️ Klavye/dokunmatik</option><option value="manual">✍️ Elle giriş</option><option value="stackmat">🔌 Stackmat</option><option value="gan">📶 GAN timer</option>
-        </select>
-        <button type="button" class="btn" id="tmHwBtn" hidden>🔌 Bağlan</button>
-        <button type="button" class="btn" id="tmManualBtn" title="Elle süre girişi" hidden>✍️</button>
-        <button type="button" class="btn" id="tmWarmBtn" title="Isınma modu (çözümler kaydedilmez)">🔥<span class="lbl"> Isınma</span></button>
-        <button type="button" class="btn" id="tmStatBtn" title="İstatistikler">📈<span class="lbl"> İstatistik</span></button>
-        <button type="button" class="btn" id="tmFsBtn" title="Tam ekran">⛶</button>
-        <button type="button" class="btn" id="tmSetBtn" title="Ayarlar">⚙️<span class="lbl"> Ayarlar</span></button>
+        <div class="tm-pill"><select class="tm-sel" id="tmInput" aria-label="Giriş türü" title="Giriş türü">
+            <option value="keyboard">Klavye / dokunmatik</option><option value="manual">Elle giriş</option><option value="stackmat">Stackmat</option><option value="gan">GAN timer</option>
+        </select></div>
+        <button type="button" class="btn tm-hw" id="tmHwBtn" hidden>Bağlan</button>
+        <button type="button" class="tm-ib" id="tmManualBtn" hidden><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17z"/></svg></button>
+        <div class="tm-pill">
+            <button type="button" class="tm-ib" id="tmWarmBtn" title="Isınma modu (çözümler kaydedilmez)"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1.2 2.5 2 2.5C11 8 11 5.5 12 3z"/></svg></button>
+            <button type="button" class="tm-ib" id="tmStatBtn" title="İstatistikler"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+            <button type="button" class="tm-ib" id="tmFsBtn" title="Tam ekran"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+            <button type="button" class="tm-ib" id="tmSetBtn" title="Ayarlar"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+        </div>
     </div>
     <div class="tm-goal tm-hide-solving" id="tmGoal" hidden title="Günlük hedefi ayarlardan değiştir"><span id="tmGoalT"></span><div class="tm-goalbar"><i id="tmGoalBar"></i></div><b id="tmGoalP"></b></div>
 
-    <div class="tm-scrwrap tm-hide-solving">
-        <div class="tm-scr" id="tmScr" dir="ltr"></div>
-    </div>
+    <div class="tm-scrwrap tm-hide-solving"><div class="tm-scr" id="tmScr" dir="ltr"></div></div>
 
     <div class="tm-stage" id="tmStage">
         <div class="tm-warmnote" id="tmWarmNote" hidden></div>
@@ -259,37 +286,37 @@ body.tm-bgstill .tm-main::before, body.tm-running .tm-main::before { animation-p
             <input id="tmManualIn" inputmode="decimal" autocomplete="off" placeholder="12.34" dir="ltr" aria-label="Süre">
             <button type="button" class="btn primary" id="tmManualOk">✓</button>
         </div>
-        <div class="tm-sub tm-hide-solving" id="tmSub" dir="ltr"></div>
+        <div class="tm-chips tm-hide-solving" id="tmSub" dir="ltr"></div>
         <div class="tm-short tm-hide-solving" id="tmShort"></div>
         <div class="tm-hint tm-hide-solving" id="tmHint"></div>
     </div>
 
-    <div class="tm-actions tm-hide-solving">
+    <div class="tm-actions tm-hide-solving"><div class="tm-pill">
         <button type="button" class="btn" id="tmP2" title="Son çözüme +2 (2)">+2</button>
         <button type="button" class="btn" id="tmDnf" title="Son çözüme DNF (3)">DNF</button>
-        <button type="button" class="btn danger" id="tmDel" title="Son çözümü sil (Alt+Z)">✕</button>
-        <button type="button" class="btn" id="tmLockScr" title="Karıştırmayı kilitle">🔓</button>
-        <button type="button" class="btn" id="tmEditScr" title="Karıştırmayı düzenle">✏️</button>
-        <button type="button" class="btn" id="tmPrev" title="Önceki karıştırma">‹<span class="lbl2"> Önceki</span></button>
-        <button type="button" class="btn" id="tmNext" title="Yeni karıştırma"><span class="lbl2">Sonraki </span>›</button>
-    </div>
+        <button type="button" class="btn danger" id="tmDel" title="Son çözümü sil (Alt+Z)"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <button type="button" class="btn" id="tmLockScr" title="Karıştırmayı kilitle"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        <button type="button" class="btn" id="tmEditScr" title="Karıştırmayı düzenle"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+        <button type="button" class="btn" id="tmPrev" title="Önceki karıştırma"><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="lbl2">Önceki</span></button>
+        <button type="button" class="btn" id="tmNext" title="Yeni karıştırma"><span class="lbl2">Sonraki</span><svg class="tm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div></div>
 
-    <div class="tm-mtabs tm-hide-solving" role="tablist">
+    <div class="tm-mtabs tm-hide-solving"><div class="tm-seg" role="tablist">
         <button type="button" data-p="list" class="on">Süreler</button>
         <button type="button" data-p="stats">İstatistik</button>
         <button type="button" data-p="viz">Görsel / Grafik</button>
-    </div>
+    </div></div>
     <div class="tm-bottom tm-hide-solving">
-        <section class="panel tm-pn mon" data-p="list">
-            <h3>🕘 Süreler<span class="sp"></span><select id="tmFilter" aria-label="Filtre"><option value="all">Tümü</option><option value="p2">+2</option><option value="dnf">DNF</option><option value="note">Notlu</option></select><span id="tmListCount"></span></h3>
+        <section class="tm-pn mon" data-p="list">
+            <h3>Süreler<span class="sp"></span><select id="tmFilter" aria-label="Filtre"><option value="all">Tümü</option><option value="p2">+2</option><option value="dnf">DNF</option><option value="note">Notlu</option></select><small id="tmListCount"></small></h3>
             <div class="tm-scroll" id="tmList"></div>
         </section>
-        <section class="panel tm-pn" data-p="stats">
-            <h3>📊 İstatistik<span class="sp"></span><small style="text-transform:none;letter-spacing:0;font-weight:600">satıra tıkla: ayrıntı</small></h3>
+        <section class="tm-pn" data-p="stats">
+            <h3>İstatistik<span class="sp"></span><small>tıkla: ayrıntı</small></h3>
             <div class="tm-scroll" id="tmStats"></div>
         </section>
-        <section class="panel tm-pn" data-p="viz">
-            <h3><button type="button" id="tmViz_scr" class="on">Karıştırma</button><button type="button" id="tmViz_chart">Grafik</button><button type="button" id="tmViz_dist">Dağılım</button></h3>
+        <section class="tm-pn" data-p="viz">
+            <h3><span class="tm-seg"><button type="button" id="tmViz_scr" class="on">Karıştırma</button><button type="button" id="tmViz_chart">Grafik</button><button type="button" id="tmViz_dist">Dağılım</button></span></h3>
             <div class="tm-viz" id="tmViz"></div>
         </section>
     </div>

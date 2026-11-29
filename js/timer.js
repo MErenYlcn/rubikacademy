@@ -120,7 +120,6 @@
         el.style.fontFamily = set.scrMono ? "" : "Inter, sans-serif";
         el.style.textAlign = set.scrAlign;
         el.title = set.scrClick === "copy" ? "Kopyalamak için tıkla" : set.scrClick === "next" ? "Yeni karıştırma için tıkla" : "";
-        $("tmLockScr").textContent = scrLocked ? "🔒" : "🔓";
         $("tmLockScr").classList.toggle("on", scrLocked);
         $("tmPrev").disabled = scrIdx <= 0;
         var sub = $("tmSub333"); sub.hidden = !e.subs;
@@ -131,7 +130,10 @@
     // durum: idle | insp | hold | ready | run
     var st = "idle", holdTimer = 0, t0 = 0, raf = 0, inspStart = 0, inspPen = "", alerted = {}, ignoreUp = false, lastShown = null, splits = [], startPending = 0;
 
-    function setTimeText(txt, cls) { var el = $("tmTime"); el.textContent = txt; el.className = "tm-time" + (cls ? " " + cls : ""); }
+    // "12.34" → büyük saniye + küçük ondalık
+    function timeHTML(txt) { var m = /^([\d:]+)(\.\d+\+?)$/.exec(txt); return m ? m[1] + '<span class="dec">' + m[2] + "</span>" : esc(txt); }
+    function showTime(txt) { $("tmTime").innerHTML = timeHTML(txt); }
+    function setTimeText(txt, cls) { var el = $("tmTime"); el.innerHTML = timeHTML(txt); el.className = "tm-time" + (cls ? " " + cls : ""); }
     function idleText() { return set.zeroAfter || !lastShown ? fmt(0) : lastShown; }
     function setSolving(on) {
         document.body.classList.toggle("tm-solving", on && set.focus);
@@ -155,7 +157,7 @@
     function runTick() {
         if (st !== "run") return;
         var ms = performance.now() - t0;
-        $("tmTime").textContent = fmt(ms);
+        showTime(fmt(ms));
         if (set.phases > 1) $("tmPhase").textContent = "Faz " + (splits.length + 1) + " / " + set.phases;
         raf = requestAnimationFrame(runTick);
     }
@@ -178,7 +180,7 @@
             if (st !== "hold") return;
             st = "ready";
             $("tmTime").className = "tm-time ready";
-            if (!inspStart) $("tmTime").textContent = fmt(0);
+            if (!inspStart) showTime(fmt(0));
         }, Math.max(0, set.freeze * 1000));
     }
     function release() {
@@ -262,10 +264,10 @@
         if (!H) return;
         H.on(function (type, d) {
             if (!(set.input === "stackmat" || set.input === "gan")) return;
-            if (type === "status") { hwOn = !!d.on; $("tmHwBtn").textContent = d.on ? "✅ " + (set.input === "gan" ? "GAN" : "Stackmat") : "🔌 Bağlan"; hint(d.msg || ""); }
+            if (type === "status") { hwOn = !!d.on; $("tmHwBtn").textContent = d.on ? (set.input === "gan" ? "GAN bağlı" : "Stackmat bağlı") : "Bağlan"; hint(d.msg || ""); }
             else if (type === "ready") { if (st === "idle" || st === "insp") $("tmTime").className = "tm-time ready"; }
             else if (type === "start") { if (st !== "run") startRun(); }
-            else if (type === "tick") { if (st === "run") { cancelAnimationFrame(raf); $("tmTime").textContent = fmt(d); } }
+            else if (type === "tick") { if (st === "run") { cancelAnimationFrame(raf); showTime(fmt(d)); } }
             else if (type === "stop") { if (st === "run") stopRun(d); }
             else if (type === "reset") { if (st === "idle") setTimeText(fmt(0)); }
         });
@@ -286,7 +288,7 @@
             var auto = (set.warmupAuto === "pb" && isPbSingle) || (set.warmupAuto === "threshold" && v !== Infinity && thr > 0 && (v <= thr * 1000 || isPbSingle));
             if (!auto) {
                 pendingWarm = r; lastShown = shown; setTimeText(shown, isPbSingle ? "pb" : "");
-                $("tmSub").innerHTML = '<span>🔥 Isınma: kaydedilmedi</span><button type="button" class="btn" id="tmWarmSave" style="padding:4px 10px">' + (isPbSingle ? "🏆 PB · Kaydet" : "Kaydet") + "</button>";
+                $("tmSub").innerHTML = '<span class="tm-chip warm">Isınma · kaydedilmedi <button type="button" class="btn' + (isPbSingle ? " primary" : "") + '" id="tmWarmSave">' + (isPbSingle ? "PB · Kaydet" : "Kaydet") + "</button></span>";
                 $("tmWarmSave").onclick = function () { if (pendingWarm) { var x = pendingWarm; pendingWarm = null; commitSolve(x, solves()[0]); toast("Kaydedildi."); } };
                 if (!scrLocked) nextScramble();
                 return;
@@ -310,11 +312,11 @@
         var sub = "";
         if (prev && v !== Infinity && T.val(prev) !== Infinity) {
             var d = v - T.val(prev);
-            sub += '<span class="' + (d > 0 ? "up" : "down") + '">(' + (d > 0 ? "+" : "−") + fmt(Math.abs(d)) + ")</span>";
+            sub += '<span class="tm-chip ' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "+" : "−") + fmt(Math.abs(d)) + "</span>";
         }
-        if (r.pen) sub += "<span>" + (r.pen === "dnf" ? "İnceleme aşıldı: DNF" : "İnceleme: +2") + "</span>";
-        if (r.ph) sub += "<span>" + r.ph.map(function (x) { return fmt(x); }).join(" · ") + "</span>";
-        if (pb.length) sub += '<span class="tm-pbtag">🏆 PB · ' + pb.join(", ") + "</span>";
+        if (r.pen) sub += '<span class="tm-chip">' + (r.pen === "dnf" ? "İnceleme aşıldı · DNF" : "İnceleme · +2") + "</span>";
+        if (r.ph) sub += '<span class="tm-chip">' + r.ph.map(function (x) { return fmt(x); }).join(" · ") + "</span>";
+        if (pb.length) sub += '<span class="tm-chip pb">🏆 Yeni PB · ' + pb.join(", ") + "</span>";
         $("tmSub").innerHTML = sub;
         shortcutHint(r.scr);
         if (pb.length && set.pbConfetti) confetti();
@@ -330,7 +332,7 @@
         var best = null; faces.forEach(function (f) { if (L[f] != null && (best == null || L[f] < L[best])) best = f; });
         var lim = set.cn === "six" ? 3 : 4;
         if (best == null || L[best] > lim) return;
-        var msg = "💡 Az önceki karıştırmada " + L[best] + " hamlelik " + T.ROT[best].name + " cross vardı";
+        var msg = "Az önceki karıştırmada " + L[best] + " hamlelik " + T.ROT[best].name + " cross vardı";
         $("tmShort").textContent = msg;
         if (set.shortcutVoice) say(L[best] + " hamlelik " + T.ROT[best].name + " cross vardı");
     }
@@ -424,7 +426,11 @@
     }
     function renderStats() {
         var s = T.stats(solves(), set.statRows);
-        var html = '<table class="tm-stats"><thead><tr><th></th><th>Şu an</th><th>En iyi</th></tr></thead><tbody>';
+        var pref = s.rows.filter(function (r) { return r.n === 5 || r.n === 12 || r.n === 100; });
+        if (pref.length < 3) pref = pref.concat(s.rows.filter(function (r) { return r.n !== 3 && pref.indexOf(r) < 0; })).slice(0, 3);
+        var tiles = pref.slice(0, 3).map(function (r) { return '<div class="tm-tile" data-avg="' + r.n + '"><small>' + r.name + "</small><b>" + fmt(r.cur) + "</b></div>"; }).join("");
+        var html = '<div class="tm-tiles">' + tiles + '<div class="tm-tile"><small>Ortalama</small><b>' + fmt(s.mean) + "</b></div></div>";
+        html += '<table class="tm-stats"><thead><tr><th></th><th>Şu an</th><th>En iyi</th></tr></thead><tbody>';
         var last = solves()[0];
         html += "<tr><td>Tek</td><td>" + (last ? esc(fmtS(last)) : "-") + '</td><td class="best">' + fmt(s.best) + "</td></tr>";
         s.rows.forEach(function (r) { html += '<tr data-avg="' + r.n + '" class="clk"><td>' + r.name + "</td><td>" + fmt(r.cur) + '</td><td class="best">' + fmt(r.best) + "</td></tr>"; });
@@ -553,7 +559,7 @@
             (r.ph ? "<h4>Faz kırılımı</h4><div class=\"tm-detail-s\" dir=\"ltr\">" + r.ph.map(function (x, k) { return "Faz " + (k + 1) + ": " + fmt(x); }).join("\n") + "</div><p style=\"color:var(--text-soft);font-size:12px\">Süreler basışların anlarında ölçülür; tepki süren de dahildir.</p>" : "") +
             "<h4>Karıştırma</h4><div class=\"tm-detail-s\" dir=\"ltr\">" + esc(r.scr || "—") + "</div>" +
             '<h4>Not</h4><textarea id="tmNote" maxlength="300" placeholder="Bu çözümle ilgili not (ör. PLL atlandı)">' + esc(r.c || "") + "</textarea>" +
-            '<div class="tm-dlg-actions"><button type="button" class="btn" data-copy>📋 Kopyala</button><button type="button" class="btn" data-use>🔁 Bu karıştırmayı kullan</button><span style="flex:1"></span><button type="button" class="btn danger" data-del>🗑️ Sil</button></div>';
+            '<div class="tm-dlg-actions"><button type="button" class="btn" data-copy>Kopyala</button><button type="button" class="btn" data-use>Bu karıştırmayı kullan</button><span style="flex:1"></span><button type="button" class="btn danger" data-del>Sil</button></div>';
         var dl = dlg(html);
         dl.querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { r.pen = b.getAttribute("data-p"); saveData(); if (r === solves()[0]) { lastShown = fmtS(r); setTimeText(idleText()); } renderAll(); openSolve(i); }; });
         $("tmNote").onchange = function () { r.c = this.value.slice(0, 300) || undefined; saveData(); renderList(); };
@@ -570,7 +576,7 @@
         var html = head(name + ": " + esc(fmt(det.avg))) +
             '<div class="tm-detail-s" dir="ltr" style="max-height:50vh;overflow:auto">' + det.items.map(function (x, k) { var t = esc(fmtS(x.r)); return '<span style="color:var(--text-soft)">' + (k + 1) + ".</span> " + (x.dropped ? '<span style="color:var(--text-soft)">(' + t + ")</span>" : "<b>" + t + "</b>") + '   <span style="color:var(--text-soft)">' + esc(x.r.scr || "") + "</span>"; }).join("\n") + "</div>" +
             '<p style="color:var(--text-soft);font-size:12px;margin-top:8px">Parantez içindekiler ortalamaya katılmayan en iyi/en kötü süreler.</p>' +
-            '<div class="tm-dlg-actions"><button type="button" class="btn primary" data-copy>📋 Metni kopyala</button><button type="button" class="btn" data-csv>⬇️ CSV indir</button></div>';
+            '<div class="tm-dlg-actions"><button type="button" class="btn primary" data-copy>Metni kopyala</button><button type="button" class="btn" data-csv>CSV indir</button></div>';
         var dl = dlg(html);
         dl.querySelector("[data-copy]").onclick = function () { copy(txt); };
         dl.querySelector("[data-csv]").onclick = function () { download("ortalama-" + name + ".csv", "No;Süre;Ceza;Karıştırma;Tarih\n" + det.items.map(function (x, k) { return [k + 1, (x.r.t / 1000).toFixed(3), x.r.pen || "", '"' + (x.r.scr || "").replace(/"/g, "'") + '"', x.r.d ? new Date(x.r.d).toISOString() : ""].join(";"); }).join("\n"), "text/csv"); };
@@ -582,7 +588,7 @@
 
     function openSessions() {
         var list = sessionsOf(data.ev), cur = curSession();
-        var html = head("🗂️ " + esc(ev().name) + " oturumları");
+        var html = head(esc(ev().name) + " oturumları");
         list.forEach(function (s) {
             var stt = T.stats(s.solves, [5]);
             html += '<div class="tm-row"><label data-sel="' + s.id + '">' + (s.id === cur.id ? "● " : "") + esc(s.name) + "<small>" + s.solves.length + " çözüm · tek " + fmt(stt.best) + " · ao5 en iyi " + fmt(stt.rows[0].best) + "</small></label>" +
@@ -590,7 +596,7 @@
                 (s.id !== cur.id ? '<button type="button" class="btn" data-merge="' + s.id + '" title="Geçerli oturuma birleştir">⤵️</button>' : "") +
                 '<button type="button" class="btn danger" data-rm="' + s.id + '" title="Sil">🗑️</button></div>';
         });
-        html += '<p style="color:var(--text-soft);font-size:12px;margin-top:8px">⤵️ birleştir: o oturumun çözümleri geçerli oturuma (●) taşınır.</p><div class="tm-dlg-actions"><button type="button" class="btn primary" data-new>➕ Yeni oturum</button></div>';
+        html += '<p style="color:var(--text-soft);font-size:12px;margin-top:8px">⤵️ birleştir: o oturumun çözümleri geçerli oturuma (●) taşınır.</p><div class="tm-dlg-actions"><button type="button" class="btn primary" data-new>+ Yeni oturum</button></div>';
         var dl = dlg(html);
         function byId(id) { return data.sessions.filter(function (x) { return x.id === id; })[0]; }
         dl.querySelectorAll("[data-sel]").forEach(function (b) { b.onclick = function () { data.cur[data.ev] = b.getAttribute("data-sel"); saveData(); afterSessionChange(); openSessions(); }; });
@@ -654,7 +660,7 @@
         var hrs = new Array(24).fill(0), hmx = 1; dates.forEach(function (d) { var h = new Date(d).getHours(); hrs[h]++; if (hrs[h] > hmx) hmx = hrs[h]; });
         var hrsHtml = hrs.map(function (c, h) { return '<div class="tm-bcol"><span></span><i style="height:' + (c / hmx * 100) + '%" title="' + h + ":00 · " + c + ' çözüm"></i><small>' + (h % 3 === 0 ? h : "") + "</small></div>"; }).join("");
         var evHtml = Object.keys(byEv).filter(function (k) { return byEv[k]; }).sort(function (a, b) { return byEv[b] - byEv[a]; }).map(function (k) { return '<div class="tm-evrow"><span>' + esc(T.eventById(k).name) + '</span><i style="width:' + (byEv[k] / all.length * 100) + '%"></i><b>' + byEv[k] + "</b></div>"; }).join("");
-        var html = head("📈 İstatistikler") +
+        var html = head("İstatistikler") +
             '<div class="tm-kpis"><div><small>Toplam çözüm</small><b>' + all.length + "</b></div><div><small>Küp çözme süresi</small><b>" + dur(total) + "</b></div><div><small>Güncel seri</small><b>" + sk.cur + " gün</b></div><div><small>En uzun seri</small><b>" + sk.best + " gün</b></div><div><small>Aktif gün</small><b>" + sk.days + "</b></div><div><small>Etkinlik sayısı</small><b>" + Object.keys(byEv).filter(function (k) { return byEv[k]; }).length + "</b></div></div>" +
             "<h4>365 günlük etkinlik</h4><div class=\"tm-hm\"><svg viewBox=\"0 0 583 77\" role=\"img\" aria-label=\"365 günlük etkinlik\">" + cells + "</svg></div>" +
             "<h4>Son 14 gün</h4><div class=\"tm-bars\">" + barsHtml + "</div>" +
@@ -674,7 +680,7 @@
         function rng(k, min, max, stp, unit) { return '<input type="range" data-k="' + k + '" min="' + min + '" max="' + max + '" step="' + stp + '" value="' + set[k] + '"><b style="min-width:56px;text-align:right" data-v="' + k + '" data-u="' + unit + '">' + set[k] + unit + "</b>"; }
         function num(k, min, max, stp) { return '<input type="number" data-k="' + k + '" min="' + min + '" max="' + max + '" step="' + stp + '" value="' + set[k] + '" style="width:76px">'; }
         var e = ev();
-        var html = head("⚙️ Ayarlar") +
+        var html = head("Ayarlar") +
             "<h4>Giriş</h4>" +
             row("Timer giriş türü", "Klavye/dokunmatik, elle yazma, kablolu timer (Stackmat, ses girişi) ya da GAN akıllı timer (Bluetooth)", sel("input", [["keyboard", "Klavye / dokunmatik"], ["manual", "Elle giriş"], ["stackmat", "Kablolu timer (Stackmat)"], ["gan", "GAN akıllı timer"]])) +
             row("Donma süresi", "Başlamadan önce ne kadar basılı tutulmalı (yeşile dönme)", rng("freeze", 0, 1, 0.05, " sn")) +
@@ -719,7 +725,7 @@
             '<div class="tm-row"><input id="tmTypeName" maxlength="24" placeholder="Yeni küp türü adı" style="flex:1;font:600 13px Inter;padding:7px 9px;border-radius:9px;border:var(--card-bw) solid var(--card-border);background:var(--surface-soft);color:var(--text)">' +
             '<select id="tmTypeBase"><option value="none">Karıştırmasız</option>' + T.EVENTS.filter(function (x) { return x.id !== "other"; }).map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + " karıştırması</option>"; }).join("") + '</select><button type="button" class="btn primary" id="tmTypeAdd">➕</button></div>' +
             "<h4>Veriler</h4>" +
-            '<div class="tm-dlg-actions" style="margin-top:4px"><button type="button" class="btn" data-exp>⬇️ Dışa aktar (JSON)</button><button type="button" class="btn" data-imp>⬆️ İçe aktar (bu timer / csTimer)</button><button type="button" class="btn" data-reset>↺ Ayarları sıfırla</button></div>' +
+            '<div class="tm-dlg-actions" style="margin-top:4px"><button type="button" class="btn" data-exp>Dışa aktar (JSON)</button><button type="button" class="btn" data-imp>İçe aktar (bu timer / csTimer)</button><button type="button" class="btn" data-reset>Ayarları sıfırla</button></div>' +
             '<p style="color:var(--text-soft);font-size:12.5px;line-height:1.6;margin-top:10px">Süreler bu tarayıcıda saklanır. Başka cihaza taşımak ya da yedeklemek için dışa aktar.</p>' +
             "<h4>Kısayollar</h4><p style=\"color:var(--text-soft);font-size:12.5px;line-height:1.8\"><b>Boşluk</b> başlat/durdur · <b>Esc</b> incelemeyi/çözümü iptal · <b>Alt+Z</b> son çözümü sil · <b>1 / 2 / 3</b> son çözüm OK / +2 / DNF · <b>I</b> incelemeyi aç/kapat · <b>Alt+2…7</b> 2x2…7x7 · <b>Alt+P / M / C / S / O</b> Pyraminx / Megaminx / Clock / Skewb / Diğer</p>" +
             '<input type="file" id="tmImpFile" accept="application/json,.json,.txt" hidden>';
@@ -835,7 +841,7 @@
             if (td && tr) { openAvg(+td.getAttribute("data-avg"), +tr.getAttribute("data-i")); return; }
             if (tr) openSolve(+tr.getAttribute("data-i"));
         };
-        $("tmStats").onclick = function (e) { var tr = e.target.closest("tr[data-avg]"); if (tr) openAvg(+tr.getAttribute("data-avg"), 0); };
+        $("tmStats").onclick = function (e) { var tr = e.target.closest("[data-avg]"); if (tr) openAvg(+tr.getAttribute("data-avg"), 0); };
         $("tmFilter").onchange = function () { listFilter = this.value; this.blur(); renderList(); };
         $("tmGoal").onclick = function () { openSettings(); };
         document.querySelectorAll(".tm-mtabs button").forEach(function (b) {
