@@ -25,10 +25,11 @@
     var MIN_SOLVE_MS = 1000; // çok kısa sürede durmasın
     var LOST_MS = 180;       // yeşilken el bu kadar kaybolursa (hızlı kaldırma) başla
     var REST_R = 1.3;        // yerine dönme yarıçapı (el boyu cinsinden)
-    var BURST_HI = 2.4;      // anlık hız bunu geçince bir hamle başladı
-    var BURST_LO = 1.0;      // bunun altına inince hamle bitti
-    var BURST_MIN = 70;      // hamle en az bu kadar sürmeli (ms)
-    var BURST_GAP = 170;     // iki hamle arası en az (ms)
+    // hamle algılama: el içi hareket (bilek dönüşü + parmak vuruşu); elin bütün olarak taşınması sayılmaz
+    var TURN_REF = 3.2;      // bilek dönüşü: avuç genişlik vektörünün değişimi (el boyu / sn)
+    var FLICK_REF = 6.0;     // parmak vuruşu: işaret/orta parmak ucunun avuca göre hızı (el boyu / sn)
+    var EV_ON = 1.0, EV_OFF = 0.45; // birleşik sinyal eşikleri
+    var EV_MIN = 40, EV_GAP = 170, DOUBLE_WIN = 320; // ms
 
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -119,7 +120,7 @@
     var stillSince = 0, lastStillTs = 0, lostSince = 0, rest = null;
     var t0 = 0, stopCand = 0, tickId = 0, lastTime = null;
 
-    var scrMoves = [], mvIdx = 0, burst = 0, burstEnd = 0, lastMoveTs = 0;
+    var scrMoves = [], mvIdx = 0, evOn = 0, evOff = 0, lastMoveTs = 0, absorbDouble = false, sig = 0, sigTurn = 0, sigFlick = 0;
     function setScramble(s) {
         scr = s; scrMoves = s.split(" "); mvIdx = 0;
         var box = $("ktScr"); box.innerHTML = "";
@@ -130,7 +131,7 @@
         });
         renderMv();
     }
-    function setMv(i) { mvIdx = Math.max(0, Math.min(scrMoves.length, i)); renderMv(); }
+    function setMv(i) { mvIdx = Math.max(0, Math.min(scrMoves.length, i)); absorbDouble = false; renderMv(); }
     function renderMv() {
         var box = $("ktScr"), kids = box.children, fin = mvIdx >= scrMoves.length;
         for (var i = 0; i < kids.length; i++) kids[i].className = "kt-mv" + (i < mvIdx ? " done" : i === mvIdx ? " cur" : "");
@@ -168,9 +169,46 @@
         renderMv();
     }
 
-    /* ---------- kamera + model ---------- */
-    function loadModel() {
-        if (landmarker) return Promise.resolve(landmarker);
+    /* ---------- kamera + model ----------
+       Model ayrı bir iş parçacığında (Web Worker) çalışır: sayfa, süre ve kamera görüntüsü kasmaz.
+       Worker açılamazsa ana iş parçacığında çalışır (kare atlayarak). */
+    var WORKER_SRC = [
+        "var lm = null;",
+        "self.onmessage = function (e) {",
+        "  var d = e.data;",
+        "  if (d.type === 'init') {",
+        "    import(d.url + '/vision_bundle.mjs').then(function (mp) {",
+        "      return mp.FilesetResolver.forVisionTasks(d.url + '/wasm').then(function (files) {",
+        "        function mk(dlg) { return mp.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: d.model, delegate: dlg }, runningMode: 'VIDEO', numHands: 2, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5 }); }",
+        "        return mk('GPU').then(function (l) { return [l, 'GPU']; }, function () { return mk('CPU').then(function (l) { return [l, 'CPU']; }); });",
+        "      });",
+        "    }).then(function (r) { lm = r[0]; self.postMessage({ type: 'ready', dlg: r[1] }); },",
+        "            function (err) { self.postMessage({ type: 'error', msg: String((err && err.message) || err) }); });",
+        "  } else if (d.type === 'frame') {",
+        "    var res = null;",
+        "    try { res = lm.detectForVideo(d.bmp, d.ts); } catch (err) {}",
+        "    try { d.bmp.close(); } catch (err) {}",
+        "    self.postMessage({ type: 'result', ts: d.ts, landmarks: res ? res.landmarks : [], handedness: res ? (res.handedness || res.handednesses) : [] });",
+        "  }",
+        "};"
+    ].join("\n");
+    var worker = null, busy = false, delegate = "";
+
+    function startWorker() {
+        return new Promise(function (resolve, reject) {
+            var w;
+            try { w = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" }))); } catch (e) { reject(e); return; }
+            var to = setTimeout(function () { w.terminate(); reject(new Error("worker zaman aşımı")); }, 45000);
+            w.onmessage = function (e) {
+                var d = e.data;
+                if (d.type === "ready") { clearTimeout(to); worker = w; delegate = d.dlg; w.onmessage = onWorkerMsg; resolve(); }
+                else if (d.type === "error") { clearTimeout(to); w.terminate(); reject(new Error(d.msg)); }
+            };
+            w.onerror = function (e) { clearTimeout(to); w.terminate(); reject(e); };
+            w.postMessage({ type: "init", url: MP_URL, model: MODEL_URL });
+        });
+    }
+    function loadMain() {
         return import(MP_URL + "/vision_bundle.mjs").then(function (mp) {
             return mp.FilesetResolver.forVisionTasks(MP_URL + "/wasm").then(function (files) {
                 function mk(dlg) {
@@ -180,9 +218,19 @@
                         minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5
                     });
                 }
-                return mk("GPU").catch(function () { return mk("CPU"); });
+                return mk("GPU").then(function (l) { delegate = "GPU"; return l; }, function () { delegate = "CPU"; return mk("CPU"); });
             });
-        }).then(function (l) { landmarker = l; return l; });
+        }).then(function (l) { landmarker = l; });
+    }
+    function loadModel() {
+        if (worker || landmarker) return Promise.resolve();
+        return startWorker().catch(function (e) { console.warn("Worker açılamadı, ana iş parçacığı kullanılıyor:", e); worker = null; return loadMain(); });
+    }
+    function onWorkerMsg(e) {
+        var d = e.data;
+        if (d.type !== "result") return;
+        busy = false;
+        if (running) handleResult(d, d.ts);
     }
 
     function startCam() {
@@ -215,6 +263,7 @@
     function stopCam() {
         running = false; cancelAnimationFrame(rafId);
         if (state === "solving") cancelSolve();
+        busy = false;
         if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
         stream = null; video.srcObject = null;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -232,7 +281,12 @@
             var w = pts[0], m = pts[9];
             var scale = Math.max(0.02, Math.hypot(w.x - m.x, w.y - m.y));
             var cx = 0, cy = 0; pts.forEach(function (p) { cx += p.x; cy += p.y; }); cx /= pts.length; cy /= pts.length;
-            return { key: lab, pts: pts, scale: scale, cx: cx, cy: cy, v: 0 };
+            // avuç çerçevesi: başlangıç bilek, eksen bilek→orta parmak kökü
+            var ux = (m.x - w.x) / scale, uy = (m.y - w.y) / scale;
+            function rel(p) { var dx = (p.x - w.x) / scale, dy = (p.y - w.y) / scale; return [dx * ux + dy * uy, -dx * uy + dy * ux]; }
+            // avuç genişliği vektörü (işaret kökü → serçe kökü): bilek dönünce boyu ve yönü değişir
+            var wv = [(pts[17].x - pts[5].x) / scale, (pts[17].y - pts[5].y) / scale];
+            return { key: lab, pts: pts, scale: scale, cx: cx, cy: cy, v: 0, f: { wv: wv, ang: Math.atan2(uy, ux), t8: rel(pts[8]), t12: rel(pts[12]), t4: rel(pts[4]) } };
         });
         // aynı etiket iki kez gelirse soldan sağa sıraya göre ayır
         if (list.length === 2 && list[0].key === list[1].key) {
@@ -240,9 +294,24 @@
             list[0].key = "A"; list[1].key = "B";
         }
         var next = {};
-        instMax = 0;
+        instMax = 0; sigTurn = 0; sigFlick = 0;
         list.forEach(function (h) {
             var p = prevByKey[h.key], v = 0;
+            // özellikleri yumuşat (eklem titremesi sahte hamle saymasın)
+            if (p && p.f) {
+                var a = 0.5, f = h.f, q = p.f;
+                f.wv = [q.wv[0] + (f.wv[0] - q.wv[0]) * a, q.wv[1] + (f.wv[1] - q.wv[1]) * a];
+                ["t8", "t12", "t4"].forEach(function (k) { f[k] = [q[k][0] + (f[k][0] - q[k][0]) * a, q[k][1] + (f[k][1] - q[k][1]) * a]; });
+                var sec = Math.max(0.008, (ts - p.t) / 1000);
+                var dAng = Math.abs(Math.atan2(Math.sin(f.ang - q.ang), Math.cos(f.ang - q.ang)));
+                var turn = (Math.hypot(f.wv[0] - q.wv[0], f.wv[1] - q.wv[1]) + dAng * 0.6) / sec;
+                var flick = Math.max(
+                    Math.hypot(f.t8[0] - q.t8[0], f.t8[1] - q.t8[1]),
+                    Math.hypot(f.t12[0] - q.t12[0], f.t12[1] - q.t12[1]),
+                    Math.hypot(f.t4[0] - q.t4[0], f.t4[1] - q.t4[1]) * 0.8) / sec;
+                if (turn > sigTurn) sigTurn = turn;
+                if (flick > sigFlick) sigFlick = flick;
+            }
             if (p && ts > p.t) {
                 var d = 0;
                 for (var j = 0; j < 21; j++) d += Math.hypot(h.pts[j].x - p.pts[j].x, h.pts[j].y - p.pts[j].y);
@@ -252,7 +321,7 @@
                 if (inst > instMax) instMax = inst;
             } else v = MOVE_V; // yeni görünen el: hareketli say
             h.v = v;
-            next[h.key] = { pts: h.pts, t: ts, v: v };
+            next[h.key] = { pts: h.pts, t: ts, v: v, f: h.f };
         });
         prevByKey = next;
         hands = list;
@@ -272,17 +341,24 @@
         return rest.every(function (r, i) { var h = cur[i]; return h && Math.hypot(h.cx - r.cx, h.cy - r.cy) < REST_R * Math.max(r.scale, h.scale); });
     }
 
+    // Hamle sayacı: el içi hareket sinyali eşiği geçip geri düşünce bir hamle.
+    // X2 hamlelerde (U2 = iki parmak vuruşu) hemen ardından gelen ikinci vuruş aynı hamleye sayılır.
     function countMoves(ts) {
-        if (!opts.auto || state !== "scrambling" || mvIdx >= scrMoves.length) { burst = 0; return; }
-        var hi = BURST_HI / opts.sens, lo = BURST_LO / opts.sens;
-        if (!burst) { if (instMax > hi) { burst = ts; burstEnd = 0; } return; }
-        if (instMax < lo) {
-            if (!burstEnd) burstEnd = ts;
-            if (ts - burstEnd > 60) {
-                if (burstEnd - burst >= BURST_MIN && ts - lastMoveTs > BURST_GAP) { lastMoveTs = ts; setMv(mvIdx + 1); }
-                burst = 0;
+        sig = Math.max(sigTurn / (TURN_REF / opts.sens), sigFlick / (FLICK_REF / opts.sens));
+        if (!opts.auto || state !== "scrambling" || mvIdx >= scrMoves.length) { evOn = 0; return; }
+        if (!evOn) { if (sig > EV_ON) { evOn = ts; evOff = 0; } return; }
+        if (sig < EV_OFF) {
+            if (!evOff) evOff = ts;
+            if (ts - evOff > 50) {
+                var dur = evOff - evOn; evOn = 0;
+                if (dur < EV_MIN || ts - lastMoveTs < EV_GAP) return;
+                if (absorbDouble && ts - lastMoveTs < DOUBLE_WIN) { absorbDouble = false; lastMoveTs = ts; return; }
+                var wasDouble = scrMoves[mvIdx] && scrMoves[mvIdx].indexOf("2") > 0;
+                lastMoveTs = ts;
+                setMv(mvIdx + 1);
+                absorbDouble = wasDouble;
             }
-        } else burstEnd = 0;
+        } else evOff = 0;
     }
 
     function step(ts) {
@@ -327,7 +403,7 @@
                 if (hands.length >= 1 && anyMoving()) { stillSince = 0; setState("scrambling"); }
                 break;
         }
-        if (opts.debug) $("ktHint").textContent = hands.map(function (h) { return h.key + ": " + h.v.toFixed(2); }).join(" · ") + " | anlık " + instMax.toFixed(1) + " (sabit<" + stillV().toFixed(2) + ", kalkış>" + moveV().toFixed(2) + ")";
+        if (opts.debug) $("ktHint").textContent = "el hızı " + hands.map(function (h) { return h.v.toFixed(2); }).join(" / ") + " (sabit<" + stillV().toFixed(2) + ", kalkış>" + moveV().toFixed(2) + ") · bilek " + sigTurn.toFixed(1) + " · parmak " + sigFlick.toFixed(1) + " · hamle sinyali " + sig.toFixed(2) + " · " + (worker ? "worker" : "ana") + "/" + delegate;
     }
 
     /* ---------- süre ---------- */
@@ -362,10 +438,10 @@
 
     /* ---------- çizim ---------- */
     var CONN = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
-    function draw(frame) {
+    function draw() {
         var W = video.videoWidth, H = video.videoHeight;
         if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-        ctx.drawImage(frame || video, 0, 0, W, H);
+        ctx.clearRect(0, 0, W, H);
         var col = state === "green" ? "#22c55e" : state === "orange" ? "#f97316" : state === "solving" ? "#60a5fa" : "#ffffff";
         ctx.lineWidth = Math.max(2, W / 220);
         hands.forEach(function (h) {
@@ -385,17 +461,29 @@
         ctx.globalAlpha = 1;
     }
 
+    function handleResult(res, ts) { analyse(res, ts); draw(); step(ts); }
+    var skip = 0;
     function loop() {
         if (!running) return;
         rafId = requestAnimationFrame(loop);
-        if (video.readyState < 2 || video.currentTime === lastVideoT) return;
+        if (busy || video.readyState < 2 || video.currentTime === lastVideoT) return;
         lastVideoT = video.currentTime;
         var ts = performance.now();
+        if (worker) {
+            // küçültülmüş kareyi worker'a gönder; yanıt gelmeden yenisini gönderme (kuyruk birikmesin)
+            busy = true;
+            var vw = video.videoWidth || 640, vh = video.videoHeight || 480, tw = Math.min(384, vw);
+            createImageBitmap(video, { resizeWidth: tw, resizeHeight: Math.round(tw * vh / vw), resizeQuality: "low" }).then(function (bmp) {
+                if (!worker || !running) { bmp.close(); busy = false; return; }
+                worker.postMessage({ type: "frame", bmp: bmp, ts: ts }, [bmp]);
+            }, function () { busy = false; });
+            return;
+        }
+        // yedek: ana iş parçacığı, iki karede bir
+        if ((skip = (skip + 1) % 2)) return;
         var res;
         try { res = landmarker.detectForVideo(video, ts); } catch (e) { console.warn(e); return; }
-        analyse(res, ts);
-        draw();          // aynı kare: görüntü ve eklemler senkron
-        step(ts);
+        handleResult(res, ts);
     }
 
     /* ---------- elle durdurma ---------- */

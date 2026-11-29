@@ -45,8 +45,7 @@ body.kt-body .navbar { position: relative; padding-top: 10px; padding-bottom: 10
 .kt-left, .kt-right { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 
 .kt-stage { position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; width: 100%; flex-shrink: 0; cursor: pointer; }
-.kt-stage video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.kt-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.kt-stage video, .kt-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
 .kt-cover { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; padding: 12px; background: rgba(0,0,0,.6); font: 700 13px/1.5 Inter, sans-serif; }
 .kt-state { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 5px 11px; border-radius: 999px; background: var(--surface-soft); color: var(--text); font: 800 12.5px Inter, sans-serif; }
 .kt-hint { color: var(--text-soft); font-size: 13px; line-height: 1.5; min-height: 38px; }
