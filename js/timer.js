@@ -1,8 +1,16 @@
 /* Rubik Academy Timer (geliştiricilere özel, deneme)
-   Özellik seti ZKT Timer'dan esinlenmiştir: basılı tut–bırak, donma süresi, WCA incelemesi (8/12 sn uyarı,
-   otomatik +2/DNF), elle giriş, oturumlar, +2/DNF/sil, kilitli karıştırma, önceki/sonraki karıştırma,
-   mo3/ao5/ao12/ao50/ao100, PB vurgusu ve konfeti, süre grafiği, karıştırma görseli, dışa/içe aktarma.
-   Veriler bu tarayıcıda saklanır (localStorage). Mantık: js/timer-core.js */
+   Özellik seti ZKT Timer'dan esinlenmiştir (kod ondan alınmamıştır, burada yazılmıştır):
+   - Giriş: klavye / dokunmatik (basılı tut–bırak, donma süresi), elle giriş, kablolu timer (Stackmat), GAN akıllı timer
+   - WCA incelemesi: ayarlanabilir süre, 8/12 sn sesli/bip uyarı, otomatik +2/DNF, süre bitince otomatik başlat, BLD'de yok
+   - Elle faz bölme (çözerken her basış bir fazı kapatır), ısınma modu (kaydetme / PB / eşik altı otomatik kaydet)
+   - Oturumlar (yeni, ad değiştir, sil, birleştir), özel küp türleri, 3x3 alt türleri (WCA rastgele durum, 2-gen, 3-gen, <M,U>)
+   - Renk nötr karıştırma, karıştırmayı düzenle / kilitle / önceki / sonraki, tıklayınca kopyala / sonraki
+   - Ayarlanabilir istatistik tablosu ve liste sütunları, ortalama ayrıntısı + kopyala, PB vurgusu, konfeti
+   - Grafikler: süre grafiği, süre dağılımı; İstatistik penceresi: seri, 365 gün etkinlik, günlük / saatlik, etkinlik dağılımı
+   - Günlük hedef, kısa cross bildirimi (3x3), titreşim, sesler, uzak bağlantı uyumluluğu, tam ekran, hazır arka planlar
+   - Kısayollar: Alt+Z son çözümü sil, 1/2/3 OK/+2/DNF, I inceleme, Esc iptal, Alt+2..7/P/M/C/S/O etkinlik
+   - csTimer ve bu timer'ın JSON yedeğinden içe aktarma, dışa aktarma
+   Veriler bu tarayıcıda saklanır (localStorage). Hesaplamalar: js/timer-core.js */
 (function () {
     "use strict";
     var T = window.TimerCore;
@@ -13,38 +21,37 @@
     function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+    function coarse() { return matchMedia("(pointer: coarse)").matches; }
 
     /* ---------- ayarlar ---------- */
     var DEF = {
-        inspection: false,      // WCA 15 sn incelemesi
-        inspAlert: "voice",     // voice | beep | off : 8 ve 12. saniyede uyarı
-        freeze: 0.3,            // basılı tutma süresi (sn) — yeşile dönmeden bırakılırsa başlamaz
-        dp: 2,                  // ondalık hane
-        hideTime: false,        // çözerken süreyi gizle
-        focus: true,            // çözerken diğer her şeyi gizle
-        confirmDel: true,
-        pbConfetti: true,
-        timeSize: 120,
-        scrSize: 22,
-        scrClick: "none",       // none | copy | next
-        listAvg: true,          // listede ao5 / ao12 sütunları
-        manual: false
+        input: "keyboard",      // keyboard | manual | stackmat | gan
+        freeze: 0.3, remoteCompat: false, phases: 1, dp: 2, zeroAfter: false,
+        inspection: false, inspTime: 15, inspAlert: "voice", inspAuto: false,
+        sounds: true, haptic: true,
+        hideTime: false, focus: true, timeSize: 120, scrSize: 22, bg: "none", bgMotion: true,
+        scrMono: true, scrAlign: "center", scrClick: "none", cn: "none", sub333: "rs",
+        statRows: [3, 5, 12, 50, 100], listCols: [5, 12], highlightPb: "color",
+        pbConfetti: true, confirmDel: true, shortcutHint: true, shortcutVoice: false,
+        warmup: false, warmupAuto: "off", warmupThr: {}, goals: {}
     };
-    var set = Object.assign({}, DEF);
-    try { var so = JSON.parse(lsGet(LS_SET)); if (so) for (var k in DEF) if (k in so) set[k] = so[k]; } catch (e) {}
+    var set = JSON.parse(JSON.stringify(DEF));
+    try {
+        var so = JSON.parse(lsGet(LS_SET));
+        if (so) { for (var k in DEF) if (k in so) set[k] = so[k]; if (so.manual && !so.input) set.input = "manual"; }
+    } catch (e) {}
     function saveSet() { lsSet(LS_SET, JSON.stringify(set)); }
 
     /* ---------- veri: oturumlar ---------- */
     var data = null;
     function loadData() {
         try { data = JSON.parse(lsGet(LS_DATA)); } catch (e) { data = null; }
-        if (!data || !Array.isArray(data.sessions)) data = { sessions: [], cur: {}, ev: "333" };
-        data.cur = data.cur || {};
-        if (!T.EVENTS.some(function (e) { return e.id === data.ev; })) data.ev = "333";
+        if (!data || !Array.isArray(data.sessions)) data = { sessions: [], cur: {}, ev: "333", custom: [] };
+        data.cur = data.cur || {}; data.custom = data.custom || [];
+        T.setCustom(data.custom);
+        if (!T.allEvents().some(function (e) { return e.id === data.ev; })) data.ev = "333";
     }
-    function saveData() {
-        if (!lsSet(LS_DATA, JSON.stringify(data))) toast("⚠️ Kaydedilemedi: tarayıcı depolaması dolu ya da kapalı.");
-    }
+    function saveData() { if (!lsSet(LS_DATA, JSON.stringify(data))) toast("⚠️ Kaydedilemedi: tarayıcı depolaması dolu ya da kapalı."); }
     function sessionsOf(ev) { return data.sessions.filter(function (s) { return s.ev === ev; }); }
     function curSession() {
         var list = sessionsOf(data.ev), id = data.cur[data.ev], s = null;
@@ -57,120 +64,177 @@
         return s;
     }
     function solves() { return curSession().solves; } // en yeni başta
+    function ev() { return T.eventById(data.ev); }
+    function fmt(ms) { return T.fmt(ms, set.dp); }
+    function fmtS(r) { return T.fmtSolve(r, set.dp); }
 
     /* ---------- karıştırma ---------- */
     var scrHist = [], scrIdx = -1, scrLocked = false;
-    function ev() { return T.eventById(data.ev); }
+    var rsQueue = [], rsWorker = null, rsBusy = false, rsFailed = false, rsWaiting = false;
+    function rsNeeded() { var e = ev(); return !!(e.subs && set.sub333 === "rs" && !rsFailed); }
+    function rsFill() {
+        if (rsFailed || rsBusy || rsQueue.length >= 4) return;
+        if (!rsWorker) {
+            try { rsWorker = new Worker("/js/timer-rs-worker.js?v=20270140"); }
+            catch (e) { rsFailed = true; return; }
+            rsWorker.onmessage = function (m) {
+                rsBusy = false;
+                if (!m.data.ok) { rsFailed = true; if (rsWaiting) { rsWaiting = false; replaceCurrent(genBase()); } return; }
+                rsQueue = rsQueue.concat(m.data.scr);
+                if (rsWaiting && rsQueue.length) { rsWaiting = false; replaceCurrent(withCn(rsQueue.shift())); }
+                rsFill();
+            };
+            rsWorker.onerror = function () { rsBusy = false; rsFailed = true; if (rsWaiting) { rsWaiting = false; replaceCurrent(genBase()); } };
+        }
+        rsBusy = true; rsWorker.postMessage({ n: 2 });
+    }
+    function withCn(s) { var e = ev(); return (e.subs || e.id === "333oh" || e.id === "222") ? T.colorNeutral(s, set.cn) : s; }
+    function genBase() {
+        var e = ev();
+        if (e.subs) { var sub = e.subs.filter(function (x) { return x.id === set.sub333; })[0]; if (sub && sub.gen) return withCn(sub.gen()); if (sub && sub.id === "rs") return withCn(T.nxn(3, 20)); }
+        return withCn(e.gen());
+    }
+    function genScramble() {
+        if (rsNeeded()) {
+            rsFill();
+            if (rsQueue.length) { var s = rsQueue.shift(); rsFill(); return withCn(s); }
+            rsWaiting = true; return null; // hazırlanınca replaceCurrent
+        }
+        return genBase();
+    }
+    function replaceCurrent(s) { scrHist[scrIdx] = s; renderScr(); }
     function curScr() { return scrHist[scrIdx] || ""; }
     function nextScramble() {
         if (scrIdx < scrHist.length - 1) scrIdx++;
-        else { scrHist.push(ev().gen()); if (scrHist.length > 50) scrHist.shift(); scrIdx = scrHist.length - 1; }
+        else { scrHist.push(genScramble()); if (scrHist.length > 50) { scrHist.shift(); } scrIdx = scrHist.length - 1; }
         renderScr();
     }
     function prevScramble() { if (scrIdx > 0) { scrIdx--; renderScr(); } else toast("Daha eski karıştırma yok."); }
-    function resetScrambles() { scrHist = []; scrIdx = -1; nextScramble(); }
+    function resetScrambles() { scrHist = []; scrIdx = -1; rsWaiting = false; nextScramble(); }
     function renderScr() {
-        var el = $("tmScr"), e = ev();
-        el.textContent = curScr();
+        var el = $("tmScr"), e = ev(), s = scrHist[scrIdx];
+        el.textContent = s == null ? "⏳ WCA karıştırması hazırlanıyor…" : (s || (e.id === "other" || (e.custom && e.base === "none") ? "Bu küp türünde karıştırma yok" : ""));
         el.classList.toggle("mega", !!e.mega);
         el.classList.toggle("locked", scrLocked);
         el.classList.toggle("clickable", set.scrClick !== "none");
+        el.style.fontFamily = set.scrMono ? "" : "Inter, sans-serif";
+        el.style.textAlign = set.scrAlign;
         el.title = set.scrClick === "copy" ? "Kopyalamak için tıkla" : set.scrClick === "next" ? "Yeni karıştırma için tıkla" : "";
         $("tmLockScr").textContent = scrLocked ? "🔒" : "🔓";
         $("tmLockScr").classList.toggle("on", scrLocked);
         $("tmPrev").disabled = scrIdx <= 0;
+        var sub = $("tmSub333"); sub.hidden = !e.subs;
         if (vizMode === "scr") renderViz();
     }
 
     /* ---------- süre tutma ---------- */
     // durum: idle | insp | hold | ready | run
-    var st = "idle", pressT = 0, holdTimer = 0, t0 = 0, raf = 0, inspStart = 0, inspPen = "", alerted = {}, ignoreUp = false, lastShown = null;
+    var st = "idle", holdTimer = 0, t0 = 0, raf = 0, inspStart = 0, inspPen = "", alerted = {}, ignoreUp = false, lastShown = null, splits = [], startPending = 0;
 
-    function setTimeText(txt, cls) {
-        var el = $("tmTime");
-        el.textContent = txt;
-        el.className = "tm-time" + (cls ? " " + cls : "");
-    }
+    function setTimeText(txt, cls) { var el = $("tmTime"); el.textContent = txt; el.className = "tm-time" + (cls ? " " + cls : ""); }
+    function idleText() { return set.zeroAfter || !lastShown ? fmt(0) : lastShown; }
     function setSolving(on) {
         document.body.classList.toggle("tm-solving", on && set.focus);
-        document.body.classList.toggle("tm-hidetime", on && set.hideTime);
+        document.body.classList.toggle("tm-hidetime", on && set.hideTime && st === "run");
+        document.body.classList.toggle("tm-running", on);
     }
+    function vibrate(ms) { if (set.haptic && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
+    function inspLimit() { return Math.max(1, +set.inspTime || 15) * 1000; }
+    function useInsp() { return set.inspection && ev().insp && !ev().bld && set.input !== "manual"; }
 
     function inspTick() {
-        if (st !== "insp" && !((st === "hold" || st === "ready") && inspStart)) return;
-        var el = performance.now() - inspStart, left = 15 - Math.floor(el / 1000);
-        if (el >= 8000 && !alerted[8]) { alerted[8] = 1; alert8(8); }
-        if (el >= 12000 && !alerted[12]) { alerted[12] = 1; alert8(12); }
-        var txt = left > 0 ? String(left) : (el <= 17000 ? "+2" : "DNF");
-        if (st === "insp") setTimeText(txt, "insp");
-        else $("tmTime").textContent = txt;
+        if (!inspStart || st === "run" || st === "idle") return;
+        var el = performance.now() - inspStart, lim = inspLimit(), left = Math.ceil((lim - el) / 1000);
+        if (lim >= 9000 && el >= lim - 7000 && !alerted[8]) { alerted[8] = 1; inspAlert(8); }
+        if (lim >= 13000 && el >= lim - 3000 && !alerted[12]) { alerted[12] = 1; inspAlert(12); }
+        if (set.inspAuto && el >= lim && st === "insp") { startRun(); return; }
+        var txt = left > 0 ? String(left) : (el <= lim + 2000 ? "+2" : "DNF");
+        if (st === "insp") setTimeText(txt, "insp"); else $("tmTime").textContent = txt;
         raf = requestAnimationFrame(inspTick);
     }
     function runTick() {
         if (st !== "run") return;
-        $("tmTime").textContent = T.fmt(performance.now() - t0, set.dp);
+        var ms = performance.now() - t0;
+        $("tmTime").textContent = fmt(ms);
+        if (set.phases > 1) $("tmPhase").textContent = "Faz " + (splits.length + 1) + " / " + set.phases;
         raf = requestAnimationFrame(runTick);
     }
 
     function press() {
-        if (set.manual || modalOpen()) return;
-        if (st === "run") { stopRun(); ignoreUp = true; return; }
-        if (st === "idle" && set.inspection && ev().insp) return; // incelemeye bırakınca geçilir
+        if (set.input === "manual" || modalOpen()) return;
+        if (st === "run") {
+            if (hwActive()) return; // donanım timer'ı kendisi durdurur
+            if (set.phases > 1 && splits.length < set.phases - 1) { splits.push(Math.round(performance.now() - t0)); vibrate(15); ignoreUp = true; return; }
+            stopRun(); ignoreUp = true; return;
+        }
+        if (startPending) { clearTimeout(startPending); startPending = 0; st = "ready"; return; } // uzak bağlantı: tekrar basış
+        if (hwActive()) return; // donanım timer'ında başlatma timer'ın kendisinden gelir
+        if (st === "idle" && useInsp()) return; // bırakınca inceleme
         if (st !== "idle" && st !== "insp") return;
-        st = "hold"; pressT = performance.now();
-        setTimeText(inspStart ? $("tmTime").textContent : (lastShown || $("tmTime").textContent), "hold");
+        st = "hold";
+        setTimeText(inspStart ? $("tmTime").textContent : idleText(), "hold");
         clearTimeout(holdTimer);
         holdTimer = setTimeout(function () {
             if (st !== "hold") return;
             st = "ready";
             $("tmTime").className = "tm-time ready";
-            if (!inspStart) $("tmTime").textContent = T.fmt(0, set.dp);
+            if (!inspStart) $("tmTime").textContent = fmt(0);
         }, Math.max(0, set.freeze * 1000));
     }
     function release() {
         if (ignoreUp) { ignoreUp = false; return; }
-        if (set.manual || modalOpen()) return;
-        if (st === "idle" && set.inspection && ev().insp) { startInsp(); return; }
-        if (st === "hold") { // erken bırakıldı
+        if (set.input === "manual" || modalOpen()) return;
+        if (st === "idle" && useInsp()) { startInsp(); return; }
+        if (hwActive()) return;
+        if (st === "hold") {
             clearTimeout(holdTimer);
             if (inspStart) { st = "insp"; $("tmTime").className = "tm-time insp"; }
-            else { st = "idle"; setTimeText(lastShown || T.fmt(0, set.dp)); }
+            else { st = "idle"; setTimeText(idleText()); }
             return;
         }
-        if (st === "ready") startRun();
+        if (st === "ready") {
+            if (set.remoteCompat) { // uzak masaüstü: bırakma, otomatik tekrar eden tuşla gelmiş olabilir
+                startPending = setTimeout(function () { startPending = 0; if (st === "ready") startRun(); }, 90);
+                return;
+            }
+            startRun();
+        }
     }
     function startInsp() {
         st = "insp"; inspStart = performance.now(); alerted = {};
-        setSolving(true);
-        cancelAnimationFrame(raf); inspTick();
-        hint("Hazır olunca basılı tut, bırakınca süre başlar · Esc: iptal");
+        setSolving(true); cancelAnimationFrame(raf); inspTick();
     }
-    function startRun() {
+    function startRun(at) {
         cancelAnimationFrame(raf);
-        inspPen = inspStart ? T.inspPenalty(performance.now() - inspStart) : "";
-        st = "run"; t0 = performance.now(); inspStart = 0;
-        setTimeText(T.fmt(0, set.dp));
-        setSolving(true);
+        inspPen = inspStart ? T.inspPenalty(performance.now() - inspStart, inspLimit()) : "";
+        st = "run"; t0 = at || performance.now(); inspStart = 0; splits = [];
+        setTimeText(fmt(0)); setSolving(true); vibrate(20);
+        $("tmPhase").textContent = "";
         runTick();
     }
-    function stopRun() {
-        var ms = Math.round(performance.now() - t0);
+    function stopRun(hwMs) {
+        var ms = hwMs != null ? hwMs : Math.round(performance.now() - t0);
         cancelAnimationFrame(raf);
-        st = "idle"; setSolving(false);
-        addSolve({ t: ms, pen: inspPen, scr: curScr(), d: Date.now() });
-        inspPen = "";
+        st = "idle"; setSolving(false); vibrate(40);
+        $("tmPhase").textContent = "";
+        var r = { t: ms, pen: inspPen, scr: curScr(), d: Date.now() };
+        if (splits.length) { var ph = [], prev = 0; splits.concat([ms]).forEach(function (x) { ph.push(Math.max(0, x - prev)); prev = x; }); r.ph = ph; }
+        if (hwMs != null) r.hw = set.input;
+        addSolve(r);
+        inspPen = ""; splits = [];
     }
     function cancelAll() {
-        clearTimeout(holdTimer); cancelAnimationFrame(raf);
+        clearTimeout(holdTimer); clearTimeout(startPending); startPending = 0; cancelAnimationFrame(raf);
         var wasRun = st === "run";
-        st = "idle"; inspStart = 0; inspPen = ""; setSolving(false);
-        setTimeText(lastShown || T.fmt(0, set.dp));
-        hint(wasRun ? "Çözüm iptal edildi (kaydedilmedi)." : "");
+        st = "idle"; inspStart = 0; inspPen = ""; splits = []; setSolving(false); $("tmPhase").textContent = "";
+        setTimeText(idleText());
+        if (wasRun) toast("Çözüm iptal edildi (kaydedilmedi).");
     }
 
-    /* uyarı: konuşma ya da bip */
+    /* ---------- sesler ---------- */
     var actx = null;
     function beep(freq, dur) {
+        if (!set.sounds) return;
         try {
             actx = actx || new (window.AudioContext || window.webkitAudioContext)();
             var o = actx.createOscillator(), g = actx.createGain();
@@ -179,50 +243,108 @@
             o.start(); o.stop(actx.currentTime + dur);
         } catch (e) {}
     }
-    function alert8(n) {
-        if (set.inspAlert === "off") return;
-        if (set.inspAlert === "beep" || !window.speechSynthesis) { beep(n === 8 ? 880 : 1180, 0.18); if (n === 12) setTimeout(function () { beep(1180, 0.18); }, 220); return; }
-        try { var u = new SpeechSynthesisUtterance(n + " saniye"); u.lang = "tr-TR"; u.rate = 1.15; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { beep(880, 0.18); }
+    function say(text) {
+        if (!set.sounds || !window.speechSynthesis) return false;
+        try { var u = new SpeechSynthesisUtterance(text); u.lang = "tr-TR"; u.rate = 1.15; speechSynthesis.cancel(); speechSynthesis.speak(u); return true; } catch (e) { return false; }
+    }
+    function inspAlert(n) {
+        if (set.inspAlert === "off" || !set.sounds) return;
+        if (set.inspAlert === "voice" && say(n + " saniye")) return;
+        beep(n === 8 ? 880 : 1180, 0.18); if (n === 12) setTimeout(function () { beep(1180, 0.18); }, 220);
+    }
+
+    /* ---------- donanım timer'ı (Stackmat / GAN) ---------- */
+    var hwOn = false;
+    function hwActive() { return (set.input === "stackmat" || set.input === "gan") && hwOn; }
+    function hwSetup() {
+        var H = window.HwTimer;
+        $("tmHwBtn").hidden = !(set.input === "stackmat" || set.input === "gan");
+        if (!H) return;
+        H.on(function (type, d) {
+            if (!(set.input === "stackmat" || set.input === "gan")) return;
+            if (type === "status") { hwOn = !!d.on; $("tmHwBtn").textContent = d.on ? "✅ " + (set.input === "gan" ? "GAN" : "Stackmat") : "🔌 Bağlan"; hint(d.msg || ""); }
+            else if (type === "ready") { if (st === "idle" || st === "insp") $("tmTime").className = "tm-time ready"; }
+            else if (type === "start") { if (st !== "run") startRun(); }
+            else if (type === "tick") { if (st === "run") { cancelAnimationFrame(raf); $("tmTime").textContent = fmt(d); } }
+            else if (type === "stop") { if (st === "run") stopRun(d); }
+            else if (type === "reset") { if (st === "idle") setTimeText(fmt(0)); }
+        });
+    }
+    function hwConnect() {
+        var H = window.HwTimer; if (!H) { toast("Donanım timer modülü yüklenemedi."); return; }
+        H.connect(set.input === "gan" ? "gan" : "stackmat");
     }
 
     /* ---------- çözüm ekleme / düzenleme ---------- */
+    var pendingWarm = null;
     function addSolve(r) {
-        var list = solves(), before = T.stats(list), prev = list[0];
-        list.unshift(r);
-        saveData();
-        var after = T.stats(list), v = T.val(r);
-        lastShown = T.fmtSolve(r, set.dp);
+        var list = solves(), before = T.stats(list, set.statRows), prev = list[0], v = T.val(r);
+        var isPbSingle = list.length > 0 && v !== Infinity && (before.best == null || v < before.best);
+        var shown = fmtS(r);
+        if (set.warmup) {
+            var thr = set.warmupThr[data.ev];
+            var auto = (set.warmupAuto === "pb" && isPbSingle) || (set.warmupAuto === "threshold" && v !== Infinity && thr > 0 && (v <= thr * 1000 || isPbSingle));
+            if (!auto) {
+                pendingWarm = r; lastShown = shown; setTimeText(shown, isPbSingle ? "pb" : "");
+                $("tmSub").innerHTML = '<span>🔥 Isınma: kaydedilmedi</span><button type="button" class="btn" id="tmWarmSave" style="padding:4px 10px">' + (isPbSingle ? "🏆 PB · Kaydet" : "Kaydet") + "</button>";
+                $("tmWarmSave").onclick = function () { if (pendingWarm) { var x = pendingWarm; pendingWarm = null; commitSolve(x, solves()[0]); toast("Kaydedildi."); } };
+                if (!scrLocked) nextScramble();
+                return;
+            }
+        }
+        pendingWarm = null;
+        commitSolve(r, prev, before);
+    }
+    function commitSolve(r, prev, before) {
+        var list = solves(); before = before || T.stats(list, set.statRows);
+        list.unshift(r); saveData();
+        var after = T.stats(list, set.statRows), v = T.val(r);
+        lastShown = fmtS(r);
         var pb = [];
         if (list.length > 1 && v !== Infinity && (before.best == null || v < before.best)) pb.push("Tek");
         after.rows.forEach(function (row, i) {
             var b = before.rows[i];
-            if (row.cur != null && row.cur !== Infinity && row.cur === row.best && b.best != null && row.cur < b.best) pb.push(row.name);
+            if (row.cur != null && row.cur !== Infinity && row.cur === row.best && b && b.best != null && row.cur < b.best) pb.push(row.name);
         });
-        setTimeText(lastShown, pb.length ? "pb" : "");
+        setTimeText(set.zeroAfter ? fmt(0) : lastShown, pb.length && !set.zeroAfter ? "pb" : "");
         var sub = "";
         if (prev && v !== Infinity && T.val(prev) !== Infinity) {
             var d = v - T.val(prev);
-            sub += '<span class="' + (d > 0 ? "up" : "down") + '">(' + (d > 0 ? "+" : "−") + T.fmt(Math.abs(d), set.dp) + ")</span>";
+            sub += '<span class="' + (d > 0 ? "up" : "down") + '">(' + (d > 0 ? "+" : "−") + fmt(Math.abs(d)) + ")</span>";
         }
         if (r.pen) sub += "<span>" + (r.pen === "dnf" ? "İnceleme aşıldı: DNF" : "İnceleme: +2") + "</span>";
+        if (r.ph) sub += "<span>" + r.ph.map(function (x) { return fmt(x); }).join(" · ") + "</span>";
         if (pb.length) sub += '<span class="tm-pbtag">🏆 PB · ' + pb.join(", ") + "</span>";
         $("tmSub").innerHTML = sub;
-        hint("");
+        shortcutHint(r.scr);
         if (pb.length && set.pbConfetti) confetti();
         if (!scrLocked) nextScramble();
         renderAll();
     }
+    function shortcutHint(scr) {
+        var e = ev(); $("tmShort").textContent = "";
+        if (!set.shortcutHint || !window.CrossSolver || !(e.subs) || !scr) return;
+        var base = scr.replace(/\s+(z2|z'|z|x'|x|x2|y|y'|y2)$/, "");
+        var L = T.crossLengths(base, window.CrossSolver); if (!L) return;
+        var faces = set.cn === "six" ? ["U", "D", "F", "B", "R", "L"] : set.cn === "dual" ? ["U", "D"] : ["U"];
+        var best = null; faces.forEach(function (f) { if (L[f] != null && (best == null || L[f] < L[best])) best = f; });
+        var lim = set.cn === "six" ? 3 : 4;
+        if (best == null || L[best] > lim) return;
+        var msg = "💡 Az önceki karıştırmada " + L[best] + " hamlelik " + T.ROT[best].name + " cross vardı";
+        $("tmShort").textContent = msg;
+        if (set.shortcutVoice) say(L[best] + " hamlelik " + T.ROT[best].name + " cross vardı");
+    }
     function setPen(r, pen) {
         r.pen = r.pen === pen ? "" : pen;
-        saveData(); if (r === solves()[0]) { lastShown = T.fmtSolve(r, set.dp); setTimeText(lastShown); $("tmSub").innerHTML = ""; }
+        saveData(); if (r === solves()[0]) { lastShown = fmtS(r); setTimeText(idleText()); $("tmSub").innerHTML = ""; }
         renderAll();
     }
     function delSolve(r) {
-        if (set.confirmDel && !confirm("Bu süre silinsin mi? (" + T.fmtSolve(r, set.dp) + ")")) return false;
+        if (set.confirmDel && !confirm("Bu süre silinsin mi? (" + fmtS(r) + ")")) return false;
         var list = solves(), i = list.indexOf(r);
         if (i < 0) return false;
         list.splice(i, 1); saveData();
-        if (i === 0) { lastShown = list[0] ? T.fmtSolve(list[0], set.dp) : null; setTimeText(lastShown || T.fmt(0, set.dp)); $("tmSub").innerHTML = ""; }
+        if (i === 0) { lastShown = list[0] ? fmtS(list[0]) : null; setTimeText(idleText()); $("tmSub").innerHTML = ""; $("tmShort").textContent = ""; }
         renderAll();
         return true;
     }
@@ -234,62 +356,89 @@
         addSolve({ t: r.t, pen: r.pen, scr: curScr(), d: Date.now() });
         inp.value = ""; inp.focus();
     }
-    function applyManual() {
-        $("tmManual").hidden = !set.manual;
-        $("tmTime").hidden = set.manual;
-        $("tmManualBtn").classList.toggle("on", set.manual);
-        hint(set.manual ? "Süreyi yaz, Enter'a bas (12.34 · 1234 · 1:02.50 · DNF · 12.34+ = +2)" : defaultHint());
-        if (set.manual) setTimeout(function () { $("tmManualIn").focus(); }, 0);
+    function applyInput() {
+        var man = set.input === "manual";
+        $("tmManual").hidden = !man; $("tmTime").hidden = man;
+        $("tmManualBtn").classList.toggle("on", man);
+        $("tmInput").value = set.input;
+        hwSetup();
+        if (set.input === "stackmat" && window.HwTimer && !hwOn) HwTimer.auto();
+        hint("");
+        if (man && !coarse()) setTimeout(function () { $("tmManualIn").focus(); }, 0);
     }
     function defaultHint() {
-        if (matchMedia("(pointer: coarse)").matches) return "Süre alanına basılı tut, bırakınca başlar · durdurmak için dokun";
-        return set.inspection && ev().insp ? "Boşluk: incelemeyi başlat · sonra basılı tut, bırak" : "Boşluğa basılı tut, yeşil olunca bırak · durdurmak için herhangi bir tuş";
+        if (set.input === "manual") return "Süreyi yaz, Enter'a bas (12.34 · 1234 · 1:02.50 · DNF · 12.34+ = +2)";
+        if (set.input === "stackmat") return hwOn ? "Kablolu timer bağlı: ellerini timer'a koy" : "Kablolu timer'ı ses kablosuyla bağla, “Bağlan”a bas";
+        if (set.input === "gan") return hwOn ? "GAN timer bağlı: ellerini timer'a koy" : "“Bağlan”a basıp GAN timer'ı seç";
+        if (coarse()) return useInsp() ? "Dokun: incelemeyi başlat · sonra basılı tut, bırak" : "Süre alanına basılı tut, bırakınca başlar · durdurmak için dokun";
+        return useInsp() ? "Boşluk: incelemeyi başlat · sonra basılı tut, bırak" : "Boşluğa basılı tut, yeşil olunca bırak · durdurmak için herhangi bir tuş";
     }
-    function hint(s) { $("tmHint").textContent = s == null ? defaultHint() : (s || defaultHint()); }
+    function hint(s) { $("tmHint").textContent = s || defaultHint(); }
 
     /* ---------- çizimler ---------- */
-    function renderAll() { renderList(); renderStats(); if (vizMode === "chart") renderViz(); applySizes(); }
-    function applySizes() {
-        document.documentElement.style.setProperty("--time-size", set.timeSize + "px");
-        document.documentElement.style.setProperty("--scr-size", set.scrSize + "px");
+    function renderAll() { renderList(); renderStats(); renderGoal(); renderWarm(); if (vizMode !== "scr") renderViz(); applyLook(); }
+    var BG = { none: "Yok", aurora: "Kuzey Işığı", galaxy: "Galaksi", horizon: "Neon Ufuk", liquid: "Akışkan", bokeh: "Bokeh" };
+    function applyLook() {
+        var r = document.documentElement.style;
+        r.setProperty("--time-size", set.timeSize + "px"); r.setProperty("--scr-size", set.scrSize + "px");
+        document.body.setAttribute("data-bg", set.bg); document.body.classList.toggle("tm-bgstill", !set.bgMotion);
+    }
+    function renderWarm() { $("tmWarmBtn").classList.toggle("on", !!set.warmup); $("tmWarmNote").hidden = !set.warmup;
+        $("tmWarmNote").textContent = set.warmupAuto === "pb" ? "🔥 Isınma açık · yalnız PB'ler kaydedilir" : set.warmupAuto === "threshold" && set.warmupThr[data.ev] ? "🔥 Isınma açık · " + set.warmupThr[data.ev] + " sn ve altı kaydedilir" : "🔥 Isınma açık · çözümler kaydedilmez"; }
+    function renderGoal() {
+        var g = +set.goals[data.ev] || 0, box = $("tmGoal");
+        if (!g) { box.hidden = true; return; }
+        var today = T.dayKey(Date.now()), n = 0;
+        sessionsOf(data.ev).forEach(function (s) { s.solves.forEach(function (r) { if (r.d && T.dayKey(r.d) === today) n++; }); });
+        box.hidden = false;
+        $("tmGoalT").textContent = ev().name + " · bugün " + n + "/" + g + " çözüm" + (n >= g ? " · 🎯 Hedefe ulaşıldı!" : "");
+        $("tmGoalBar").style.width = Math.min(100, n / g * 100) + "%";
+        $("tmGoalP").textContent = Math.min(100, Math.round(n / g * 100)) + "%";
     }
 
-    var LIST_MAX = 300;
+    var LIST_MAX = 300, listFilter = "all";
     function renderList() {
         var list = solves(), box = $("tmList");
         $("tmListCount").textContent = list.length ? list.length + " çözüm" : "";
         if (!list.length) { box.innerHTML = '<div class="tm-empty">Henüz süre yok. İlk çözümünü yap!</div>'; return; }
-        var vals = list.map(T.val), best = Infinity;
-        vals.forEach(function (x) { if (x < best) best = x; });
-        var html = '<table class="tm-list"><tbody>';
-        var n = Math.min(list.length, LIST_MAX);
-        for (var i = 0; i < n; i++) {
+        var vals = list.map(T.val), pbs = {}, run = Infinity;
+        for (var j = list.length - 1; j >= 0; j--) if (vals[j] < run) { run = vals[j]; pbs[j] = 1; }
+        var cols = set.listCols || [];
+        var html = '<table class="tm-list"><thead><tr><th></th><th>Süre</th>' + cols.map(function (n) { return "<th>" + T.winName(n) + "</th>"; }).join("") + "</tr></thead><tbody>";
+        var shown = 0;
+        for (var i = 0; i < list.length && shown < LIST_MAX; i++) {
             var r = list[i];
-            html += '<tr data-i="' + i + '"><td class="n">' + (list.length - i) + '</td><td class="' + (vals[i] === best && best !== Infinity ? "pb" : "") + '">' + esc(T.fmtSolve(r, set.dp)) + "</td>";
-            if (set.listAvg) html += '<td class="a">' + T.fmt(T.aoAt(vals, i, 5), set.dp) + '</td><td class="a">' + T.fmt(T.aoAt(vals, i, 12), set.dp) + "</td>";
+            if (listFilter === "p2" && r.pen !== "+2") continue;
+            if (listFilter === "dnf" && r.pen !== "dnf") continue;
+            if (listFilter === "note" && !r.c) continue;
+            shown++;
+            var pbc = pbs[i] && set.highlightPb !== "off" ? (set.highlightPb === "bold" ? "pbb" : "pb") : "";
+            html += '<tr data-i="' + i + '"><td class="n">' + (list.length - i) + '</td><td class="' + pbc + '">' + esc(fmtS(r)) + (r.c ? " 📝" : "") + "</td>";
+            cols.forEach(function (n) { html += '<td class="a" data-avg="' + n + '">' + fmt(T.aoAt(vals, i, n)) + "</td>"; });
             html += "</tr>";
         }
         html += "</tbody></table>";
-        if (list.length > LIST_MAX) html += '<div class="tm-empty">Son ' + LIST_MAX + " çözüm gösteriliyor.</div>";
+        if (!shown) html = '<div class="tm-empty">Bu filtrede çözüm yok.</div>';
+        else if (shown >= LIST_MAX) html += '<div class="tm-empty">İlk ' + LIST_MAX + " çözüm gösteriliyor.</div>";
         box.innerHTML = html;
     }
     function renderStats() {
-        var s = T.stats(solves()), dp = set.dp;
+        var s = T.stats(solves(), set.statRows);
         var html = '<table class="tm-stats"><thead><tr><th></th><th>Şu an</th><th>En iyi</th></tr></thead><tbody>';
         var last = solves()[0];
-        html += "<tr><td>Tek</td><td>" + (last ? esc(T.fmtSolve(last, dp)) : "-") + '</td><td class="best">' + T.fmt(s.best, dp) + "</td></tr>";
-        s.rows.forEach(function (r) { html += "<tr><td>" + r.name + "</td><td>" + T.fmt(r.cur, dp) + '</td><td class="best">' + T.fmt(r.best, dp) + "</td></tr>"; });
+        html += "<tr><td>Tek</td><td>" + (last ? esc(fmtS(last)) : "-") + '</td><td class="best">' + fmt(s.best) + "</td></tr>";
+        s.rows.forEach(function (r) { html += '<tr data-avg="' + r.n + '" class="clk"><td>' + r.name + "</td><td>" + fmt(r.cur) + '</td><td class="best">' + fmt(r.best) + "</td></tr>"; });
         html += "</tbody></table>";
-        html += '<div class="tm-count">Çözüm: ' + s.solved + "/" + s.count + " · Ortalama: " + T.fmt(s.mean, dp) + " · En kötü: " + T.fmt(s.worst, dp) + "</div>";
+        html += '<div class="tm-count">Çözüm: ' + s.solved + "/" + s.count + " · Ortalama: " + fmt(s.mean) + " · En kötü: " + fmt(s.worst) + "</div>";
         $("tmStats").innerHTML = html;
     }
 
     var vizMode = "scr";
     var FACE_COL = { U: "#ffffff", R: "#e53935", F: "#43a047", D: "#fdd835", L: "#fb8c00", B: "#1e88e5" };
-    function cubeNet(n) {
+    function cubeNet(n, scr) {
         if (!window.Cube) return "";
         var c;
-        try { c = new Cube(); var s = curScr().trim(); if (s) c.move(s); } catch (e) { return ""; }
+        try { c = new Cube(); var s = (scr || "").trim(); if (s) c.move(s); } catch (e) { return ""; }
         var f = c.asString(), sz = 16, gap = 4, faceW = n * sz;
         var pos = { U: [1, 0], L: [0, 1], F: [1, 1], R: [2, 1], B: [3, 1], D: [1, 2] }, order = "URFDLB";
         var idx = n === 2 ? [0, 2, 6, 8] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
@@ -306,51 +455,62 @@
     }
     function renderViz() {
         var box = $("tmViz");
-        $("tmVizScr").classList.toggle("on", vizMode === "scr");
-        $("tmVizChart").classList.toggle("on", vizMode === "chart");
+        ["scr", "chart", "dist"].forEach(function (m) { $("tmViz_" + m).classList.toggle("on", vizMode === m); });
         if (vizMode === "scr") {
-            $("tmVizT").textContent = "Karıştırma";
-            var e = ev();
-            box.innerHTML = e.viz ? cubeNet(e.viz) : '<div class="tm-empty">Bu etkinlik için görsel henüz yok.</div>';
+            var e = ev(), s = (curScr() || "").replace(/\s+(z2|z'|z|x'|x|x2)$/, "");
+            box.innerHTML = e.viz && /^[URFDLB'2\s]*$/.test(s) ? cubeNet(e.viz, s) : '<div class="tm-empty">Bu karıştırma için görsel yok.</div>';
             return;
         }
-        $("tmVizT").textContent = "Süre grafiği";
         box.innerHTML = '<canvas class="tm-chart" id="tmChart"></canvas>';
-        drawChart($("tmChart"));
+        if (vizMode === "chart") drawChart($("tmChart"), solves()); else drawDist($("tmChart"), solves());
     }
-    function drawChart(cv) {
-        var list = solves().slice(0, 100).reverse(), vals = list.map(T.val);
+    function chartCtx(cv) {
         var rect = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
         cv.width = Math.max(1, rect.width * dpr); cv.height = Math.max(1, rect.height * dpr);
         var g = cv.getContext("2d"); g.scale(dpr, dpr);
-        var W = rect.width, H = rect.height, cs = getComputedStyle(document.documentElement);
-        var txt = cs.getPropertyValue("--text-soft").trim() || "#888", acc = cs.getPropertyValue("--ui-accent").trim() || "#6c5ce7", grid = cs.getPropertyValue("--card-border").trim() || "#333";
+        var cs = getComputedStyle(document.documentElement);
+        return { g: g, W: rect.width, H: rect.height, txt: cs.getPropertyValue("--text-soft").trim() || "#888", acc: cs.getPropertyValue("--ui-accent").trim() || "#6c5ce7", grid: cs.getPropertyValue("--card-border").trim() || "#333" };
+    }
+    function shortT(v) { return fmt(v).replace(/\.(\d)\d*$/, ".$1"); }
+    function drawChart(cv, src) {
+        var list = src.slice(0, 100).reverse(), vals = list.map(T.val), c = chartCtx(cv), g = c.g, W = c.W, H = c.H;
         var ok = vals.filter(function (x) { return x !== Infinity; });
-        if (ok.length < 2) { g.fillStyle = txt; g.font = "600 13px Inter"; g.textAlign = "center"; g.fillText("Grafik için en az 2 süre gerekli.", W / 2, H / 2); return; }
-        var lo = Math.min.apply(null, ok), hi = Math.max.apply(null, ok), pad = (hi - lo) * 0.1 || 500;
-        lo -= pad; hi += pad;
+        if (ok.length < 2) { g.fillStyle = c.txt; g.font = "600 13px Inter"; g.textAlign = "center"; g.fillText("Grafik için en az 2 süre gerekli.", W / 2, H / 2); return; }
+        var lo = Math.min.apply(null, ok), hi = Math.max.apply(null, ok), pad = (hi - lo) * 0.1 || 500; lo -= pad; hi += pad;
         var L = 44, R = 8, Tp = 8, B = 16;
         function X(i) { return L + (W - L - R) * (list.length === 1 ? 0.5 : i / (list.length - 1)); }
         function Y(v) { return Tp + (H - Tp - B) * (1 - (v - lo) / (hi - lo)); }
-        g.strokeStyle = grid; g.lineWidth = 1; g.fillStyle = txt; g.font = "600 10.5px JetBrains Mono, monospace"; g.textAlign = "right"; g.textBaseline = "middle";
-        for (var k = 0; k <= 3; k++) { var v = lo + (hi - lo) * k / 3, y = Y(v); g.beginPath(); g.moveTo(L, y); g.lineTo(W - R, y); g.stroke(); g.fillText(T.fmt(v, 2).replace(/\.\d+$/, function (m) { return m.slice(0, 2); }), L - 5, y); }
-        // tek süreler
-        g.strokeStyle = acc; g.globalAlpha = 0.45; g.lineWidth = 1.5; g.beginPath();
-        var started = false;
+        g.strokeStyle = c.grid; g.lineWidth = 1; g.fillStyle = c.txt; g.font = "600 10.5px JetBrains Mono, monospace"; g.textAlign = "right"; g.textBaseline = "middle";
+        for (var k = 0; k <= 3; k++) { var v = lo + (hi - lo) * k / 3, y = Y(v); g.beginPath(); g.moveTo(L, y); g.lineTo(W - R, y); g.stroke(); g.fillText(shortT(v), L - 5, y); }
+        g.strokeStyle = c.acc; g.globalAlpha = 0.45; g.lineWidth = 1.5; g.beginPath(); var started = false;
         vals.forEach(function (v, i) { if (v === Infinity) { started = false; return; } if (!started) { g.moveTo(X(i), Y(v)); started = true; } else g.lineTo(X(i), Y(v)); });
         g.stroke(); g.globalAlpha = 1;
-        g.fillStyle = acc; vals.forEach(function (v, i) { if (v !== Infinity) { g.beginPath(); g.arc(X(i), Y(v), 2.2, 0, 7); g.fill(); } });
-        // ao5
+        g.fillStyle = c.acc; vals.forEach(function (v, i) { if (v !== Infinity) { g.beginPath(); g.arc(X(i), Y(v), 2.2, 0, 7); g.fill(); } });
         var rev = vals.slice().reverse(), n = vals.length;
         g.strokeStyle = "#f59e0b"; g.lineWidth = 2.2; g.beginPath(); started = false;
-        for (var i = 4; i < n; i++) {
-            var a = T.aoN(rev.slice(n - 1 - i, n - 1 - i + 5), 5);
-            if (a == null || a === Infinity) { started = false; continue; }
-            if (!started) { g.moveTo(X(i), Y(a)); started = true; } else g.lineTo(X(i), Y(a));
-        }
+        for (var i = 4; i < n; i++) { var a = T.aoN(rev.slice(n - 1 - i, n - 1 - i + 5), 5); if (a == null || a === Infinity) { started = false; continue; } if (!started) { g.moveTo(X(i), Y(a)); started = true; } else g.lineTo(X(i), Y(a)); }
         g.stroke();
-        g.fillStyle = txt; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.font = "700 10.5px Inter";
+        g.fillStyle = c.txt; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.font = "700 10.5px Inter";
         g.fillText("● tek", L + 4, H - 3); g.fillStyle = "#f59e0b"; g.fillText("— ao5", L + 44, H - 3);
+    }
+    // süre dağılımı: 1 sn'lik (ya da uygun) kutular
+    function drawDist(cv, src) {
+        var vals = src.map(T.val).filter(function (x) { return x !== Infinity; }), c = chartCtx(cv), g = c.g, W = c.W, H = c.H;
+        if (vals.length < 3) { g.fillStyle = c.txt; g.font = "600 13px Inter"; g.textAlign = "center"; g.fillText("Dağılım için en az 3 süre gerekli.", W / 2, H / 2); return; }
+        vals.sort(function (a, b) { return a - b; });
+        var lo = vals[Math.floor(vals.length * 0.02)], hi = vals[Math.ceil(vals.length * 0.98) - 1];
+        var span = Math.max(1, hi - lo), steps = [100, 200, 250, 500, 1000, 2000, 5000, 10000, 30000, 60000], bw = steps[steps.length - 1];
+        for (var i = 0; i < steps.length; i++) if (span / steps[i] <= 14) { bw = steps[i]; break; }
+        var start = Math.floor(lo / bw) * bw, nb = Math.max(1, Math.ceil((hi - start + 1) / bw)), bins = new Array(nb).fill(0);
+        vals.forEach(function (v) { var b = Math.floor((v - start) / bw); if (b < 0) b = 0; if (b >= nb) b = nb - 1; bins[b]++; });
+        var mx = Math.max.apply(null, bins), L = 8, R = 8, Tp = 14, B = 18, bwPx = (W - L - R) / nb;
+        g.font = "600 10px JetBrains Mono, monospace"; g.textAlign = "center";
+        bins.forEach(function (n, k) {
+            var h = (H - Tp - B) * n / mx, x = L + k * bwPx;
+            g.fillStyle = c.acc; g.globalAlpha = 0.85; g.fillRect(x + 2, H - B - h, Math.max(1, bwPx - 4), h); g.globalAlpha = 1;
+            g.fillStyle = c.txt; if (n) g.fillText(n, x + bwPx / 2, H - B - h - 3);
+            if (nb <= 8 || k % 2 === 0) g.fillText(shortT(start + k * bw), x + bwPx / 2, H - 4);
+        });
     }
 
     /* ---------- konfeti ---------- */
@@ -369,60 +529,91 @@
     function modalOpen() { return !!document.querySelector(".tm-modal.open"); }
     function openM(id) { $(id).classList.add("open"); }
     function closeM(id) { $(id).classList.remove("open"); }
-    function toast(s) { var t = $("tmToast"); t.textContent = s; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("show"); }, 2200); }
+    function dlg(html) { var d = $("tmDlg"); d.innerHTML = html; var x = d.querySelector("[data-x]"); if (x) x.onclick = function () { closeM("tmM"); }; openM("tmM"); return d; }
+    function head(t) { return "<h2>" + t + '<span class="sp"></span><button type="button" class="btn" data-x aria-label="Kapat">✕</button></h2>'; }
+    function toast(s) { var t = $("tmToast"); t.textContent = s; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("show"); }, 2400); }
+    function copy(s) { (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { toast("Kopyalandı."); }, function () { prompt("Kopyala:", s); }); }
 
     function openSolve(i) {
-        var r = solves()[i]; if (!r) return;
+        var list = solves(), r = list[i]; if (!r) return;
         var d = new Date(r.d || Date.now());
-        var html = '<h2>Çözüm #' + (solves().length - i) + '<span class="sp"></span><button type="button" class="btn" data-x>✕</button></h2>' +
-            '<div class="tm-detail-t" dir="ltr">' + esc(T.fmtSolve(r, set.dp)) + "</div>" +
-            '<div style="color:var(--text-soft);font-size:13px;margin:4px 0 12px">' + d.toLocaleString("tr-TR") + " · " + esc(T.eventById(curSession().ev).name) + "</div>" +
+        // önceki 12 çözüme göre durum
+        var prev = list.slice(i + 1, i + 13).map(T.val).filter(function (x) { return x !== Infinity; }), standing = "";
+        var v = T.val(r);
+        if (v !== Infinity && prev.length >= 3) {
+            var mean = prev.reduce(function (a, b) { return a + b; }, 0) / prev.length, df = (v - mean) / 1000;
+            var allPrev = list.slice(i + 1).map(T.val);
+            if (allPrev.length && v < Math.min.apply(null, allPrev)) standing = "🏆 Kişisel rekor";
+            else standing = "Önceki " + prev.length + " çözümünün ortalamasından " + Math.abs(df).toFixed(2) + " sn " + (df < 0 ? "hızlı" : "yavaş");
+        }
+        var html = head("Çözüm #" + (list.length - i)) +
+            '<div class="tm-detail-t" dir="ltr">' + esc(fmtS(r)) + "</div>" +
+            '<div style="color:var(--text-soft);font-size:13px;margin:4px 0 12px">' + d.toLocaleString("tr-TR") + " · " + esc(T.eventById(curSession().ev).name) + (r.hw ? " · " + (r.hw === "gan" ? "GAN timer" : "Stackmat") : "") + (standing ? "<br>" + standing : "") + "</div>" +
             '<div class="tm-chips"><button type="button" class="btn' + (!r.pen ? " on" : "") + '" data-p="">OK</button><button type="button" class="btn' + (r.pen === "+2" ? " on" : "") + '" data-p="+2">+2</button><button type="button" class="btn' + (r.pen === "dnf" ? " on" : "") + '" data-p="dnf">DNF</button></div>' +
+            (r.ph ? "<h4>Faz kırılımı</h4><div class=\"tm-detail-s\" dir=\"ltr\">" + r.ph.map(function (x, k) { return "Faz " + (k + 1) + ": " + fmt(x); }).join("\n") + "</div><p style=\"color:var(--text-soft);font-size:12px\">Süreler basışların anlarında ölçülür; tepki süren de dahildir.</p>" : "") +
             "<h4>Karıştırma</h4><div class=\"tm-detail-s\" dir=\"ltr\">" + esc(r.scr || "—") + "</div>" +
             '<h4>Not</h4><textarea id="tmNote" maxlength="300" placeholder="Bu çözümle ilgili not (ör. PLL atlandı)">' + esc(r.c || "") + "</textarea>" +
             '<div class="tm-dlg-actions"><button type="button" class="btn" data-copy>📋 Kopyala</button><button type="button" class="btn" data-use>🔁 Bu karıştırmayı kullan</button><span style="flex:1"></span><button type="button" class="btn danger" data-del>🗑️ Sil</button></div>';
-        var dlg = $("tmSolveDlg"); dlg.innerHTML = html;
-        dlg.querySelector("[data-x]").onclick = function () { closeM("tmSolveM"); };
-        dlg.querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { r.pen = b.getAttribute("data-p"); saveData(); renderAll(); if (r === solves()[0]) { lastShown = T.fmtSolve(r, set.dp); setTimeText(lastShown); } openSolve(i); }; });
-        $("tmNote").onchange = function () { r.c = this.value.slice(0, 300); saveData(); };
-        dlg.querySelector("[data-copy]").onclick = function () { copy(T.fmtSolve(r, set.dp) + "   " + (r.scr || "")); };
-        dlg.querySelector("[data-use]").onclick = function () { if (r.scr) { scrHist.splice(scrIdx + 1, 0, r.scr); scrIdx++; renderScr(); closeM("tmSolveM"); toast("Karıştırma yüklendi."); } };
-        dlg.querySelector("[data-del]").onclick = function () { if (delSolve(r)) closeM("tmSolveM"); };
-        openM("tmSolveM");
+        var dl = dlg(html);
+        dl.querySelectorAll("[data-p]").forEach(function (b) { b.onclick = function () { r.pen = b.getAttribute("data-p"); saveData(); if (r === solves()[0]) { lastShown = fmtS(r); setTimeText(idleText()); } renderAll(); openSolve(i); }; });
+        $("tmNote").onchange = function () { r.c = this.value.slice(0, 300) || undefined; saveData(); renderList(); };
+        dl.querySelector("[data-copy]").onclick = function () { copy(fmtS(r) + "   " + (r.scr || "") + (r.ph ? "\n" + r.ph.map(function (x) { return fmt(x); }).join(" / ") : "")); };
+        dl.querySelector("[data-use]").onclick = function () { if (r.scr) { scrHist.splice(scrIdx + 1, 0, r.scr); scrIdx++; renderScr(); closeM("tmM"); toast("Karıştırma yüklendi."); } };
+        dl.querySelector("[data-del]").onclick = function () { if (delSolve(r)) closeM("tmM"); };
     }
-    function copy(s) {
-        (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { toast("Kopyalandı."); }, function () { prompt("Kopyala:", s); });
+    function openAvg(n, from) {
+        var list = solves().slice(from || 0);
+        if (list.length < n) return;
+        var det = T.avgDetail(list, n), name = T.winName(n);
+        var lines = det.items.map(function (x, k) { var t = fmtS(x.r); return (k + 1) + ". " + (x.dropped ? "(" + t + ")" : t) + "   " + (x.r.scr || ""); });
+        var txt = "Rubik Academy Timer · " + ev().name + " " + name + ": " + fmt(det.avg) + "\n\n" + lines.join("\n");
+        var html = head(name + ": " + esc(fmt(det.avg))) +
+            '<div class="tm-detail-s" dir="ltr" style="max-height:50vh;overflow:auto">' + det.items.map(function (x, k) { var t = esc(fmtS(x.r)); return '<span style="color:var(--text-soft)">' + (k + 1) + ".</span> " + (x.dropped ? '<span style="color:var(--text-soft)">(' + t + ")</span>" : "<b>" + t + "</b>") + '   <span style="color:var(--text-soft)">' + esc(x.r.scr || "") + "</span>"; }).join("\n") + "</div>" +
+            '<p style="color:var(--text-soft);font-size:12px;margin-top:8px">Parantez içindekiler ortalamaya katılmayan en iyi/en kötü süreler.</p>' +
+            '<div class="tm-dlg-actions"><button type="button" class="btn primary" data-copy>📋 Metni kopyala</button><button type="button" class="btn" data-csv>⬇️ CSV indir</button></div>';
+        var dl = dlg(html);
+        dl.querySelector("[data-copy]").onclick = function () { copy(txt); };
+        dl.querySelector("[data-csv]").onclick = function () { download("ortalama-" + name + ".csv", "No;Süre;Ceza;Karıştırma;Tarih\n" + det.items.map(function (x, k) { return [k + 1, (x.r.t / 1000).toFixed(3), x.r.pen || "", '"' + (x.r.scr || "").replace(/"/g, "'") + '"', x.r.d ? new Date(x.r.d).toISOString() : ""].join(";"); }).join("\n"), "text/csv"); };
+    }
+    function download(name, text, type) {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type || "application/json" })); a.download = name;
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     }
 
     function openSessions() {
         var list = sessionsOf(data.ev), cur = curSession();
-        var html = '<h2>🗂️ ' + esc(ev().name) + ' oturumları<span class="sp"></span><button type="button" class="btn" data-x>✕</button></h2>';
+        var html = head("🗂️ " + esc(ev().name) + " oturumları");
         list.forEach(function (s) {
-            var stt = T.stats(s.solves);
-            html += '<div class="tm-row"><label data-sel="' + s.id + '">' + (s.id === cur.id ? "● " : "") + esc(s.name) + "<small>" + s.solves.length + " çözüm · ao5 en iyi " + T.fmt(stt.rows[1].best, set.dp) + " · tek " + T.fmt(stt.best, set.dp) + "</small></label>" +
-                '<button type="button" class="btn" data-ren="' + s.id + '">✏️</button><button type="button" class="btn danger" data-rm="' + s.id + '">🗑️</button></div>';
+            var stt = T.stats(s.solves, [5]);
+            html += '<div class="tm-row"><label data-sel="' + s.id + '">' + (s.id === cur.id ? "● " : "") + esc(s.name) + "<small>" + s.solves.length + " çözüm · tek " + fmt(stt.best) + " · ao5 en iyi " + fmt(stt.rows[0].best) + "</small></label>" +
+                '<button type="button" class="btn" data-ren="' + s.id + '" title="Yeniden adlandır">✏️</button>' +
+                (s.id !== cur.id ? '<button type="button" class="btn" data-merge="' + s.id + '" title="Geçerli oturuma birleştir">⤵️</button>' : "") +
+                '<button type="button" class="btn danger" data-rm="' + s.id + '" title="Sil">🗑️</button></div>';
         });
-        html += '<div class="tm-dlg-actions"><button type="button" class="btn primary" data-new>➕ Yeni oturum</button></div>';
-        var dlg = $("tmSessDlg"); dlg.innerHTML = html;
-        dlg.querySelector("[data-x]").onclick = function () { closeM("tmSessM"); };
-        dlg.querySelectorAll("[data-sel]").forEach(function (b) { b.onclick = function () { data.cur[data.ev] = b.getAttribute("data-sel"); saveData(); afterSessionChange(); openSessions(); }; });
-        dlg.querySelectorAll("[data-ren]").forEach(function (b) {
+        html += '<p style="color:var(--text-soft);font-size:12px;margin-top:8px">⤵️ birleştir: o oturumun çözümleri geçerli oturuma (●) taşınır.</p><div class="tm-dlg-actions"><button type="button" class="btn primary" data-new>➕ Yeni oturum</button></div>';
+        var dl = dlg(html);
+        function byId(id) { return data.sessions.filter(function (x) { return x.id === id; })[0]; }
+        dl.querySelectorAll("[data-sel]").forEach(function (b) { b.onclick = function () { data.cur[data.ev] = b.getAttribute("data-sel"); saveData(); afterSessionChange(); openSessions(); }; });
+        dl.querySelectorAll("[data-ren]").forEach(function (b) { b.onclick = function () { var s = byId(b.getAttribute("data-ren")); var n = prompt("Oturum adı:", s.name); if (n && n.trim()) { s.name = n.trim().slice(0, 40); saveData(); fillSessions(); openSessions(); } }; });
+        dl.querySelectorAll("[data-merge]").forEach(function (b) {
             b.onclick = function () {
-                var s = data.sessions.filter(function (x) { return x.id === b.getAttribute("data-ren"); })[0];
-                var n = prompt("Oturum adı:", s.name); if (n && n.trim()) { s.name = n.trim().slice(0, 40); saveData(); fillSessions(); openSessions(); }
+                var s = byId(b.getAttribute("data-merge")), c = curSession();
+                if (!confirm("“" + s.name + "” (" + s.solves.length + " çözüm) “" + c.name + "” içine birleştirilsin mi? “" + s.name + "” silinir.")) return;
+                c.solves = c.solves.concat(s.solves).sort(function (a, b) { return (b.d || 0) - (a.d || 0); });
+                data.sessions = data.sessions.filter(function (x) { return x !== s; });
+                saveData(); afterSessionChange(); openSessions();
             };
         });
-        dlg.querySelectorAll("[data-rm]").forEach(function (b) {
+        dl.querySelectorAll("[data-rm]").forEach(function (b) {
             b.onclick = function () {
-                var id = b.getAttribute("data-rm"), s = data.sessions.filter(function (x) { return x.id === id; })[0];
-                if (!confirm("“" + s.name + "” oturumu ve içindeki " + s.solves.length + " çözüm silinsin mi?")) return;
+                var id = b.getAttribute("data-rm"), s = byId(id);
+                if (!confirm("“" + s.name + "” oturumu ve içindeki " + s.solves.length + " çözüm silinsin mi? Bu geri alınamaz.")) return;
                 data.sessions = data.sessions.filter(function (x) { return x.id !== id; });
                 if (data.cur[data.ev] === id) delete data.cur[data.ev];
                 saveData(); afterSessionChange(); openSessions();
             };
         });
-        dlg.querySelector("[data-new]").onclick = function () { newSession(); openSessions(); };
-        openM("tmSessM");
+        dl.querySelector("[data-new]").onclick = function () { newSession(); openSessions(); };
     }
     function newSession() {
         var n = sessionsOf(data.ev).length + 1;
@@ -431,117 +622,222 @@
         data.sessions.push(s); data.cur[data.ev] = s.id; saveData(); afterSessionChange();
     }
     function afterSessionChange() {
-        fillSessions(); lastShown = solves()[0] ? T.fmtSolve(solves()[0], set.dp) : null;
-        setTimeText(lastShown || T.fmt(0, set.dp)); $("tmSub").innerHTML = ""; renderAll();
+        fillSessions(); lastShown = solves()[0] ? fmtS(solves()[0]) : null;
+        setTimeText(idleText()); $("tmSub").innerHTML = ""; $("tmShort").textContent = ""; renderAll();
     }
     function fillSessions() {
         var sel = $("tmSession"), cur = curSession();
         sel.innerHTML = sessionsOf(data.ev).map(function (s) { return '<option value="' + s.id + '"' + (s.id === cur.id ? " selected" : "") + ">" + esc(s.name) + " (" + s.solves.length + ")</option>"; }).join("") + '<option value="__new">➕ Yeni oturum…</option>';
     }
 
-    function openSettings() {
+    /* ---------- genel istatistik penceresi ---------- */
+    function openBigStats() {
+        var all = [], byEv = {};
+        data.sessions.forEach(function (s) { s.solves.forEach(function (r) { all.push(r); }); byEv[s.ev] = (byEv[s.ev] || 0) + s.solves.length; });
+        var total = all.reduce(function (a, r) { return a + (r.t || 0); }, 0), dates = all.map(function (r) { return r.d; }).filter(Boolean);
+        var sk = T.streaks(dates);
+        function dur(ms) { var m = Math.floor(ms / 60000), h = Math.floor(m / 60), dd = Math.floor(h / 24); return (dd ? dd + " gün " : "") + (h % 24 ? h % 24 + " sa " : "") + (m % 60) + " dk"; }
+        var perDay = {}; dates.forEach(function (d) { var k = T.dayKey(d); perDay[k] = (perDay[k] || 0) + 1; });
+        // 365 gün ısı haritası (53 hafta x 7)
+        var today = new Date(); today.setHours(12, 0, 0, 0);
+        var start = new Date(today.getTime() - 364 * 864e5); start.setDate(start.getDate() - ((start.getDay() + 6) % 7)); // pazartesiye
+        var cells = "", mx = 1, d0 = start.getTime(); Object.keys(perDay).forEach(function (k) { if (perDay[k] > mx) mx = perDay[k]; });
+        for (var w = 0; w < 53; w++) for (var dy = 0; dy < 7; dy++) {
+            var t = d0 + (w * 7 + dy) * 864e5; if (t > today.getTime()) continue;
+            var n = perDay[T.dayKey(t)] || 0, lv = n ? Math.ceil(n / mx * 4) : 0;
+            cells += '<rect x="' + w * 11 + '" y="' + dy * 11 + '" width="9" height="9" rx="2" class="hm' + lv + '"><title>' + new Date(t).toLocaleDateString("tr-TR") + ": " + n + " çözüm</title></rect>";
+        }
+        // son 14 gün
+        var bars = [], bmx = 1; for (var i = 13; i >= 0; i--) { var tt = today.getTime() - i * 864e5, c = perDay[T.dayKey(tt)] || 0; bars.push([new Date(tt), c]); if (c > bmx) bmx = c; }
+        var barsHtml = bars.map(function (b) { return '<div class="tm-bcol"><span>' + (b[1] || "") + '</span><i style="height:' + (b[1] / bmx * 100) + '%"></i><small>' + b[0].getDate() + "</small></div>"; }).join("");
+        // saatlik
+        var hrs = new Array(24).fill(0), hmx = 1; dates.forEach(function (d) { var h = new Date(d).getHours(); hrs[h]++; if (hrs[h] > hmx) hmx = hrs[h]; });
+        var hrsHtml = hrs.map(function (c, h) { return '<div class="tm-bcol"><span></span><i style="height:' + (c / hmx * 100) + '%" title="' + h + ":00 · " + c + ' çözüm"></i><small>' + (h % 3 === 0 ? h : "") + "</small></div>"; }).join("");
+        var evHtml = Object.keys(byEv).filter(function (k) { return byEv[k]; }).sort(function (a, b) { return byEv[b] - byEv[a]; }).map(function (k) { return '<div class="tm-evrow"><span>' + esc(T.eventById(k).name) + '</span><i style="width:' + (byEv[k] / all.length * 100) + '%"></i><b>' + byEv[k] + "</b></div>"; }).join("");
+        var html = head("📈 İstatistikler") +
+            '<div class="tm-kpis"><div><small>Toplam çözüm</small><b>' + all.length + "</b></div><div><small>Küp çözme süresi</small><b>" + dur(total) + "</b></div><div><small>Güncel seri</small><b>" + sk.cur + " gün</b></div><div><small>En uzun seri</small><b>" + sk.best + " gün</b></div><div><small>Aktif gün</small><b>" + sk.days + "</b></div><div><small>Etkinlik sayısı</small><b>" + Object.keys(byEv).filter(function (k) { return byEv[k]; }).length + "</b></div></div>" +
+            "<h4>365 günlük etkinlik</h4><div class=\"tm-hm\"><svg viewBox=\"0 0 583 77\" role=\"img\" aria-label=\"365 günlük etkinlik\">" + cells + "</svg></div>" +
+            "<h4>Son 14 gün</h4><div class=\"tm-bars\">" + barsHtml + "</div>" +
+            "<h4>Saatlik etkinlik</h4><div class=\"tm-bars\">" + hrsHtml + "</div>" +
+            "<h4>Etkinlik dağılımı</h4>" + (evHtml || '<div class="tm-empty">Henüz çözüm yok.</div>') +
+            "<h4>" + esc(ev().name) + " · " + esc(curSession().name) + " süre dağılımı</h4><div style=\"height:180px\"><canvas class=\"tm-chart\" id=\"tmBigDist\"></canvas></div>";
+        dlg(html);
+        $("tmDlg").classList.add("wide");
+        drawDist($("tmBigDist"), solves());
+    }
+
+    /* ---------- ayarlar ---------- */
+    function openSettings(section) {
         function row(lbl, desc, ctrl) { return '<div class="tm-row"><label>' + lbl + (desc ? "<small>" + desc + "</small>" : "") + "</label>" + ctrl + "</div>"; }
         function chk(k) { return '<input type="checkbox" data-k="' + k + '"' + (set[k] ? " checked" : "") + ">"; }
         function sel(k, opts) { return '<select data-k="' + k + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(set[k]) === String(o[0]) ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>"; }
-        function rng(k, min, max, stp, unit) { return '<input type="range" data-k="' + k + '" min="' + min + '" max="' + max + '" step="' + stp + '" value="' + set[k] + '"><b style="min-width:52px;text-align:right" data-v="' + k + '">' + set[k] + unit + "</b>"; }
-        var html = '<h2 id="tmSetH">⚙️ Ayarlar<span class="sp"></span><button type="button" class="btn" data-x>✕</button></h2>' +
-            "<h4>Süre tutma</h4>" +
+        function rng(k, min, max, stp, unit) { return '<input type="range" data-k="' + k + '" min="' + min + '" max="' + max + '" step="' + stp + '" value="' + set[k] + '"><b style="min-width:56px;text-align:right" data-v="' + k + '" data-u="' + unit + '">' + set[k] + unit + "</b>"; }
+        function num(k, min, max, stp) { return '<input type="number" data-k="' + k + '" min="' + min + '" max="' + max + '" step="' + stp + '" value="' + set[k] + '" style="width:76px">'; }
+        var e = ev();
+        var html = head("⚙️ Ayarlar") +
+            "<h4>Giriş</h4>" +
+            row("Timer giriş türü", "Klavye/dokunmatik, elle yazma, kablolu timer (Stackmat, ses girişi) ya da GAN akıllı timer (Bluetooth)", sel("input", [["keyboard", "Klavye / dokunmatik"], ["manual", "Elle giriş"], ["stackmat", "Kablolu timer (Stackmat)"], ["gan", "GAN akıllı timer"]])) +
             row("Donma süresi", "Başlamadan önce ne kadar basılı tutulmalı (yeşile dönme)", rng("freeze", 0, 1, 0.05, " sn")) +
-            row("Elle süre girişi", "Süreyi klavyeden yaz (dış timer kullananlar için)", chk("manual")) +
-            row("Ondalık hane", "", sel("dp", [[2, "2 (12.34)"], [3, "3 (12.345)"]])) +
+            row("Elle faz bölme", "Çözerken her basış bir fazı kapatır, son basış süreyi durdurur", sel("phases", [[1, "Kapalı"], [2, "2 faz"], [3, "3 faz"], [4, "4 faz (CFOP)"], [5, "5 faz"], [6, "6 faz"], [7, "7 faz"], [8, "8 faz"]])) +
+            row("Uzak bağlantı uyumluluğu", "Uzak masaüstü / yayın aracıyla bağlanıyorsan aç: basılı boşluğun kendi kendine başlatıp durdurmasını önler", chk("remoteCompat")) +
+            row("Titreşim", "Çözüm başlarken ve biterken (telefonda)", chk("haptic")) +
             "<h4>İnceleme (WCA)</h4>" +
-            row("15 saniye inceleme", "Boşluk incelemeyi başlatır; 15 sn aşılırsa +2, 17 sn aşılırsa DNF. Körlemede kapalı.", chk("inspection")) +
+            row("İnceleme", "Boşluk incelemeyi başlatır; süre aşılırsa +2, 2 sn daha aşılırsa DNF. Körlemede yok.", chk("inspection")) +
+            row("İnceleme süresi", "saniye", num("inspTime", 3, 60, 1)) +
             row("8 / 12 saniye uyarısı", "", sel("inspAlert", [["voice", "Sesli (konuşma)"], ["beep", "Bip"], ["off", "Kapalı"]])) +
+            row("İnceleme bitince otomatik başlat", "", chk("inspAuto")) +
+            "<h4>Isınma</h4>" +
+            row("Isınmada otomatik kaydet", "Isınma modunda hangi çözümler kendiliğinden kaydedilsin", sel("warmupAuto", [["off", "Kapalı"], ["pb", "PB olursa"], ["threshold", "Eşik süresinden hızlıysa"]])) +
+            row("Eşik süresi (" + esc(e.name) + ")", "saniye · bu süre ve altındaki çözümler kaydedilir", '<input type="number" id="tmThr" min="0" max="600" step="0.5" value="' + (set.warmupThr[data.ev] || "") + '" style="width:76px">') +
+            row("Günlük hedef (" + esc(e.name) + ")", "Bugün yapmak istediğin çözüm sayısı (0 = kapalı)", '<input type="number" id="tmGoalIn" min="0" max="5000" step="1" value="' + (set.goals[data.ev] || 0) + '" style="width:76px">') +
+            "<h4>Karıştırma</h4>" +
+            row("3x3 karıştırma türü", "WCA: rastgele durum (resmî yarışmalardaki gibi)", sel("sub333", T.SUB333.map(function (s) { return [s.id, s.name]; }))) +
+            row("Renk nötr", "Her karıştırmayı farklı bir yüzden başlat (cross antrenmanı)", sel("cn", [["none", "Kapalı"], ["dual", "İki renk (beyaz/sarı)"], ["six", "Altı renk"]])) +
+            row("Kısa cross bildirimi", "3x3'te karıştırmada çok kısa bir cross varsa çözümden sonra söyler", chk("shortcutHint")) +
+            row("Kısa cross sesi", "", chk("shortcutVoice")) +
+            row("Tek aralıklı yazı", "", chk("scrMono")) +
+            row("Hizalama", "", sel("scrAlign", [["left", "Sol"], ["center", "Orta"], ["right", "Sağ"]])) +
+            row("Karıştırmaya tıklayınca", "", sel("scrClick", [["none", "Hiçbir şey"], ["copy", "Kopyala"], ["next", "Yeni karıştırma"]])) +
             "<h4>Görünüm</h4>" +
             row("Çözerken odak modu", "Süre dışındaki her şey gizlenir", chk("focus")) +
             row("Çözerken süreyi gizle", "Süre yalnızca bitince görünür", chk("hideTime")) +
-            row("Süre boyutu", "", rng("timeSize", 60, 200, 5, " px")) +
-            row("Karıştırma boyutu", "", rng("scrSize", 14, 34, 1, " px")) +
-            row("Listede ao5 / ao12", "", chk("listAvg")) +
-            row("Karıştırmaya tıklayınca", "", sel("scrClick", [["none", "Hiçbir şey"], ["copy", "Kopyala"], ["next", "Yeni karıştırma"]])) +
-            "<h4>Diğer</h4>" +
+            row("Çözümden sonra süreyi sıfırla", "Son süre yerine 0.00 gösterilir", chk("zeroAfter")) +
+            row("Ondalık hane", "", sel("dp", [[2, "2 (12.34)"], [3, "3 (12.345)"]])) +
+            row("Süre boyutu", "", rng("timeSize", 60, 220, 5, " px")) +
+            row("Karıştırma boyutu", "", rng("scrSize", 14, 36, 1, " px")) +
+            row("Hazır arka plan", "Çözüm sırasında hareket durur", sel("bg", Object.keys(BG).map(function (k) { return [k, BG[k]]; }))) +
+            row("Hareketli arka plan", "", chk("bgMotion")) +
+            row("Kişisel rekorları vurgula", "Listede rekor kıran çözümler", sel("highlightPb", [["color", "Renk"], ["bold", "Kalın"], ["off", "Kapalı"]])) +
+            row("İstatistik tablosu", "Virgülle ayır (3 = mo3, diğerleri ao). Ör: 3, 5, 12, 50, 100", '<input id="tmRowsIn" value="' + set.statRows.join(", ") + '" style="width:150px;font:700 13px Inter;padding:6px 8px;border-radius:9px;border:var(--card-bw) solid var(--card-border);background:var(--surface-soft);color:var(--text)">') +
+            row("Liste sütunları", "Her sürenin yanındaki ortalamalar. Ör: 5, 12", '<input id="tmColsIn" value="' + set.listCols.join(", ") + '" style="width:150px;font:700 13px Inter;padding:6px 8px;border-radius:9px;border:var(--card-bw) solid var(--card-border);background:var(--surface-soft);color:var(--text)">') +
+            "<h4>Sesler ve onaylar</h4>" +
+            row("Tüm sesler", "Kapatınca timer'daki bütün sesler susar", chk("sounds")) +
             row("PB konfetisi", "Yeni en iyi süre ya da ortalamada", chk("pbConfetti")) +
             row("Silmeden önce sor", "", chk("confirmDel")) +
+            '<h4 id="tmSecTypes">Küp türleri</h4>' +
+            '<div id="tmTypes"></div>' +
+            '<div class="tm-row"><input id="tmTypeName" maxlength="24" placeholder="Yeni küp türü adı" style="flex:1;font:600 13px Inter;padding:7px 9px;border-radius:9px;border:var(--card-bw) solid var(--card-border);background:var(--surface-soft);color:var(--text)">' +
+            '<select id="tmTypeBase"><option value="none">Karıştırmasız</option>' + T.EVENTS.filter(function (x) { return x.id !== "other"; }).map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + " karıştırması</option>"; }).join("") + '</select><button type="button" class="btn primary" id="tmTypeAdd">➕</button></div>' +
             "<h4>Veriler</h4>" +
-            '<div class="tm-dlg-actions" style="margin-top:4px"><button type="button" class="btn" data-exp>⬇️ Dışa aktar (JSON)</button><button type="button" class="btn" data-imp>⬆️ İçe aktar</button><button type="button" class="btn" data-reset>↺ Ayarları sıfırla</button></div>' +
+            '<div class="tm-dlg-actions" style="margin-top:4px"><button type="button" class="btn" data-exp>⬇️ Dışa aktar (JSON)</button><button type="button" class="btn" data-imp>⬆️ İçe aktar (bu timer / csTimer)</button><button type="button" class="btn" data-reset>↺ Ayarları sıfırla</button></div>' +
             '<p style="color:var(--text-soft);font-size:12.5px;line-height:1.6;margin-top:10px">Süreler bu tarayıcıda saklanır. Başka cihaza taşımak ya da yedeklemek için dışa aktar.</p>' +
-            '<input type="file" id="tmImpFile" accept="application/json,.json" hidden>';
-        var dlg = $("tmSetDlg"); dlg.innerHTML = html;
-        dlg.querySelector("[data-x]").onclick = function () { closeM("tmSetM"); };
-        dlg.querySelectorAll("[data-k]").forEach(function (el) {
+            "<h4>Kısayollar</h4><p style=\"color:var(--text-soft);font-size:12.5px;line-height:1.8\"><b>Boşluk</b> başlat/durdur · <b>Esc</b> incelemeyi/çözümü iptal · <b>Alt+Z</b> son çözümü sil · <b>1 / 2 / 3</b> son çözüm OK / +2 / DNF · <b>I</b> incelemeyi aç/kapat · <b>Alt+2…7</b> 2x2…7x7 · <b>Alt+P / M / C / S / O</b> Pyraminx / Megaminx / Clock / Skewb / Diğer</p>" +
+            '<input type="file" id="tmImpFile" accept="application/json,.json,.txt" hidden>';
+        var dl = dlg(html);
+        dl.querySelectorAll("[data-k]").forEach(function (el) {
             var k = el.getAttribute("data-k");
             el.addEventListener(el.type === "range" ? "input" : "change", function () {
-                var v = el.type === "checkbox" ? el.checked : el.type === "range" ? parseFloat(el.value) : el.value;
-                if (k === "dp") v = parseInt(v, 10);
+                var v = el.type === "checkbox" ? el.checked : (el.type === "range" || el.type === "number") ? parseFloat(el.value) : el.value;
+                if (k === "dp" || k === "phases") v = parseInt(v, 10);
+                if (k === "inspTime") v = Math.min(60, Math.max(3, v || 15));
                 set[k] = v; saveSet();
-                var lab = dlg.querySelector('[data-v="' + k + '"]'); if (lab) lab.textContent = v + (k === "freeze" ? " sn" : " px");
-                if (k === "manual") applyManual();
-                if (k === "scrClick") renderScr();
-                if (k === "dp" || k === "listAvg") { lastShown = solves()[0] ? T.fmtSolve(solves()[0], set.dp) : null; setTimeText(lastShown || T.fmt(0, set.dp)); }
-                if (k === "inspection") hint("");
-                renderAll();
+                var lab = dl.querySelector('[data-v="' + k + '"]'); if (lab) lab.textContent = v + lab.getAttribute("data-u");
+                if (k === "input") { cancelAll(); if (window.HwTimer) HwTimer.stop(); hwOn = false; applyInput(); }
+                if (k === "sub333" || k === "cn") { rsQueue = []; resetScrambles(); }
+                if (k === "scrClick" || k === "scrMono" || k === "scrAlign") renderScr();
+                if (k === "dp" || k === "zeroAfter") { lastShown = solves()[0] ? fmtS(solves()[0]) : null; setTimeText(idleText()); }
+                hint(""); renderAll();
             });
         });
-        dlg.querySelector("[data-exp]").onclick = exportData;
-        dlg.querySelector("[data-imp]").onclick = function () { $("tmImpFile").click(); };
+        $("tmThr").onchange = function () { var v = parseFloat(this.value); if (v > 0) set.warmupThr[data.ev] = v; else delete set.warmupThr[data.ev]; saveSet(); renderWarm(); };
+        $("tmGoalIn").onchange = function () { var v = parseInt(this.value, 10); if (v > 0) set.goals[data.ev] = v; else delete set.goals[data.ev]; saveSet(); renderGoal(); };
+        function parseWins(str) { return String(str).split(/[\s,;]+/).map(function (x) { return parseInt(x, 10); }).filter(function (n) { return n >= 3 && n <= 10000; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).slice(0, 8); }
+        $("tmRowsIn").onchange = function () { var w = parseWins(this.value); set.statRows = w.length ? w : DEF.statRows.slice(); this.value = set.statRows.join(", "); saveSet(); renderAll(); };
+        $("tmColsIn").onchange = function () { set.listCols = parseWins(this.value).slice(0, 4); this.value = set.listCols.join(", "); saveSet(); renderAll(); };
+        renderTypes();
+        $("tmTypeAdd").onclick = function () {
+            var n = $("tmTypeName").value.trim(); if (!n) { toast("Bir ad yaz."); return; }
+            var c = { id: "c_" + uid(), name: n.slice(0, 24), base: $("tmTypeBase").value };
+            data.custom.push(c); T.setCustom(data.custom); saveData(); fillEvents(); $("tmTypeName").value = ""; renderTypes(); toast("Küp türü eklendi.");
+        };
+        dl.querySelector("[data-exp]").onclick = exportData;
+        dl.querySelector("[data-imp]").onclick = function () { $("tmImpFile").click(); };
         $("tmImpFile").onchange = function () { if (this.files[0]) importData(this.files[0]); this.value = ""; };
-        dlg.querySelector("[data-reset]").onclick = function () { if (!confirm("Ayarlar varsayılana dönsün mü? (Süreler silinmez)")) return; set = Object.assign({}, DEF); saveSet(); applyManual(); renderScr(); renderAll(); openSettings(); };
-        openM("tmSetM");
+        dl.querySelector("[data-reset]").onclick = function () { if (!confirm("Ayarlar varsayılana dönsün mü? (Süreler ve küp türleri silinmez)")) return; set = JSON.parse(JSON.stringify(DEF)); saveSet(); applyInput(); resetScrambles(); renderAll(); openSettings(); };
+        if (section) { var h = $(section); if (h) h.scrollIntoView(); }
     }
-    function exportData() {
-        var blob = new Blob([JSON.stringify({ app: "rubikacademy-timer", v: 1, exported: new Date().toISOString(), data: data }, null, 1)], { type: "application/json" });
-        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "rubikacademy-timer-" + new Date().toISOString().slice(0, 10) + ".json";
-        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    function renderTypes() {
+        var box = $("tmTypes"); if (!box) return;
+        box.innerHTML = data.custom.length ? data.custom.map(function (c) { var b = c.base === "none" ? "Karıştırmasız" : T.eventById(c.base, true).name + " karıştırması"; return '<div class="tm-row"><label>' + esc(c.name) + "<small>" + esc(b) + '</small></label><button type="button" class="btn danger" data-rmtype="' + c.id + '">🗑️</button></div>'; }).join("") : '<div class="tm-empty" style="text-align:left;padding:4px 0">Özel küp türü yok. Karıştırmalı ya da karıştırmasız ekleyebilirsin (ör. “3x3 ayak”, “Mirror”).</div>';
+        box.querySelectorAll("[data-rmtype]").forEach(function (b) {
+            b.onclick = function () {
+                var id = b.getAttribute("data-rmtype"), c = data.custom.filter(function (x) { return x.id === id; })[0], n = sessionsOf(id).reduce(function (a, s) { return a + s.solves.length; }, 0);
+                if (!confirm("“" + c.name + "” silinsin mi? Bu türdeki " + n + " çözüm de silinir.")) return;
+                data.custom = data.custom.filter(function (x) { return x.id !== id; }); data.sessions = data.sessions.filter(function (s) { return s.ev !== id; });
+                T.setCustom(data.custom); if (data.ev === id) data.ev = "333"; saveData(); fillEvents(); changeEvent(data.ev); renderTypes();
+            };
+        });
     }
+    function exportData() { download("rubikacademy-timer-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify({ app: "rubikacademy-timer", v: 1, exported: new Date().toISOString(), data: data }, null, 1)); }
+    function cleanSolve(r) { return { t: r.t, pen: r.pen === "+2" || r.pen === "dnf" ? r.pen : "", scr: String(r.scr || ""), d: Number(r.d) || 0, c: r.c ? String(r.c).slice(0, 300) : undefined, ph: Array.isArray(r.ph) ? r.ph.filter(function (x) { return typeof x === "number"; }) : undefined }; }
     function importData(file) {
         var fr = new FileReader();
         fr.onload = function () {
-            var j; try { j = JSON.parse(fr.result); } catch (e) { toast("Dosya okunamadı."); return; }
-            var d = j && j.data;
-            if (!d || !Array.isArray(d.sessions)) { toast("Bu dosya bir Rubik Academy Timer yedeği değil."); return; }
-            var ok = d.sessions.filter(function (s) { return s && typeof s.ev === "string" && Array.isArray(s.solves); }).map(function (s) {
-                return { id: uid(), name: String(s.name || "Oturum").slice(0, 40) + " (içe aktarılan)", ev: s.ev, solves: s.solves.filter(function (r) { return r && typeof r.t === "number" && r.t >= 0; }).map(function (r) { return { t: r.t, pen: r.pen === "+2" || r.pen === "dnf" ? r.pen : "", scr: String(r.scr || ""), d: Number(r.d) || 0, c: r.c ? String(r.c).slice(0, 300) : undefined }; }) };
+            var j; try { j = JSON.parse(fr.result); } catch (e) { toast("Dosya okunamadı (JSON değil)."); return; }
+            var sess = [], src = "";
+            if (j && j.data && Array.isArray(j.data.sessions)) { sess = j.data.sessions; src = "Rubik Academy Timer"; if (Array.isArray(j.data.custom)) j.data.custom.forEach(function (c) { if (c && c.id && !data.custom.some(function (x) { return x.id === c.id; })) data.custom.push({ id: String(c.id), name: String(c.name || "Özel").slice(0, 24), base: String(c.base || "none") }); }); }
+            else if (j && Object.keys(j).some(function (k) { return /^session\d+$/.test(k); })) { sess = T.fromCsTimer(j); src = "csTimer"; }
+            else { toast("Tanınmayan dosya. Bu timer'ın ya da csTimer'ın yedeğini seç."); return; }
+            T.setCustom(data.custom);
+            var ok = sess.filter(function (s) { return s && typeof s.ev === "string" && Array.isArray(s.solves) && s.solves.length; }).map(function (s) {
+                return { id: uid(), name: String(s.name || "Oturum").slice(0, 34) + " (içe aktarılan)", ev: T.allEvents().some(function (e) { return e.id === s.ev; }) ? s.ev : "333", solves: s.solves.filter(function (r) { return r && typeof r.t === "number" && r.t >= 0; }).map(cleanSolve) };
             });
-            if (!ok.length) { toast("İçe aktarılacak oturum bulunamadı."); return; }
+            if (!ok.length) { toast("İçe aktarılacak çözüm bulunamadı."); return; }
             var n = ok.reduce(function (a, s) { return a + s.solves.length; }, 0);
-            if (!confirm(ok.length + " oturum ve " + n + " çözüm eklenecek (mevcutlar silinmez). Devam?")) return;
-            data.sessions = data.sessions.concat(ok); saveData(); afterSessionChange(); toast("İçe aktarıldı.");
+            if (!confirm(src + " yedeği: " + ok.length + " oturum ve " + n + " çözüm eklenecek (mevcutlar silinmez). Devam?")) return;
+            data.sessions = data.sessions.concat(ok); saveData(); fillEvents(); afterSessionChange(); toast("İçe aktarıldı: " + n + " çözüm.");
         };
         fr.readAsText(file);
     }
 
     /* ---------- etkinlik ---------- */
     function fillEvents() {
-        $("tmEvent").innerHTML = T.EVENTS.map(function (e) { return '<option value="' + e.id + '"' + (e.id === data.ev ? " selected" : "") + ">" + esc(e.name) + "</option>"; }).join("");
+        $("tmEvent").innerHTML = T.allEvents().map(function (e) { return '<option value="' + e.id + '"' + (e.id === data.ev ? " selected" : "") + ">" + esc(e.name) + "</option>"; }).join("");
+        $("tmSub333").innerHTML = T.SUB333.map(function (s) { return '<option value="' + s.id + '"' + (s.id === set.sub333 ? " selected" : "") + ">" + esc(s.name) + "</option>"; }).join("");
     }
     function changeEvent(id) {
-        data.ev = id; saveData(); scrLocked = false;
+        if (st !== "idle") cancelAll();
+        data.ev = id; saveData(); scrLocked = false; pendingWarm = null;
+        $("tmEvent").value = id;
         fillSessions(); resetScrambles(); afterSessionChange(); hint("");
     }
 
     /* ---------- olaylar ---------- */
     function bind() {
         $("tmEvent").onchange = function () { this.blur(); changeEvent(this.value); };
+        $("tmSub333").onchange = function () { this.blur(); set.sub333 = this.value; saveSet(); rsQueue = []; resetScrambles(); };
         $("tmSession").onchange = function () {
             this.blur();
             if (this.value === "__new") { newSession(); fillSessions(); return; }
             data.cur[data.ev] = this.value; saveData(); afterSessionChange();
         };
         $("tmSessBtn").onclick = openSessions;
-        $("tmSetBtn").onclick = openSettings;
-        $("tmManualBtn").onclick = function () { set.manual = !set.manual; saveSet(); applyManual(); };
+        $("tmSetBtn").onclick = function () { openSettings(); };
+        $("tmStatBtn").onclick = openBigStats;
+        $("tmInput").onchange = function () { this.blur(); cancelAll(); if (window.HwTimer) HwTimer.stop(); hwOn = false; set.input = this.value; saveSet(); applyInput(); };
+        $("tmHwBtn").onclick = hwConnect;
+        $("tmManualBtn").onclick = function () { set.input = set.input === "manual" ? "keyboard" : "manual"; saveSet(); applyInput(); };
+        $("tmWarmBtn").onclick = function () { set.warmup = !set.warmup; saveSet(); pendingWarm = null; renderWarm(); toast(set.warmup ? "Isınma açık: çözümler kaydedilmez." : "Isınma kapandı."); };
+        $("tmFsBtn").onclick = function () { var d = document; if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(function () {}); };
         $("tmManualOk").onclick = submitManual;
         $("tmManualIn").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submitManual(); } });
         $("tmP2").onclick = function () { var r = solves()[0]; if (r) setPen(r, "+2"); };
         $("tmDnf").onclick = function () { var r = solves()[0]; if (r) setPen(r, "dnf"); };
         $("tmDel").onclick = function () { var r = solves()[0]; if (r) delSolve(r); };
         $("tmLockScr").onclick = function () { scrLocked = !scrLocked; renderScr(); toast(scrLocked ? "Karıştırma kilitlendi: çözümden sonra değişmez." : "Kilit açıldı."); };
+        $("tmEditScr").onclick = function () { var s = prompt("Karıştırmayı yaz ya da yapıştır:", curScr()); if (s != null && s.trim()) { scrHist.splice(scrIdx + 1, 0, s.trim().replace(/\s+/g, " ")); scrIdx++; renderScr(); } };
         $("tmPrev").onclick = prevScramble;
         $("tmNext").onclick = nextScramble;
         $("tmScr").onclick = function () { if (set.scrClick === "copy") copy(curScr()); else if (set.scrClick === "next") nextScramble(); };
-        $("tmVizScr").onclick = function () { vizMode = "scr"; renderViz(); };
-        $("tmVizChart").onclick = function () { vizMode = "chart"; renderViz(); };
-        $("tmList").onclick = function (e) { var tr = e.target.closest("tr[data-i]"); if (tr) openSolve(+tr.getAttribute("data-i")); };
+        ["scr", "chart", "dist"].forEach(function (m) { $("tmViz_" + m).onclick = function () { vizMode = m; renderViz(); }; });
+        $("tmList").onclick = function (e) {
+            var td = e.target.closest("td[data-avg]"), tr = e.target.closest("tr[data-i]");
+            if (td && tr) { openAvg(+td.getAttribute("data-avg"), +tr.getAttribute("data-i")); return; }
+            if (tr) openSolve(+tr.getAttribute("data-i"));
+        };
+        $("tmStats").onclick = function (e) { var tr = e.target.closest("tr[data-avg]"); if (tr) openAvg(+tr.getAttribute("data-avg"), 0); };
+        $("tmFilter").onchange = function () { listFilter = this.value; this.blur(); renderList(); };
+        $("tmGoal").onclick = function () { openSettings(); };
         document.querySelectorAll(".tm-mtabs button").forEach(function (b) {
             b.onclick = function () {
                 var p = b.getAttribute("data-p");
@@ -550,40 +846,59 @@
                 if (p === "viz") renderViz();
             };
         });
-        document.querySelectorAll(".tm-modal").forEach(function (m) { m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("open"); }); });
+        $("tmM").addEventListener("click", function (e) { if (e.target === this) closeM("tmM"); });
+        new MutationObserver(function () { if (!$("tmM").classList.contains("open")) $("tmDlg").classList.remove("wide"); }).observe($("tmM"), { attributes: true });
 
-        // klavye: boşluk
         function typing(e) { var t = e.target; return t && (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable); }
+        var EVKEY = {}; T.EVENTS.forEach(function (x) { if (x.key) EVKEY[x.key] = x.id; });
         document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") { if (modalOpen()) { document.querySelectorAll(".tm-modal.open").forEach(function (m) { m.classList.remove("open"); }); return; } if (st !== "idle") { cancelAll(); return; } }
+            if (e.key === "Escape") {
+                if (modalOpen()) { closeM("tmM"); return; }
+                if (st !== "idle") { cancelAll(); return; }
+            }
             if (typing(e) || modalOpen()) return;
-            if (st === "run") { e.preventDefault(); press(); return; } // herhangi bir tuş durdurur
-            if (e.code === "Space" || e.key === " ") { e.preventDefault(); if (!e.repeat) press(); }
+            if (st === "run") { e.preventDefault(); if (!e.repeat) press(); return; } // herhangi bir tuş durdurur / faz böler
+            if (e.code === "Space" || e.key === " ") { e.preventDefault(); if (!e.repeat) press(); return; }
+            if (st !== "idle") return;
+            var k = (e.key || "").toLowerCase(), last = solves()[0];
+            if ((e.altKey || e.metaKey) && (k === "z" || e.code === "KeyZ")) { e.preventDefault(); if (last) delSolve(last); return; }
+            if (e.altKey) {
+                var code = (e.code || "").replace(/^Digit|^Key/, "").toLowerCase();
+                if (EVKEY[code]) { e.preventDefault(); changeEvent(EVKEY[code]); toast(ev().name); return; }
+                if (code === "i") { e.preventDefault(); toggleInsp(); return; }
+            }
+            if (e.ctrlKey || e.metaKey || e.altKey) { if (!/^[123]$/.test(k)) return; }
+            if (k === "1" && last) { e.preventDefault(); last.pen = ""; saveData(); lastShown = fmtS(last); setTimeText(idleText()); $("tmSub").innerHTML = ""; renderAll(); }
+            else if (k === "2" && last) { e.preventDefault(); setPen(last, "+2"); }
+            else if (k === "3" && last) { e.preventDefault(); setPen(last, "dnf"); }
+            else if (k === "i") { e.preventDefault(); toggleInsp(); }
         });
         document.addEventListener("keyup", function (e) {
             if (typing(e) || modalOpen()) return;
             if (e.code === "Space" || e.key === " " || ignoreUp) { e.preventDefault(); release(); }
         });
-        // dokunma / fare: süre alanı; çözerken ekranın her yeri durdurur
         var stage = $("tmStage");
         stage.addEventListener("pointerdown", function (e) {
-            if (e.target.closest(".tm-manual") || e.button > 0) return;
-            if (st === "run") return; // belge dinleyicisi durdurur
+            if (e.target.closest(".tm-manual, button, a") || e.button > 0) return;
+            if (st === "run") return;
             e.preventDefault(); press();
         });
         // çözerken ekranın herhangi bir yerine dokunmak durdurur; aynı dokunuş yeni çözüm başlatmasın
-        document.addEventListener("pointerdown", function (e) { if (st === "run") { e.preventDefault(); e.stopPropagation(); press(); } }, true);
+        document.addEventListener("pointerdown", function (e) { if (st === "run" && !modalOpen()) { e.preventDefault(); e.stopPropagation(); press(); } }, true);
+        document.addEventListener("pointerup", function (e) {
+            var inStage = e.target.closest && e.target.closest("#tmStage") && !e.target.closest(".tm-manual, button, a");
+            if (st === "hold" || st === "ready" || ignoreUp || (st === "idle" && useInsp() && inStage)) release();
+        });
+        function abortHold() { if (st === "hold" || st === "ready") { clearTimeout(holdTimer); st = inspStart ? "insp" : "idle"; if (inspStart) $("tmTime").className = "tm-time insp"; else setTimeText(idleText()); } }
+        document.addEventListener("pointercancel", abortHold);
+        window.addEventListener("blur", abortHold);
         // tıklanan düğme odakta kalırsa boşluk tuşu onu da tetikler: odağı bırak
         document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (b && !b.closest(".tm-modal")) b.blur(); });
-        document.addEventListener("pointerup", function (e) {
-            if (e.target.closest && e.target.closest(".tm-manual")) return;
-            if (st === "hold" || st === "ready" || ignoreUp || (st === "idle" && set.inspection && ev().insp && e.target.closest && e.target.closest("#tmStage"))) release();
-        });
-        document.addEventListener("pointercancel", function () { if (st === "hold" || st === "ready") { clearTimeout(holdTimer); st = inspStart ? "insp" : "idle"; if (!inspStart) setTimeText(lastShown || T.fmt(0, set.dp)); } });
         stage.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-        window.addEventListener("resize", function () { if (vizMode === "chart") renderViz(); });
-        window.addEventListener("blur", function () { if (st === "hold" || st === "ready") { clearTimeout(holdTimer); st = inspStart ? "insp" : "idle"; if (!inspStart) setTimeText(lastShown || T.fmt(0, set.dp)); } });
+        window.addEventListener("resize", function () { if (vizMode !== "scr") renderViz(); });
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) renderGoal(); });
     }
+    function toggleInsp() { set.inspection = !set.inspection; saveSet(); hint(""); toast(set.inspection ? "İnceleme açık" : "İnceleme kapalı"); }
 
     /* ---------- erişim: yalnız geliştirici (şimdilik) ---------- */
     var opened = false;
@@ -608,11 +923,11 @@
 
     function init() {
         loadData();
-        fillEvents(); fillSessions(); bind(); applySizes();
+        fillEvents(); fillSessions(); bind(); applyLook();
         resetScrambles();
-        lastShown = solves()[0] ? T.fmtSolve(solves()[0], set.dp) : null;
-        setTimeText(lastShown || T.fmt(0, set.dp));
-        applyManual(); renderAll(); renderViz(); hint("");
+        lastShown = solves()[0] ? fmtS(solves()[0]) : null;
+        setTimeText(idleText());
+        applyInput(); renderAll(); renderViz(); hint("");
     }
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", checkAccess); else checkAccess();

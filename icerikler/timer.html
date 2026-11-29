@@ -150,13 +150,59 @@ body.tm-solving.tm-hidetime .tm-time { visibility: hidden; }
     .tm-mtabs button.on { background: var(--ui-accent); color: var(--ui-accent-text); }
     .tm-bar .btn { padding: 7px 9px; font-size: 12.5px; }
     .tm-bar .lbl { display: none; }
-    .tm-bar { flex-wrap: nowrap; }
-    .tm-bar select.btn { min-width: 0; max-width: 34vw; text-overflow: ellipsis; }
+    .tm-bar { flex-wrap: wrap; row-gap: 5px; }
+    .tm-bar select.btn { flex: 1 1 0; min-width: 0; max-width: none; text-overflow: ellipsis; }
+    .tm-bar .sp { flex-basis: 100%; height: 0; }
+    .tm-bar #tmInput, .tm-bar #tmFsBtn { display: none; }
+    .tm-bar .btn:not(select) { flex: 1 1 0; }
+    .tm-actions { flex-wrap: nowrap; gap: 4px; }
+    .tm-actions .btn { flex: 1 1 0; padding: 8px 4px; min-width: 0; }
+    .tm-actions .lbl2 { display: none; }
 }
 @media (max-height: 560px) and (orientation: landscape) {
     .tm-bottom { height: 120px; }
     .tm-time { font-size: calc(var(--time-size, 120px) * .6); }
 }
+/* yeni öğeler */
+.tm-goal { display: flex; align-items: center; gap: 10px; font: 700 12.5px Inter, sans-serif; color: var(--text-soft); cursor: pointer; padding: 0 2px; }
+.tm-goalbar { flex: 1; height: 6px; border-radius: 99px; background: var(--surface-soft); overflow: hidden; }
+.tm-goalbar i { display: block; height: 100%; width: 0; background: var(--tm-ok); border-radius: 99px; transition: width .3s; }
+.tm-warmnote { font: 800 12.5px Inter, sans-serif; color: #f97316; background: rgba(249,115,22,.12); padding: 4px 10px; border-radius: 999px; }
+.tm-phase { min-height: 18px; font: 700 14px "JetBrains Mono", monospace; color: var(--text-soft); }
+.tm-short { min-height: 0; font: 700 13.5px Inter, sans-serif; color: var(--ui-accent); text-align: center; }
+.tm-list thead th { position: sticky; top: 0; background: var(--surface); font: 800 10.5px Inter, sans-serif; color: var(--text-soft); text-align: left; padding: 2px 6px 4px; }
+.tm-list td.a { cursor: zoom-in; }
+.tm-list td.pbb { font-weight: 900; }
+.tm-stats tr.clk { cursor: pointer; } .tm-stats tr.clk:hover td { background: var(--surface-soft); }
+.tm-pn h3 select { border: 0; background: var(--surface-soft); color: var(--text); font: 800 11px Inter, sans-serif; padding: 3px 6px; border-radius: 7px; text-transform: none; letter-spacing: 0; }
+.tm-dlg.wide { width: min(760px, 100%); }
+.tm-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tm-kpis div { background: var(--surface-soft); border-radius: 12px; padding: 8px 10px; }
+.tm-kpis small { display: block; font: 800 11px Inter, sans-serif; color: var(--text-soft); }
+.tm-kpis b { font: 800 17px "JetBrains Mono", monospace; color: var(--text); }
+.tm-hm svg { width: 100%; height: auto; }
+.tm-hm .hm0 { fill: var(--surface-soft); } .tm-hm .hm1 { fill: #fdba74; } .tm-hm .hm2 { fill: #fb923c; } .tm-hm .hm3 { fill: #f97316; } .tm-hm .hm4 { fill: #c2410c; }
+.tm-bars { display: flex; align-items: flex-end; gap: 3px; height: 110px; }
+.tm-bcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 2px; min-width: 0; }
+.tm-bcol i { display: block; width: 100%; background: var(--ui-accent); border-radius: 4px 4px 0 0; min-height: 1px; }
+.tm-bcol span { font: 700 10px "JetBrains Mono", monospace; color: var(--text-soft); }
+.tm-bcol small { font: 700 9.5px Inter, sans-serif; color: var(--text-soft); height: 12px; }
+.tm-evrow { display: grid; grid-template-columns: 110px 1fr 46px; align-items: center; gap: 8px; padding: 4px 0; font: 700 13px Inter, sans-serif; color: var(--text); }
+.tm-evrow i { display: block; height: 10px; background: var(--ui-accent); border-radius: 99px; min-width: 2px; }
+.tm-evrow b { text-align: right; font-family: "JetBrains Mono", monospace; }
+@media (max-width: 860px) { .tm-kpis { grid-template-columns: repeat(2, 1fr); } .tm-bar #tmInput { max-width: 30vw; } }
+
+/* hazır arka planlar (temanın vurgu rengini kullanır) */
+body[data-bg]:not([data-bg="none"]) .tm-main { position: relative; isolation: isolate; }
+body[data-bg]:not([data-bg="none"]) .tm-main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55; background-size: 200% 200%; animation: tmBg 22s ease-in-out infinite alternate; }
+body[data-bg="aurora"] .tm-main::before { background-image: radial-gradient(60% 50% at 20% 20%, rgba(34,197,94,.45), transparent 70%), radial-gradient(50% 45% at 80% 30%, rgba(99,102,241,.45), transparent 70%), radial-gradient(60% 50% at 50% 90%, rgba(236,72,153,.35), transparent 70%); }
+body[data-bg="galaxy"] .tm-main::before { background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 60%, #fff, transparent), radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent), radial-gradient(1px 1px at 85% 15%, #fff, transparent), radial-gradient(60% 60% at 70% 40%, rgba(147,51,234,.45), transparent 70%), radial-gradient(50% 50% at 25% 70%, rgba(59,130,246,.4), transparent 70%); background-size: 250px 250px, 300px 300px, 220px 220px, 280px 280px, 200% 200%, 200% 200%; }
+body[data-bg="horizon"] .tm-main::before { background-image: linear-gradient(180deg, transparent 55%, rgba(236,72,153,.35) 75%, rgba(249,115,22,.4)), repeating-linear-gradient(90deg, rgba(236,72,153,.18) 0 1px, transparent 1px 60px); }
+body[data-bg="liquid"] .tm-main::before { background-image: radial-gradient(40% 40% at 30% 40%, var(--ui-accent), transparent 70%), radial-gradient(35% 35% at 70% 60%, rgba(34,211,238,.6), transparent 70%), radial-gradient(30% 30% at 50% 20%, rgba(244,63,94,.5), transparent 70%); filter: blur(30px); }
+body[data-bg="bokeh"] .tm-main::before { background-image: radial-gradient(circle at 15% 25%, rgba(250,204,21,.35) 0 40px, transparent 42px), radial-gradient(circle at 75% 35%, rgba(96,165,250,.35) 0 60px, transparent 62px), radial-gradient(circle at 40% 75%, rgba(244,114,182,.3) 0 50px, transparent 52px), radial-gradient(circle at 85% 80%, rgba(52,211,153,.3) 0 35px, transparent 37px); }
+@keyframes tmBg { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+body.tm-bgstill .tm-main::before, body.tm-running .tm-main::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { body .tm-main::before { animation: none !important; } }
 </style>
 </head>
 <body class="tm-body">
@@ -185,61 +231,72 @@ body.tm-solving.tm-hidetime .tm-time { visibility: hidden; }
 <div id="tmApp" hidden>
     <div class="tm-bar tm-hide-solving">
         <select class="btn" id="tmEvent" aria-label="Etkinlik"></select>
+        <select class="btn" id="tmSub333" aria-label="3x3 karıştırma türü" hidden></select>
         <select class="btn" id="tmSession" aria-label="Oturum"></select>
         <button type="button" class="btn" id="tmSessBtn" title="Oturumları yönet">🗂️<span class="lbl"> Oturum</span></button>
         <span class="sp"></span>
-        <button type="button" class="btn" id="tmManualBtn" title="Elle süre girişi">⌨️<span class="lbl"> Elle gir</span></button>
+        <select class="btn" id="tmInput" aria-label="Giriş türü" title="Giriş türü">
+            <option value="keyboard">⌨️ Klavye/dokunmatik</option><option value="manual">✍️ Elle giriş</option><option value="stackmat">🔌 Stackmat</option><option value="gan">📶 GAN timer</option>
+        </select>
+        <button type="button" class="btn" id="tmHwBtn" hidden>🔌 Bağlan</button>
+        <button type="button" class="btn" id="tmManualBtn" title="Elle süre girişi" hidden>✍️</button>
+        <button type="button" class="btn" id="tmWarmBtn" title="Isınma modu (çözümler kaydedilmez)">🔥<span class="lbl"> Isınma</span></button>
+        <button type="button" class="btn" id="tmStatBtn" title="İstatistikler">📈<span class="lbl"> İstatistik</span></button>
+        <button type="button" class="btn" id="tmFsBtn" title="Tam ekran">⛶</button>
         <button type="button" class="btn" id="tmSetBtn" title="Ayarlar">⚙️<span class="lbl"> Ayarlar</span></button>
     </div>
+    <div class="tm-goal tm-hide-solving" id="tmGoal" hidden title="Günlük hedefi ayarlardan değiştir"><span id="tmGoalT"></span><div class="tm-goalbar"><i id="tmGoalBar"></i></div><b id="tmGoalP"></b></div>
 
     <div class="tm-scrwrap tm-hide-solving">
         <div class="tm-scr" id="tmScr" dir="ltr"></div>
     </div>
 
     <div class="tm-stage" id="tmStage">
+        <div class="tm-warmnote" id="tmWarmNote" hidden></div>
         <div class="tm-time" id="tmTime" dir="ltr">0.00</div>
+        <div class="tm-phase" id="tmPhase" dir="ltr"></div>
         <div class="tm-manual" id="tmManual" hidden>
             <input id="tmManualIn" inputmode="decimal" autocomplete="off" placeholder="12.34" dir="ltr" aria-label="Süre">
             <button type="button" class="btn primary" id="tmManualOk">✓</button>
         </div>
         <div class="tm-sub tm-hide-solving" id="tmSub" dir="ltr"></div>
+        <div class="tm-short tm-hide-solving" id="tmShort"></div>
         <div class="tm-hint tm-hide-solving" id="tmHint"></div>
     </div>
 
     <div class="tm-actions tm-hide-solving">
-        <button type="button" class="btn" id="tmP2" title="Son çözüme +2">+2</button>
-        <button type="button" class="btn" id="tmDnf" title="Son çözüme DNF">DNF</button>
-        <button type="button" class="btn danger" id="tmDel" title="Son çözümü sil">✕</button>
+        <button type="button" class="btn" id="tmP2" title="Son çözüme +2 (2)">+2</button>
+        <button type="button" class="btn" id="tmDnf" title="Son çözüme DNF (3)">DNF</button>
+        <button type="button" class="btn danger" id="tmDel" title="Son çözümü sil (Alt+Z)">✕</button>
         <button type="button" class="btn" id="tmLockScr" title="Karıştırmayı kilitle">🔓</button>
-        <button type="button" class="btn" id="tmPrev" title="Önceki karıştırma">‹ Önceki</button>
-        <button type="button" class="btn" id="tmNext" title="Yeni karıştırma">Sonraki ›</button>
+        <button type="button" class="btn" id="tmEditScr" title="Karıştırmayı düzenle">✏️</button>
+        <button type="button" class="btn" id="tmPrev" title="Önceki karıştırma">‹<span class="lbl2"> Önceki</span></button>
+        <button type="button" class="btn" id="tmNext" title="Yeni karıştırma"><span class="lbl2">Sonraki </span>›</button>
     </div>
 
     <div class="tm-mtabs tm-hide-solving" role="tablist">
         <button type="button" data-p="list" class="on">Süreler</button>
         <button type="button" data-p="stats">İstatistik</button>
-        <button type="button" data-p="viz">Grafik / Görsel</button>
+        <button type="button" data-p="viz">Görsel / Grafik</button>
     </div>
     <div class="tm-bottom tm-hide-solving">
         <section class="panel tm-pn mon" data-p="list">
-            <h3>🕘 Süreler<span class="sp"></span><span id="tmListCount"></span></h3>
+            <h3>🕘 Süreler<span class="sp"></span><select id="tmFilter" aria-label="Filtre"><option value="all">Tümü</option><option value="p2">+2</option><option value="dnf">DNF</option><option value="note">Notlu</option></select><span id="tmListCount"></span></h3>
             <div class="tm-scroll" id="tmList"></div>
         </section>
         <section class="panel tm-pn" data-p="stats">
-            <h3>📊 İstatistik</h3>
+            <h3>📊 İstatistik<span class="sp"></span><small style="text-transform:none;letter-spacing:0;font-weight:600">satıra tıkla: ayrıntı</small></h3>
             <div class="tm-scroll" id="tmStats"></div>
         </section>
         <section class="panel tm-pn" data-p="viz">
-            <h3><span id="tmVizT">Karıştırma</span><span class="sp"></span><button type="button" id="tmVizScr" class="on">Görsel</button><button type="button" id="tmVizChart">Grafik</button></h3>
+            <h3><button type="button" id="tmViz_scr" class="on">Karıştırma</button><button type="button" id="tmViz_chart">Grafik</button><button type="button" id="tmViz_dist">Dağılım</button></h3>
             <div class="tm-viz" id="tmViz"></div>
         </section>
     </div>
 </div>
 </main>
 
-<div class="tm-modal" id="tmSetM" role="dialog" aria-modal="true" aria-labelledby="tmSetH"><div class="tm-dlg" id="tmSetDlg"></div></div>
-<div class="tm-modal" id="tmSolveM" role="dialog" aria-modal="true"><div class="tm-dlg" id="tmSolveDlg"></div></div>
-<div class="tm-modal" id="tmSessM" role="dialog" aria-modal="true"><div class="tm-dlg" id="tmSessDlg"></div></div>
+<div class="tm-modal" id="tmM" role="dialog" aria-modal="true"><div class="tm-dlg" id="tmDlg"></div></div>
 <canvas id="tmConfetti"></canvas>
 <div class="tm-toast" id="tmToast"></div>
 
@@ -249,6 +306,8 @@ body.tm-solving.tm-hidetime .tm-time { visibility: hidden; }
 <script src="/js/firebase-config.js?v=20270140"></script>
 <script src="/js/account.js?v=20270140"></script>
 <script src="/js/vendor/cubejs/cube.js?v=20270140"></script>
+<script src="/js/cross-solver.js?v=20270140"></script>
+<script src="/js/hw-timer.js?v=20270140"></script>
 <script src="/js/timer-core.js?v=20270140"></script>
 <script src="/js/timer.js?v=20270140"></script>
 </body>

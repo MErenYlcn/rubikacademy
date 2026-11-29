@@ -61,27 +61,115 @@
         if (pins.length) s.push(pins.join(" "));
         return s.join(" ");
     }
+    // Belirli yüzlerle rastgele hamle (2-gen <R,U>, 3-gen <R,U,F>, <M,U> LSE ...)
+    function gen(faces, len) {
+        var sfx = ["", "'", "2"], out = [], last = "";
+        while (out.length < len) { var f = pick(faces); if (f === last) continue; out.push(f + pick(sfx)); last = f; }
+        return out.join(" ");
+    }
     // BLD: karıştırma + rastgele yön (küp hangi yüzü üstte tutulacağını bilinmesin)
     function bld() {
         var s = nxn(3, 20), r = pick(["", "Rw", "Rw'", "Rw2", "Fw", "Fw'"]), u = pick(["", "Uw", "Uw'", "Uw2"]);
         return [s, r, u].filter(Boolean).join(" ");
     }
 
-    var EVENTS = [
-        { id: "333", name: "3x3", gen: function () { return nxn(3, 20); }, viz: 3, insp: true },
-        { id: "222", name: "2x2", gen: function () { return nxn(2, 10); }, viz: 2, insp: true },
-        { id: "444", name: "4x4", gen: function () { return nxn(4, 42); }, insp: true },
-        { id: "555", name: "5x5", gen: function () { return nxn(5, 60); }, insp: true },
-        { id: "666", name: "6x6", gen: function () { return nxn(6, 80); }, insp: true },
-        { id: "777", name: "7x7", gen: function () { return nxn(7, 100); }, insp: true },
-        { id: "333oh", name: "3x3 Tek El", gen: function () { return nxn(3, 20); }, viz: 3, insp: true },
-        { id: "333bf", name: "3x3 Körleme", gen: bld, insp: false },
-        { id: "pyram", name: "Pyraminx", gen: pyraminx, insp: true },
-        { id: "skewb", name: "Skewb", gen: skewb, insp: true },
-        { id: "minx", name: "Megaminx", gen: megaminx, insp: true, mega: true },
-        { id: "clock", name: "Clock", gen: clock, insp: true }
+    // 3x3 alt türleri: rs = rastgele durum (worker'dan gelir), diğerleri burada üretilir
+    var SUB333 = [
+        { id: "rs", name: "WCA (rastgele durum)" },
+        { id: "rm", name: "Rastgele hamle", gen: function () { return nxn(3, 25); } },
+        { id: "ru", name: "2-gen <R,U>", gen: function () { return gen(["R", "U"], 25); } },
+        { id: "ruf", name: "3-gen <R,U,F>", gen: function () { return gen(["R", "U", "F"], 25); } },
+        { id: "rul", name: "3-gen <R,U,L>", gen: function () { return gen(["R", "U", "L"], 25); } },
+        { id: "mu", name: "<M,U> (Roux LSE)", gen: function () { return gen(["M", "U"], 20); } }
     ];
-    function eventById(id) { for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === id) return EVENTS[i]; return EVENTS[0]; }
+    var EVENTS = [
+        { id: "333", name: "3x3", gen: function () { return nxn(3, 20); }, viz: 3, insp: true, subs: SUB333, key: "3" },
+        { id: "222", name: "2x2", gen: function () { return nxn(2, 10); }, viz: 2, insp: true, key: "2" },
+        { id: "444", name: "4x4", gen: function () { return nxn(4, 42); }, insp: true, key: "4" },
+        { id: "555", name: "5x5", gen: function () { return nxn(5, 60); }, insp: true, key: "5" },
+        { id: "666", name: "6x6", gen: function () { return nxn(6, 80); }, insp: true, key: "6" },
+        { id: "777", name: "7x7", gen: function () { return nxn(7, 100); }, insp: true, key: "7" },
+        { id: "333oh", name: "3x3 Tek El", gen: function () { return nxn(3, 20); }, viz: 3, insp: true, subs: SUB333 },
+        { id: "333bf", name: "3x3 Körleme", gen: bld, insp: false, bld: true },
+        { id: "pyram", name: "Pyraminx", gen: pyraminx, insp: true, key: "p" },
+        { id: "skewb", name: "Skewb", gen: skewb, insp: true, key: "s" },
+        { id: "minx", name: "Megaminx", gen: megaminx, insp: true, mega: true, key: "m" },
+        { id: "clock", name: "Clock", gen: clock, insp: true, key: "c" },
+        { id: "other", name: "Diğer (karıştırmasız)", gen: function () { return ""; }, insp: true, key: "o" }
+    ];
+    // özel küp türleri: {id, name, base: etkinlik id ya da "none"}
+    var CUSTOM = [];
+    function setCustom(list) { CUSTOM = (list || []).map(function (c) { var b = c.base === "none" ? null : eventById(c.base, true); return { id: c.id, name: c.name, custom: true, base: c.base, gen: b ? b.gen : function () { return ""; }, viz: b && b.viz, insp: true, subs: b && b.subs }; }); }
+    function allEvents() { return EVENTS.concat(CUSTOM); }
+    function eventById(id, builtinOnly) {
+        var l = builtinOnly ? EVENTS : allEvents();
+        for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+        return EVENTS[0];
+    }
+
+    /* ---------- renk nötr: karıştırmanın sonuna rastgele küp çevirmesi ---------- */
+    function colorNeutral(scr, mode) {
+        if (!scr || mode === "none" || !mode) return scr;
+        var rot = mode === "dual" ? pick(["", "z2"]) : pick(["", "z2", "z", "z'", "x", "x'"]);
+        return rot ? scr + " " + rot : scr;
+    }
+
+    /* ---------- kısa cross ipucu ----------
+       CrossSolver D yüzündeki artıyı çözer. Diğer renkler için karıştırma döndürülmüş eksene çevrilir.
+       WCA tutuşu (beyaz üst, yeşil ön): U beyaz, D sarı, F yeşil, B mavi, R kırmızı, L turuncu. */
+    var ROT = {
+        D: { name: "sarı", map: null },
+        U: { name: "beyaz", map: { U: "D", D: "U", F: "B", B: "F", R: "R", L: "L" } },
+        F: { name: "yeşil", map: { F: "D", D: "B", B: "U", U: "F", R: "R", L: "L" } },
+        B: { name: "mavi", map: { B: "D", D: "F", F: "U", U: "B", R: "R", L: "L" } },
+        R: { name: "kırmızı", map: { R: "D", D: "L", L: "U", U: "R", F: "F", B: "B" } },
+        L: { name: "turuncu", map: { L: "D", D: "R", R: "U", U: "L", F: "F", B: "B" } }
+    };
+    function crossLengths(scr, CS) {
+        if (!CS || !scr) return null;
+        var moves = scr.trim().split(/\s+/);
+        if (moves.some(function (m) { return !/^[URFDLB]['2]?$/.test(m); })) return null; // geniş hamle / döndürme varsa hesaplama
+        var out = {};
+        Object.keys(ROT).forEach(function (f) {
+            var mp = ROT[f].map, alg = mp ? moves.map(function (m) { return mp[m[0]] + m.slice(1); }).join(" ") : moves.join(" ");
+            try { out[f] = CS.distance(alg); } catch (e) {}
+        });
+        return out;
+    }
+
+    /* ---------- csTimer yedeği ---------- */
+    var CST = { "333": "333", "333ni": "333bf", "333oh": "333oh", "222so": "222", "222": "222", "444wca": "444", "444": "444", "555wca": "555", "555": "555", "666wca": "666", "666si": "666", "777wca": "777", "777si": "777", "pyrso": "pyram", "pyrm": "pyram", "skbso": "skewb", "skb": "skewb", "mgmp": "minx", "minx": "minx", "clkwca": "clock", "clk": "clock" };
+    function fromCsTimer(j) {
+        var meta = {};
+        try { meta = JSON.parse((j.properties && j.properties.sessionData) || "{}"); } catch (e) {}
+        var out = [];
+        Object.keys(j).forEach(function (k) {
+            var m = /^session(\d+)$/.exec(k); if (!m || !Array.isArray(j[k]) || !j[k].length) return;
+            var md = meta[m[1]] || {}, st = (md.opt && md.opt.scrType) || "333";
+            out.push({
+                name: String(md.name || ("csTimer " + m[1])), ev: CST[st] || "333",
+                solves: j[k].filter(function (r) { return Array.isArray(r) && Array.isArray(r[0]); }).map(function (r) {
+                    var pen = r[0][0], t = r[0][1];
+                    return { t: Math.max(0, t | 0), pen: pen === -1 ? "dnf" : pen > 0 ? "+2" : "", scr: String(r[1] || ""), c: r[2] ? String(r[2]).slice(0, 300) : undefined, d: (r[3] || 0) * 1000 };
+                }).reverse() // csTimer eskiden yeniye; burada yeni başta
+            });
+        });
+        return out;
+    }
+
+    /* ---------- günlere göre ---------- */
+    function dayKey(ms) { var d = new Date(ms); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+    function streaks(dates) { // dates: ms dizisi
+        var set = {}; dates.forEach(function (d) { if (d) set[dayKey(d)] = 1; });
+        var cur = 0, best = 0, run = 0, today = new Date(); today.setHours(12, 0, 0, 0);
+        // en uzun seri
+        var keys = Object.keys(set).map(function (k) { var p = k.split("-"); return new Date(+p[0], p[1] - 1, +p[2], 12).getTime(); }).sort(function (a, b) { return a - b; });
+        for (var i = 0; i < keys.length; i++) { run = i && Math.round((keys[i] - keys[i - 1]) / 864e5) === 1 ? run + 1 : 1; if (run > best) best = run; }
+        // bugünkü seri (bugün yoksa dünden geriye)
+        var d = today.getTime(); if (!set[dayKey(d)]) d -= 864e5;
+        while (set[dayKey(d)]) { cur++; d -= 864e5; }
+        return { cur: cur, best: best, days: Object.keys(set).length };
+    }
 
     /* ---------- süre ---------- */
     // r: {t: ms (ham), pen: "" | "+2" | "dnf"}
@@ -150,24 +238,27 @@
         return v.reduce(function (a, b) { return a + b; }, 0) / n;
     }
     // solves: en yeniden en eskiye. Dönen: her pencere için {cur, best}
-    function stats(solves) {
+    // wins: pencere boyları (3 = mo3, diğerleri aoN). Varsayılan [3, 5, 12, 50, 100]
+    function winName(n) { return (n === 3 ? "mo" : "ao") + n; }
+    function stats(solves, wins) {
+        wins = wins || [3, 5, 12, 50, 100];
         var vals = solves.map(val);
-        var out = { count: solves.length, solved: 0, mean: null, best: null, worst: null, rows: [] };
+        var out = { count: solves.length, solved: 0, mean: null, best: null, worst: null, rows: [], total: 0 };
         var ok = vals.filter(function (x) { return x !== Infinity; });
         out.solved = ok.length;
+        solves.forEach(function (r) { out.total += r.t || 0; });
         if (ok.length) {
             out.mean = ok.reduce(function (a, b) { return a + b; }, 0) / ok.length;
             out.best = Math.min.apply(null, ok);
             out.worst = Math.max.apply(null, ok);
         }
-        [["mo3", 3, moN], ["ao5", 5, aoN], ["ao12", 12, aoN], ["ao50", 50, aoN], ["ao100", 100, aoN]].forEach(function (w) {
-            var n = w[1], f = w[2];
-            if (vals.length < n) { out.rows.push({ name: w[0], n: n, cur: null, best: null }); return; }
+        wins.forEach(function (n) {
+            var f = n === 3 ? moN : aoN;
+            if (vals.length < n) { out.rows.push({ name: winName(n), n: n, cur: null, best: null }); return; }
             var cur = f(vals, n), best = Infinity;
-            // en iyi pencere: kaydırarak (100 için 1000 çözümde de hızlı kalsın diye en çok 2000 pencere)
-            var lim = Math.min(vals.length - n, 2000);
+            var lim = Math.min(vals.length - n, n >= 500 ? 300 : 2000);
             for (var i = 0; i <= lim; i++) { var a = f(vals.slice(i, i + n), n); if (a < best) best = a; }
-            out.rows.push({ name: w[0], n: n, cur: cur, best: best });
+            out.rows.push({ name: winName(n), n: n, cur: cur, best: best });
         });
         return out;
     }
@@ -183,7 +274,16 @@
         return "dnf";
     }
 
-    var api = { EVENTS: EVENTS, eventById: eventById, nxn: nxn, val: val, fmt: fmt, fmtSolve: fmtSolve, parseTime: parseTime, aoN: aoN, moN: moN, aoAt: aoAt, stats: stats, inspPenalty: inspPenalty };
+    // ortalama ayrıntısı: hangi süreler atıldı (parantez içinde gösterilir)
+    function avgDetail(list, n) {
+        var part = list.slice(0, n), vals = part.map(val);
+        var k = n < 5 ? 0 : n <= 12 ? 1 : Math.ceil(n * 0.05);
+        var order = vals.map(function (v, i) { return [v, i]; }).sort(function (a, b) { return a[0] - b[0]; });
+        var drop = {}; order.slice(0, k).concat(order.slice(n - k)).forEach(function (x) { drop[x[1]] = 1; });
+        return { avg: n === 3 ? moN(vals, n) : aoN(vals, n), items: part.map(function (r, i) { return { r: r, dropped: !!drop[i] }; }) };
+    }
+
+    var api = { winName: winName, SUB333: SUB333, allEvents: allEvents, setCustom: setCustom, colorNeutral: colorNeutral, crossLengths: crossLengths, ROT: ROT, fromCsTimer: fromCsTimer, dayKey: dayKey, streaks: streaks, avgDetail: avgDetail, EVENTS: EVENTS, eventById: eventById, nxn: nxn, val: val, fmt: fmt, fmtSolve: fmtSolve, parseTime: parseTime, aoN: aoN, moN: moN, aoAt: aoAt, stats: stats, inspPenalty: inspPenalty };
     root.TimerCore = api;
     if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : this);
