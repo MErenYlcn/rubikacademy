@@ -4,6 +4,8 @@
    - eller sabit           → turuncu, sonra yeşil (hazır)
    - yeşilken el kalkar     → süre başlar (başlangıç = son sabit kare)
    - eller başlangıç yerine dönüp sabitlenir → süre durur (bitiş = sabitlenmenin başladığı an)
+   - karıştırırken her el hareketi patlaması bir hamle sayılır, karıştırma hamle hamle ilerler (tahmini; hamleye dokunarak / ← → ile düzeltilir)
+   - kamera karesi ve eklemler aynı tuvale birlikte çizilir: iskelet görüntünün gerisinde kalmaz
    Görüntü cihazdan çıkmaz; model ve wasm jsDelivr / Google Storage'dan bir kez indirilir. */
 (function () {
     "use strict";
@@ -23,6 +25,10 @@
     var MIN_SOLVE_MS = 1000; // çok kısa sürede durmasın
     var LOST_MS = 180;       // yeşilken el bu kadar kaybolursa (hızlı kaldırma) başla
     var REST_R = 1.3;        // yerine dönme yarıçapı (el boyu cinsinden)
+    var BURST_HI = 2.4;      // anlık hız bunu geçince bir hamle başladı
+    var BURST_LO = 1.0;      // bunun altına inince hamle bitti
+    var BURST_MIN = 70;      // hamle en az bu kadar sürmeli (ms)
+    var BURST_GAP = 170;     // iki hamle arası en az (ms)
 
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -71,16 +77,15 @@
         $("sAo5").textContent = fmt(aoN(times, 5));
         $("sAo12").textContent = fmt(aoN(times, 12));
         $("sMean").textContent = ok.length ? fmt(ok.reduce(function (a, b) { return a + b; }, 0) / ok.length) : "-";
+        $("ktCount").textContent = times.length;
         var L = $("ktList");
         if (!times.length) { L.innerHTML = '<div class="kt-empty">Henüz süre yok.</div>'; return; }
         L.innerHTML = "";
         times.forEach(function (r, i) {
-            var row = document.createElement("div"); row.className = "kt-row";
-            row.innerHTML = '<span class="n">' + (times.length - i) + '</span><span class="t" dir="ltr"></span><span class="s" dir="ltr"></span>' +
+            var row = document.createElement("div"); row.className = "kt-tr"; row.title = r.scr || "";
+            row.innerHTML = '<span class="n">' + (times.length - i) + '</span><span class="t" dir="ltr"></span>' +
                 '<span class="b"><button data-p="+2">+2</button><button data-p="dnf">DNF</button><button data-p="del" aria-label="Sil">✕</button></span>';
-            row.querySelector(".t").textContent = r.pen === "dnf" ? "DNF (" + fmt(r.t) + ")" : fmt(val(r)) + (r.pen === "+2" ? "+" : "");
-            row.querySelector(".s").textContent = r.scr || "";
-            row.querySelector(".s").title = r.scr || "";
+            row.querySelector(".t").textContent = r.pen === "dnf" ? "DNF" : fmt(val(r)) + (r.pen === "+2" ? "+" : "");
             row.querySelectorAll("button").forEach(function (b) {
                 var p = b.getAttribute("data-p");
                 if (p === r.pen) b.className = "on";
@@ -95,7 +100,7 @@
     }
 
     /* ---------- seçenekler ---------- */
-    var opts = { one: false, rest: true, sens: 1, debug: false, ev: "333" };
+    var opts = { one: false, rest: true, sens: 1, debug: false, ev: "333", auto: true };
     try { var o = JSON.parse(lsGet(LS_OPTS)); if (o) for (var k in opts) if (k in o) opts[k] = o[k]; } catch (e) {}
     function saveOpts() { lsSet(LS_OPTS, JSON.stringify(opts)); }
     function need() { return opts.one ? 1 : 2; }
@@ -110,10 +115,29 @@
     var scr = "";
     var hands = [];      // [{key, pts, scale, v, cx, cy}]
     var prevByKey = {};  // key → {pts, t, v}
+    var instMax = 0;
     var stillSince = 0, lastStillTs = 0, lostSince = 0, rest = null;
     var t0 = 0, stopCand = 0, tickId = 0, lastTime = null;
 
-    function setScramble(s) { scr = s; $("ktScr").textContent = s; }
+    var scrMoves = [], mvIdx = 0, burst = 0, burstEnd = 0, lastMoveTs = 0;
+    function setScramble(s) {
+        scr = s; scrMoves = s.split(" "); mvIdx = 0;
+        var box = $("ktScr"); box.innerHTML = "";
+        scrMoves.forEach(function (m, i) {
+            var sp = document.createElement("span"); sp.className = "kt-mv"; sp.textContent = m;
+            sp.onclick = function (e) { e.stopPropagation(); if (state !== "solving") setMv(i); };
+            box.appendChild(sp);
+        });
+        renderMv();
+    }
+    function setMv(i) { mvIdx = Math.max(0, Math.min(scrMoves.length, i)); renderMv(); }
+    function renderMv() {
+        var box = $("ktScr"), kids = box.children, fin = mvIdx >= scrMoves.length;
+        for (var i = 0; i < kids.length; i++) kids[i].className = "kt-mv" + (i < mvIdx ? " done" : i === mvIdx ? " cur" : "");
+        box.classList.toggle("fin", fin);
+        box.classList.toggle("solving", state === "solving");
+        $("ktProg").textContent = state === "solving" ? "" : fin ? "✅ Karıştırma bitti — ellerini masaya koy" : (mvIdx + 1) + " / " + scrMoves.length + (opts.auto ? "  ·  hamleler hareketinle ilerler" : "  ·  → ile ilerlet");
+    }
     function newScramble() { setScramble(genScramble(opts.ev)); }
 
     var HINTS = {
@@ -126,6 +150,7 @@
         solving: "Çözülüyor… ellerini yerine koyunca durur (dokun / boşluk ile de durur).",
         done: "Yeni çözüm için karıştırmaya başla."
     };
+    var SUBS = { off: "Kamerayı aç", loading: "Yükleniyor…", nohands: "Ellerini göster", scrambling: "Karıştır", orange: "Sabit tut", green: "Kaldır → başla", solving: "", done: "" };
     var LABELS = { off: "Kamera kapalı", loading: "Yükleniyor", nohands: "El yok", scrambling: "🔀 Karıştırılıyor", orange: "🟠 Bekle", green: "🟢 Hazır", solving: "⏱️ Çözülüyor", done: "✅ Bitti" };
 
     function setState(s) {
@@ -138,7 +163,9 @@
         var big = $("ktBig");
         big.className = "kt-big " + c;
         if (s === "orange" || s === "green") big.textContent = "0.00";
-        $("ktScr").classList.toggle("dim", s === "solving");
+        $("ktSub").textContent = SUBS[s] || "";
+        if (s === "green" || s === "orange") { if (mvIdx < scrMoves.length && mvIdx > scrMoves.length - 4) setMv(scrMoves.length); }
+        renderMv();
     }
 
     /* ---------- kamera + model ---------- */
@@ -164,7 +191,7 @@
         setState("loading");
         $("ktCam").disabled = true;
         Promise.all([
-            navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 960 }, height: { ideal: 720 } }, audio: false }),
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } }, audio: false }),
             loadModel()
         ]).then(function (r) {
             stream = r[0];
@@ -191,6 +218,7 @@
         if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
         stream = null; video.srcObject = null;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hands = []; prevByKey = {};
         $("ktCover").hidden = false;
         $("ktCam").textContent = "📷 Kamerayı aç";
         setState("off");
@@ -212,6 +240,7 @@
             list[0].key = "A"; list[1].key = "B";
         }
         var next = {};
+        instMax = 0;
         list.forEach(function (h) {
             var p = prevByKey[h.key], v = 0;
             if (p && ts > p.t) {
@@ -219,7 +248,8 @@
                 for (var j = 0; j < 21; j++) d += Math.hypot(h.pts[j].x - p.pts[j].x, h.pts[j].y - p.pts[j].y);
                 d = d / 21 / h.scale;
                 var inst = d / ((ts - p.t) / 1000);
-                v = p.v * 0.55 + inst * 0.45; // yumuşatma
+                v = p.v * 0.35 + inst * 0.65; // hafif yumuşatma (hızlı tepki)
+                if (inst > instMax) instMax = inst;
             } else v = MOVE_V; // yeni görünen el: hareketli say
             h.v = v;
             next[h.key] = { pts: h.pts, t: ts, v: v };
@@ -242,7 +272,21 @@
         return rest.every(function (r, i) { var h = cur[i]; return h && Math.hypot(h.cx - r.cx, h.cy - r.cy) < REST_R * Math.max(r.scale, h.scale); });
     }
 
+    function countMoves(ts) {
+        if (!opts.auto || state !== "scrambling" || mvIdx >= scrMoves.length) { burst = 0; return; }
+        var hi = BURST_HI / opts.sens, lo = BURST_LO / opts.sens;
+        if (!burst) { if (instMax > hi) { burst = ts; burstEnd = 0; } return; }
+        if (instMax < lo) {
+            if (!burstEnd) burstEnd = ts;
+            if (ts - burstEnd > 60) {
+                if (burstEnd - burst >= BURST_MIN && ts - lastMoveTs > BURST_GAP) { lastMoveTs = ts; setMv(mvIdx + 1); }
+                burst = 0;
+            }
+        } else burstEnd = 0;
+    }
+
     function step(ts) {
+        countMoves(ts);
         var still = allStill();
         if (still) lastStillTs = ts;
 
@@ -283,7 +327,7 @@
                 if (hands.length >= 1 && anyMoving()) { stillSince = 0; setState("scrambling"); }
                 break;
         }
-        if (opts.debug) $("ktHint").textContent = hands.map(function (h) { return h.key + ": " + h.v.toFixed(2); }).join("  ·  ") + "  (sabit<" + stillV().toFixed(2) + ", hareket>" + moveV().toFixed(2) + ")";
+        if (opts.debug) $("ktHint").textContent = hands.map(function (h) { return h.key + ": " + h.v.toFixed(2); }).join(" · ") + " | anlık " + instMax.toFixed(1) + " (sabit<" + stillV().toFixed(2) + ", kalkış>" + moveV().toFixed(2) + ")";
     }
 
     /* ---------- süre ---------- */
@@ -318,12 +362,12 @@
 
     /* ---------- çizim ---------- */
     var CONN = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
-    function draw() {
+    function draw(frame) {
         var W = video.videoWidth, H = video.videoHeight;
         if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(frame || video, 0, 0, W, H);
         var col = state === "green" ? "#22c55e" : state === "orange" ? "#f97316" : state === "solving" ? "#60a5fa" : "#ffffff";
-        ctx.lineWidth = Math.max(2, W / 260);
+        ctx.lineWidth = Math.max(2, W / 220);
         hands.forEach(function (h) {
             ctx.strokeStyle = col; ctx.globalAlpha = 0.9;
             ctx.beginPath();
@@ -350,8 +394,8 @@
         var res;
         try { res = landmarker.detectForVideo(video, ts); } catch (e) { console.warn(e); return; }
         analyse(res, ts);
+        draw();          // aynı kare: görüntü ve eklemler senkron
         step(ts);
-        draw();
     }
 
     /* ---------- elle durdurma ---------- */
@@ -380,6 +424,11 @@
 
     function init() {
         video = $("ktVideo"); canvas = $("ktCanvas"); ctx = canvas.getContext("2d");
+        $("ktAuto").checked = opts.auto;
+        $("ktAuto").onchange = function () { opts.auto = this.checked; saveOpts(); renderMv(); };
+        $("ktListBtn").onclick = function () { $("ktListWrap").classList.add("open"); };
+        $("ktListX").onclick = function () { $("ktListWrap").classList.remove("open"); };
+        $("ktTimebox").addEventListener("pointerdown", manualStop);
         $("ktOneHand").checked = opts.one; $("ktRest").checked = opts.rest; $("ktSens").value = opts.sens; $("ktDebug").checked = opts.debug; $("ktEv").value = opts.ev;
         $("ktOneHand").onchange = function () { opts.one = this.checked; saveOpts(); };
         $("ktRest").onchange = function () { opts.rest = this.checked; saveOpts(); };
@@ -391,9 +440,14 @@
         $("ktClear").onclick = function () { if (times.length && confirm("Tüm süreler silinsin mi?")) { times = []; saveTimes(); renderTimes(); } };
         $("ktStage").addEventListener("pointerdown", manualStop);
         document.addEventListener("keydown", function (e) {
-            if (state !== "solving") return;
-            if (e.key === "Escape") { cancelSolve(); return; }
             if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+            if (state !== "solving") {
+                if (e.key === "ArrowRight") { e.preventDefault(); setMv(mvIdx + 1); }
+                else if (e.key === "ArrowLeft") { e.preventDefault(); setMv(mvIdx - 1); }
+                else if (e.key === "n" || e.key === "N") newScramble();
+                return;
+            }
+            if (e.key === "Escape") { cancelSolve(); return; }
             e.preventDefault(); manualStop();
         });
         document.addEventListener("visibilitychange", function () { if (document.hidden && running) stopCam(); });
