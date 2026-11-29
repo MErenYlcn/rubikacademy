@@ -44,35 +44,78 @@
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
 <style>
-.wrap { max-width: 980px; margin: 0 auto; }
-.intro { text-align: center; margin: 0 auto 26px; max-width: 760px; }
-.intro .badge { margin-bottom: 14px; }
-.intro h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -1.5px; font-weight: 900; color: var(--text); margin-bottom: 14px; }
-.intro h1 span + span { color: var(--primary); }
-.intro p { color: var(--text-soft); font-size: 16px; line-height: 1.7; }
-.box { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 22px; }
-.box h2 { font-size: 22px; font-weight: 850; letter-spacing: -.3px; color: var(--text); margin-bottom: 10px; }
-.box p, .box li { color: var(--text-soft); font-size: 15px; line-height: 1.7; }
-.box p + p { margin-top: 8px; }
-.box code { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--primary); }
-.box b { color: var(--text); }
-.p-list { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
-.p-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-.p-links a { padding: 9px 14px; border-radius: 12px; border: var(--card-bw) solid var(--ink); background: var(--surface); color: var(--text); font-weight: 800; font-size: 14px; box-shadow: var(--shadow-sm); text-decoration: none; }
-.p-links a:hover { background: var(--ui-accent); color: var(--ui-accent-text); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 12px; border: var(--card-bw) solid var(--ink); background: var(--surface); color: var(--text); font: 800 14px Inter, sans-serif; cursor: pointer; box-shadow: var(--shadow-sm); text-decoration: none; }
-.btn:hover { background: var(--surface-soft); }
-.btn.primary { background: var(--ui-accent); color: var(--ui-accent-text); }
-.btn:disabled { opacity: .5; cursor: default; }
-@media (max-width: 760px) { .box { padding: 18px 16px; } }
-.thx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 6px; }
-.thx { border: var(--card-bw) solid var(--card-border); border-radius: 16px; padding: 14px 16px; background: var(--surface-soft, var(--surface)); }
-.thx b { display: block; font-size: 15.5px; margin-bottom: 4px; }
-.thx span { display: block; color: var(--text-soft); font-size: 14px; line-height: 1.55; }
-.thx small { display: block; margin-top: 6px; font: 700 12px "JetBrains Mono", monospace; color: var(--primary); opacity: .85; }
-.thx-big { text-align: center; font-size: 46px; line-height: 1; margin-bottom: 8px; }
-.gz-upd { text-align: center; color: var(--text-soft); font-size: 13px; }
-
+.wrap { max-width: 1040px; margin: 0 auto; }
+/* HERO */
+.thx-hero { text-align: center; margin: 4px auto 22px; max-width: 780px; }
+.thx-cube { display: inline-grid; grid-template-columns: repeat(3, 22px); gap: 4px; padding: 7px; border-radius: 14px; background: var(--ink); margin-bottom: 16px; transform: rotate(-8deg); box-shadow: var(--shadow); }
+.thx-cube i { width: 22px; height: 22px; border-radius: 5px; animation: thxFlip 6s ease-in-out infinite; }
+.thx-cube i:nth-child(1){background:#ef4444;animation-delay:0s}.thx-cube i:nth-child(2){background:#f8fafc;animation-delay:.3s}.thx-cube i:nth-child(3){background:#3b82f6;animation-delay:.6s}
+.thx-cube i:nth-child(4){background:#facc15;animation-delay:.9s}.thx-cube i:nth-child(5){background:var(--primary);animation-delay:1.2s}.thx-cube i:nth-child(6){background:#22c55e;animation-delay:1.5s}
+.thx-cube i:nth-child(7){background:#f97316;animation-delay:1.8s}.thx-cube i:nth-child(8){background:#3b82f6;animation-delay:2.1s}.thx-cube i:nth-child(9){background:#ef4444;animation-delay:2.4s}
+@keyframes thxFlip { 0%, 80%, 100% { transform: none; } 88% { transform: rotateY(90deg); } }
+@media (prefers-reduced-motion: reduce) { .thx-cube i { animation: none; } }
+.thx-hero .badge { margin-bottom: 14px; }
+.thx-hero h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.04; letter-spacing: -1.6px; font-weight: 900; color: var(--text); margin-bottom: 14px; }
+.thx-hero h1 span { color: var(--primary); }
+.thx-hero p { color: var(--text-soft); font-size: 16.5px; line-height: 1.7; }
+.thx-quote { margin: 18px auto 0; max-width: 560px; font-style: italic; color: var(--text-soft); font-size: 14.5px; border-inline-start: 3px solid var(--primary); padding: 4px 14px; text-align: start; }
+/* STATS */
+.thx-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 18px; }
+.thx-stat { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 18px; padding: 14px 10px; text-align: center; box-shadow: var(--shadow-sm); }
+.thx-stat b { display: block; font-size: 28px; font-weight: 900; letter-spacing: -.8px; color: var(--primary); line-height: 1.1; }
+.thx-stat span { font-size: 13px; color: var(--text-soft); font-weight: 600; }
+/* NAV CHIPS */
+.thx-nav { position: sticky; top: 8px; z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 8px; margin: 0 0 22px; border-radius: 16px; background: var(--surface); border: var(--card-bw) solid var(--card-border); box-shadow: var(--shadow-sm); scrollbar-width: none; }
+.thx-nav::-webkit-scrollbar { display: none; }
+.thx-nav a { flex-shrink: 0; padding: 8px 13px; border-radius: 11px; font: 800 13.5px Inter, sans-serif; color: var(--text-soft); text-decoration: none; white-space: nowrap; }
+.thx-nav a:hover, .thx-nav a.on { background: var(--primary-light); color: var(--primary); }
+/* SECTIONS */
+.thx-sec { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px; scroll-margin-top: 80px; }
+.thx-sec > h2 { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 850; letter-spacing: -.4px; color: var(--text); margin-bottom: 6px; }
+.thx-sec > h2 em { font-style: normal; font-size: 13px; font-weight: 800; color: var(--primary); background: var(--primary-light); padding: 3px 9px; border-radius: 99px; }
+.thx-sec > p.lead { color: var(--text-soft); font-size: 15px; line-height: 1.65; margin-bottom: 16px; }
+.thx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.thx-card { display: flex; gap: 13px; align-items: flex-start; border: var(--card-bw) solid var(--card-border); border-radius: 16px; padding: 14px; background: var(--surface-soft); color: inherit; text-decoration: none; transition: transform .15s, border-color .15s; }
+a.thx-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.thx-ico { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: var(--surface); border: var(--card-bw) solid var(--card-border); }
+.thx-card b { display: block; color: var(--text); font-size: 15.5px; font-weight: 800; margin-bottom: 3px; }
+.thx-card span { display: block; color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.thx-card small { display: inline-block; margin-top: 7px; font: 700 12px "JetBrains Mono", monospace; color: var(--primary); }
+/* TEAM */
+.thx-team { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.thx-person { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 18px; border: var(--card-bw) solid var(--card-border); background: var(--surface-soft); }
+.thx-av { flex-shrink: 0; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font: 900 22px Inter, sans-serif; color: #fff; background: linear-gradient(135deg, var(--primary), #ec4899); }
+.thx-av.ai { background: linear-gradient(135deg, #d97757, #f2b38a); }
+.thx-person b { display: block; font-size: 17px; color: var(--text); font-weight: 850; }
+.thx-person .role { display: inline-block; margin: 3px 0 5px; font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: .6px; }
+.thx-person span.d { display: block; font-size: 14px; color: var(--text-soft); line-height: 1.5; }
+/* OSS LIST */
+.thx-oss { display: grid; gap: 8px; }
+.thx-row { display: grid; grid-template-columns: minmax(150px, 1.1fr) 2fr auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; border: var(--card-bw) solid var(--card-border); background: var(--surface-soft); }
+.thx-row .n a { color: var(--text); font-weight: 850; font-size: 15px; text-decoration: none; }
+.thx-row .n a:hover { color: var(--primary); text-decoration: underline; }
+.thx-row .n small { display: block; color: var(--text-soft); font-size: 12.5px; margin-top: 2px; }
+.thx-row .w { color: var(--text-soft); font-size: 14px; line-height: 1.5; }
+.thx-lic { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.thx-lic a, .thx-lic span { font: 700 11.5px "JetBrains Mono", monospace; padding: 4px 8px; border-radius: 8px; background: var(--primary-light); color: var(--primary); text-decoration: none; white-space: nowrap; }
+.thx-lic a:hover { text-decoration: underline; }
+.thx-note { margin-top: 14px; font-size: 13.5px; color: var(--text-soft); line-height: 1.6; }
+/* CTA */
+.thx-cta { text-align: center; padding: 30px 24px; background: linear-gradient(135deg, var(--primary-light), var(--surface)); }
+.thx-cta h2 { justify-content: center; }
+.thx-cta p { color: var(--text-soft); font-size: 15.5px; line-height: 1.65; max-width: 620px; margin: 0 auto 16px; }
+.thx-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.thx-btns a { padding: 10px 15px; border-radius: 12px; border: var(--card-bw) solid var(--ink); background: var(--surface); color: var(--text); font-weight: 800; font-size: 14px; box-shadow: var(--shadow-sm); text-decoration: none; }
+.thx-btns a.pri { background: var(--ui-accent); color: var(--ui-accent-text); }
+.thx-btns a:hover { transform: translateY(-1px); }
+.thx-end { text-align: center; color: var(--text-soft); font-size: 14px; margin: 6px 0 10px; }
+@media (max-width: 760px) {
+  .thx-stats { grid-template-columns: repeat(2, 1fr); }
+  .thx-sec { padding: 18px 16px; }
+  .thx-row { grid-template-columns: 1fr; gap: 6px; }
+  .thx-lic { justify-content: flex-start; }
+  .thx-grid, .thx-team { grid-template-columns: 1fr; }
+}
 </style>
 
 <!-- Google tag (gtag.js) -->
@@ -118,18 +161,70 @@
 <nav class="nav-bar">
     <a href="/" class="back-btn" data-i18n="back_btn">← Geri Dön</a>
 </nav>
-<section class="intro">
-    <div class="thx-big" aria-hidden="true">🙏</div>
+
+<section class="thx-hero">
+    <div class="thx-cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><br>
     <div class="badge"><i></i><span>TEŞEKKÜRLER</span></div>
-    <h1><span>Hepinize</span> <span>Teşekkürler</span></h1>
-    <p>Rubik Academy tek başına yapılmadı. Küp çözmeyi öğrenen, yarışan, hata bildiren, öneri gönderen ve emeğini açık kaynak olarak paylaşan herkesin katkısıyla bugünkü haline geldi.</p>
+    <h1>Hepinize <span>teşekkürler</span> 🙏</h1>
+    <p>Rubik Academy tek başına yapılmadı. Küp çözmeyi öğrenen, yarışan, hata bildiren, öneri gönderen ve emeğini ücretsiz paylaşan herkesin katkısıyla bugünkü hâline geldi. Bu sayfa onlar için.</p>
+    <p class="thx-quote">“Daha uzağı gördüysem, devlerin omuzlarında durduğum içindir.” — Isaac Newton</p>
 </section>
-<section class="box"><h2>Topluluğumuza</h2><div class="thx-grid"><div class="thx"><b>💜 Rubik Academy topluluğu</b><span>Siteyi kullanan, ders izleyen, ev yarışmalarına katılan ve süresini paylaşan herkes. Bu site sizin için var.</span></div><div class="thx"><b>📮 Geri bildirim gönderenler</b><span>Hata bildiren, öneri yazan, yeni özellik isteyen herkes. Sitedeki pek çok düzeltme ve özellik sizin mesajlarınızla başladı.</span></div><div class="thx"><b>🧪 Test edenler</b><span>Android uygulamasını, akıllı küp bağlantısını ve Kamera Timer'ı ilk deneyen, sorunları bildiren kullanıcılarımız.</span></div><div class="thx"><b>🎁 Çekiliş ve yarışma düzenleyenler</b><span>Ödül koyan, oda açan, yarışma düzenleyip topluluğu bir araya getiren herkes.</span></div><div class="thx"><b>📺 Takipçilerimiz</b><span>YouTube, Instagram ve TikTok'ta bizi izleyen, yorum yapan ve paylaşan herkes.</span></div><div class="thx"><b>🌍 Küp topluluğu</b><span>Yöntemleri, algoritmaları ve bilgiyi yıllardır ücretsiz paylaşan dünya küp topluluğu ve WCA yarışmalarını düzenleyen gönüllüler.</span></div></div></section>
-<section class="box"><h2>Ekibimize</h2><p><b>ErenRubiks</b> — Rubik Academy'nin kurucusu; derslerin, videoların, sitenin ve uygulamanın arkasındaki isim.</p><p>Geliştirme sürecinde kodlamaya yardımcı olan <b>Claude (Anthropic)</b> — sitenin pek çok özelliği birlikte yazıldı.</p></section>
-<section class="box"><h2>Açık kaynak projelere</h2><p>Rubik Academy aşağıdaki projelerin emeği üzerine kurulu. Geliştiricilerine çok teşekkür ederiz; lisans metinleri ilgili dosyalarla birlikte yayınlanır.</p><div class="thx-grid"><div class="thx"><b><a href="https://github.com/cubing/cubing.js" target="_blank" rel="noopener">cubing.js</a></b><span>Ders ve algoritma sayfalarındaki 3B küp oynatıcısı ve karıştırma araçları.</span><small>MPL-2.0 / GPL-3.0</small></div><div class="thx"><b><a href="https://github.com/ldez/cubejs" target="_blank" rel="noopener">cube.js</a></b><span>Çözücüdeki iki aşamalı (Kociemba) çözüm algoritması. Petri Lehtinen ve Ludovic Fernandez.</span><small>MIT</small></div><div class="thx"><b><a href="https://kociemba.org" target="_blank" rel="noopener">Herbert Kociemba</a></b><span>Bugün neredeyse her küp çözücünün dayandığı iki aşamalı algoritma.</span></div><div class="thx"><b><a href="https://www.npmjs.com/package/@wodzik/cubecore" target="_blank" rel="noopener">cubecore &amp; gan-web-bluetooth</a></b><span>Akıllı küplere Bluetooth ile bağlanma. @wodzik ve Andy Fedotov'un çalışmaları; aes-js, lz-string, RxJS ile birlikte.</span><small>MPL-2.0 / MIT / Apache-2.0</small></div><div class="thx"><b><a href="https://cstimer.net" target="_blank" rel="noopener">csTimer</a></b><span>Timer düzeni, klavye tuşları ve akıllı küp protokol notları için ilham ve kaynak.</span></div><div class="thx"><b><a href="https://ai.google.dev/edge/mediapipe" target="_blank" rel="noopener">MediaPipe</a></b><span>Kamera Timer'daki el takibi modeli (Google).</span><small>Apache-2.0</small></div><div class="thx"><b><a href="https://firebase.google.com" target="_blank" rel="noopener">Firebase</a></b><span>Hesaplar, profiller, ev yarışmaları, çekilişler ve bildirimlerin altyapısı.</span><small>Apache-2.0</small></div><div class="thx"><b><a href="https://github.com/parallax/jsPDF" target="_blank" rel="noopener">jsPDF &amp; html2canvas</a></b><span>Algoritma listelerini ve sonuçları PDF olarak indirme.</span><small>MIT</small></div><div class="thx"><b><a href="https://fonts.google.com" target="_blank" rel="noopener">Inter &amp; JetBrains Mono</a></b><span>Sitede kullanılan yazı tipleri (Google Fonts).</span><small>OFL-1.1</small></div></div></section>
-<section class="box"><h2>Sitelere ve uygulamalara</h2><p>Kaynak aldığımız, ilham veren ve Rubik Academy'yi topluluğa ulaştırmamızı sağlayan siteler.</p><div class="thx-grid"><div class="thx"><b><a href="https://zktimer.app" target="_blank" rel="noopener">⏱️ ZKT Timer</a></b><span>Türkiye'nin küp zamanlayıcısı; sitemizde tanıtılan ve birlikte büyüdüğümüz uygulama.</span></div><div class="thx"><b><a href="https://www.worldcubeassociation.org" target="_blank" rel="noopener">🏆 World Cube Association</a></b><span>Resmi yarışmalar, kurallar, karıştırma standartları ve rekorlar için başvuru kaynağımız.</span></div><div class="thx"><b><a href="https://cstimer.net" target="_blank" rel="noopener">⏲️ csTimer</a></b><span>Dünyanın en çok kullanılan online timer'ı; timer ve akıllı küp özelliklerimizde yol gösterdi.</span></div><div class="thx"><b><a href="https://alpha.twizzle.net" target="_blank" rel="noopener">🧊 Twizzle / cubing.net</a></b><span>cubing.js ekibinin algoritma oynatıcısı ve küp araçları.</span></div><div class="thx"><b><a href="https://kociemba.org" target="_blank" rel="noopener">📐 kociemba.org</a></b><span>Herbert Kociemba'nın çözüm algoritması ve açıklamaları.</span></div><div class="thx"><b><a href="https://threejs.org" target="_blank" rel="noopener">🎮 Three.js</a></b><span>Küp Arena oyununun 3B grafik motoru.</span></div><div class="thx"><b><a href="https://github.com" target="_blank" rel="noopener">🐙 GitHub</a></b><span>Sitenin kodu ve yayını (GitHub Pages) burada barınıyor.</span></div><div class="thx"><b><a href="https://firebase.google.com" target="_blank" rel="noopener">🔥 Firebase</a></b><span>Giriş, veri tabanı ve bildirim altyapısı.</span></div><div class="thx"><b><a href="https://www.youtube.com/@rubikacademyy" target="_blank" rel="noopener">▶️ YouTube · Instagram · TikTok</a></b><span>Videolarımızı ve içeriklerimizi topluluğa ulaştırdığımız platformlar.</span></div><div class="thx"><b><a href="https://www.whatsapp.com" target="_blank" rel="noopener">💬 WhatsApp toplulukları</a></b><span>Çekilişlerde ve duyurularda bir araya geldiğimiz küp grupları.</span></div><div class="thx"><b><a href="https://play.google.com" target="_blank" rel="noopener">📱 Google Play</a></b><span>Android uygulamamızın yayınlandığı mağaza.</span></div></div></section>
-<section class="box"><h2>Sen de katkı verebilirsin</h2><p>Bir hata gördüysen, bir fikrin varsa ya da sadece merhaba demek istiyorsan bize yaz. Her mesajı okuyoruz.</p><div class="p-links"><a href="/geri-bildirim">📮 Geri bildirim gönder</a><a href="https://www.youtube.com/@rubikacademyy" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/rubikacademyy" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@rubikacademyy" target="_blank" rel="noopener">TikTok</a><a href="mailto:rubikacademy.iletisim@gmail.com">✉️ İletişim</a></div></section>
-<p class="gz-upd">Küple kalın 🧩</p>
+
+<div class="thx-stats">
+    <div class="thx-stat"><b>8</b><span>topluluk grubu</span></div>
+    <div class="thx-stat"><b>12</b><span>site ve platform</span></div>
+    <div class="thx-stat"><b>10</b><span>açık kaynak proje</span></div>
+    <div class="thx-stat"><b>6</b><span>dilde ücretsiz</span></div>
+</div>
+
+<nav class="thx-nav" id="thxNav" aria-label="Bölümler">
+    <a href="#topluluk">💜 Topluluk</a>
+    <a href="#ekip">👥 Ekip</a>
+    <a href="#siteler">🌐 Siteler</a>
+    <a href="#acik-kaynak">🧩 Açık kaynak</a>
+    <a href="#katki">✋ Sen de katıl</a>
+</nav>
+
+<section class="thx-sec" id="topluluk">
+    <h2>💜 Topluluğumuza <em>8</em></h2>
+    <p class="lead">Rubik Academy'yi asıl büyüten şey kod değil, insanlar. Siteyi kullanan, paylaşan ve geliştiren herkese:</p>
+    <div class="thx-grid"><div class="thx-card"><div class="thx-ico">💜</div><div><b>Rubik Academy topluluğu</b><span>Ders izleyen, algoritma ezberleyen, süresini paylaşan herkes. Bu site sizin için var.</span></div></div><div class="thx-card"><div class="thx-ico">📮</div><div><b>Geri bildirim gönderenler</b><span>Hata bildiren, öneri yazan, yeni özellik isteyen herkes. Pek çok düzeltme sizin mesajınızla başladı.</span></div></div><div class="thx-card"><div class="thx-ico">🧪</div><div><b>Test edenler</b><span>Android uygulamasını, akıllı küp bağlantısını ve Kamera Timer'ı ilk deneyip sorunları bildirenler.</span></div></div><div class="thx-card"><div class="thx-ico">🏁</div><div><b>Ev yarışmacıları</b><span>Her hafta yarışmalara katılan, odaları dolduran ve rekor tablosunu canlı tutanlar.</span></div></div><div class="thx-card"><div class="thx-ico">🎁</div><div><b>Çekiliş ve oda düzenleyenler</b><span>Ödül koyan, yarışma açan ve topluluğu bir araya getirenler.</span></div></div><div class="thx-card"><div class="thx-ico">📺</div><div><b>Takipçilerimiz</b><span>YouTube, Instagram ve TikTok'ta izleyen, yorum yapan ve paylaşanlar.</span></div></div><div class="thx-card"><div class="thx-ico">🌍</div><div><b>Dünya küp topluluğu</b><span>Yöntemleri ve algoritmaları yıllardır ücretsiz paylaşan küpçüler ve WCA gönüllüleri.</span></div></div><div class="thx-card"><div class="thx-ico">👨‍👩‍👧</div><div><b>Aileler ve öğretmenler</b><span>Küpe başlayan çocuklara eşlik eden, kulüp ve sınıflarda Rubik Academy'yi kullananlar.</span></div></div></div>
+</section>
+
+<section class="thx-sec" id="ekip">
+    <h2>👥 Ekibimize</h2>
+    <p class="lead">Sitenin ve uygulamanın arkasındakiler.</p>
+    <div class="thx-team">
+        <div class="thx-person"><div class="thx-av">E</div><div><b>ErenRubiks</b><span class="role">Kurucu · İçerik · Geliştirme</span><span class="d">Derslerin, videoların, sitenin ve Android uygulamasının arkasındaki isim.</span></div></div>
+        <div class="thx-person"><div class="thx-av ai">C</div><div><b>Claude</b><span class="role">Yapay zekâ kodlama asistanı · Anthropic</span><span class="d">Sitenin pek çok özelliğinin birlikte yazıldığı kodlama yardımcısı.</span></div></div>
+    </div>
+</section>
+
+<section class="thx-sec" id="siteler">
+    <h2>🌐 Sitelere ve platformlara <em>12</em></h2>
+    <p class="lead">Kaynak aldığımız, ilham veren ve Rubik Academy'yi size ulaştırmamızı sağlayan siteler.</p>
+    <div class="thx-grid"><a class="thx-card" href="https://zktimer.app" target="_blank" rel="noopener"><div class="thx-ico">⏱️</div><div><b>ZKT Timer</b><span>Türkiye'nin küp zamanlayıcısı; birlikte büyüdüğümüz uygulama.</span><small>zktimer.app</small></div></a><a class="thx-card" href="https://www.worldcubeassociation.org" target="_blank" rel="noopener"><div class="thx-ico">🏆</div><div><b>World Cube Association</b><span>Resmi kurallar, karıştırma standartları ve rekorlar için başvuru kaynağımız.</span><small>worldcubeassociation.org</small></div></a><a class="thx-card" href="https://cstimer.net" target="_blank" rel="noopener"><div class="thx-ico">⏲️</div><div><b>csTimer</b><span>Timer düzeni, klavye kısayolları ve akıllı küp protokolleri için yol gösterici.</span><small>cstimer.net</small></div></a><a class="thx-card" href="https://alpha.twizzle.net" target="_blank" rel="noopener"><div class="thx-ico">🧊</div><div><b>Twizzle</b><span>cubing.js ekibinin algoritma oynatıcısı; 3B küp görünümümüzün kaynağı.</span><small>alpha.twizzle.net</small></div></a><a class="thx-card" href="https://kociemba.org" target="_blank" rel="noopener"><div class="thx-ico">📐</div><div><b>kociemba.org</b><span>Çözücümüzün dayandığı iki aşamalı algoritmanın açıklamaları.</span><small>kociemba.org</small></div></a><a class="thx-card" href="https://threejs.org" target="_blank" rel="noopener"><div class="thx-ico">🎮</div><div><b>Three.js</b><span>Küp Arena oyununun 3B grafik motoru.</span><small>threejs.org</small></div></a><a class="thx-card" href="https://github.com" target="_blank" rel="noopener"><div class="thx-ico">🐙</div><div><b>GitHub</b><span>Sitenin kodu ve ücretsiz yayını (GitHub Pages).</span><small>github.com</small></div></a><a class="thx-card" href="https://firebase.google.com" target="_blank" rel="noopener"><div class="thx-ico">🔥</div><div><b>Firebase</b><span>Giriş, veri tabanı ve bildirim altyapısı.</span><small>firebase.google.com</small></div></a><a class="thx-card" href="https://fonts.google.com" target="_blank" rel="noopener"><div class="thx-ico">🔤</div><div><b>Google Fonts</b><span>Inter ve JetBrains Mono yazı tipleri.</span><small>fonts.google.com</small></div></a><a class="thx-card" href="https://www.youtube.com/@rubikacademyy" target="_blank" rel="noopener"><div class="thx-ico">▶️</div><div><b>YouTube · Instagram · TikTok</b><span>Videolarımızı topluluğa ulaştırdığımız platformlar.</span><small>@rubikacademyy</small></div></a><a class="thx-card" href="https://www.whatsapp.com" target="_blank" rel="noopener"><div class="thx-ico">💬</div><div><b>WhatsApp toplulukları</b><span>Çekilişlerde ve duyurularda bir araya geldiğimiz küp grupları.</span><small>whatsapp.com</small></div></a><a class="thx-card" href="https://play.google.com/store/apps/details?id=fun.rubikacademy.app" target="_blank" rel="noopener"><div class="thx-ico">📱</div><div><b>Google Play</b><span>Android uygulamamızın yayınlandığı mağaza.</span><small>play.google.com</small></div></a></div>
+</section>
+
+<section class="thx-sec" id="acik-kaynak">
+    <h2>🧩 Açık kaynak projelere <em>10</em></h2>
+    <p class="lead">Rubik Academy bu projelerin emeği üzerine kurulu. Geliştiricilerine ve katkıcılarına teşekkür ederiz.</p>
+    <div class="thx-oss"><div class="thx-row"><div class="n"><a href="https://github.com/cubing/cubing.js" target="_blank" rel="noopener">cubing.js</a><small>cubing.js katkıcıları · Lucas Garron</small></div><div class="w">Ders ve algoritma sayfalarındaki 3B küp oynatıcısı ve karıştırma araçları.</div><div class="thx-lic"><a href="/js/vendor/cubing/LICENSE.txt" target="_blank" rel="noopener" title="Lisans metni">MPL-2.0</a><span>GPL-3.0</span></div></div><div class="thx-row"><div class="n"><a href="https://github.com/ldez/cubejs" target="_blank" rel="noopener">cube.js</a><small>Petri Lehtinen · Ludovic Fernandez</small></div><div class="w">Çözücüdeki iki aşamalı (Kociemba) çözüm algoritması.</div><div class="thx-lic"><a href="/js/vendor/cubejs/LICENSE" target="_blank" rel="noopener" title="Lisans metni">MIT</a></div></div><div class="thx-row"><div class="n"><a href="https://www.npmjs.com/package/@wodzik/cubecore" target="_blank" rel="noopener">cubecore</a><small>@wodzik</small></div><div class="w">Akıllı küplere ve timer'lara Bluetooth ile bağlanma (GAN, MoYu, QiYi…).</div><div class="thx-lic"><span>MPL-2.0</span></div></div><div class="thx-row"><div class="n"><a href="https://github.com/afedotov/gan-web-bluetooth" target="_blank" rel="noopener">gan-web-bluetooth</a><small>Andy Fedotov</small></div><div class="w">GAN akıllı küp protokolünün temeli; aes-js, lz-string ve RxJS ile.</div><div class="thx-lic"><span>MIT</span><span>Apache-2.0</span></div></div><div class="thx-row"><div class="n"><a href="https://ai.google.dev/edge/mediapipe" target="_blank" rel="noopener">MediaPipe</a><small>Google</small></div><div class="w">Kamera Timer'daki el takibi modeli.</div><div class="thx-lic"><span>Apache-2.0</span></div></div><div class="thx-row"><div class="n"><a href="https://github.com/firebase/firebase-js-sdk" target="_blank" rel="noopener">Firebase JS SDK</a><small>Google</small></div><div class="w">Hesaplar, profiller, yarışmalar ve çekilişler.</div><div class="thx-lic"><a href="/js/vendor/firebase/LICENSE.txt" target="_blank" rel="noopener" title="Lisans metni">Apache-2.0</a></div></div><div class="thx-row"><div class="n"><a href="https://github.com/parallax/jsPDF" target="_blank" rel="noopener">jsPDF</a><small>James Hall · yWorks</small></div><div class="w">Algoritma listelerini PDF olarak indirme.</div><div class="thx-lic"><a href="/js/vendor/pdf/LICENSE.txt" target="_blank" rel="noopener" title="Lisans metni">MIT</a></div></div><div class="thx-row"><div class="n"><a href="https://html2canvas.hertzen.com" target="_blank" rel="noopener">html2canvas</a><small>Niklas von Hertzen</small></div><div class="w">Sayfa görüntülerini PDF'e ve paylaşım kartlarına çevirme.</div><div class="thx-lic"><a href="/js/vendor/pdf/LICENSE.txt" target="_blank" rel="noopener" title="Lisans metni">MIT</a></div></div><div class="thx-row"><div class="n"><a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">Three.js</a><small>mrdoob ve katkıcılar</small></div><div class="w">Küp Arena'nın 3B sahneleri.</div><div class="thx-lic"><span>MIT</span></div></div><div class="thx-row"><div class="n"><a href="https://fonts.google.com" target="_blank" rel="noopener">Inter · JetBrains Mono</a><small>Rasmus Andersson · JetBrains</small></div><div class="w">Sitenin yazı tipleri.</div><div class="thx-lic"><span>OFL-1.1</span></div></div></div>
+    <p class="thx-note">Rozetlere tıklayarak sitemizle birlikte yayınlanan lisans metinlerini açabilirsin. Bir projeyi eksik ya da yanlış andıysak lütfen <a href="/geri-bildirim">bize bildir</a>, hemen düzeltelim.</p>
+</section>
+
+<section class="thx-sec thx-cta" id="katki">
+    <h2>✋ Bu listede sen de olabilirsin</h2>
+    <p>Bir hata bul, bir fikir öner, bir yarışma düzenle ya da Rubik Academy'yi bir arkadaşına anlat. Katkı veren ve adının burada görünmesini isteyen herkesi bu sayfaya ekliyoruz.</p>
+    <div class="thx-btns">
+        <a class="pri" href="/geri-bildirim">📮 Geri bildirim gönder</a>
+        <a href="https://www.youtube.com/@rubikacademyy" target="_blank" rel="noopener">▶️ YouTube</a>
+        <a href="https://www.instagram.com/rubikacademyy" target="_blank" rel="noopener">📷 Instagram</a>
+        <a href="https://www.tiktok.com/@rubikacademyy" target="_blank" rel="noopener">🎵 TikTok</a>
+        <a href="mailto:rubikacademy.iletisim@gmail.com">✉️ İletişim</a>
+    </div>
+</section>
+<p class="thx-end">Küple kalın 🧩</p>
 </div>
 </div>
 
@@ -138,6 +233,20 @@
     <span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span>
 </footer>
 
+<script>
+(function () {
+  var nav = document.getElementById("thxNav"); if (!nav || !("IntersectionObserver" in window)) return;
+  var links = {}; Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      for (var k in links) links[k].classList.remove("on");
+      var a = links[en.target.id]; if (a) { a.classList.add("on"); nav.scrollLeft = a.offsetLeft - 8; }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
 <script>var PAGE_ID = "tesekkurler";</script>
 <script src="/js/i18n.js?v=20270140"></script>
 <script src="/js/common.js?v=20270140"></script>
