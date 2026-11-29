@@ -22,166 +22,177 @@
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
 <style>
-.wrap { max-width: 1020px; margin: 0 auto; }
 [hidden] { display: none !important; }
-.intro { text-align: center; margin: 0 auto 22px; max-width: 760px; }
-.intro .badge { margin-bottom: 14px; }
-.intro h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -1.5px; font-weight: 900; color: var(--text); margin-bottom: 12px; }
-.intro h1 span { color: var(--primary); }
-.intro p { color: var(--text-soft); font-size: 15.5px; line-height: 1.7; }
-.box { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 22px; margin-bottom: 20px; }
-.box h2 { font-size: 20px; font-weight: 850; color: var(--text); margin-bottom: 12px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 12px; border: var(--card-bw) solid var(--ink); background: var(--surface); color: var(--text); font: 800 14px Inter, sans-serif; cursor: pointer; box-shadow: var(--shadow-sm); }
+html, body.kt-body { height: 100%; }
+body.kt-body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; box-sizing: border-box; }
+body.kt-body footer, body.kt-body .bg-glow { display: none !important; }
+body.kt-body .navbar { position: relative; padding-top: 10px; padding-bottom: 10px; flex-shrink: 0; }
+.kt-main { flex: 1; min-height: 0; display: flex; padding: 12px; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; border-radius: 11px; border: var(--card-bw) solid var(--ink); background: var(--surface); color: var(--text); font: 800 13px Inter, sans-serif; cursor: pointer; box-shadow: var(--shadow-sm); white-space: nowrap; }
 .btn:hover { background: var(--surface-soft); }
 .btn.primary { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; }
 .btn:disabled { opacity: .5; cursor: default; }
-.btn.sm { padding: 7px 12px; font-size: 13px; }
+.panel { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 18px; box-shadow: var(--shadow-sm); padding: 12px; }
 
-.kt-lock { text-align: center; padding: 40px 22px; }
-.kt-lock .ic { font-size: 44px; margin-bottom: 10px; }
+/* kilit */
+.kt-lock { margin: auto; text-align: center; max-width: 420px; padding: 34px 22px; }
+.kt-lock .ic { font-size: 42px; margin-bottom: 8px; }
 .kt-lock b { display: block; font-size: 19px; color: var(--text); margin-bottom: 6px; }
 .kt-lock p { color: var(--text-soft); font-size: 15px; line-height: 1.6; }
 
-.kt-scr { font: 700 clamp(17px, 2.6vw, 24px)/1.5 "JetBrains Mono", monospace; color: var(--text); text-align: center; word-spacing: 4px; padding: 4px 0 12px; }
-.kt-scr.dim { opacity: .45; }
-.kt-stage { position: relative; border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; max-height: 62vh; margin: 0 auto; }
-.kt-stage video, .kt-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-.kt-stage .kt-cover { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; padding: 20px; background: rgba(0,0,0,.55); font: 700 15px/1.6 Inter, sans-serif; }
-.kt-state { position: absolute; left: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font: 800 13px Inter, sans-serif; }
-.kt-big { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 800 clamp(48px, 11vw, 96px)/1 "JetBrains Mono", monospace; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.7); pointer-events: none; }
-.kt-big.orange { color: #fb923c; } .kt-big.green { color: #22c55e; }
+/* ızgara: kamera | süre | süreler */
+.kt-grid { flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(240px, 300px) 1fr minmax(220px, 280px); gap: 12px; }
+.kt-left, .kt-right { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 
-.kt-lights { display: flex; justify-content: center; gap: 26px; margin: 16px 0 6px; }
-.kt-light { width: 54px; height: 54px; border-radius: 50%; background: var(--surface-soft); border: 3px solid var(--card-border); transition: background .12s, box-shadow .12s; }
-.kt-light.orange { background: #f97316; box-shadow: 0 0 22px rgba(249,115,22,.7); border-color: #f97316; }
-.kt-light.green { background: #22c55e; box-shadow: 0 0 22px rgba(34,197,94,.7); border-color: #22c55e; }
-.kt-hint { text-align: center; color: var(--text-soft); font-size: 14px; line-height: 1.6; min-height: 22px; }
+.kt-stage { position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; width: 100%; flex-shrink: 0; cursor: pointer; }
+.kt-stage video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.kt-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.kt-cover { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; padding: 12px; background: rgba(0,0,0,.6); font: 700 13px/1.5 Inter, sans-serif; }
+.kt-state { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 5px 11px; border-radius: 999px; background: var(--surface-soft); color: var(--text); font: 800 12.5px Inter, sans-serif; }
+.kt-hint { color: var(--text-soft); font-size: 13px; line-height: 1.5; min-height: 38px; }
+.kt-row2 { display: flex; gap: 6px; flex-wrap: wrap; }
+.kt-row2 select.btn { padding-right: 8px; }
+.kt-opts { color: var(--text-soft); font-size: 12.5px; font-weight: 700; }
+.kt-opts summary { cursor: pointer; padding: 4px 0; color: var(--text); }
+.kt-opts label { display: flex; align-items: center; gap: 6px; margin: 6px 0; cursor: pointer; }
+.kt-opts input[type=range] { flex: 1; }
 
-.kt-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
-.kt-opts { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-top: 14px; color: var(--text-soft); font-size: 13.5px; font-weight: 700; }
-.kt-opts label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-.kt-opts input[type=range] { width: 120px; }
+/* orta */
+.kt-center { display: flex; flex-direction: column; min-height: 0; min-width: 0; user-select: none; -webkit-user-select: none; }
+.kt-scr { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; padding: 14px 16px; font: 700 clamp(17px, 2.2vw, 26px)/1.35 "JetBrains Mono", monospace; }
+.kt-mv { padding: 2px 7px; border-radius: 8px; color: var(--text); cursor: pointer; transition: background .12s, color .12s, opacity .12s, transform .12s; }
+.kt-mv.done { opacity: .3; }
+.kt-mv.cur { background: var(--ui-accent); color: var(--ui-accent-text); transform: scale(1.12); }
+.kt-scr.fin .kt-mv { opacity: 1; color: #16a34a; }
+.kt-scr.solving .kt-mv { opacity: .25; }
+.kt-prog { text-align: center; color: var(--text-soft); font: 800 13px Inter, sans-serif; min-height: 18px; }
+.kt-timebox { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; cursor: pointer; }
+.kt-big { font: 800 clamp(64px, 13vw, 190px)/1 "JetBrains Mono", monospace; color: var(--text); letter-spacing: -2px; font-variant-numeric: tabular-nums; transition: color .1s; }
+.kt-big.orange { color: #f97316; } .kt-big.green { color: #22c55e; }
+.kt-lights { display: flex; gap: 22px; }
+.kt-light { width: 38px; height: 38px; border-radius: 50%; background: var(--surface-soft); border: 3px solid var(--card-border); transition: background .1s, box-shadow .1s; }
+.kt-light.orange { background: #f97316; box-shadow: 0 0 20px rgba(249,115,22,.7); border-color: #f97316; }
+.kt-light.green { background: #22c55e; box-shadow: 0 0 20px rgba(34,197,94,.7); border-color: #22c55e; }
+.kt-sub { color: var(--text-soft); font-size: 14px; font-weight: 700; min-height: 20px; text-align: center; }
 
-.kt-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
-.kt-stat { background: var(--surface-soft); border-radius: 14px; padding: 10px; text-align: center; }
-.kt-stat small { display: block; font-size: 12px; font-weight: 800; color: var(--text-soft); }
-.kt-stat b { font: 800 18px "JetBrains Mono", monospace; color: var(--text); }
-.kt-list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow: auto; }
-.kt-row { display: grid; grid-template-columns: 34px 96px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: var(--surface-soft); font-size: 13px; }
-.kt-row .n { color: var(--text-soft); font-weight: 800; }
-.kt-row .t { font: 800 15px "JetBrains Mono", monospace; color: var(--text); }
-.kt-row .s { font-family: "JetBrains Mono", monospace; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kt-row .b { display: flex; gap: 4px; }
-.kt-row .b button { border: 0; border-radius: 8px; padding: 4px 8px; font: 800 12px Inter, sans-serif; background: var(--surface); color: var(--text); cursor: pointer; }
-.kt-row .b button.on { background: var(--ui-accent); color: var(--ui-accent-text); }
-.kt-empty { color: var(--text-soft); font-size: 14px; text-align: center; padding: 10px; }
-.kt-how { color: var(--text-soft); line-height: 1.7; font-size: 14.5px; }
-.kt-how li { margin: 0 0 6px 18px; }
-@media (max-width: 640px) {
-    .kt-stats { grid-template-columns: repeat(2, 1fr); }
-    .kt-row { grid-template-columns: 28px 84px 1fr; } .kt-row .b { grid-column: 1 / -1; justify-content: flex-end; }
-    .box { padding: 16px; }
+/* sağ */
+.kt-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.kt-stat { background: var(--surface-soft); border-radius: 11px; padding: 6px 8px; }
+.kt-stat small { display: block; font-size: 11px; font-weight: 800; color: var(--text-soft); }
+.kt-stat b { font: 800 15px "JetBrains Mono", monospace; color: var(--text); }
+.kt-listwrap { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.kt-listhead { display: flex; justify-content: space-between; align-items: center; font: 800 13px Inter, sans-serif; color: var(--text); }
+.kt-list { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 4px; }
+.kt-tr { display: grid; grid-template-columns: 28px 1fr auto; gap: 6px; align-items: center; padding: 5px 7px; border-radius: 9px; background: var(--surface-soft); font-size: 12px; }
+.kt-tr .n { color: var(--text-soft); font-weight: 800; }
+.kt-tr .t { font: 800 14px "JetBrains Mono", monospace; color: var(--text); }
+.kt-tr .b { display: flex; gap: 3px; }
+.kt-tr .b button { border: 0; border-radius: 7px; padding: 3px 6px; font: 800 11px Inter, sans-serif; background: var(--surface); color: var(--text); cursor: pointer; }
+.kt-tr .b button.on { background: var(--ui-accent); color: var(--ui-accent-text); }
+.kt-empty { color: var(--text-soft); font-size: 13px; text-align: center; padding: 8px; }
+.kt-close { display: none; }
+
+/* tablet / telefon: üstte süre, altta kamera + istatistik; süre listesi açılır panel */
+@media (max-width: 900px) {
+    body.kt-body .navbar { padding-top: 6px; padding-bottom: 6px; }
+    .kt-main { padding: 8px; }
+    .kt-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 8px; }
+    .kt-center { grid-column: 1 / -1; grid-row: 1; }
+    .kt-left { grid-row: 2; grid-column: 1; gap: 6px; }
+    .kt-right { grid-row: 2; grid-column: 2; gap: 6px; }
+    .kt-hint { display: none; }
+    .kt-scr { padding: 8px 6px; font-size: clamp(15px, 4.2vw, 22px); }
+    .kt-timebox { gap: 12px; }
+    .kt-big { font-size: clamp(56px, 19vw, 140px); }
+    .kt-light { width: 30px; height: 30px; }
+    .kt-listwrap { position: fixed; inset: 10% 6% 12%; z-index: 1200; background: var(--surface); border-radius: 18px; padding: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.45); display: none; }
+    .kt-listwrap.open { display: flex; }
+    .kt-close { display: inline-flex; }
+    .kt-opts { display: none; }
+    .kt-row2 { flex-wrap: nowrap; } .kt-row2 .btn { padding: 7px 9px; }
+    .kt-left .panel, .kt-right .panel { padding: 8px; }
+}
+@media (min-width: 901px) { #ktListBtn { display: none; } }
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+    .kt-grid { grid-template-columns: minmax(160px, 30%) 1fr minmax(150px, 26%); grid-template-rows: 1fr; }
+    .kt-center, .kt-left, .kt-right { grid-row: 1; }
+    .kt-left { grid-column: 1; } .kt-center { grid-column: 2; } .kt-right { grid-column: 3; }
+    .kt-big { font-size: clamp(48px, 11vw, 110px); }
 }
 </style>
 </head>
-<body>
-
-<div class="bg-glow"></div>
+<body class="kt-body">
 
 <header class="navbar">
     <a href="/" class="nav-logo">
         <img class="nav-logo-mark" src="/RubikAcademyLogo.png" alt="Rubik Academy">
-        <span class="nav-logo-text">Rubik Academy</span>
+        <span class="nav-logo-text">Kamera Timer</span>
     </a>
     <div class="nav-right">
         <nav class="nav-links">
             <a href="/" data-i18n="navHome">Ana Sayfa</a>
             <a href="/icerikler" class="active" data-i18n="navContent">İçerikler</a>
         </nav>
-        <div class="lang-switcher" id="langSwitcher">
-            <button class="lang-switch-btn" id="langSwitchBtn" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="Dili değiştir">
-                <span class="lang-globe">🌐</span>
-                <span id="langLabel">TR</span>
-            </button>
-            <div class="lang-menu" id="langMenu" role="menu"></div>
-        </div>
         <button class="dark-mode-btn" id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
     </div>
 </header>
 
-<div class="page">
-<div class="wrap">
-<nav class="nav-bar">
-    <a href="/icerikler" class="back-btn" data-i18n="back_btn">← Geri Dön</a>
-</nav>
-<section class="intro">
-    <div class="badge"><i></i><span>GELİŞTİRİCİ · DENEYSEL</span></div>
-    <h1>Kamera <span>Timer</span></h1>
-    <p>Kamera ellerini takip eder. Karıştırırken karıştırma gösterilir; ellerini masaya koyup sabit tutunca ışık <b>turuncu</b>, sonra <b>yeşil</b> yanar. Ellerini kaldırdığın an süre başlar, ellerini tekrar aynı yere koyunca durur.</p>
-</section>
-
-<section class="box kt-lock" id="ktLock">
+<main class="kt-main">
+<section class="panel kt-lock" id="ktLock">
     <div class="ic">🔒</div>
     <b id="ktLockT">Kontrol ediliyor…</b>
     <p id="ktLockP">Bu sayfa yalnızca geliştiricilere açık.</p>
 </section>
 
-<div id="ktApp" hidden>
-<section class="box">
-    <div class="kt-scr" id="ktScr" dir="ltr">-</div>
-    <div class="kt-stage" id="ktStage">
-        <video id="ktVideo" playsinline muted></video>
-        <canvas id="ktCanvas"></canvas>
-        <div class="kt-state" id="ktState">Kamera kapalı</div>
-        <div class="kt-big" id="ktBig" dir="ltr">0.00</div>
-        <div class="kt-cover" id="ktCover"><div><div style="font-size:38px;margin-bottom:6px">📷</div>Kamerayı açınca ellerin takip edilir.<br>Görüntü cihazından çıkmaz, tüm işlem tarayıcıda yapılır.</div></div>
-    </div>
-    <div class="kt-lights" aria-hidden="true"><div class="kt-light" id="ktL1"></div><div class="kt-light" id="ktL2"></div></div>
-    <div class="kt-hint" id="ktHint" aria-live="polite"></div>
-    <div class="kt-actions">
-        <button type="button" class="btn primary" id="ktCam">📷 Kamerayı aç</button>
-        <button type="button" class="btn" id="ktNew">🔀 Yeni karıştırma</button>
-        <select class="btn" id="ktEv" aria-label="Küp"><option value="333">3x3</option><option value="222">2x2</option></select>
-    </div>
-    <div class="kt-opts">
-        <label><input type="checkbox" id="ktOneHand"> Tek el yeterli</label>
-        <label><input type="checkbox" id="ktRest" checked> Eller yerine dönünce dur</label>
-        <label>Hassasiyet <input type="range" id="ktSens" min="0.5" max="2" step="0.1" value="1"></label>
-        <label><input type="checkbox" id="ktDebug"> Hareket değerleri</label>
-    </div>
-</section>
+<div class="kt-grid" id="ktApp" hidden>
+    <aside class="kt-left">
+        <div class="kt-stage" id="ktStage" title="Çözüm sırasında dokununca süre durur">
+            <video id="ktVideo" playsinline muted></video>
+            <canvas id="ktCanvas"></canvas>
+            <div class="kt-cover" id="ktCover"><div><div style="font-size:30px;margin-bottom:4px">📷</div>Kamerayı aç: ellerin takip edilir.<br>Görüntü cihazından çıkmaz.</div></div>
+        </div>
+        <span class="kt-state" id="ktState">Kamera kapalı</span>
+        <div class="kt-hint" id="ktHint" aria-live="polite"></div>
+        <div class="kt-row2">
+            <button type="button" class="btn primary" id="ktCam">📷 Kamerayı aç</button>
+            <button type="button" class="btn" id="ktNew" title="Yeni karıştırma (N)">🔀</button>
+            <select class="btn" id="ktEv" aria-label="Küp"><option value="333">3x3</option><option value="222">2x2</option></select>
+        </div>
+        <details class="kt-opts panel">
+            <summary>⚙️ Ayarlar</summary>
+            <label><input type="checkbox" id="ktAuto" checked> Karıştırmayı hareketle ilerlet</label>
+            <label><input type="checkbox" id="ktOneHand"> Tek el yeterli</label>
+            <label><input type="checkbox" id="ktRest" checked> Eller yerine dönünce dur</label>
+            <label>Hassasiyet <input type="range" id="ktSens" min="0.5" max="2" step="0.1" value="1"></label>
+            <label><input type="checkbox" id="ktDebug"> Hareket değerleri</label>
+        </details>
+    </aside>
 
-<section class="box">
-    <h2>🕘 Süreler</h2>
-    <div class="kt-stats">
-        <div class="kt-stat"><small>En iyi</small><b id="sBest">-</b></div>
-        <div class="kt-stat"><small>Ao5</small><b id="sAo5">-</b></div>
-        <div class="kt-stat"><small>Ao12</small><b id="sAo12">-</b></div>
-        <div class="kt-stat"><small>Ortalama</small><b id="sMean">-</b></div>
-    </div>
-    <div class="kt-list" id="ktList"></div>
-    <div class="kt-actions"><button type="button" class="btn sm" id="ktClear">🗑️ Hepsini sil</button></div>
-</section>
+    <section class="kt-center">
+        <div class="kt-scr" id="ktScr" dir="ltr"></div>
+        <div class="kt-prog" id="ktProg"></div>
+        <div class="kt-timebox" id="ktTimebox">
+            <div class="kt-big" id="ktBig" dir="ltr">0.00</div>
+            <div class="kt-lights" aria-hidden="true"><div class="kt-light" id="ktL1"></div><div class="kt-light" id="ktL2"></div></div>
+            <div class="kt-sub" id="ktSub"></div>
+        </div>
+    </section>
 
-<section class="box">
-    <h2>Nasıl çalışır?</h2>
-    <ol class="kt-how">
-        <li>Kamerayı ellerin ve küp görünecek şekilde koy (masaya doğru, üstten ya da karşıdan).</li>
-        <li>Küpü karıştır: eller hareket ettikçe karıştırma ekranda kalır.</li>
-        <li>Küpü bırak, ellerini masaya koy ve kıpırdatma: önce <b>turuncu</b>, ~1 sn sonra <b>yeşil</b> yanar.</li>
-        <li>Yeşilken ellerini kaldır → süre başlar.</li>
-        <li>Çözünce ellerini aynı yere koy → süre durur (dokunarak ya da boşluk tuşuyla da durdurabilirsin).</li>
-    </ol>
-    <p class="kt-how">Deneysel bir özelliktir; ışık ve kamera açısına göre hassasiyeti ayarla. <b>Esc</b> çözümü iptal eder.</p>
-</section>
+    <aside class="kt-right">
+        <div class="kt-stats panel">
+            <div class="kt-stat"><small>En iyi</small><b id="sBest">-</b></div>
+            <div class="kt-stat"><small>Ao5</small><b id="sAo5">-</b></div>
+            <div class="kt-stat"><small>Ao12</small><b id="sAo12">-</b></div>
+            <div class="kt-stat"><small>Ortalama</small><b id="sMean">-</b></div>
+        </div>
+        <button type="button" class="btn" id="ktListBtn">📋 Süreler (<span id="ktCount">0</span>)</button>
+        <div class="kt-listwrap panel" id="ktListWrap">
+            <div class="kt-listhead"><span>🕘 Süreler</span><span style="display:flex;gap:6px"><button type="button" class="btn" id="ktClear" style="padding:4px 8px;font-size:12px">🗑️ Sil</button><button type="button" class="btn kt-close" id="ktListX" style="padding:4px 8px;font-size:12px">✕</button></span></div>
+            <div class="kt-list" id="ktList"></div>
+        </div>
+    </aside>
 </div>
-
-</div>
-</div>
-
-<footer>
-    <span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span>
-</footer>
+</main>
 
 <script>var PAGE_ID = "kamera_timer";</script>
 <script src="/js/i18n.js?v=20270140"></script>
