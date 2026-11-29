@@ -17,25 +17,6 @@
     var LS_TIMES = "ra-kamtimer-times", LS_OPTS = "ra-kamtimer-opts";
 
     /* ---------- ayarlar (hareket: el boyu / saniye) ---------- */
-    /* Ölçüler "el boyu" (bilek → orta parmak kökü) cinsinden. Hız yerine kısa bir zaman penceresindeki
-       yer değiştirme kullanılır: eklem titremesi küçük ve yönsüz olduğu için pencereyi aşmaz. */
-    var WIN_MS = 220;        // sabitlik penceresi
-    var STILL_R = 0.10;      // pencere içinde avuç merkezi bundan az oynarsa "sabit"
-    var LIFT_R = 0.30;       // yeşilken avuç yerinden bu kadar ayrılırsa "kalktı" → başla
-    var WAKE_R = 0.45;       // bittikten sonra bu kadar oynarsa yeni karıştırmaya geç
-    var ORANGE_MS = 150;     // sabit kalınca turuncu (pencereye ek)
-    var GREEN_MS = 700;      // sabit kalınca yeşil
-    var STOP_MS = 80;        // çözümden sonra yerinde sabit → dur (bitiş = ellerin oturduğu an)
-    var MIN_SOLVE_MS = 1000; // çok kısa sürede durmasın
-    var LOST_MS = 150;       // yeşilken el kaybolursa (hızlı kaldırma) başla
-    var REST_R = 0.9;        // yerine dönme yarıçapı
-    // hamle algılama: el içi hareketin pencere içindeki genliği (elin bütün olarak taşınması sayılmaz)
-    var MV_WIN = 200;
-    var TURN_AMT = 0.40;     // bilek dönüşü: avuç genişlik vektörü değişimi
-    var FLICK_AMT = 0.55;    // parmak vuruşu: parmak ucunun avuca göre yer değiştirmesi
-    var REARM = 0.45;        // sinyal bunun altına inince yeni hamle beklenir
-    var EV_GAP = 140, DOUBLE_WIN = 350; // ms
-
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
@@ -118,13 +99,9 @@
     var video, canvas, ctx;
     var state = "off";   // off | loading | nohands | scrambling | orange | green | solving | done
     var scr = "";
-    var hands = [];      // [{key, pts, scale, v, cx, cy}]
-    var hist = {};       // el anahtarı → son örnekler [{t, c:[x,y], s, wv, t8, t12, t4}]
-    var armed = true, fps = 0, lastRes = 0;
-    var stillSince = 0, lastStillTs = 0, lostSince = 0, rest = null;
-    var t0 = 0, stopCand = 0, tickId = 0, lastTime = null;
-
-    var scrMoves = [], mvIdx = 0, evOn = 0, evOff = 0, lastMoveTs = 0, absorbDouble = false, sig = 0, sigTurn = 0, sigFlick = 0;
+    var core = null;     // KTCore (js/kamera-timer-core.js): eklemlerden durum makinesi
+    var tickId = 0;
+    var scrMoves = [], mvIdx = 0;
     function setScramble(s) {
         scr = s; scrMoves = s.split(" "); mvIdx = 0;
         var box = $("ktScr"); box.innerHTML = "";
@@ -135,7 +112,7 @@
         });
         renderMv();
     }
-    function setMv(i) { mvIdx = Math.max(0, Math.min(scrMoves.length, i)); absorbDouble = false; renderMv(); }
+    function setMv(i) { mvIdx = Math.max(0, Math.min(scrMoves.length, i)); renderMv(); }
     function renderMv() {
         var box = $("ktScr"), kids = box.children, fin = mvIdx >= scrMoves.length;
         for (var i = 0; i < kids.length; i++) kids[i].className = "kt-mv" + (i < mvIdx ? " done" : i === mvIdx ? " cur" : "");
@@ -160,7 +137,10 @@
 
     function setState(s) {
         if (state === s) return;
+        var prev = state;
         state = s;
+        if (s === "solving") { cancelAnimationFrame(tickId); tick(); }
+        else if (prev === "solving") cancelAnimationFrame(tickId);
         $("ktState").textContent = LABELS[s] || s;
         $("ktHint").textContent = HINTS[s] || "";
         var c = s === "orange" ? "orange" : s === "green" ? "green" : "";
@@ -254,7 +234,7 @@
             $("ktCover").hidden = true;
             $("ktCam").textContent = "⏹ Kamerayı kapat";
             $("ktCam").disabled = false;
-            setState("nohands");
+            core.reset();
             loop();
         }).catch(function (e) {
             console.warn(e);
@@ -266,173 +246,33 @@
     }
     function stopCam() {
         running = false; cancelAnimationFrame(rafId);
-        if (state === "solving") cancelSolve();
         busy = false;
         if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
         stream = null; video.srcObject = null;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        hands = []; hist = {};
+        if (core) core.reset();
         $("ktCover").hidden = false;
         $("ktCam").textContent = "📷 Kamerayı aç";
         setState("off");
     }
 
-    /* ---------- el hareketi ---------- */
-    function sub(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
-    // pencere içinde, son örneğe göre en büyük yer değiştirme (el boyu cinsinden)
-    function excursion(buf, key, ms, now) {
-        var last = buf[buf.length - 1], m = 0;
-        for (var i = buf.length - 2; i >= 0 && now - buf[i].t <= ms; i--) { var d = sub(buf[i][key], last[key]); if (d > m) m = d; }
-        return m;
-    }
-    function span(buf, ms, now) { for (var i = 0; i < buf.length; i++) if (now - buf[i].t <= ms) return now - buf[i].t; return 0; }
-
-    function analyse(res, ts) {
-        if (lastRes) fps = fps * 0.8 + (1000 / Math.max(1, ts - lastRes)) * 0.2;
-        lastRes = ts;
-        var lms = res.landmarks || [], hd = res.handednesses || res.handedness || [];
-        var list = lms.map(function (pts, i) {
-            var lab = (hd[i] && hd[i][0] && hd[i][0].categoryName) || ("h" + i);
-            var w = pts[0], m = pts[9];
-            var scale = Math.max(0.02, Math.hypot(w.x - m.x, w.y - m.y));
-            // avuç merkezi: bilek + parmak kökleri (parmak uçlarından çok daha az titrer)
-            var px = (pts[0].x + pts[5].x + pts[9].x + pts[13].x + pts[17].x) / 5, py = (pts[0].y + pts[5].y + pts[9].y + pts[13].y + pts[17].y) / 5;
-            var ux = (m.x - w.x) / scale, uy = (m.y - w.y) / scale;
-            function rel(p) { var dx = (p.x - w.x) / scale, dy = (p.y - w.y) / scale; return [dx * ux + dy * uy, -dx * uy + dy * ux]; }
-            return { key: lab, pts: pts, scale: scale, cx: px, cy: py, still: false, ex: 0,
-                     smp: { t: ts, c: [px / scale, py / scale], wv: [(pts[17].x - pts[5].x) / scale, (pts[17].y - pts[5].y) / scale], t8: rel(pts[8]), t12: rel(pts[12]), t4: rel(pts[4]) } };
-        });
-        if (list.length === 2 && list[0].key === list[1].key) {
-            list.sort(function (a, b) { return a.cx - b.cx; });
-            list[0].key = "A"; list[1].key = "B";
-        }
-        var next = {};
-        sigTurn = 0; sigFlick = 0;
-        list.forEach(function (h) {
-            var buf = (hist[h.key] || []).filter(function (x) { return ts - x.t < 600; });
-            buf.push(h.smp);
-            next[h.key] = buf;
-            h.ex = excursion(buf, "c", WIN_MS, ts);
-            h.still = span(buf, WIN_MS, ts) >= WIN_MS * 0.8 && h.ex < STILL_R;
-            var turn = excursion(buf, "wv", MV_WIN, ts);
-            var flick = Math.max(excursion(buf, "t8", MV_WIN, ts), excursion(buf, "t12", MV_WIN, ts), excursion(buf, "t4", MV_WIN, ts) * 0.8);
-            if (turn > sigTurn) sigTurn = turn;
-            if (flick > sigFlick) sigFlick = flick;
-        });
-        hist = next;
-        hands = list;
-    }
-
-    function allStill() {
-        if (hands.length < need()) return false;
-        return hands.every(function (h) { return h.still; });
-    }
-    function anyWake() { return hands.some(function (h) { return h.ex > WAKE_R; }); }
-    // yeşilken: avuç kayıtlı yerinden ayrıldı mı
-    function lifted() {
-        if (!rest) return false;
-        return rest.some(function (r) {
-            var best = Infinity;
-            hands.forEach(function (h) { var d = Math.hypot(h.cx - r.cx, h.cy - r.cy) / r.scale; if (d < best) best = d; });
-            return best > LIFT_R;
-        });
-    }
-    function atRest() {
-        if (!opts.rest || !rest) return true;
-        return rest.every(function (r) {
-            return hands.some(function (h) { return Math.hypot(h.cx - r.cx, h.cy - r.cy) / r.scale < REST_R; });
-        });
-    }
-
-    // Hamle sayacı: el içi hareketin genliği eşiği geçince bir hamle; sinyal düşmeden ikincisi sayılmaz.
-    // X2 hamlelerde (U2 = iki parmak vuruşu) hemen ardından gelen ikinci vuruş aynı hamleye sayılır.
-    function countMoves(ts) {
-        sig = Math.max(sigTurn / (TURN_AMT / opts.sens), sigFlick / (FLICK_AMT / opts.sens));
-        if (!opts.auto || state !== "scrambling" || mvIdx >= scrMoves.length) { armed = sig < REARM; return; }
-        if (!armed) { if (sig < REARM) armed = true; return; }
-        if (sig < 1 || ts - lastMoveTs < EV_GAP) return;
-        armed = false;
-        if (absorbDouble && ts - lastMoveTs < DOUBLE_WIN) { absorbDouble = false; lastMoveTs = ts; return; }
-        var wasDouble = scrMoves[mvIdx] && scrMoves[mvIdx].indexOf("2") > 0;
-        lastMoveTs = ts;
-        setMv(mvIdx + 1);
-        absorbDouble = wasDouble;
-    }
-
-    function step(ts) {
-        countMoves(ts);
-        var still = allStill();
-        if (still) lastStillTs = ts;
-
-        switch (state) {
-            case "nohands":
-            case "scrambling":
-            case "orange":
-                if (hands.length < need()) { stillSince = 0; setState("nohands"); break; }
-                if (still) {
-                    if (!stillSince) stillSince = ts;
-                    var dt = ts - stillSince;
-                    if (dt >= GREEN_MS) {
-                        rest = hands.slice().sort(function (a, b) { return a.cx - b.cx; }).slice(0, need()).map(function (h) { return { cx: h.cx, cy: h.cy, scale: h.scale }; });
-                        lostSince = 0;
-                        setState("green");
-                    } else if (dt >= ORANGE_MS) setState("orange");
-                    else if (state === "nohands") setState("scrambling");
-                } else { stillSince = 0; setState("scrambling"); }
-                break;
-            case "green":
-                if (hands.length < need()) {
-                    if (!lostSince) lostSince = ts;
-                    if (ts - lostSince > LOST_MS) startSolve(lastStillTs || lostSince);
-                    break;
-                }
-                lostSince = 0;
-                if (lifted()) startSolve(lastStillTs || ts);
-                break;
-            case "solving":
-                if (ts - t0 < MIN_SOLVE_MS) break;
-                if (still && atRest()) {
-                    if (!stopCand) stopCand = ts;
-                    // eller pencere süresi kadar önce oturmuştu: bitişi oraya çek
-                    if (ts - stopCand >= STOP_MS) finishSolve(Math.max(t0 + 1, stopCand - WIN_MS));
-                } else stopCand = 0;
-                break;
-            case "done":
-                // tekrar karıştırmaya başlayınca (hareket) yeni tura geç
-                if (hands.length >= 1 && anyWake()) { stillSince = 0; setState("scrambling"); }
-                break;
-        }
-        if (opts.debug) $("ktHint").textContent = "oynama " + hands.map(function (h) { return h.ex.toFixed(2); }).join(" / ") + " (sabit<" + STILL_R + ") · " + Math.round(fps) + " fps · bilek " + sigTurn.toFixed(1) + " · parmak " + sigFlick.toFixed(1) + " · hamle sinyali " + sig.toFixed(2) + " · " + (worker ? "worker" : "ana") + "/" + delegate;
-    }
-
     /* ---------- süre ---------- */
     function tick() {
         if (state !== "solving") return;
-        $("ktBig").textContent = fmt(performance.now() - t0);
+        $("ktBig").textContent = fmt(performance.now() - core.S.t0);
         tickId = requestAnimationFrame(tick);
     }
-    function startSolve(at) {
-        t0 = Math.min(at, performance.now()); stopCand = 0;
-        setState("solving");
-        $("ktBig").className = "kt-big";
-        tick();
-    }
-    function finishSolve(at) {
-        if (state !== "solving") return;
+    function onFinish(ms) {
         cancelAnimationFrame(tickId);
-        var ms = Math.max(0, Math.round(at - t0));
         $("ktBig").textContent = fmt(ms);
         times.unshift({ t: ms, scr: scr, pen: "", d: Date.now(), ev: opts.ev });
         saveTimes(); renderTimes();
-        lastTime = ms;
-        setState("done");
         newScramble();
     }
     function cancelSolve() {
         cancelAnimationFrame(tickId);
         $("ktBig").textContent = "0.00";
-        stillSince = 0;
-        setState(running ? "scrambling" : "off");
+        core.cancel();
     }
 
     /* ---------- çizim ---------- */
@@ -443,6 +283,7 @@
         ctx.clearRect(0, 0, W, H);
         var col = state === "green" ? "#22c55e" : state === "orange" ? "#f97316" : state === "solving" ? "#60a5fa" : "#ffffff";
         ctx.lineWidth = Math.max(2, W / 220);
+        var hands = core.S.hands, rest = core.S.rest, REST_R = KTCore.C.REST_R;
         hands.forEach(function (h) {
             ctx.strokeStyle = col; ctx.globalAlpha = 0.9;
             ctx.beginPath();
@@ -460,7 +301,11 @@
         ctx.globalAlpha = 1;
     }
 
-    function handleResult(res, ts) { analyse(res, ts); draw(); step(ts); }
+    function handleResult(res, ts) {
+        core.frame(res, ts);
+        draw();
+        if (opts.debug) $("ktHint").textContent = core.debug() + " · " + (worker ? "worker" : "ana") + "/" + delegate;
+    }
     var skip = 0;
     function loop() {
         if (!running) return;
@@ -486,7 +331,7 @@
     }
 
     /* ---------- elle durdurma ---------- */
-    function manualStop() { if (state === "solving") finishSolve(performance.now()); }
+    function manualStop() { if (state === "solving") core.stop(performance.now()); }
 
     /* ---------- erişim: yalnız geliştirici ---------- */
     var opened = false;
@@ -538,6 +383,13 @@
             e.preventDefault(); manualStop();
         });
         document.addEventListener("visibilitychange", function () { if (document.hidden && running) stopCam(); });
+        core = KTCore.create({
+            need: need, useRest: function () { return opts.rest; }, sens: function () { return opts.sens; }, auto: function () { return opts.auto; },
+            moveInfo: function () { return { idx: mvIdx, len: scrMoves.length, dbl: scrMoves[mvIdx] && scrMoves[mvIdx].indexOf("2") > 0 }; },
+            onState: function (s) { if (running) setState(s); },
+            onMove: function () { setMv(mvIdx + 1); },
+            onFinish: onFinish
+        });
         newScramble(); renderTimes(); setState("off"); $("ktHint").textContent = HINTS.off;
     }
 
