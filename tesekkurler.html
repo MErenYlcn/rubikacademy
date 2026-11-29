@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+
+<script>
+  (function() {
+    var savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") { document.documentElement.classList.add("dark-mode"); }
+    var savedLang = localStorage.getItem("site-lang") || "tr";
+    document.documentElement.setAttribute("lang", savedLang);
+    document.documentElement.setAttribute("dir", savedLang === "ar" ? "rtl" : "ltr");
+  })();
+</script>
+
+<title>Rubik Academy - Teşekkürler</title>
+<link rel="icon" href="/icons/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b0d14">
+
+<link rel="canonical" href="https://rubikacademy.fun/tesekkurler">
+<meta name="description" content="Rubik Academy'nin oluşmasına katkı veren herkese, topluluğa ve kullandığımız açık kaynak projelere teşekkürler.">
+<meta property="og:title" content="Rubik Academy - Teşekkürler">
+<meta property="og:description" content="Rubik Academy'nin oluşmasına katkı veren herkese, topluluğa ve kullandığımız açık kaynak projelere teşekkürler.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubikacademy.fun/tesekkurler">
+<meta property="og:image" content="https://rubikacademy.fun/og/gizlilik.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rubikacademy.fun/og/gizlilik.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles/common.css?v=20270140">
+<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270140">')}}catch(e){}</script>
+<script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
+
+<style>
+.wrap { max-width: 980px; margin: 0 auto; }
+.intro { text-align: center; margin: 0 auto 26px; max-width: 760px; }
+.intro .badge { margin-bottom: 14px; }
+.intro h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -1.5px; font-weight: 900; color: var(--text); margin-bottom: 14px; }
+.intro h1 span + span { color: var(--primary); }
+.intro p { color: var(--text-soft); font-size: 16px; line-height: 1.7; }
+.box { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 22px; }
+.box h2 { font-size: 22px; font-weight: 850; letter-spacing: -.3px; color: var(--text); margin-bottom: 10px; }
+.box p, .box li { color: var(--text-soft); font-size: 15px; line-height: 1.7; }
+.box p + p { margin-top: 8px; }
+.box code { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--primary); }
+.box b { color: var(--text); }
+.p-list { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.p-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.p-links a { padding: 9px 14px; border-radius: 12px; border: var(--card-bw) solid var(--ink); background: var(--surface); color: var(--text); font-weight: 800; font-size: 14px; box-shadow: var(--shadow-sm); text-decoration: none; }
+.p-links a:hover { background: var(--ui-accent); color: var(--ui-accent-text); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 12px; border: var(--card-bw) solid var(--ink); background: var(--surface); color: var(--text); font: 800 14px Inter, sans-serif; cursor: pointer; box-shadow: var(--shadow-sm); text-decoration: none; }
+.btn:hover { background: var(--surface-soft); }
+.btn.primary { background: var(--ui-accent); color: var(--ui-accent-text); }
+.btn:disabled { opacity: .5; cursor: default; }
+@media (max-width: 760px) { .box { padding: 18px 16px; } }
+.thx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 6px; }
+.thx { border: var(--card-bw) solid var(--card-border); border-radius: 16px; padding: 14px 16px; background: var(--surface-soft, var(--surface)); }
+.thx b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+.thx span { display: block; color: var(--text-soft); font-size: 14px; line-height: 1.55; }
+.thx small { display: block; margin-top: 6px; font: 700 12px "JetBrains Mono", monospace; color: var(--primary); opacity: .85; }
+.thx-big { text-align: center; font-size: 46px; line-height: 1; margin-bottom: 8px; }
+.gz-upd { text-align: center; color: var(--text-soft); font-size: 13px; }
+
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F7KXWC8B5N');
+</script>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<header class="navbar">
+    <a href="/" class="nav-logo">
+        <img class="nav-logo-mark" src="/RubikAcademyLogo.png" alt="Rubik Academy">
+        <span class="nav-logo-text">Rubik Academy</span>
+    </a>
+
+    <div class="nav-right">
+        <nav class="nav-links">
+            <a href="/" data-i18n="navHome">Ana Sayfa</a>
+            <a href="/icerikler" data-i18n="navContent">İçerikler</a>
+        </nav>
+
+        <div class="lang-switcher" id="langSwitcher">
+            <button class="lang-switch-btn" id="langSwitchBtn" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="Dili değiştir">
+                <span class="lang-globe">🌐</span>
+                <span id="langLabel">TR</span>
+            </button>
+            <div class="lang-menu" id="langMenu" role="menu"></div>
+        </div>
+
+        <button class="dark-mode-btn" id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
+    </div>
+</header>
+
+<div class="page">
+<div class="wrap">
+<nav class="nav-bar">
+    <a href="/" class="back-btn" data-i18n="back_btn">← Geri Dön</a>
+</nav>
+<section class="intro">
+    <div class="thx-big" aria-hidden="true">🙏</div>
+    <div class="badge"><i></i><span>TEŞEKKÜRLER</span></div>
+    <h1><span>Hepinize</span> <span>Teşekkürler</span></h1>
+    <p>Rubik Academy tek başına yapılmadı. Küp çözmeyi öğrenen, yarışan, hata bildiren, öneri gönderen ve emeğini açık kaynak olarak paylaşan herkesin katkısıyla bugünkü haline geldi.</p>
+</section>
+<section class="box"><h2>Topluluğumuza</h2><div class="thx-grid"><div class="thx"><b>💜 Rubik Academy topluluğu</b><span>Siteyi kullanan, ders izleyen, ev yarışmalarına katılan ve süresini paylaşan herkes. Bu site sizin için var.</span></div><div class="thx"><b>📮 Geri bildirim gönderenler</b><span>Hata bildiren, öneri yazan, yeni özellik isteyen herkes. Sitedeki pek çok düzeltme ve özellik sizin mesajlarınızla başladı.</span></div><div class="thx"><b>🧪 Test edenler</b><span>Android uygulamasını, akıllı küp bağlantısını ve Kamera Timer'ı ilk deneyen, sorunları bildiren kullanıcılarımız.</span></div><div class="thx"><b>🎁 Çekiliş ve yarışma düzenleyenler</b><span>Ödül koyan, oda açan, yarışma düzenleyip topluluğu bir araya getiren herkes.</span></div><div class="thx"><b>📺 Takipçilerimiz</b><span>YouTube, Instagram ve TikTok'ta bizi izleyen, yorum yapan ve paylaşan herkes.</span></div><div class="thx"><b>🌍 Küp topluluğu</b><span>Yöntemleri, algoritmaları ve bilgiyi yıllardır ücretsiz paylaşan dünya küp topluluğu ve WCA yarışmalarını düzenleyen gönüllüler.</span></div></div></section>
+<section class="box"><h2>Ekibimize</h2><p><b>ErenRubiks</b> — Rubik Academy'nin kurucusu; derslerin, videoların, sitenin ve uygulamanın arkasındaki isim.</p><p>Geliştirme sürecinde kodlamaya yardımcı olan <b>Claude (Anthropic)</b> — sitenin pek çok özelliği birlikte yazıldı.</p></section>
+<section class="box"><h2>Açık kaynak projelere</h2><p>Rubik Academy aşağıdaki projelerin emeği üzerine kurulu. Geliştiricilerine çok teşekkür ederiz; lisans metinleri ilgili dosyalarla birlikte yayınlanır.</p><div class="thx-grid"><div class="thx"><b><a href="https://github.com/cubing/cubing.js" target="_blank" rel="noopener">cubing.js</a></b><span>Ders ve algoritma sayfalarındaki 3B küp oynatıcısı ve karıştırma araçları.</span><small>MPL-2.0 / GPL-3.0</small></div><div class="thx"><b><a href="https://github.com/ldez/cubejs" target="_blank" rel="noopener">cube.js</a></b><span>Çözücüdeki iki aşamalı (Kociemba) çözüm algoritması. Petri Lehtinen ve Ludovic Fernandez.</span><small>MIT</small></div><div class="thx"><b><a href="https://kociemba.org" target="_blank" rel="noopener">Herbert Kociemba</a></b><span>Bugün neredeyse her küp çözücünün dayandığı iki aşamalı algoritma.</span></div><div class="thx"><b><a href="https://www.npmjs.com/package/@wodzik/cubecore" target="_blank" rel="noopener">cubecore &amp; gan-web-bluetooth</a></b><span>Akıllı küplere Bluetooth ile bağlanma. @wodzik ve Andy Fedotov'un çalışmaları; aes-js, lz-string, RxJS ile birlikte.</span><small>MPL-2.0 / MIT / Apache-2.0</small></div><div class="thx"><b><a href="https://cstimer.net" target="_blank" rel="noopener">csTimer</a></b><span>Timer düzeni, klavye tuşları ve akıllı küp protokol notları için ilham ve kaynak.</span></div><div class="thx"><b><a href="https://ai.google.dev/edge/mediapipe" target="_blank" rel="noopener">MediaPipe</a></b><span>Kamera Timer'daki el takibi modeli (Google).</span><small>Apache-2.0</small></div><div class="thx"><b><a href="https://firebase.google.com" target="_blank" rel="noopener">Firebase</a></b><span>Hesaplar, profiller, ev yarışmaları, çekilişler ve bildirimlerin altyapısı.</span><small>Apache-2.0</small></div><div class="thx"><b><a href="https://github.com/parallax/jsPDF" target="_blank" rel="noopener">jsPDF &amp; html2canvas</a></b><span>Algoritma listelerini ve sonuçları PDF olarak indirme.</span><small>MIT</small></div><div class="thx"><b><a href="https://fonts.google.com" target="_blank" rel="noopener">Inter &amp; JetBrains Mono</a></b><span>Sitede kullanılan yazı tipleri (Google Fonts).</span><small>OFL-1.1</small></div></div></section>
+<section class="box"><h2>Sitelere ve uygulamalara</h2><p>Kaynak aldığımız, ilham veren ve Rubik Academy'yi topluluğa ulaştırmamızı sağlayan siteler.</p><div class="thx-grid"><div class="thx"><b><a href="https://zktimer.app" target="_blank" rel="noopener">⏱️ ZKT Timer</a></b><span>Türkiye'nin küp zamanlayıcısı; sitemizde tanıtılan ve birlikte büyüdüğümüz uygulama.</span></div><div class="thx"><b><a href="https://www.worldcubeassociation.org" target="_blank" rel="noopener">🏆 World Cube Association</a></b><span>Resmi yarışmalar, kurallar, karıştırma standartları ve rekorlar için başvuru kaynağımız.</span></div><div class="thx"><b><a href="https://cstimer.net" target="_blank" rel="noopener">⏲️ csTimer</a></b><span>Dünyanın en çok kullanılan online timer'ı; timer ve akıllı küp özelliklerimizde yol gösterdi.</span></div><div class="thx"><b><a href="https://alpha.twizzle.net" target="_blank" rel="noopener">🧊 Twizzle / cubing.net</a></b><span>cubing.js ekibinin algoritma oynatıcısı ve küp araçları.</span></div><div class="thx"><b><a href="https://kociemba.org" target="_blank" rel="noopener">📐 kociemba.org</a></b><span>Herbert Kociemba'nın çözüm algoritması ve açıklamaları.</span></div><div class="thx"><b><a href="https://threejs.org" target="_blank" rel="noopener">🎮 Three.js</a></b><span>Küp Arena oyununun 3B grafik motoru.</span></div><div class="thx"><b><a href="https://github.com" target="_blank" rel="noopener">🐙 GitHub</a></b><span>Sitenin kodu ve yayını (GitHub Pages) burada barınıyor.</span></div><div class="thx"><b><a href="https://firebase.google.com" target="_blank" rel="noopener">🔥 Firebase</a></b><span>Giriş, veri tabanı ve bildirim altyapısı.</span></div><div class="thx"><b><a href="https://www.youtube.com/@rubikacademyy" target="_blank" rel="noopener">▶️ YouTube · Instagram · TikTok</a></b><span>Videolarımızı ve içeriklerimizi topluluğa ulaştırdığımız platformlar.</span></div><div class="thx"><b><a href="https://www.whatsapp.com" target="_blank" rel="noopener">💬 WhatsApp toplulukları</a></b><span>Çekilişlerde ve duyurularda bir araya geldiğimiz küp grupları.</span></div><div class="thx"><b><a href="https://play.google.com" target="_blank" rel="noopener">📱 Google Play</a></b><span>Android uygulamamızın yayınlandığı mağaza.</span></div></div></section>
+<section class="box"><h2>Sen de katkı verebilirsin</h2><p>Bir hata gördüysen, bir fikrin varsa ya da sadece merhaba demek istiyorsan bize yaz. Her mesajı okuyoruz.</p><div class="p-links"><a href="/geri-bildirim">📮 Geri bildirim gönder</a><a href="https://www.youtube.com/@rubikacademyy" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/rubikacademyy" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@rubikacademyy" target="_blank" rel="noopener">TikTok</a><a href="mailto:rubikacademy.iletisim@gmail.com">✉️ İletişim</a></div></section>
+<p class="gz-upd">Küple kalın 🧩</p>
+</div>
+</div>
+
+<footer>
+    <span class="foot-soc"><a href="https://www.youtube.com/@rubikacademyy" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/rubikacademyy" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@rubikacademyy" target="_blank" rel="noopener">TikTok</a> · <a href="mailto:rubikacademy.iletisim@gmail.com">İletişim</a></span><br>
+    <span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span>
+</footer>
+
+<script>var PAGE_ID = "tesekkurler";</script>
+<script src="/js/i18n.js?v=20270140"></script>
+<script src="/js/common.js?v=20270140"></script>
+<script src="/js/firebase-config.js?v=20270140"></script>
+<script src="/js/account.js?v=20270140"></script>
+</body>
+</html>
