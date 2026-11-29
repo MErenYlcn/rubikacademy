@@ -252,13 +252,22 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
 (function () {
     var on = false;
     try {
-        var q = /[?&]source=(twa|pwa|app)\b/.test(location.search) || !!window.RAAppNative, ref = /^android-app:\/\//.test(document.referrer || "");
-        var sa = window.matchMedia && (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches) || navigator.standalone === true;
-        if (q || ref || sa) sessionStorage.setItem("ra-app", "1");
-        on = sessionStorage.getItem("ra-app") === "1";
+        // Android uygulaması / TWA her cihazda uygulama modudur
+        var nativeApp = /[?&]source=(twa|app)\b/.test(location.search) || !!window.RAAppNative, ref = /^android-app:\/\//.test(document.referrer || "");
+        // Ana ekrana eklenmiş site (PWA) ya da tam ekran yalnız telefon/tablette uygulama modu olsun:
+        // bilgisayarda yüklenmiş PWA penceresi veya F11 tam ekran da "standalone/fullscreen" sayıldığı için
+        // masaüstünde mobil alt sekme çubuğu çıkıyordu → dokunmatik (coarse) ve dar ekran şartı
+        var mm = function (m) { return !!(window.matchMedia && matchMedia(m).matches); };
+        var mobile = mm("(pointer: coarse)") && mm("(max-width: 1024px)");
+        var sa = /[?&]source=pwa\b/.test(location.search) || mm("(display-mode: standalone)") || mm("(display-mode: fullscreen)") || navigator.standalone === true;
+        if (nativeApp || ref) sessionStorage.setItem("ra-app", "native");
+        else if (sa && mobile) sessionStorage.setItem("ra-app", "1");
+        else if (!mobile && sessionStorage.getItem("ra-app") === "1") sessionStorage.removeItem("ra-app"); // masaüstünde önceden kalmış PWA bayrağını temizle
+        var v = sessionStorage.getItem("ra-app");
+        on = v === "1" || v === "native";
     } catch (e) {}
     window.RA_APP = on;
-    if (!on) return;
+    if (!on) { document.documentElement.classList.remove("ra-app", "ra-native"); return; }
     var d = document.documentElement; d.classList.add("ra-app");
     // uygulamaya özel parçalar (styles/app.css); renk teması sitedeki gibi Ayarlar'dan seçilir
     // sayfanın <head>'i app.css'i erken yüklediyse (ilk açılışta site görünümü yanıp sönmesin) tekrar ekleme
