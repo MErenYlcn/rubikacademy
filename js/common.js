@@ -820,6 +820,16 @@ function raInitSettings() {
         foot.appendChild(a);
         document.addEventListener("site-lang-change", function () { a.textContent = "⚙️ " + ((SETTINGS_TXT[raSetLang()] || SETTINGS_TXT.tr).set); });
     }
+    /* Footer'a "Teşekkürler" bağlantısı */
+    if (foot && !document.getElementById("raFootThx")) {
+        var THX = { tr: "Teşekkürler", en: "Thanks", fr: "Remerciements", ru: "Благодарности", de: "Danksagung", ar: "شكر وتقدير" };
+        var t = document.createElement("a");
+        t.id = "raFootThx"; t.className = "foot-set"; t.href = "/tesekkurler";
+        var thxTxt = function () { t.textContent = "🙏 " + (THX[raSetLang()] || THX.tr); };
+        thxTxt();
+        foot.appendChild(t);
+        document.addEventListener("site-lang-change", thxTxt);
+    }
 }
 
 /* =========================================
