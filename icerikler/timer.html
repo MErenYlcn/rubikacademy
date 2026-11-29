@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex, nofollow">
+<title>Rubik Academy - Timer</title>
+<link rel="icon" href="/icons/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b0d14">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles/common.css?v=20270140">
+<script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
+
+<style>
+[hidden] { display: none !important; }
+html, body.tm-body { height: 100%; }
+body.tm-body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; box-sizing: border-box; }
+body.tm-body footer, body.tm-body .bg-glow { display: none !important; }
+body.tm-body .navbar { position: relative; padding-top: 8px; padding-bottom: 8px; flex-shrink: 0; }
+:root { --tm-ok: #16a34a; --tm-bad: #dc2626; --tm-hold: #ef4444; --tm-ready: #22c55e; --tm-insp: #f59e0b; --tm-pb: #f59e0b; }
+html.dark-mode { --tm-ok: #4ade80; --tm-bad: #f87171; }
+
+.tm-main { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 10px 12px 12px; gap: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; border-radius: 11px; border: var(--card-bw) solid var(--card-border); background: var(--surface); color: var(--text); font: 800 13px Inter, sans-serif; cursor: pointer; box-shadow: var(--shadow-sm); white-space: nowrap; }
+.btn:hover { background: var(--surface-soft); }
+.btn.primary { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; }
+.btn.danger { color: var(--tm-bad); }
+.btn.on { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; }
+.btn:disabled { opacity: .45; cursor: default; }
+select.btn { padding-right: 8px; }
+.panel { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 16px; box-shadow: var(--shadow-sm); }
+
+/* kilit */
+.tm-lock { margin: auto; text-align: center; max-width: 420px; padding: 34px 22px; }
+.tm-lock .ic { font-size: 42px; margin-bottom: 8px; }
+.tm-lock b { display: block; font-size: 19px; color: var(--text); margin-bottom: 6px; }
+.tm-lock p { color: var(--text-soft); font-size: 15px; line-height: 1.6; }
+
+#tmApp { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+
+/* üst araç çubuğu */
+.tm-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.tm-bar .sp { flex: 1; }
+
+/* karıştırma */
+.tm-scrwrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tm-scr { font: 600 var(--scr-size, 22px)/1.45 "JetBrains Mono", monospace; color: var(--text); text-align: center; word-spacing: 3px; max-width: 1100px; padding: 0 6px; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; }
+.tm-scr.clickable { cursor: pointer; }
+.tm-scr.locked::before { content: "🔒 "; }
+.tm-scr.mega { white-space: pre; text-align: left; font-size: calc(var(--scr-size, 22px) * .72); }
+
+/* süre */
+.tm-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tm-time { font: 700 var(--time-size, 120px)/1 "JetBrains Mono", monospace; color: var(--text); letter-spacing: -2px; font-variant-numeric: tabular-nums; transition: color .08s; }
+.tm-time small { font-size: .62em; }
+.tm-time.hold { color: var(--tm-hold); }
+.tm-time.ready { color: var(--tm-ready); }
+.tm-time.insp { color: var(--tm-insp); }
+.tm-time.pb { color: var(--tm-pb); }
+.tm-sub { min-height: 22px; font: 700 15px "JetBrains Mono", monospace; color: var(--text-soft); display: flex; gap: 10px; align-items: center; }
+.tm-sub .up { color: var(--tm-bad); } .tm-sub .down { color: var(--tm-ok); }
+.tm-pbtag { background: var(--tm-pb); color: #1f1300; font: 900 12px Inter, sans-serif; padding: 3px 8px; border-radius: 999px; letter-spacing: .5px; }
+.tm-hint { color: var(--text-soft); font-size: 13px; font-weight: 600; min-height: 18px; text-align: center; }
+.tm-manual { display: flex; gap: 6px; }
+.tm-manual input { width: min(320px, 70vw); font: 700 38px "JetBrains Mono", monospace; text-align: center; padding: 8px 12px; border-radius: 14px; border: var(--card-bw) solid var(--card-border); background: var(--surface); color: var(--text); }
+
+/* işlemler */
+.tm-actions { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+
+/* alt paneller */
+.tm-bottom { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(240px, 1.1fr) minmax(220px, 1fr); gap: 10px; height: clamp(170px, 30vh, 300px); flex-shrink: 0; }
+.tm-pn { display: flex; flex-direction: column; min-height: 0; padding: 10px; }
+.tm-pn h3 { font: 800 12px Inter, sans-serif; letter-spacing: .6px; text-transform: uppercase; color: var(--text-soft); margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
+.tm-pn h3 .sp { flex: 1; }
+.tm-pn h3 button { border: 0; background: var(--surface-soft); color: var(--text); font: 800 11px Inter, sans-serif; padding: 3px 8px; border-radius: 7px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.tm-pn h3 button.on { background: var(--ui-accent); color: var(--ui-accent-text); }
+.tm-scroll { flex: 1; min-height: 0; overflow: auto; }
+
+.tm-list { width: 100%; border-collapse: collapse; font: 600 13px "JetBrains Mono", monospace; }
+.tm-list td { padding: 4px 6px; border-bottom: 1px solid var(--card-border); color: var(--text); }
+.tm-list td.n { color: var(--text-soft); width: 1%; white-space: nowrap; }
+.tm-list td.a { color: var(--text-soft); }
+.tm-list tr { cursor: pointer; }
+.tm-list tr:hover td { background: var(--surface-soft); }
+.tm-list td.pb { color: var(--tm-pb); font-weight: 800; }
+.tm-empty { color: var(--text-soft); font-size: 13px; text-align: center; padding: 14px 6px; }
+
+.tm-stats { width: 100%; border-collapse: collapse; font: 600 13px "JetBrains Mono", monospace; }
+.tm-stats th { text-align: right; font: 800 11px Inter, sans-serif; color: var(--text-soft); padding: 3px 6px; }
+.tm-stats th:first-child { text-align: left; }
+.tm-stats td { text-align: right; padding: 4px 6px; color: var(--text); border-bottom: 1px solid var(--card-border); }
+.tm-stats td:first-child { text-align: left; font-family: Inter, sans-serif; font-weight: 800; color: var(--text-soft); }
+.tm-stats td.best { color: var(--tm-pb); }
+.tm-count { font: 700 12px Inter, sans-serif; color: var(--text-soft); margin-top: 6px; }
+
+.tm-viz { flex: 1; min-height: 0; display: grid; place-items: center; }
+.tm-viz svg { max-width: 100%; max-height: 100%; }
+.tm-chart { width: 100%; height: 100%; display: block; }
+
+/* çözerken odak */
+body.tm-solving .tm-hide-solving { visibility: hidden; }
+body.tm-solving.tm-hidetime .tm-time { visibility: hidden; }
+
+/* modal */
+.tm-modal { position: fixed; inset: 0; z-index: 1500; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+.tm-modal.open { display: flex; }
+.tm-dlg { width: min(560px, 100%); max-height: 88dvh; overflow: auto; background: var(--surface); border-radius: 20px; padding: 18px 18px 16px; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+.tm-dlg h2 { font-size: 19px; font-weight: 850; color: var(--text); margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+.tm-dlg h2 .sp { flex: 1; }
+.tm-dlg h4 { font: 900 11.5px Inter, sans-serif; letter-spacing: .8px; text-transform: uppercase; color: var(--text-soft); margin: 16px 0 6px; }
+.tm-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--card-border); color: var(--text); font-size: 14px; }
+.tm-row label { flex: 1; cursor: pointer; }
+.tm-row label small { display: block; color: var(--text-soft); font-size: 12px; font-weight: 500; margin-top: 2px; }
+.tm-row select, .tm-row input[type=number] { font: 700 13px Inter, sans-serif; padding: 6px 8px; border-radius: 9px; border: var(--card-bw) solid var(--card-border); background: var(--surface-soft); color: var(--text); }
+.tm-row input[type=range] { width: 130px; }
+.tm-row input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ui-accent); }
+.tm-detail-t { font: 800 44px "JetBrains Mono", monospace; color: var(--text); }
+.tm-detail-s { font: 600 15px/1.5 "JetBrains Mono", monospace; color: var(--text); background: var(--surface-soft); padding: 10px 12px; border-radius: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.tm-dlg-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.tm-dlg textarea { width: 100%; min-height: 60px; border-radius: 12px; border: var(--card-bw) solid var(--card-border); background: var(--surface-soft); color: var(--text); padding: 8px 10px; font: 500 14px Inter, sans-serif; resize: vertical; box-sizing: border-box; }
+.tm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tm-chips .btn { padding: 5px 10px; font-size: 12.5px; }
+
+.tm-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--surface); padding: 9px 16px; border-radius: 12px; font: 700 13.5px Inter, sans-serif; z-index: 1600; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.tm-toast.show { opacity: 1; }
+#tmConfetti { position: fixed; inset: 0; pointer-events: none; z-index: 1400; }
+
+/* mobil */
+.tm-mtabs { display: none; }
+@media (max-width: 860px) {
+    body.tm-body .navbar { padding-top: 5px; padding-bottom: 5px; }
+    .tm-main { padding: 6px 8px 8px; gap: 6px; }
+    #tmApp { gap: 6px; }
+    .tm-scr { font-size: calc(var(--scr-size, 22px) * .82); max-height: 22vh; }
+    .tm-time { font-size: calc(var(--time-size, 120px) * .72); }
+    .tm-bottom { grid-template-columns: 1fr; height: clamp(150px, 30vh, 240px); }
+    .tm-bottom > .tm-pn { display: none; }
+    .tm-bottom > .tm-pn.mon { display: flex; }
+    .tm-mtabs { display: flex; gap: 4px; justify-content: center; }
+    .tm-mtabs button { border: 0; background: var(--surface-soft); color: var(--text-soft); font: 800 12px Inter, sans-serif; padding: 6px 12px; border-radius: 9px; cursor: pointer; }
+    .tm-mtabs button.on { background: var(--ui-accent); color: var(--ui-accent-text); }
+    .tm-bar .btn { padding: 7px 9px; font-size: 12.5px; }
+    .tm-bar .lbl { display: none; }
+    .tm-bar { flex-wrap: nowrap; }
+    .tm-bar select.btn { min-width: 0; max-width: 34vw; text-overflow: ellipsis; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+    .tm-bottom { height: 120px; }
+    .tm-time { font-size: calc(var(--time-size, 120px) * .6); }
+}
+</style>
+</head>
+<body class="tm-body">
+
+<header class="navbar">
+    <a href="/" class="nav-logo">
+        <img class="nav-logo-mark" src="/RubikAcademyLogo.png" alt="Rubik Academy">
+        <span class="nav-logo-text">Timer</span>
+    </a>
+    <div class="nav-right">
+        <nav class="nav-links">
+            <a href="/" data-i18n="navHome">Ana Sayfa</a>
+            <a href="/icerikler" class="active" data-i18n="navContent">İçerikler</a>
+        </nav>
+        <button class="dark-mode-btn" id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
+    </div>
+</header>
+
+<main class="tm-main">
+<section class="panel tm-lock" id="tmLock">
+    <div class="ic">🔒</div>
+    <b id="tmLockT">Kontrol ediliyor…</b>
+    <p id="tmLockP">Bu sayfa şu an yalnızca geliştiricilere açık.</p>
+</section>
+
+<div id="tmApp" hidden>
+    <div class="tm-bar tm-hide-solving">
+        <select class="btn" id="tmEvent" aria-label="Etkinlik"></select>
+        <select class="btn" id="tmSession" aria-label="Oturum"></select>
+        <button type="button" class="btn" id="tmSessBtn" title="Oturumları yönet">🗂️<span class="lbl"> Oturum</span></button>
+        <span class="sp"></span>
+        <button type="button" class="btn" id="tmManualBtn" title="Elle süre girişi">⌨️<span class="lbl"> Elle gir</span></button>
+        <button type="button" class="btn" id="tmSetBtn" title="Ayarlar">⚙️<span class="lbl"> Ayarlar</span></button>
+    </div>
+
+    <div class="tm-scrwrap tm-hide-solving">
+        <div class="tm-scr" id="tmScr" dir="ltr"></div>
+    </div>
+
+    <div class="tm-stage" id="tmStage">
+        <div class="tm-time" id="tmTime" dir="ltr">0.00</div>
+        <div class="tm-manual" id="tmManual" hidden>
+            <input id="tmManualIn" inputmode="decimal" autocomplete="off" placeholder="12.34" dir="ltr" aria-label="Süre">
+            <button type="button" class="btn primary" id="tmManualOk">✓</button>
+        </div>
+        <div class="tm-sub tm-hide-solving" id="tmSub" dir="ltr"></div>
+        <div class="tm-hint tm-hide-solving" id="tmHint"></div>
+    </div>
+
+    <div class="tm-actions tm-hide-solving">
+        <button type="button" class="btn" id="tmP2" title="Son çözüme +2">+2</button>
+        <button type="button" class="btn" id="tmDnf" title="Son çözüme DNF">DNF</button>
+        <button type="button" class="btn danger" id="tmDel" title="Son çözümü sil">✕</button>
+        <button type="button" class="btn" id="tmLockScr" title="Karıştırmayı kilitle">🔓</button>
+        <button type="button" class="btn" id="tmPrev" title="Önceki karıştırma">‹ Önceki</button>
+        <button type="button" class="btn" id="tmNext" title="Yeni karıştırma">Sonraki ›</button>
+    </div>
+
+    <div class="tm-mtabs tm-hide-solving" role="tablist">
+        <button type="button" data-p="list" class="on">Süreler</button>
+        <button type="button" data-p="stats">İstatistik</button>
+        <button type="button" data-p="viz">Grafik / Görsel</button>
+    </div>
+    <div class="tm-bottom tm-hide-solving">
+        <section class="panel tm-pn mon" data-p="list">
+            <h3>🕘 Süreler<span class="sp"></span><span id="tmListCount"></span></h3>
+            <div class="tm-scroll" id="tmList"></div>
+        </section>
+        <section class="panel tm-pn" data-p="stats">
+            <h3>📊 İstatistik</h3>
+            <div class="tm-scroll" id="tmStats"></div>
+        </section>
+        <section class="panel tm-pn" data-p="viz">
+            <h3><span id="tmVizT">Karıştırma</span><span class="sp"></span><button type="button" id="tmVizScr" class="on">Görsel</button><button type="button" id="tmVizChart">Grafik</button></h3>
+            <div class="tm-viz" id="tmViz"></div>
+        </section>
+    </div>
+</div>
+</main>
+
+<div class="tm-modal" id="tmSetM" role="dialog" aria-modal="true" aria-labelledby="tmSetH"><div class="tm-dlg" id="tmSetDlg"></div></div>
+<div class="tm-modal" id="tmSolveM" role="dialog" aria-modal="true"><div class="tm-dlg" id="tmSolveDlg"></div></div>
+<div class="tm-modal" id="tmSessM" role="dialog" aria-modal="true"><div class="tm-dlg" id="tmSessDlg"></div></div>
+<canvas id="tmConfetti"></canvas>
+<div class="tm-toast" id="tmToast"></div>
+
+<script>var PAGE_ID = "timer";</script>
+<script src="/js/i18n.js?v=20270140"></script>
+<script src="/js/common.js?v=20270140"></script>
+<script src="/js/firebase-config.js?v=20270140"></script>
+<script src="/js/account.js?v=20270140"></script>
+<script src="/js/vendor/cubejs/cube.js?v=20270140"></script>
+<script src="/js/timer-core.js?v=20270140"></script>
+<script src="/js/timer.js?v=20270140"></script>
+</body>
+</html>

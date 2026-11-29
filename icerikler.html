@@ -366,6 +366,16 @@ html[dir="rtl"] .item-go { transform: scaleX(-1); }
             </span>
             <span class="item-go" aria-hidden="true">→</span>
         </a>
+        <!-- TIMER (yalnız geliştirici; js ile görünür) -->
+        <a href="/icerikler/timer" class="item" id="devTimer" aria-label="Timer" hidden style="display:none">
+            <span class="item-logo blue"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5"/><path d="M9.5 3h5"/><path d="M12 3v2.5"/></g></svg></span>
+            <span class="item-info">
+                <span class="item-tag">GELİŞTİRİCİ</span>
+                <h3>Timer</h3>
+                <span class="item-p">İnceleme, oturumlar, ao5/ao12/ao100, grafik ve karıştırma görseliyle küp zamanlayıcısı.</span>
+            </span>
+            <span class="item-go" aria-hidden="true">→</span>
+        </a>
         <!-- KAMERA TIMER (yalnız geliştirici; js ile görünür) -->
         <a href="/icerikler/kamera-timer" class="item" id="devKamTimer" aria-label="Kamera Timer" hidden style="display:none">
             <span class="item-logo blue"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="11" rx="2.5"/><path d="M16 11l5-3v9l-5-3"/><path d="M9.5 10.5v2.5l1.6 1"/></g></svg></span>
@@ -474,10 +484,10 @@ html[dir="rtl"] .item-go { transform: scaleX(-1); }
 <script>
 // Geliştirici kartı: yalnız "gelistirici" rolü ya da yönetici görür
 (function () {
-    var A = window.Account, el = document.getElementById("devKamTimer");
-    if (!A || !A.onChange || !el) return;
+    var A = window.Account, els = ["devKamTimer", "devTimer"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!A || !A.onChange || !els.length) return;
     A.onChange(function (u) {
-        function show(on) { if (el.hidden === !on) return; el.hidden = !on; el.style.display = on ? "" : "none"; window.dispatchEvent(new Event("resize")); }
+        function show(on) { var ch = false; els.forEach(function (el) { if (el.hidden === !on) return; el.hidden = !on; el.style.display = on ? "" : "none"; ch = true; }); if (ch) window.dispatchEvent(new Event("resize")); }
         if (!u) { show(false); return; }
         if (A.isAdmin && A.isAdmin()) { show(true); return; }
         A.getAccess(u.uid).then(function (a) { show(a.role === "gelistirici"); }, function () { show(false); });
