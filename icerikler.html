@@ -366,6 +366,16 @@ html[dir="rtl"] .item-go { transform: scaleX(-1); }
             </span>
             <span class="item-go" aria-hidden="true">→</span>
         </a>
+        <!-- KAMERA TIMER (yalnız geliştirici; js ile görünür) -->
+        <a href="/icerikler/kamera-timer" class="item" id="devKamTimer" aria-label="Kamera Timer" hidden style="display:none">
+            <span class="item-logo blue"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="11" rx="2.5"/><path d="M16 11l5-3v9l-5-3"/><path d="M9.5 10.5v2.5l1.6 1"/></g></svg></span>
+            <span class="item-info">
+                <span class="item-tag">GELİŞTİRİCİ</span>
+                <h3>Kamera Timer</h3>
+                <span class="item-p">Kamera ellerini takip eder; eller sabitken turuncu/yeşil yanar, kalkınca süre başlar.</span>
+            </span>
+            <span class="item-go" aria-hidden="true">→</span>
+        </a>
         <!-- EV YARIŞMASI -->
         <a href="/icerikler/ev-yarismasi" class="item" aria-label="Ev Yarışması">
             <span class="item-logo orange"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/></g><path d="M12 11.3l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#fff"/></svg></span>
@@ -447,7 +457,7 @@ html[dir="rtl"] .item-go { transform: scaleX(-1); }
 (function () {
     function fill() {
         document.querySelectorAll(".items").forEach(function (g) {
-            var it = Array.prototype.filter.call(g.children, function (x) { return x.classList.contains("item"); });
+            var it = Array.prototype.filter.call(g.children, function (x) { return x.classList.contains("item") && !x.hidden; });
             it.forEach(function (x, i) { x.style.gridColumn = ""; });
             var cols = getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length; if (cols < 2) return;
             var span = it.map(function (x, i) { return i === 0 ? Math.min(2, cols) : 1; }), used = 0, row = [];
@@ -459,6 +469,19 @@ html[dir="rtl"] .item-go { transform: scaleX(-1); }
         });
     }
     fill(); window.addEventListener("resize", fill);
+})();
+</script>
+<script>
+// Geliştirici kartı: yalnız "gelistirici" rolü ya da yönetici görür
+(function () {
+    var A = window.Account, el = document.getElementById("devKamTimer");
+    if (!A || !A.onChange || !el) return;
+    A.onChange(function (u) {
+        function show(on) { if (el.hidden === !on) return; el.hidden = !on; el.style.display = on ? "" : "none"; window.dispatchEvent(new Event("resize")); }
+        if (!u) { show(false); return; }
+        if (A.isAdmin && A.isAdmin()) { show(true); return; }
+        A.getAccess(u.uid).then(function (a) { show(a.role === "gelistirici"); }, function () { show(false); });
+    });
 })();
 </script>
 </body>
