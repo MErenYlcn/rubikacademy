@@ -3,7 +3,7 @@
    - Giriş: klavye / dokunmatik (basılı tut–bırak, donma süresi), elle giriş, kablolu timer (Stackmat), GAN akıllı timer
    - WCA incelemesi: ayarlanabilir süre, 8/12 sn sesli/bip uyarı, otomatik +2/DNF, süre bitince otomatik başlat, BLD'de yok
    - Elle faz bölme (çözerken her basış bir fazı kapatır), ısınma modu (kaydetme / PB / eşik altı otomatik kaydet)
-   - Oturumlar (yeni, ad değiştir, sil, birleştir), özel küp türleri, 3x3 alt türleri (WCA rastgele durum, 2-gen, 3-gen, <M,U>)
+   - Oturumlar (yeni, ad değiştir, sil, birleştir), özel küp türleri; 3x3 karıştırması WCA tarzı rastgele durum
    - Renk nötr karıştırma, karıştırmayı düzenle / kilitle / önceki / sonraki, tıklayınca kopyala / sonraki
    - Ayarlanabilir istatistik tablosu ve liste sütunları, ortalama ayrıntısı + kopyala, PB vurgusu, konfeti
    - Grafikler: süre grafiği, süre dağılımı; İstatistik penceresi: seri, 365 gün etkinlik, günlük / saatlik, etkinlik dağılımı
@@ -40,6 +40,7 @@
         var so = JSON.parse(lsGet(LS_SET));
         if (so) { for (var k in DEF) if (k in so) set[k] = so[k]; if (so.manual && !so.input) set.input = "manual"; }
     } catch (e) {}
+    set.sub333 = "rs"; // karıştırma türü seçimi yok: 3x3 her zaman WCA (rastgele durum)
     function saveSet() { lsSet(LS_SET, JSON.stringify(set)); }
 
     /* ---------- veri: oturumlar ---------- */
@@ -122,7 +123,6 @@
         el.title = set.scrClick === "copy" ? "Kopyalamak için tıkla" : set.scrClick === "next" ? "Yeni karıştırma için tıkla" : "";
         $("tmLockScr").classList.toggle("on", scrLocked);
         $("tmPrev").disabled = scrIdx <= 0;
-        var sub = $("tmSub333"); sub.hidden = !e.subs;
         if (vizMode === "scr") renderViz();
     }
 
@@ -697,7 +697,6 @@
             row("Eşik süresi (" + esc(e.name) + ")", "saniye · bu süre ve altındaki çözümler kaydedilir", '<input type="number" id="tmThr" min="0" max="600" step="0.5" value="' + (set.warmupThr[data.ev] || "") + '" style="width:76px">') +
             row("Günlük hedef (" + esc(e.name) + ")", "Bugün yapmak istediğin çözüm sayısı (0 = kapalı)", '<input type="number" id="tmGoalIn" min="0" max="5000" step="1" value="' + (set.goals[data.ev] || 0) + '" style="width:76px">') +
             "<h4>Karıştırma</h4>" +
-            row("3x3 karıştırma türü", "WCA: rastgele durum (resmî yarışmalardaki gibi)", sel("sub333", T.SUB333.map(function (s) { return [s.id, s.name]; }))) +
             row("Renk nötr", "Her karıştırmayı farklı bir yüzden başlat (cross antrenmanı)", sel("cn", [["none", "Kapalı"], ["dual", "İki renk (beyaz/sarı)"], ["six", "Altı renk"]])) +
             row("Kısa cross bildirimi", "3x3'te karıştırmada çok kısa bir cross varsa çözümden sonra söyler", chk("shortcutHint")) +
             row("Kısa cross sesi", "", chk("shortcutVoice")) +
@@ -799,7 +798,6 @@
     /* ---------- etkinlik ---------- */
     function fillEvents() {
         $("tmEvent").innerHTML = T.allEvents().map(function (e) { return '<option value="' + e.id + '"' + (e.id === data.ev ? " selected" : "") + ">" + esc(e.name) + "</option>"; }).join("");
-        $("tmSub333").innerHTML = T.SUB333.map(function (s) { return '<option value="' + s.id + '"' + (s.id === set.sub333 ? " selected" : "") + ">" + esc(s.name) + "</option>"; }).join("");
     }
     function changeEvent(id) {
         if (st !== "idle") cancelAll();
@@ -811,7 +809,6 @@
     /* ---------- olaylar ---------- */
     function bind() {
         $("tmEvent").onchange = function () { this.blur(); changeEvent(this.value); };
-        $("tmSub333").onchange = function () { this.blur(); set.sub333 = this.value; saveSet(); rsQueue = []; resetScrambles(); };
         $("tmSession").onchange = function () {
             this.blur();
             if (this.value === "__new") { newSession(); fillSessions(); return; }
