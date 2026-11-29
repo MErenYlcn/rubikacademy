@@ -29,7 +29,7 @@
         freeze: 0.3, remoteCompat: false, phases: 1, dp: 2, zeroAfter: false,
         inspection: false, inspTime: 15, inspAlert: "voice", inspAuto: false,
         sounds: true, haptic: true,
-        hideTime: false, focus: true, timeSize: 120, scrSize: 22, bg: "none", bgMotion: true,
+        hideTime: false, focus: true, timeSize: 120, scrSize: 22, bg: "aurora", bgMotion: true,
         scrMono: true, scrAlign: "center", scrClick: "none", cn: "none", sub333: "rs",
         statRows: [3, 5, 12, 50, 100], listCols: [5, 12], highlightPb: "color",
         pbConfetti: true, confirmDel: true, shortcutHint: true, shortcutVoice: false,
@@ -121,9 +121,9 @@
         el.style.fontFamily = set.scrMono ? "" : "Inter, sans-serif";
         el.style.textAlign = set.scrAlign;
         el.title = set.scrClick === "copy" ? "Kopyalamak için tıkla" : set.scrClick === "next" ? "Yeni karıştırma için tıkla" : "";
-        $("tmLockScr").classList.toggle("on", scrLocked);
-        $("tmPrev").disabled = scrIdx <= 0;
-        if (vizMode === "scr") renderViz();
+        $("tmLockScr").classList.toggle("on", scrLocked); $("tmLockM").classList.toggle("on", scrLocked);
+        $("tmPrev").disabled = scrIdx <= 0; $("tmPrevM").disabled = scrIdx <= 0;
+        renderViz();
     }
 
     /* ---------- süre tutma ---------- */
@@ -341,8 +341,11 @@
         saveData(); if (r === solves()[0]) { lastShown = fmtS(r); setTimeText(idleText()); $("tmSub").innerHTML = ""; }
         renderAll();
     }
-    function delSolve(r) {
-        if (set.confirmDel && !confirm("Bu süre silinsin mi? (" + fmtS(r) + ")")) return false;
+    function delSolve(r, after) {
+        if (set.confirmDel) { ask({ title: "Süre silinsin mi?", text: fmtS(r) + " kalıcı olarak silinecek.", ok: "Sil", danger: true }).then(function (y) { if (y) { doDel(r); if (after) after(); } }); return; }
+        doDel(r); if (after) after();
+    }
+    function doDel(r) {
         var list = solves(), i = list.indexOf(r);
         if (i < 0) return false;
         list.splice(i, 1); saveData();
@@ -362,7 +365,7 @@
         var man = set.input === "manual";
         $("tmManual").hidden = !man; $("tmTime").hidden = man;
         $("tmManualBtn").classList.toggle("on", man);
-        $("tmInput").value = set.input;
+        $("tmInput").value = set.input; syncSelects();
         hwSetup();
         if (set.input === "stackmat" && window.HwTimer && !hwOn) HwTimer.auto();
         hint("");
@@ -378,7 +381,7 @@
     function hint(s) { $("tmHint").textContent = s || defaultHint(); }
 
     /* ---------- çizimler ---------- */
-    function renderAll() { renderList(); renderStats(); renderGoal(); renderWarm(); if (vizMode !== "scr") renderViz(); applyLook(); }
+    function renderAll() { renderList(); renderStats(); renderGoal(); renderWarm(); renderChart(); applyLook(); }
     var BG = { none: "Yok", aurora: "Kuzey Işığı", galaxy: "Galaksi", horizon: "Neon Ufuk", liquid: "Akışkan", bokeh: "Bokeh" };
     function applyLook() {
         var r = document.documentElement.style;
@@ -386,7 +389,7 @@
         document.body.setAttribute("data-bg", set.bg); document.body.classList.toggle("tm-bgstill", !set.bgMotion);
     }
     function renderWarm() { $("tmWarmBtn").classList.toggle("on", !!set.warmup); $("tmWarmNote").hidden = !set.warmup;
-        $("tmWarmNote").textContent = set.warmupAuto === "pb" ? "🔥 Isınma açık · yalnız PB'ler kaydedilir" : set.warmupAuto === "threshold" && set.warmupThr[data.ev] ? "🔥 Isınma açık · " + set.warmupThr[data.ev] + " sn ve altı kaydedilir" : "🔥 Isınma açık · çözümler kaydedilmez"; }
+        $("tmWarmNote").textContent = set.warmupAuto === "pb" ? "Isınma açık. Sadece PB'ler kaydedilir." : set.warmupAuto === "threshold" && set.warmupThr[data.ev] ? "Isınma açık. " + set.warmupThr[data.ev] + " sn ve altı kaydedilir." : "Isınma açık. Çözümler kaydedilmez."; }
     function renderGoal() {
         var g = +set.goals[data.ev] || 0, box = $("tmGoal");
         if (!g) { box.hidden = true; return; }
@@ -402,7 +405,7 @@
     function renderList() {
         var list = solves(), box = $("tmList");
         $("tmListCount").textContent = list.length ? list.length + " çözüm" : "";
-        if (!list.length) { box.innerHTML = '<div class="tm-empty">Henüz süre yok. İlk çözümünü yap!</div>'; return; }
+        if (!list.length) { box.innerHTML = '<div class="tm-empty"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M32 14 48 22v18L32 48 16 40V22z"/><path d="M16 22l16 8 16-8M32 30v18"/><path d="M24 18l16 8M40 18 24 26" opacity=".5"/><path d="M10 30a22 10 0 0 0 44 4M54 30a22 10 0 0 0-44-4" stroke-dasharray="3 4"/></svg>Henüz çözüm yok</div>'; return; }
         var vals = list.map(T.val), pbs = {}, run = Infinity;
         for (var j = list.length - 1; j >= 0; j--) if (vals[j] < run) { run = vals[j]; pbs[j] = 1; }
         var cols = set.listCols || [];
@@ -429,7 +432,9 @@
         var pref = s.rows.filter(function (r) { return r.n === 5 || r.n === 12 || r.n === 100; });
         if (pref.length < 3) pref = pref.concat(s.rows.filter(function (r) { return r.n !== 3 && pref.indexOf(r) < 0; })).slice(0, 3);
         var tiles = pref.slice(0, 3).map(function (r) { return '<div class="tm-tile" data-avg="' + r.n + '"><small>' + r.name + "</small><b>" + fmt(r.cur) + "</b></div>"; }).join("");
-        var html = '<div class="tm-tiles">' + tiles + '<div class="tm-tile"><small>Ortalama</small><b>' + fmt(s.mean) + "</b></div></div>";
+        var tilesHtml = tiles + '<div class="tm-tile"><small>Ortalama</small><b>' + fmt(s.mean) + "</b></div>";
+        var tm = $("tmTilesM"); if (tm) tm.innerHTML = tilesHtml;
+        var html = '<div class="tm-tiles">' + tilesHtml + "</div>";
         html += '<table class="tm-stats"><thead><tr><th></th><th>Şu an</th><th>En iyi</th></tr></thead><tbody>';
         var last = solves()[0];
         html += "<tr><td>Tek</td><td>" + (last ? esc(fmtS(last)) : "-") + '</td><td class="best">' + fmt(s.best) + "</td></tr>";
@@ -439,7 +444,6 @@
         $("tmStats").innerHTML = html;
     }
 
-    var vizMode = "scr";
     var FACE_COL = { U: "#ffffff", R: "#e53935", F: "#43a047", D: "#fdd835", L: "#fb8c00", B: "#1e88e5" };
     function cubeNet(n, scr) {
         if (!window.Cube) return "";
@@ -459,16 +463,18 @@
         }
         return out + "</svg>";
     }
+    // karıştırma görseli (sağ alt modül)
     function renderViz() {
-        var box = $("tmViz");
-        ["scr", "chart", "dist"].forEach(function (m) { $("tmViz_" + m).classList.toggle("on", vizMode === m); });
-        if (vizMode === "scr") {
-            var e = ev(), s = (curScr() || "").replace(/\s+(z2|z'|z|x'|x|x2)$/, "");
-            box.innerHTML = e.viz && /^[URFDLB'2\s]*$/.test(s) ? cubeNet(e.viz, s) : '<div class="tm-empty">Bu karıştırma için görsel yok.</div>';
-            return;
-        }
+        var box = $("tmViz"), e = ev(), sc = (curScr() || "").replace(/\s+(z2|z'|z|x'|x|x2)$/, "");
+        box.innerHTML = e.viz && /^[URFDLB'2\s]*$/.test(sc) ? cubeNet(e.viz, sc) : '<div class="tm-empty">Bu karıştırma için görsel yok.</div>';
+    }
+    // grafik modülü: süre grafiği / dağılım
+    var chartMode = "chart";
+    function renderChart() {
+        var box = $("tmChartBox"); if (!box || !box.offsetParent) return;
+        $("tmCh_chart").classList.toggle("on", chartMode === "chart"); $("tmCh_dist").classList.toggle("on", chartMode === "dist");
         box.innerHTML = '<canvas class="tm-chart" id="tmChart"></canvas>';
-        if (vizMode === "chart") drawChart($("tmChart"), solves()); else drawDist($("tmChart"), solves());
+        if (chartMode === "chart") drawChart($("tmChart"), solves()); else drawDist($("tmChart"), solves());
     }
     function chartCtx(cv) {
         var rect = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
@@ -482,7 +488,7 @@
         var list = src.slice(0, 100).reverse(), vals = list.map(T.val), c = chartCtx(cv), g = c.g, W = c.W, H = c.H;
         var ok = vals.filter(function (x) { return x !== Infinity; });
         if (ok.length < 2) { g.fillStyle = c.txt; g.font = "600 13px Inter"; g.textAlign = "center"; g.fillText("Grafik için en az 2 süre gerekli.", W / 2, H / 2); return; }
-        var lo = Math.min.apply(null, ok), hi = Math.max.apply(null, ok), pad = (hi - lo) * 0.1 || 500; lo -= pad; hi += pad;
+        var lo = Math.min.apply(null, ok), hi = Math.max.apply(null, ok), pad = (hi - lo) * 0.1 || 500; lo = Math.max(0, lo - pad); hi += pad;
         var L = 44, R = 8, Tp = 8, B = 16;
         function X(i) { return L + (W - L - R) * (list.length === 1 ? 0.5 : i / (list.length - 1)); }
         function Y(v) { return Tp + (H - Tp - B) * (1 - (v - lo) / (hi - lo)); }
@@ -532,13 +538,100 @@
     }
 
     /* ---------- modallar ---------- */
-    function modalOpen() { return !!document.querySelector(".tm-modal.open"); }
+    function modalOpen() { return !!document.querySelector(".tm-modal.open, .tm-dd-menu"); }
+
+    /* ---------- özel açılır menü: tarayıcının düz <select> listesi yerine ----------
+       <select> değerin kaynağı olarak kalır (gizli); seçimde "change" olayı tetiklenir. */
+    var CHEV = '<svg class="tm-dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    var CHECK = '<svg class="tm-dd-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var ddOpen = null;
+    function enhanceSelect(sel) {
+        if (sel._dd) { sel._dd.sync(); return; }
+        var wrap = document.createElement("span"), btn = document.createElement("button");
+        wrap.className = "tm-dd" + (sel.classList.contains("tm-sel") ? " pill" : sel.closest("h3") ? " mini" : " box");
+        if (sel.id) wrap.setAttribute("data-for", sel.id);
+        btn.type = "button"; btn.className = "tm-dd-btn"; btn.setAttribute("aria-haspopup", "listbox");
+        if (sel.getAttribute("aria-label")) btn.setAttribute("aria-label", sel.getAttribute("aria-label"));
+        if (sel.title) btn.title = sel.title;
+        sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(btn); wrap.appendChild(sel);
+        sel.style.display = "none";
+        function sync() { var o = sel.options[sel.selectedIndex]; btn.innerHTML = '<span class="tm-dd-v">' + esc(o ? o.textContent : "") + "</span>" + CHEV; }
+        btn.addEventListener("click", function (e) { e.stopPropagation(); if (ddOpen && ddOpen.sel === sel) closeDD(); else openDD(sel, btn); });
+        sel._dd = { sync: sync }; sync();
+    }
+    function syncSelects() { document.querySelectorAll("select").forEach(function (x) { if (x._dd) x._dd.sync(); }); }
+    function closeDD() {
+        if (!ddOpen) return;
+        ddOpen.menu.remove(); ddOpen.btn.classList.remove("open"); ddOpen.btn.setAttribute("aria-expanded", "false");
+        document.removeEventListener("pointerdown", ddOutside, true); document.removeEventListener("keydown", ddKey, true);
+        window.removeEventListener("resize", closeDD); window.removeEventListener("scroll", ddScroll, true);
+        ddOpen = null;
+    }
+    function ddOutside(e) { if (ddOpen && !ddOpen.menu.contains(e.target) && !ddOpen.btn.contains(e.target)) { e.stopPropagation(); closeDD(); } }
+    function ddScroll(e) { if (ddOpen && !ddOpen.menu.contains(e.target)) closeDD(); }
+    function ddKey(e) {
+        if (!ddOpen) return;
+        var items = [].slice.call(ddOpen.menu.querySelectorAll(".tm-dd-opt")), i = items.indexOf(document.activeElement);
+        if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); var b = ddOpen.btn; closeDD(); b.focus(); }
+        else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); e.stopPropagation(); var n = items[Math.max(0, Math.min(items.length - 1, (i < 0 ? 0 : i + (e.key === "ArrowDown" ? 1 : -1))))]; if (n) n.focus(); }
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); if (i >= 0) items[i].click(); }
+        else if (e.key === "Tab") closeDD();
+        else e.stopPropagation();
+    }
+    function openDD(sel, btn) {
+        closeDD();
+        var menu = document.createElement("div"); menu.className = "tm-dd-menu"; menu.setAttribute("role", "listbox");
+        [].forEach.call(sel.options, function (o, k) {
+            var it = document.createElement("button"); it.type = "button"; it.className = "tm-dd-opt" + (k === sel.selectedIndex ? " on" : "") + (o.value === "__new" ? " act" : "");
+            it.setAttribute("role", "option"); it.setAttribute("aria-selected", k === sel.selectedIndex ? "true" : "false");
+            it.innerHTML = "<span>" + esc(o.textContent) + "</span>" + (k === sel.selectedIndex ? CHECK : "");
+            it.onclick = function () {
+                closeDD();
+                if (sel.selectedIndex !== k || o.value === "__new") { sel.selectedIndex = k; sel._dd.sync(); sel.dispatchEvent(new Event("change", { bubbles: true })); }
+                btn.blur();
+            };
+            menu.appendChild(it);
+        });
+        document.body.appendChild(menu);
+        var r = btn.getBoundingClientRect(), mw = Math.max(r.width, menu.offsetWidth), vw = innerWidth, vh = innerHeight;
+        var left = Math.min(Math.max(8, r.left), vw - mw - 8), below = vh - r.bottom - 8, above = r.top - 8;
+        menu.style.minWidth = r.width + "px"; menu.style.left = left + "px";
+        if (below >= Math.min(menu.offsetHeight, 260) || below >= above) { menu.style.top = (r.bottom + 6) + "px"; menu.style.maxHeight = Math.max(140, below - 6) + "px"; }
+        else { menu.style.maxHeight = Math.max(140, above - 6) + "px"; menu.style.top = Math.max(8, r.top - 6 - Math.min(menu.offsetHeight, above - 6)) + "px"; menu.classList.add("up"); }
+        btn.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+        ddOpen = { sel: sel, btn: btn, menu: menu };
+        var cur = menu.querySelector(".on"); if (cur) { cur.scrollIntoView({ block: "nearest" }); cur.focus({ preventScroll: true }); }
+        setTimeout(function () { document.addEventListener("pointerdown", ddOutside, true); document.addEventListener("keydown", ddKey, true); window.addEventListener("resize", closeDD); window.addEventListener("scroll", ddScroll, true); }, 0);
+    }
     function openM(id) { $(id).classList.add("open"); }
-    function closeM(id) { $(id).classList.remove("open"); }
-    function dlg(html) { var d = $("tmDlg"); d.innerHTML = html; var x = d.querySelector("[data-x]"); if (x) x.onclick = function () { closeM("tmM"); }; openM("tmM"); return d; }
+    function closeM(id) { closeDD(); $(id).classList.remove("open"); }
+    function dlg(html) { closeDD(); var d = $("tmDlg"); d.innerHTML = html; d.querySelectorAll("select").forEach(enhanceSelect); var x = d.querySelector("[data-x]"); if (x) x.onclick = function () { closeM("tmM"); }; openM("tmM"); return d; }
     function head(t) { return "<h2>" + t + '<span class="sp"></span><button type="button" class="btn" data-x aria-label="Kapat">✕</button></h2>'; }
+    // Tarayıcının confirm/prompt pencereleri yerine sayfanın tasarımına uygun pencere.
+    // o: {title, text, input (bool), value, max, ok, cancel, danger} → Promise (onay: true/false, metin: string/null)
+    function ask(o) {
+        return new Promise(function (res) {
+            var d = $("tmAskDlg"), M = $("tmAskM");
+            d.innerHTML = "<h3>" + esc(o.title) + "</h3>" + (o.text ? "<p>" + esc(o.text) + "</p>" : "") +
+                (o.input ? '<input id="tmAskIn" autocomplete="off" maxlength="' + (o.max || 60) + '" value="' + esc(o.value || "") + '"' + (o.mono ? ' class="mono" dir="ltr"' : "") + ">" : "") +
+                '<div class="tm-ask-act"><button type="button" class="btn" data-c>' + esc(o.cancel || "Vazgeç") + '</button><button type="button" class="btn ' + (o.danger ? "dangerf" : "primary") + '" data-o>' + esc(o.ok || "Tamam") + "</button></div>";
+            var closed = false;
+            function done(v) { if (closed) return; closed = true; M.classList.remove("open"); document.removeEventListener("keydown", key, true); M.onclick = null; res(v); }
+            function no() { done(o.input ? null : false); }
+            function ok() { done(o.input ? $("tmAskIn").value : true); }
+            function key(e) {
+                if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); no(); }
+                else if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); ok(); }
+                else e.stopPropagation();
+            }
+            d.querySelector("[data-c]").onclick = no; d.querySelector("[data-o]").onclick = ok;
+            M.onclick = function (e) { if (e.target === M) no(); };
+            M.classList.add("open"); document.addEventListener("keydown", key, true);
+            setTimeout(function () { var i = $("tmAskIn"); if (i) { i.focus(); i.select(); } else d.querySelector("[data-o]").focus(); }, 0);
+        });
+    }
     function toast(s) { var t = $("tmToast"); t.textContent = s; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("show"); }, 2400); }
-    function copy(s) { (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { toast("Kopyalandı."); }, function () { prompt("Kopyala:", s); }); }
+    function copy(s) { (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { toast("Kopyalandı."); }, function () { ask({ title: "Kopyala", text: "Panoya kopyalanamadı, metni seçip kopyala.", input: true, value: s, max: 5000, mono: true, ok: "Kapat", cancel: "Kapat" }); }); }
 
     function openSolve(i) {
         var list = solves(), r = list[i]; if (!r) return;
@@ -565,7 +658,7 @@
         $("tmNote").onchange = function () { r.c = this.value.slice(0, 300) || undefined; saveData(); renderList(); };
         dl.querySelector("[data-copy]").onclick = function () { copy(fmtS(r) + "   " + (r.scr || "") + (r.ph ? "\n" + r.ph.map(function (x) { return fmt(x); }).join(" / ") : "")); };
         dl.querySelector("[data-use]").onclick = function () { if (r.scr) { scrHist.splice(scrIdx + 1, 0, r.scr); scrIdx++; renderScr(); closeM("tmM"); toast("Karıştırma yüklendi."); } };
-        dl.querySelector("[data-del]").onclick = function () { if (delSolve(r)) closeM("tmM"); };
+        dl.querySelector("[data-del]").onclick = function () { delSolve(r, function () { closeM("tmM"); }); };
     }
     function openAvg(n, from) {
         var list = solves().slice(from || 0);
@@ -600,32 +693,35 @@
         var dl = dlg(html);
         function byId(id) { return data.sessions.filter(function (x) { return x.id === id; })[0]; }
         dl.querySelectorAll("[data-sel]").forEach(function (b) { b.onclick = function () { data.cur[data.ev] = b.getAttribute("data-sel"); saveData(); afterSessionChange(); openSessions(); }; });
-        dl.querySelectorAll("[data-ren]").forEach(function (b) { b.onclick = function () { var s = byId(b.getAttribute("data-ren")); var n = prompt("Oturum adı:", s.name); if (n && n.trim()) { s.name = n.trim().slice(0, 40); saveData(); fillSessions(); openSessions(); } }; });
+        dl.querySelectorAll("[data-ren]").forEach(function (b) { b.onclick = function () { var s = byId(b.getAttribute("data-ren")); ask({ title: "Oturumu yeniden adlandır", input: true, value: s.name, max: 40, ok: "Kaydet" }).then(function (n) { if (n && n.trim()) { s.name = n.trim().slice(0, 40); saveData(); fillSessions(); openSessions(); } }); }; });
         dl.querySelectorAll("[data-merge]").forEach(function (b) {
             b.onclick = function () {
                 var s = byId(b.getAttribute("data-merge")), c = curSession();
-                if (!confirm("“" + s.name + "” (" + s.solves.length + " çözüm) “" + c.name + "” içine birleştirilsin mi? “" + s.name + "” silinir.")) return;
+                ask({ title: "Oturumlar birleştirilsin mi?", text: "“" + s.name + "” (" + s.solves.length + " çözüm) “" + c.name + "” içine taşınacak ve “" + s.name + "” silinecek.", ok: "Birleştir" }).then(function (y) { if (!y) return;
                 c.solves = c.solves.concat(s.solves).sort(function (a, b) { return (b.d || 0) - (a.d || 0); });
                 data.sessions = data.sessions.filter(function (x) { return x !== s; });
-                saveData(); afterSessionChange(); openSessions();
+                saveData(); afterSessionChange(); openSessions(); });
             };
         });
         dl.querySelectorAll("[data-rm]").forEach(function (b) {
             b.onclick = function () {
                 var id = b.getAttribute("data-rm"), s = byId(id);
-                if (!confirm("“" + s.name + "” oturumu ve içindeki " + s.solves.length + " çözüm silinsin mi? Bu geri alınamaz.")) return;
+                ask({ title: "Oturum silinsin mi?", text: "“" + s.name + "” ve içindeki " + s.solves.length + " çözüm kalıcı olarak silinecek.", ok: "Sil", danger: true }).then(function (y) { if (!y) return;
                 data.sessions = data.sessions.filter(function (x) { return x.id !== id; });
                 if (data.cur[data.ev] === id) delete data.cur[data.ev];
-                saveData(); afterSessionChange(); openSessions();
+                saveData(); afterSessionChange(); openSessions(); });
             };
         });
-        dl.querySelector("[data-new]").onclick = function () { newSession(); openSessions(); };
+        dl.querySelector("[data-new]").onclick = function () { newSession(openSessions); };
     }
-    function newSession() {
+    function newSession(after) {
         var n = sessionsOf(data.ev).length + 1;
-        var name = prompt("Yeni oturum adı:", "Oturum " + n); if (name == null) return;
-        var s = { id: uid(), name: (name.trim() || "Oturum " + n).slice(0, 40), ev: data.ev, solves: [] };
-        data.sessions.push(s); data.cur[data.ev] = s.id; saveData(); afterSessionChange();
+        ask({ title: "Yeni oturum", text: ev().name + " için yeni bir oturum açılacak.", input: true, value: "Oturum " + n, max: 40, ok: "Oluştur" }).then(function (name) {
+            if (name == null) { fillSessions(); return; }
+            var s = { id: uid(), name: (name.trim() || "Oturum " + n).slice(0, 40), ev: data.ev, solves: [] };
+            data.sessions.push(s); data.cur[data.ev] = s.id; saveData(); afterSessionChange();
+            if (after) after();
+        });
     }
     function afterSessionChange() {
         fillSessions(); lastShown = solves()[0] ? fmtS(solves()[0]) : null;
@@ -633,7 +729,8 @@
     }
     function fillSessions() {
         var sel = $("tmSession"), cur = curSession();
-        sel.innerHTML = sessionsOf(data.ev).map(function (s) { return '<option value="' + s.id + '"' + (s.id === cur.id ? " selected" : "") + ">" + esc(s.name) + " (" + s.solves.length + ")</option>"; }).join("") + '<option value="__new">➕ Yeni oturum…</option>';
+        sel.innerHTML = sessionsOf(data.ev).map(function (s) { return '<option value="' + s.id + '"' + (s.id === cur.id ? " selected" : "") + ">" + esc(s.name) + " (" + s.solves.length + ")</option>"; }).join("") + '<option value="__new">+ Yeni oturum…</option>';
+        if (sel._dd) sel._dd.sync();
     }
 
     /* ---------- genel istatistik penceresi ---------- */
@@ -758,7 +855,7 @@
         dl.querySelector("[data-exp]").onclick = exportData;
         dl.querySelector("[data-imp]").onclick = function () { $("tmImpFile").click(); };
         $("tmImpFile").onchange = function () { if (this.files[0]) importData(this.files[0]); this.value = ""; };
-        dl.querySelector("[data-reset]").onclick = function () { if (!confirm("Ayarlar varsayılana dönsün mü? (Süreler ve küp türleri silinmez)")) return; set = JSON.parse(JSON.stringify(DEF)); saveSet(); applyInput(); resetScrambles(); renderAll(); openSettings(); };
+        dl.querySelector("[data-reset]").onclick = function () { ask({ title: "Ayarlar sıfırlansın mı?", text: "Tüm ayarlar varsayılana döner. Süreler ve küp türleri silinmez.", ok: "Sıfırla", danger: true }).then(function (y) { if (!y) return; set = JSON.parse(JSON.stringify(DEF)); saveSet(); applyInput(); resetScrambles(); renderAll(); openSettings(); }); };
         if (section) { var h = $(section); if (h) h.scrollIntoView(); }
     }
     function renderTypes() {
@@ -767,9 +864,9 @@
         box.querySelectorAll("[data-rmtype]").forEach(function (b) {
             b.onclick = function () {
                 var id = b.getAttribute("data-rmtype"), c = data.custom.filter(function (x) { return x.id === id; })[0], n = sessionsOf(id).reduce(function (a, s) { return a + s.solves.length; }, 0);
-                if (!confirm("“" + c.name + "” silinsin mi? Bu türdeki " + n + " çözüm de silinir.")) return;
+                ask({ title: "Küp türü silinsin mi?", text: "“" + c.name + "” ve bu türdeki " + n + " çözüm kalıcı olarak silinecek.", ok: "Sil", danger: true }).then(function (y) { if (!y) return;
                 data.custom = data.custom.filter(function (x) { return x.id !== id; }); data.sessions = data.sessions.filter(function (s) { return s.ev !== id; });
-                T.setCustom(data.custom); if (data.ev === id) data.ev = "333"; saveData(); fillEvents(); changeEvent(data.ev); renderTypes();
+                T.setCustom(data.custom); if (data.ev === id) data.ev = "333"; saveData(); fillEvents(); changeEvent(data.ev); renderTypes(); });
             };
         });
     }
@@ -789,8 +886,8 @@
             });
             if (!ok.length) { toast("İçe aktarılacak çözüm bulunamadı."); return; }
             var n = ok.reduce(function (a, s) { return a + s.solves.length; }, 0);
-            if (!confirm(src + " yedeği: " + ok.length + " oturum ve " + n + " çözüm eklenecek (mevcutlar silinmez). Devam?")) return;
-            data.sessions = data.sessions.concat(ok); saveData(); fillEvents(); afterSessionChange(); toast("İçe aktarıldı: " + n + " çözüm.");
+            ask({ title: src + " yedeği içe aktarılsın mı?", text: ok.length + " oturum ve " + n + " çözüm eklenecek. Mevcut süreler silinmez.", ok: "İçe aktar" }).then(function (y) { if (!y) return;
+            data.sessions = data.sessions.concat(ok); saveData(); fillEvents(); afterSessionChange(); toast("İçe aktarıldı: " + n + " çözüm."); });
         };
         fr.readAsText(file);
     }
@@ -798,11 +895,12 @@
     /* ---------- etkinlik ---------- */
     function fillEvents() {
         $("tmEvent").innerHTML = T.allEvents().map(function (e) { return '<option value="' + e.id + '"' + (e.id === data.ev ? " selected" : "") + ">" + esc(e.name) + "</option>"; }).join("");
+        syncSelects();
     }
     function changeEvent(id) {
         if (st !== "idle") cancelAll();
         data.ev = id; saveData(); scrLocked = false; pendingWarm = null;
-        $("tmEvent").value = id;
+        $("tmEvent").value = id; syncSelects();
         fillSessions(); resetScrambles(); afterSessionChange(); hint("");
     }
 
@@ -811,7 +909,7 @@
         $("tmEvent").onchange = function () { this.blur(); changeEvent(this.value); };
         $("tmSession").onchange = function () {
             this.blur();
-            if (this.value === "__new") { newSession(); fillSessions(); return; }
+            if (this.value === "__new") { newSession(); return; }
             data.cur[data.ev] = this.value; saveData(); afterSessionChange();
         };
         $("tmSessBtn").onclick = openSessions;
@@ -828,16 +926,20 @@
         $("tmDnf").onclick = function () { var r = solves()[0]; if (r) setPen(r, "dnf"); };
         $("tmDel").onclick = function () { var r = solves()[0]; if (r) delSolve(r); };
         $("tmLockScr").onclick = function () { scrLocked = !scrLocked; renderScr(); toast(scrLocked ? "Karıştırma kilitlendi: çözümden sonra değişmez." : "Kilit açıldı."); };
-        $("tmEditScr").onclick = function () { var s = prompt("Karıştırmayı yaz ya da yapıştır:", curScr()); if (s != null && s.trim()) { scrHist.splice(scrIdx + 1, 0, s.trim().replace(/\s+/g, " ")); scrIdx++; renderScr(); } };
-        $("tmPrev").onclick = prevScramble;
-        $("tmNext").onclick = nextScramble;
+        $("tmEditScr").onclick = function () { ask({ title: "Karıştırmayı düzenle", text: "Kendi karıştırmanı yaz ya da yapıştır.", input: true, value: curScr(), max: 2000, mono: true, ok: "Kullan" }).then(function (s) { if (s != null && s.trim()) { scrHist.splice(scrIdx + 1, 0, s.trim().replace(/\s+/g, " ")); scrIdx++; renderScr(); } }); };
+        $("tmPrev").onclick = prevScramble; $("tmPrevM").onclick = prevScramble;
+        $("tmNext").onclick = nextScramble; $("tmNextM").onclick = nextScramble;
+        $("tmLockM").onclick = function () { $("tmLockScr").click(); };
         $("tmScr").onclick = function () { if (set.scrClick === "copy") copy(curScr()); else if (set.scrClick === "next") nextScramble(); };
-        ["scr", "chart", "dist"].forEach(function (m) { $("tmViz_" + m).onclick = function () { vizMode = m; renderViz(); }; });
+        ["chart", "dist"].forEach(function (m) { $("tmCh_" + m).onclick = function () { chartMode = m; renderChart(); }; });
+        $("tmCopyScr").onclick = function () { copy(curScr()); };
+        $("tmNewScr").onclick = function () { if (scrIdx < scrHist.length - 1) scrHist.length = scrIdx + 1; nextScramble(); };
         $("tmList").onclick = function (e) {
             var td = e.target.closest("td[data-avg]"), tr = e.target.closest("tr[data-i]");
             if (td && tr) { openAvg(+td.getAttribute("data-avg"), +tr.getAttribute("data-i")); return; }
             if (tr) openSolve(+tr.getAttribute("data-i"));
         };
+        $("tmTilesM").onclick = function (e) { var t = e.target.closest("[data-avg]"); if (t) openAvg(+t.getAttribute("data-avg"), 0); };
         $("tmStats").onclick = function (e) { var tr = e.target.closest("[data-avg]"); if (tr) openAvg(+tr.getAttribute("data-avg"), 0); };
         $("tmFilter").onchange = function () { listFilter = this.value; this.blur(); renderList(); };
         $("tmGoal").onclick = function () { openSettings(); };
@@ -846,7 +948,7 @@
                 var p = b.getAttribute("data-p");
                 document.querySelectorAll(".tm-mtabs button").forEach(function (x) { x.classList.toggle("on", x === b); });
                 document.querySelectorAll(".tm-bottom > .tm-pn").forEach(function (x) { x.classList.toggle("mon", x.getAttribute("data-p") === p); });
-                if (p === "viz") renderViz();
+                if (p === "viz") renderViz(); if (p === "chart") renderChart();
             };
         });
         $("tmM").addEventListener("click", function (e) { if (e.target === this) closeM("tmM"); });
@@ -898,8 +1000,16 @@
         // tıklanan düğme odakta kalırsa boşluk tuşu onu da tetikler: odağı bırak
         document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (b && !b.closest(".tm-modal")) b.blur(); });
         stage.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-        window.addEventListener("resize", function () { if (vizMode !== "scr") renderViz(); });
+        window.addEventListener("resize", function () { clearTimeout(renderChart.t); renderChart.t = setTimeout(renderChart, 120); });
         document.addEventListener("visibilitychange", function () { if (!document.hidden) renderGoal(); });
+    }
+    // yerleşim: geniş ekranda modüller sol/sağ sütunda (ZKT gibi), dar ekranda alt satırda
+    function layout() {
+        var narrow = matchMedia("(max-width: 1180px)").matches, cols = document.querySelectorAll(".tm-col"), bot = document.querySelector(".tm-bottom");
+        function P(k) { return document.querySelector('.tm-pn[data-p="' + k + '"]'); }
+        if (narrow) ["list", "viz", "stats"].forEach(function (k) { bot.appendChild(P(k)); });
+        else { cols[0].appendChild(P("list")); cols[0].appendChild(P("chart")); cols[1].appendChild(P("stats")); cols[1].appendChild(P("viz")); }
+        renderChart();
     }
     function toggleInsp() { set.inspection = !set.inspection; saveSet(); hint(""); toast(set.inspection ? "İnceleme açık" : "İnceleme kapalı"); }
 
@@ -927,6 +1037,8 @@
     function init() {
         loadData();
         fillEvents(); fillSessions(); bind(); applyLook();
+        ["tmEvent", "tmSession", "tmInput", "tmFilter"].forEach(function (id) { enhanceSelect($(id)); });
+        layout(); var mq = matchMedia("(max-width: 1180px)"); if (mq.addEventListener) mq.addEventListener("change", layout); else if (mq.addListener) mq.addListener(layout);
         resetScrambles();
         lastShown = solves()[0] ? fmtS(solves()[0]) : null;
         setTimeText(idleText());
