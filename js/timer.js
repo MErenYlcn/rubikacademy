@@ -76,7 +76,7 @@
     function rsFill() {
         if (rsFailed || rsBusy || rsQueue.length >= 4) return;
         if (!rsWorker) {
-            try { rsWorker = new Worker("/js/timer-rs-worker.js?v=20270140"); }
+            try { rsWorker = new Worker("/js/timer-rs-worker.js?v=20270141"); }
             catch (e) { rsFailed = true; return; }
             rsWorker.onmessage = function (m) {
                 rsBusy = false;

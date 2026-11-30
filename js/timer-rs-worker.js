@@ -1,6 +1,6 @@
 /* Timer: WCA tarzı rastgele durum 3x3 karıştırması (Kociemba iki aşamalı çözücü, cubejs).
    Çözücü tablolarını kurmak ~1-2 sn sürdüğü için sayfayı dondurmasın diye worker'da çalışır. */
-importScripts("/js/vendor/cubejs/cube.js?v=20270140", "/js/vendor/cubejs/solve.js?v=20270140");
+importScripts("/js/vendor/cubejs/cube.js?v=20270141", "/js/vendor/cubejs/solve.js?v=20270141");
 var ready = false;
 self.onmessage = function (e) {
     try {
