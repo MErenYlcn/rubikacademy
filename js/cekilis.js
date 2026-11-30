@@ -553,6 +553,20 @@
             return S.meta;
         }, function () { return S.meta; });
     }
+    // tarih satırları: çekilişe katılım (sunucu saati), gerçek hesap açılışı ve son giriş (Firebase), siteyi son açış.
+    // Eski "Hesap" tarihi aslında profil kaydının ilk yazıldığı an; gerçek tarih yoksa böyle etiketlenir.
+    function dtY(ms) { try { var d = new Date(ms), o = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }; if (d.getFullYear() !== new Date().getFullYear()) o.year = "numeric"; return d.toLocaleString("tr-TR", o); } catch (e) { return ""; } }
+    function createdOf(uid) { return +(((S.meta || {})[uid] || {}).created) || 0; }
+    function dateHtml(uid) {
+        var y = (S.entries || []).filter(function (x) { return x.uid === uid; })[0] || {}, c = (S.chk || {})[uid] || {}, u = c.u || {}, m = (S.meta || {})[uid] || {}, o = [];
+        if (y.ts) o.push('<span>🕒 Çekilişe katıldı: ' + esc(dtY(y.ts)) + '</span>');
+        var cr = +m.created || 0;
+        if (cr) o.push('<span>🆕 Hesap açıldı: ' + esc(dtY(cr)) + (y.ts && y.ts >= cr ? ' · katılmadan ' + age(y.ts - cr) + ' önce' : '') + '</span>');
+        else if (u.joined) o.push('<span>📝 Profil kaydı: ' + esc(dtY(u.joined)) + ' · gerçek hesap tarihi kişi yeniden giriş yapınca görünür</span>');
+        if (+m.lastIn) o.push('<span>🔐 Son giriş: ' + esc(dtY(+m.lastIn)) + '</span>');
+        if (u.seen) o.push('<span>👁 Siteyi son açtı: ' + esc(dtY(u.seen)) + '</span>');
+        return o.join("");
+    }
     function metaHtml(uid) {
         if (isM(uid)) return '<span>✋ Hesapsız (elle eklendi)</span>';
         if (!isOwner()) return '<span>🔒 E-posta ve cihaz yalnız site sahibine görünür</span>';
@@ -582,9 +596,7 @@
         var card = function (y, tag, out, why) {
             var c = (S.chk || {})[y.uid] || {}, u = c.u || {}, st = c.st || {}, it = [];
             if (out) pick[y.uid] = 1;
-            it.push('<span>🕒 Katıldı: ' + esc(dtS(y.ts)) + '</span>');
-            if (u.joined) it.push('<span>🆕 Hesap: ' + esc(dtS(u.joined)) + (y.ts && y.ts >= u.joined ? ' (' + age(y.ts - u.joined) + ' önce)' : '') + '</span>');
-            if (u.seen) it.push('<span>👁 Son görülme: ' + esc(dtS(u.seen)) + '</span>');
+            it.push('<span class="gw-dpm" data-dt="' + esc(y.uid) + '">' + dateHtml(y.uid) + '</span>');
             var act = (+st.solves || 0), kn = (+st.known || 0);
             if (c.u) it.push('<span>📊 ' + act + ' çözüm · ' + kn + ' algoritma</span>');
             if (devOf(y)) it.push('<span data-same="d:' + esc(devOf(y)) + '">📱 Cihaz kimliği ' + esc(devOf(y).slice(0, 6)) + '</span>');
@@ -639,6 +651,7 @@
         loadMeta(all.map(function (y) { return y.uid; })).then(function () {
             if (!m.classList.contains("open")) return;
             Array.prototype.forEach.call(m.querySelectorAll("[data-mt]"), function (e) { e.innerHTML = metaHtml(e.getAttribute("data-mt")); });
+            Array.prototype.forEach.call(m.querySelectorAll("[data-dt]"), function (e) { e.innerHTML = dateHtml(e.getAttribute("data-dt")); });
             markSame(m);
         });
         p.then(function (ok) { var u = Object.keys(pick); if (ok && u.length) removeMany(u); });
@@ -1294,7 +1307,9 @@
         if (bonusUp(x)) f.push(["star", "🎡 Çarkta " + weightOf(x) + "×"]);
         if (!u) f.push(["warn", "❓ Profil yok"]);
         else {
-            if (u.joined && x.ts && x.ts - u.joined < 3 * 86400000) f.push(["warn", "🆕 Yeni hesap (" + age(Math.max(0, x.ts - u.joined)) + ")"]);
+            // gerçek hesap açılış tarihi varsa o, yoksa profil kaydı
+            var cr0 = createdOf(x.uid) || u.joined;
+            if (cr0 && x.ts && x.ts - cr0 < 3 * 86400000) f.push(["warn", "🆕 Yeni hesap (" + age(Math.max(0, x.ts - cr0)) + ")"]);
             var act = (+c.st.known || 0) + (+c.st.solves || 0) + (c.st.comp && c.st.comp.length ? c.st.comp.length : 0);
             if (!act) f.push(["warn", "💤 Sitede etkinliği yok"]);
         }

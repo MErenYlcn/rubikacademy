@@ -112,8 +112,11 @@ service cloud.firestore {
       match /meta/{m} {
         allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
         allow create, update: if request.auth != null && request.auth.uid == uid
-          && request.resource.data.keys().hasOnly(['email', 'provider', 'name', 'theme', 'cvd', 'skin', 'lang', 'seen', 'dev', 'marks'])
+          && request.resource.data.keys().hasOnly(['email', 'provider', 'name', 'theme', 'cvd', 'skin', 'lang', 'seen', 'dev', 'marks', 'created', 'lastIn'])
           && request.resource.data.email is string && request.resource.data.email.size() <= 120
+          // created / lastIn: Firebase hesabının açılış ve son giriş zamanı (ms)
+          && (!('created' in request.resource.data) || request.resource.data.created is int)
+          && (!('lastIn' in request.resource.data) || request.resource.data.lastIn is int)
           && (!('marks' in request.resource.data) || (request.resource.data.marks is string && request.resource.data.marks.size() <= 40000));
         allow delete: if (request.auth != null && request.auth.uid == uid) || isAdmin();
       }

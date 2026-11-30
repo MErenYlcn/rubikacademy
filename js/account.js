@@ -879,7 +879,11 @@
             dev: { stringValue: deviceStr().slice(0, 40) },
             marks: { stringValue: JSON.stringify(allMarks()).slice(0, 40000) }
         };
-        var mask = "?" + ["email", "provider", "name", "theme", "cvd", "skin", "lang", "seen", "dev", "marks"].map(function (k) { return "updateMask.fieldPaths=" + k; }).join("&");
+        // Firebase'in tuttuğu gerçek hesap açılış ve son giriş zamanı (çekilişte "yeni hesap mı?" kontrolü için)
+        var md = user.metadata || {}, cr = Date.parse(md.creationTime || "") || 0, li = Date.parse(md.lastSignInTime || "") || 0;
+        if (cr) fields.created = { integerValue: String(cr) };
+        if (li) fields.lastIn = { integerValue: String(li) };
+        var mask = "?" + ["email", "provider", "name", "theme", "cvd", "skin", "lang", "seen", "dev", "marks"].concat(cr ? ["created"] : []).concat(li ? ["lastIn"] : []).map(function (k) { return "updateMask.fieldPaths=" + k; }).join("&");
         return api("/users/" + user.uid + "/meta/self" + mask, { method: "PATCH", body: JSON.stringify({ fields: fields }) }).catch(function () {});
     }
     document.addEventListener("account-synced", function () { if (every("prof", 30 * 60000)) { writeProfile(); writeMeta(); } logVisit(); syncCompOk(); });
