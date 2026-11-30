@@ -349,6 +349,21 @@ service cloud.firestore {
 
     // Çekilişler (/icerikler/cekilis): yönetici kurar; kayıtlar çekiliş anına kadar açık (mini: 10 dk önce kapanır).
     // Çekilişte rastgele seçilen kişi 2 dakika içinde onaylar, sonra teslimat bilgilerini gönderir.
+    // Kalıcı çekiliş banı: banlı hesap hiçbir çekilişe katılamaz (yöneticiler yazar; kişi kendi kaydını görebilir)
+    function gwBanned(uid) { return exists(/databases/$(database)/documents/gwban/$(uid)); }
+    match /gwban/{uid} {
+      allow read: if gwMgr() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if gwMgr()
+        && request.resource.data.keys().hasOnly(['name', 'why', 'by', 'ts', 'd', 'f'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && (!('why' in request.resource.data) || (request.resource.data.why is string && request.resource.data.why.size() <= 200))
+        && (!('by' in request.resource.data) || (request.resource.data.by is string && request.resource.data.by.size() <= 64))
+        && (!('d' in request.resource.data) || (request.resource.data.d is string && request.resource.data.d.size() <= 40))
+        && (!('f' in request.resource.data) || (request.resource.data.f is string && request.resource.data.f.size() <= 40))
+        && (!('ts' in request.resource.data) || request.resource.data.ts is timestamp);
+      allow delete: if gwMgr();
+    }
+
     match /giveaways/{gid} {
       function gk() { return ['title', 'prize', 'desc', 'img', 'drawAt', 'closeAt', 'host', 'hName', 'st', 'w', 'wName', 'wAt', 'claimBy', 'cAt', 'x', 'n', 'ts', 'mode', 'test', 'yt', 'ytUrl', 'pin', 'onlyOk', 'wa', 'waUrl', 'wn', 'man', 'ask', 'askQ']; }
       allow read: if true;
@@ -386,7 +401,7 @@ service cloud.firestore {
       // Katılımcılar: üye kendini ekler/çıkarır (kayıtlar kapanana kadar); herkes sayıyı görür
       match /e/{uid} {
         allow read: if true;
-        allow create: if request.auth != null && request.auth.uid == uid && !suspended(uid)
+        allow create: if request.auth != null && request.auth.uid == uid && !suspended(uid) && !gwBanned(uid)
           && request.time < get(/databases/$(database)/documents/giveaways/$(gid)).data.closeAt
           && request.resource.data.keys().hasOnly(['name', 'ts', 'd', 'b', 'b2'])
           && request.resource.data.name is string && request.resource.data.name.size() <= 24
@@ -407,7 +422,7 @@ service cloud.firestore {
         allow delete: if gwMgr() || (request.auth != null && request.auth.uid == uid
           && request.time < get(/databases/$(database)/documents/giveaways/$(gid)).data.closeAt);
         // katılımcı yalnız WhatsApp bonusu işaretlerini (b: 1. topluluk, b2: 2. topluluk) kayıtlar açıkken değiştirebilir
-        allow update: if request.auth != null && request.auth.uid == uid && !suspended(uid)
+        allow update: if request.auth != null && request.auth.uid == uid && !suspended(uid) && !gwBanned(uid)
           && request.time < get(/databases/$(database)/documents/giveaways/$(gid)).data.closeAt
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['b', 'b2'])
           && (!('b' in request.resource.data) || request.resource.data.b is bool)
@@ -415,12 +430,15 @@ service cloud.firestore {
           // yalnız site sahibi herhangi bir katılımcıya 2× şans verir / kaldırır; oc: kazanırsa onay beklenmez
           || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['x2', 'oc'])
               && (!('x2' in request.resource.data) || request.resource.data.x2 is bool)
-              && (!('oc' in request.resource.data) || request.resource.data.oc is bool));
+              && (!('oc' in request.resource.data) || request.resource.data.oc is bool))
+          // yöneticiler onaylı WhatsApp bonus sayısını (bw: 0-2) yazar; herkese açık listede ×2 / ×3 buna göre görünür
+          || (gwMgr() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bw'])
+              && request.resource.data.bw is int && request.resource.data.bw >= 0 && request.resource.data.bw <= 2);
       }
       // Katılım şartı görseli (ör. YouTube abonelik ekran görüntüsü): yalnız sahibi ve yöneticiler görür
       match /proof/{uid} {
         allow read: if gwMgr() || (request.auth != null && request.auth.uid == uid);
-        allow create, update: if request.auth != null && request.auth.uid == uid && !suspended(uid)
+        allow create, update: if request.auth != null && request.auth.uid == uid && !suspended(uid) && !gwBanned(uid)
           && request.time < get(/databases/$(database)/documents/giveaways/$(gid)).data.closeAt
           && request.resource.data.keys().hasOnly(['img', 'img2', 'img3', 'img4', 'ts'])
           // img4: 2. WhatsApp topluluğu bonus görseli (isteğe bağlı)

@@ -356,6 +356,59 @@
         }
         return page().catch(function () { return out; });
     }
+    // Kalıcı çekiliş banı: gwban/{uid} = { name, why, by, ts, d (cihaz kimliği), f (cihaz özeti) }
+    // Kurallar banlı hesabın hiçbir çekilişe katılmasına izin vermez; cihaz bilgisi aynı cihazdan açılan yeni hesapları işaretlemek için saklanır.
+    function listBans() {
+        var out = {};
+        if (!S.mgr) return Promise.resolve(out);
+        function page(tok) {
+            return req("/gwban?pageSize=300" + (tok ? "&pageToken=" + encodeURIComponent(tok) : "")).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+                (d.documents || []).forEach(function (x) { var o = dec(x); out[o.id] = o; });
+                return d.nextPageToken ? page(d.nextPageToken) : out;
+            });
+        }
+        return page().then(function (o) { S.bans = o; return o; }).catch(function () { return S.bans || out; });
+    }
+    function banOf(x) {
+        var B = S.bans || {}; if (B[x.uid]) return { self: 1, b: B[x.uid] };
+        var hit = null;
+        Object.keys(B).forEach(function (k) {
+            var b = B[k]; if (hit) return;
+            var dv = String(b.d || "");
+            if (dv && devOf(x) && dv === devOf(x)) hit = { dev: 1, b: b };
+            else if (b.f && fpOf(x) && /güçlü/.test(fpMatch({ d: "." + b.f }, x))) hit = { fp: 1, b: b };
+        });
+        return hit;
+    }
+    function banUser(x) {
+        if (!S.mgr || !x || isM(x.uid)) return;
+        var why = prompt((x.name || "Bu kişi") + " tüm çekilişlerden kalıcı olarak banlansın mı?\n\nBanlı kişi yeni çekilişlere katılamaz ve bu çekilişten çıkarılır.\nİstersen nedenini yaz (isteğe bağlı):", "");
+        if (why === null) return;
+        var o = { name: String(x.name || "Cuber").slice(0, 40), why: String(why).slice(0, 200), by: (me() || {}).uid || "", d: devOf(x).slice(0, 40), f: fpOf(x).slice(0, 40) };
+        req("/gwban/" + x.uid, { method: "PATCH", body: JSON.stringify({ fields: Object.assign(enc(o), { ts: { timestampValue: new Date().toISOString() } }) }) }).then(function (r) {
+            if (!r.ok) throw 0;
+            S.bans = S.bans || {}; S.bans[x.uid] = Object.assign({ id: x.uid, ts: Date.now() }, o);
+            removeMany([x.uid]); msg("⛔ " + o.name + " kalıcı olarak banlandı.");
+        }).catch(function () { alert("Banlanamadı."); });
+    }
+    function unban(uid) {
+        return req("/gwban/" + uid, { method: "DELETE" }).then(function (r) { if (!r.ok) throw 0; if (S.bans) delete S.bans[uid]; });
+    }
+    function bansBox() {
+        var B = S.bans || {}, ks = Object.keys(B).sort(function (a, b) { return (B[b].ts || 0) - (B[a].ts || 0); });
+        askBox("⛔ Kalıcı banlılar",
+            '<p class="gw-note">Bu kişiler hiçbir çekilişe katılamaz. Aynı cihazdan açılan yeni hesaplar katılımcı listesinde ⛔ ile işaretlenir.</p>' +
+            (ks.length ? '<div class="gw-bans">' + ks.map(function (k) { var b = B[k]; return '<div class="gw-ban" data-bn="' + esc(k) + '"><div><a href="/icerikler/profil?u=' + encodeURIComponent(k) + '" target="_blank" rel="noopener"><b>' + esc(b.name || "Cuber") + '</b></a><small>' + esc(b.ts ? dtS(b.ts) : "") + (b.why ? ' · ' + esc(b.why) : '') + '</small></div><button type="button" class="btn sm" data-unban="' + esc(k) + '">Banı kaldır</button></div>'; }).join("") + '</div>' : '<p class="gw-note">Banlı kimse yok.</p>'),
+            "Kapat");
+        var m = $("gwModal"); if (!m) return;
+        if ($("gwAskNo")) $("gwAskNo").hidden = true;
+        Array.prototype.forEach.call(m.querySelectorAll("[data-unban]"), function (b) {
+            b.onclick = function () {
+                var k = b.getAttribute("data-unban"); if (!confirm(((B[k] || {}).name || "Bu kişi") + " için ban kaldırılsın mı?")) return;
+                b.disabled = true; unban(k).then(function () { var r = b.closest(".gw-ban"); if (r) r.remove(); paintCheck(); }, function () { b.disabled = false; alert("Kaldırılamadı."); });
+            };
+        });
+    }
     function changedAfter(uid) { var r = (S.rev || {})[uid], c = (S.chk || {})[uid]; return !!(r && c && c.pts && r.ts && c.pts > r.ts + 1000); }
     function revOf(uid) { return changedAfter(uid) ? "" : ((S.rev || {})[uid] || {}).v || ""; }
     function revB(uid, k) { return changedAfter(uid) ? "" : ((S.rev || {})[uid] || {})[k || "b"] || ""; }
@@ -370,26 +423,34 @@
     function bonusOk(x, rv) { return weightOf(x, rv) > 1; }
     // yüklenen (henüz incelenmemiş olabilir) bonus görsel sayısı
     function bonusUp(x) { return [0, 1].filter(function (i) { return hasBk(x, i); }).length; }
+    // herkese açık katılımcı listesi inceleme kararlarını okuyamaz: onaylı bonus sayısı katılımcı kaydına (bw) yazılır.
+    // Böylece ×2 / ×3 yalnız yönetici WhatsApp görselini onaylayınca görünür.
+    function syncBw(uid) {
+        var g = S.g, x = (S.entries || []).filter(function (y) { return y.uid === uid; })[0]; if (!g || !x || x.m || !S.mgr) return;
+        var n = bonusCnt(x); if ((+x.bw || 0) === n) return;
+        x.bw = n; patch("/giveaways/" + g.id + "/e/" + uid, { bw: n }, "&currentDocument.exists=true").catch(function () {});
+    }
     function setRev(uid, v) {
         return setRevF(uid, "v", v);
     }
     // onay/ret kaldırılır: kişi yeniden "bekliyor" olur
     function clearRev(uid) {
         S.rev = S.rev || {}; var old = S.rev[uid]; delete S.rev[uid];
-        return req("/giveaways/" + S.g.id + "/rev/" + uid, { method: "DELETE" }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { S.rev[uid] = old; alert("Geri alınamadı."); paintCheck(); });
+        return req("/giveaways/" + S.g.id + "/rev/" + uid, { method: "DELETE" }).then(function (r) { if (!r.ok) throw 0; syncBw(uid); }).catch(function () { S.rev[uid] = old; alert("Geri alınamadı."); paintCheck(); });
     }
     function setRevF(uid, k, v) {
         // görseller incelemeden sonra değiştiyse eski kararın diğer yarısı da silinir (yeniden incelensin)
         var stale = changedAfter(uid), others = ["v", "b", "b2"].filter(function (x) { return x !== k; });
         S.rev = S.rev || {}; var old = S.rev[uid]; S.rev[uid] = Object.assign({}, old || {}); S.rev[uid][k] = v; S.rev[uid].ts = Date.now(); if (stale) others.forEach(function (x) { delete S.rev[uid][x]; });
         var o = { ts: Date.now() }; o[k] = v;
-        return req("/giveaways/" + S.g.id + "/rev/" + uid + "?" + mask(o) + (stale ? others.map(function (x) { return "&updateMask.fieldPaths=" + x; }).join("") : ""), { method: "PATCH", body: JSON.stringify({ fields: enc(o) }) }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { S.rev[uid] = old; alert("Kaydedilemedi, tekrar dene."); paintCheck(); });
+        var pr = req("/giveaways/" + S.g.id + "/rev/" + uid + "?" + mask(o) + (stale ? others.map(function (x) { return "&updateMask.fieldPaths=" + x; }).join("") : ""), { method: "PATCH", body: JSON.stringify({ fields: enc(o) }) }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { S.rev[uid] = old; alert("Kaydedilemedi, tekrar dene."); paintCheck(); });
+        pr.then(function () { syncBw(uid); }); return pr;
     }
     function listEntries(id) {
         var out = [];
         function page(tok) {
             return fetch(ROOT + "/giveaways/" + id + "/e?pageSize=300&key=" + encodeURIComponent(cfg.apiKey) + (tok ? "&pageToken=" + encodeURIComponent(tok) : "")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-                (d.documents || []).forEach(function (x) { var o = dec(x); out.push({ uid: o.id, name: o.name || "Cuber", d: o.d || "", ts: o.ts || 0, b: !!o.b, b2: !!o.b2, m: !!o.m, x2: !!o.x2, oc: !!o.oc }); });
+                (d.documents || []).forEach(function (x) { var o = dec(x); out.push({ uid: o.id, name: o.name || "Cuber", d: o.d || "", ts: o.ts || 0, b: !!o.b, b2: !!o.b2, m: !!o.m, x2: !!o.x2, oc: !!o.oc, bw: +o.bw || 0 }); });
                 return d.nextPageToken && out.length < 20000 ? page(d.nextPageToken) : out;
             });
         }
@@ -399,14 +460,48 @@
     // Biçim: "<rastgele kimlik>.<cihaz özeti>". Rastgele kimlik tarayıcı verisi silinince / uygulama ile Chrome
     // arasında değişir; cihaz özeti (ekran, saat dilimi, işlemci, model) değişmez ama aynı model iki farklı
     // telefonda da aynı çıkabilir → yalnız "muhtemelen aynı kişi" uyarısı olarak kullanılır, kendiliğinden çıkarmaz.
+    // Sürüm 2 (16 karakter): "2" + donanım(5) + ekran kartı(5) + çizim izi(5).
+    //   donanım: ekran, ölçek, saat dilimi, işlemci, bellek, dokunmatik, model, platform, renk derinliği
+    //   ekran kartı: WebGL üretici/model ve sınırları (aynı bilgisayarda Chrome/Edge/uygulama arasında çoğunlukla aynı)
+    //   çizim izi: tuvale çizilen yazı/şeklin piksel özeti (ekran kartı + sürücü + yazı tipine göre değişir)
+    // Üçü birden aynıysa güçlü işaret; biri aynıysa sayılmaz. Bilinmeyen parça "00000".
+    function h5(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return ("00000" + (h >>> 0).toString(36)).slice(-5); }
+    function fpGpu() {
+        try {
+            var c = document.createElement("canvas"), gl = c.getContext("webgl") || c.getContext("experimental-webgl"); if (!gl) return "";
+            var x = gl.getExtension("WEBGL_debug_renderer_info"), v = x ? gl.getParameter(x.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR), r = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+            return [v, r, gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS), (gl.getSupportedExtensions() || []).length].join("|");
+        } catch (e) { return ""; }
+    }
+    function fpCanvas() {
+        try {
+            var c = document.createElement("canvas"); c.width = 240; c.height = 60; var x = c.getContext("2d"); if (!x) return "";
+            x.textBaseline = "alphabetic"; x.fillStyle = "#f60"; x.fillRect(100, 1, 62, 20);
+            x.fillStyle = "#069"; x.font = "15px Arial"; x.fillText("Rubik Academy çğıöşü 🧩", 2, 15);
+            x.fillStyle = "rgba(102,204,0,0.7)"; x.font = "17px Georgia"; x.fillText("R U R' U' 3x3", 4, 45);
+            x.globalCompositeOperation = "multiply"; x.fillStyle = "rgb(255,0,255)"; x.beginPath(); x.arc(50, 30, 25, 0, Math.PI * 2); x.fill();
+            return c.toDataURL();
+        } catch (e) { return ""; }
+    }
     function devFp() {
         try {
             var sc = window.screen || {}, a = [sc.width || 0, sc.height || 0].sort(function (p, q) { return p - q; }), ua = navigator.userAgent || "";
             var mm = /Android [\d.]+; ([^;)]+)[;)]/.exec(ua), model = mm && mm[1] !== "K" ? mm[1].trim() : /iPhone|iPad/.exec(ua) ? /iPhone|iPad/.exec(ua)[0] : "";
-            var src = [a[0], a[1], Math.round((window.devicePixelRatio || 1) * 100), (Intl.DateTimeFormat().resolvedOptions().timeZone || ""), navigator.hardwareConcurrency || 0, navigator.deviceMemory || 0, navigator.maxTouchPoints || 0, model].join("|");
-            var h = 2166136261; for (var i = 0; i < src.length; i++) { h ^= src.charCodeAt(i); h = Math.imul(h, 16777619); }
-            return (h >>> 0).toString(36);
+            var hw = [a[0], a[1], Math.round((window.devicePixelRatio || 1) * 100), (Intl.DateTimeFormat().resolvedOptions().timeZone || ""), navigator.hardwareConcurrency || 0, navigator.deviceMemory || 0, navigator.maxTouchPoints || 0, model, navigator.platform || "", sc.colorDepth || 0].join("|");
+            var gp = fpGpu(), cv = fpCanvas();
+            return "2" + h5(hw) + (gp ? h5(gp) : "00000") + (cv ? h5(cv) : "00000");
         } catch (e) { return ""; }
+    }
+    // cihaz özetinin parçaları: v2 → { hw, gpu, cv }, eski → { old }
+    function fpParts(fp) { fp = String(fp || ""); return fp.length === 16 && fp.charAt(0) === "2" ? { hw: fp.substr(1, 5), gpu: fp.substr(6, 5), cv: fp.substr(11, 5) } : fp ? { old: fp } : {}; }
+    // iki katılımcının cihaz özeti benzerliği: "" | açıklama
+    function fpMatch(a, b) {
+        var p = fpParts(fpOf(a)), q = fpParts(fpOf(b)), ok = function (k) { return p[k] && p[k] !== "00000" && p[k] === q[k]; };
+        if (p.old || q.old) return p.old && p.old === q.old ? "aynı cihaz özellikleri (eski ölçüm, zayıf)" : "";
+        if (ok("hw") && ok("gpu") && ok("cv")) return "aynı cihaz izi: donanım, ekran kartı ve çizim aynı (güçlü)";
+        if (ok("hw") && ok("gpu")) return "aynı donanım ve ekran kartı, farklı tarayıcı olabilir (orta)";
+        if (ok("gpu") && ok("cv")) return "aynı ekran kartı ve çizim izi, ekran ayarı farklı (orta)";
+        return "";
     }
     function devId() {
         var d = "";
@@ -435,8 +530,8 @@
         for (var i = 0; i < xs.length; i++) for (var j = i + 1; j < xs.length; j++) {
             var a = xs[i], b = xs[j]; if (devOf(a) && devOf(a) === devOf(b)) continue;
             var r = "";
-            if (fpOf(a) && fpOf(a) === fpOf(b)) r = "aynı cihaz özellikleri";
-            else if (similarName(a.name, b.name) && Math.abs((a.ts || 0) - (b.ts || 0)) < 2 * 86400000) r = "benzer isim, " + gapTxt(Math.abs((a.ts || 0) - (b.ts || 0))) + " arayla";
+            r = fpMatch(a, b);
+            if (!r && similarName(a.name, b.name) && Math.abs((a.ts || 0) - (b.ts || 0)) < 2 * 86400000) r = "benzer isim, " + gapTxt(Math.abs((a.ts || 0) - (b.ts || 0))) + " arayla";
             if (!r) continue;
             par[find(b.uid)] = find(a.uid); why[a.uid] = why[a.uid] || r; why[b.uid] = why[b.uid] || r;
         }
@@ -476,6 +571,8 @@
             var c = {}, els = grp.querySelectorAll("[data-same]");
             Array.prototype.forEach.call(els, function (e) { var k = e.getAttribute("data-same"); c[k] = (c[k] || 0) + 1; });
             Array.prototype.forEach.call(els, function (e) { e.classList.toggle("same", c[e.getAttribute("data-same")] > 1); });
+            // kapalı "Bilgileri göster" satırında kaç bilginin ortak çıktığı görünsün
+            Array.prototype.forEach.call(grp.querySelectorAll(".gw-dp"), function (card) { var n = card.querySelectorAll("[data-same].same").length, b = card.querySelector(".gw-dpc"); if (b) { b.textContent = n ? n + " ortak bilgi" : ""; b.classList.toggle("on", n > 0); } });
         });
     }
     // 📱 Aynı kişi kontrolü: her kişinin bilgileri, onay / ret ve çıkarma seçimi tek pencerede
@@ -485,17 +582,19 @@
         var card = function (y, tag, out, why) {
             var c = (S.chk || {})[y.uid] || {}, u = c.u || {}, st = c.st || {}, it = [];
             if (out) pick[y.uid] = 1;
-            if (why) it.push('<span class="why">🧩 ' + esc(why) + '</span>');
             it.push('<span>🕒 Katıldı: ' + esc(dtS(y.ts)) + '</span>');
             if (u.joined) it.push('<span>🆕 Hesap: ' + esc(dtS(u.joined)) + (y.ts && y.ts >= u.joined ? ' (' + age(y.ts - u.joined) + ' önce)' : '') + '</span>');
             if (u.seen) it.push('<span>👁 Son görülme: ' + esc(dtS(u.seen)) + '</span>');
             var act = (+st.solves || 0), kn = (+st.known || 0);
             if (c.u) it.push('<span>📊 ' + act + ' çözüm · ' + kn + ' algoritma</span>');
             if (devOf(y)) it.push('<span data-same="d:' + esc(devOf(y)) + '">📱 Cihaz kimliği ' + esc(devOf(y).slice(0, 6)) + '</span>');
-            if (fpOf(y)) it.push('<span data-same="f:' + esc(fpOf(y)) + '">🧬 Cihaz özeti ' + esc(fpOf(y)) + '</span>');
+            var fq = fpParts(fpOf(y));
+            if (fq.old) it.push('<span data-same="f:' + esc(fq.old) + '">🧬 Cihaz özeti (eski ölçüm) ' + esc(fq.old) + '</span>');
+            [["hw", "🖥️ Donanım"], ["gpu", "🎮 Ekran kartı"], ["cv", "🎨 Çizim izi"]].forEach(function (k) { if (fq[k[0]]) it.push(fq[k[0]] === "00000" ? '<span>' + k[1] + ': ölçülemedi</span>' : '<span data-same="' + k[0] + ':' + esc(fq[k[0]]) + '">' + k[1] + ': ' + esc(fq[k[0]]) + '</span>'); });
             return '<div class="gw-dp' + (out ? ' x' : '') + '" data-dp="' + esc(y.uid) + '">' +
                 '<div class="gw-dph"><span class="gw-tag ' + (out ? 'out' : 'keep') + '">' + tag + '</span><a' + (isM(y.uid) ? '' : ' href="/icerikler/profil?u=' + encodeURIComponent(y.uid) + '" target="_blank" rel="noopener"') + '>' + esc(y.name || "Cuber") + '</a></div>' +
-                '<div class="gw-dpi">' + it.join("") + '<span class="gw-dpm" data-mt="' + esc(y.uid) + '">' + metaHtml(y.uid) + '</span></div>' +
+                (why ? '<div class="gw-dpwhy">🧩 ' + esc(why) + '</div>' : '') +
+                '<details class="gw-dpd"><summary>ℹ️ Bilgileri göster <b class="gw-dpc"></b></summary><div class="gw-dpi">' + it.join("") + '<span class="gw-dpm" data-mt="' + esc(y.uid) + '">' + metaHtml(y.uid) + '</span></div></details>' +
                 '<div class="gw-dpa">' + (y.m ? stOf(y.uid) : '<div class="gw-dprv"><button type="button" class="ok' + (revOf(y.uid) === "ok" ? " on" : "") + '" data-dv="ok" data-u="' + esc(y.uid) + '">✓ Onayla</button><button type="button" class="no' + (revOf(y.uid) === "no" ? " on" : "") + '" data-dv="no" data-u="' + esc(y.uid) + '">✗ Uygun değil</button></div>') +
                 '<label class="gw-dpo"><input type="checkbox" data-mb="' + esc(y.uid) + '"' + (out ? ' checked' : '') + '> Çıkar</label></div></div>';
         };
@@ -724,7 +823,11 @@
         req(":commit", { method: "POST", body: JSON.stringify(w) }).then(function (r) {
             if (!r.ok) throw new Error(r.status);
             S.joined = true; S.count++; cacheSet("n:" + g.id, S.count); remember(g); renderOne(); msg("Katıldın, bol şans! 🍀");
-        }).catch(function (e) { if ($("gwJoin")) $("gwJoin").disabled = false; msg(String(e.message) === "403" ? "Katılınamadı: kayıtlar kapanmış olabilir." : "Katılınamadı, tekrar dene.", 1); });
+        }).catch(function (e) {
+            if ($("gwJoin")) $("gwJoin").disabled = false;
+            if (String(e.message) !== "403") { msg("Katılınamadı, tekrar dene.", 1); return; }
+            req("/gwban/" + u.uid).then(function (r) { msg(r.ok ? "⛔ Çekilişlere katılımın kalıcı olarak engellendi." : "Katılınamadı: kayıtlar kapanmış olabilir.", 1); }, function () { msg("Katılınamadı: kayıtlar kapanmış olabilir.", 1); });
+        });
     }
     function tooBig(r0) { return r0.proofs.slice(0, 4).reduce(function (a, x) { return a + String(x || "").length; }, 0) > 1000000; }
     function proofFields(g, r0) { var o = {}; r0.ch.forEach(function (c, i) { o[PF[i]] = { stringValue: r0.proofs[i] }; }); if (g.wa && r0.bonus) o.img3 = { stringValue: r0.bonus }; if (waN(g) > 1 && r0.bonus2) o.img4 = { stringValue: r0.bonus2 }; return o; }
@@ -1020,10 +1123,12 @@
                 return (isM(w.uid) ? Promise.resolve("") : roleOf(w.uid)).then(function (r) { if (r === "askida" || r === "silindi") { pool = pool.filter(function (y) { return y.uid !== w.uid; }); return pick(); } return w; });
             }
             // yönetici incelemesi: "uygun değil" işaretlenenler hiç çekilmez; istenirse yalnız onaylananlar arasından
-            return listRev(g.id).then(function (rv) {
+            return listBans().then(function () { return listRev(g.id); }).then(function (rv) {
                 S.rev = rv;
                 // görsel istenen çekilişte yalnız onaylananlar çekilir; reddedilen ve bekleyen asla
                 pool = pool.filter(function (x) { var v = (rv[x.uid] || {}).v; return g.yt ? v === "ok" : v !== "no"; });
+                // kalıcı banlılar hiç çekilmez
+                pool = pool.filter(function (x) { return !(S.bans || {})[x.uid]; });
                 // WhatsApp topluluğu bonusu: onaylı her topluluk +1 (biri 2×, ikisi 3×); site sahibinin ×2'si de +1 (en çok 3×)
                 pool = pool.reduce(function (a, x) { for (var k = weightOf(x, rv); k > 0; k--) a.push(x); return a; }, []);
                 if (!pool.length && !redo) { alert(g.yt ? "Onaylanmış katılımcı yok. Önce görselleri incele ve onayla." : "Çekilebilecek katılımcı yok."); return "stop"; }
@@ -1066,7 +1171,7 @@
             var shown = l.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }), per = 12, pages = Math.max(1, Math.ceil(shown.length / per));
             S.pplPage = Math.min(S.pplPage || 0, pages - 1); var pg = S.pplPage;
             b.innerHTML = l.length ? shown.slice(pg * per, pg * per + per).map(function (x) {
-                return '<div class="gw-prow2' + (me() && me().uid === x.uid ? ' me' : '') + '"><a' + (isM(x.uid) ? '' : ' href="/icerikler/profil?u=' + encodeURIComponent(x.uid) + '" target="_blank" rel="noopener"') + '><b class="gw-pnm">' + esc(x.name) + '</b>' + (function () { var n = Math.min(2, bonusUp(x) + (x.x2 ? 1 : 0)); return n ? '<i class="gw-star" title="Çarkta ' + (n + 1) + ' kez">' + (bonusUp(x) ? '⭐' : '') + '×' + (n + 1) + '</i>' : ''; })() + '</a><span>🕒 ' + esc(dtS(x.ts)) + '</span></div>';
+                return '<div class="gw-prow2' + (me() && me().uid === x.uid ? ' me' : '') + '"><a' + (isM(x.uid) ? '' : ' href="/icerikler/profil?u=' + encodeURIComponent(x.uid) + '" target="_blank" rel="noopener"') + '><b class="gw-pnm">' + esc(x.name) + '</b>' + (function () { var bw = Math.min(+x.bw || 0, bonusUp(x)), n = Math.min(2, bw + (x.x2 ? 1 : 0)); return n ? '<i class="gw-star" title="Çarkta ' + (n + 1) + ' kez">' + (bw ? '⭐' : '') + '×' + (n + 1) + '</i>' : ''; })() + '</a><span>🕒 ' + esc(dtS(x.ts)) + '</span></div>';
             }).join("") : '<p class="gw-note">Henüz katılan yok. İlk sen katıl!</p>';
             var pgEl = $("gwPg"); if (!pgEl) return;
             pgEl.innerHTML = pages > 1 ? '<button type="button" data-pg="' + (pg - 1) + '"' + (pg ? '' : ' disabled') + '>‹</button>' + Array.apply(null, Array(pages)).map(function (_, i) { return i < 7 || i === pages - 1 ? '<button type="button" data-pg="' + i + '"' + (i === pg ? ' class="on"' : '') + '>' + (i + 1) + '</button>' : i === 7 ? '<span>…</span>' : ''; }).join("") + '<button type="button" data-pg="' + (pg + 1) + '"' + (pg < pages - 1 ? '' : ' disabled') + '>›</button>' : '';
@@ -1085,7 +1190,7 @@
         }
         listEntries(g.id).then(function (l) {
             S.entries = l; S.entriesFor = g.id; S.entriesN = l.length; paint(l);
-            cacheSet("ppl:" + g.id, { t: Date.now(), n: l.length, l: l.map(function (x) { return { uid: x.uid, name: x.name, ts: x.ts, b: x.b, b2: x.b2, x2: x.x2, m: x.m }; }) });
+            cacheSet("ppl:" + g.id, { t: Date.now(), n: l.length, l: l.map(function (x) { return { uid: x.uid, name: x.name, ts: x.ts, b: x.b, b2: x.b2, x2: x.x2, m: x.m, bw: x.bw || 0 }; }) });
         }).catch(function () {
             // kota doluyken: sitedeki yedekteki son katılımcı listesi
             backup().then(function (bk) {
@@ -1120,9 +1225,10 @@
         if (useList) { paintCheck(); if (S.entries.every(function (x) { return S.chk[x.uid]; })) return; }
         if (force || !cached) { S.chk = {}; S.chkFor = g.id; pfTok++; }
         if (S.chkBusy === g.id) return; S.chkBusy = g.id;
-        Promise.all([useList ? S.entries : listEntries(g.id), useList ? (S.rev || {}) : listRev(g.id)]).then(function (res) {
+        Promise.all([useList ? S.entries : listEntries(g.id), useList ? (S.rev || {}) : listRev(g.id), useList && S.bans ? S.bans : listBans()]).then(function (res) {
             var l = res[0], out = S.chk;
-            S.rev = res[1]; S.entries = l; S.entriesFor = g.id; S.entriesN = l.length;
+            S.rev = res[1]; S.entries = l; S.entriesFor = g.id; S.entriesN = l.length; S.bans = res[2] || S.bans || {};
+            if (S.mgr) l.forEach(function (x) { if (!x.m && (+x.bw || 0) !== bonusCnt(x)) syncBw(x.uid); });
             var need = l.filter(function (x) { if (x.m) out[x.uid] = { u: null, role: "", st: {}, proofs: [], pts: 0, m: 1 }; return !x.m && !out[x.uid]; });
             // 1) profiller ve roller (küçük): hemen çiz  2) görseller (büyük, base64) küçük gruplar halinde,
             // önce incelenmemiş kişiler; her grup gelince çizilir. Eskiden hepsi tek seferde bekleniyordu:
@@ -1174,6 +1280,7 @@
         if (x.m) return [["star", isM(x.uid) ? "✋ Elle eklendi (hesapsız)" : "✋ Elle eklendi"]].concat(x.x2 ? [["star", "×2 şans"]] : []);
         if (x.x2) f.push(["star", "×2 şans (site sahibi verdi)"]);
         if (c.role === "askida" || c.role === "silindi") f.push(["bad", "⛔ Askıda: çekilmez"]);
+        var bn = banOf(x); if (bn) f.push(["bad", bn.self ? "⛔ Kalıcı banlı: çekilmez" : bn.dev ? "⛔ Banlı kişinin cihazından (" + (bn.b.name || "?") + ")" : "⛔ Banlı kişiyle aynı cihaz izi (" + (bn.b.name || "?") + ")"]);
         if (S.g && S.g.yt && S.chk && c.pl !== 0) chans(S.g).forEach(function (ch, i) { if (!(c.proofs || [])[i]) f.push(["bad", "📸 " + ch.name + " görseli yok"]); });
         if (devOf(x)) { var n = all.filter(function (y) { return devOf(y) === devOf(x); }).length; if (n > 1) f.push(["bad", "📱 Aynı cihaz ×" + n]); }
         (S.maybe || []).forEach(function (grp) { if (grp.some(function (y) { return y.uid === x.uid; })) f.push(["warn", "🧩 Muhtemelen aynı kişi: " + grp.filter(function (y) { return y.uid !== x.uid; }).map(function (y) { return y.name; }).join(", ")]); });
@@ -1223,6 +1330,7 @@
                 (g.wa ? '<button type="button" class="btn gw-big gw-rvgo gw-rvwa" id="gwRevWa">💬 WhatsApp görselleri<small>' + (n.wa ? (n.wawait ? n.wawait + ' bekleyen · ' : 'hepsi incelendi ✓ · ') + n.wa + ' kişi' : 'henüz yükleyen yok') + '</small></button>' : '') + '</div>' : '') +
             '<div class="gw-tabs">' + TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '"' + (tab === t[0] ? ' class="on"' : '') + '>' + t[1] + ' <b>' + n[t[0]] + '</b></button>'; }).join("") + '</div>' +
             '<div class="gw-mrow">' + (extra.length || maybeN ? '<button type="button" class="btn sm gw-del" id="gwDupOut">📱 Aynı kişi kontrolü (' + (extra.length + maybeN) + ')</button>' : '') +
+            '<button type="button" class="btn sm" id="gwBans">⛔ Banlılar (' + Object.keys(S.bans || {}).length + ')</button>' +
             '<button type="button" class="btn sm" id="gwReChk">↻ Yenile</button></div>' +
             '<div class="gw-find"><input type="search" id="gwFind" placeholder="🔍 Katılımcı ara (ad)…" autocomplete="off" value="' + esc(S.q || "") + '"><span class="gw-findn"></span></div>' +
             '<div class="gw-plist">' + (list.map(function (r) {
@@ -1239,7 +1347,7 @@
                     '<button type="button" class="gw-qb more" data-more title="Diğer işlemler" aria-label="Diğer işlemler" aria-expanded="false">⋯</button></div>' +
                     '<div class="gw-pmore">' + (isOwner() ? '<button type="button" class="gw-mb' + (x.x2 ? " on" : "") + '" data-x2="' + esc(x.uid) + '">×2 ' + (x.x2 ? "şansı kaldır" : "şans ver") + '</button><button type="button" class="gw-mb' + (x.oc ? " on" : "") + '" data-oc="' + esc(x.uid) + '">⚡ ' + (x.oc ? "Onaysızı kaldır" : "Onaysız kazansın") + '</button>' : '') +
                     (!x.m && any ? '<button type="button" class="gw-mb" data-rst="' + esc(x.uid) + '">↺ Beklemeye al</button>' : '') +
-                    '<button type="button" class="gw-mb del" data-out="' + esc(x.uid) + '">🗑 Çıkar</button></div></div>';
+                    '<button type="button" class="gw-mb del" data-out="' + esc(x.uid) + '">🗑 Çıkar</button>' + (x.m ? '' : '<button type="button" class="gw-mb del" data-ban="' + esc(x.uid) + '">⛔ Kalıcı banla</button>') + '</div></div>';
             }).join("") || '<p class="gw-note">' + (n.all ? "Bu bölümde kimse yok." : "Henüz katılımcı yok.") + '</p>') + '</div>';
         var pl1 = box.querySelector(".gw-plist"); if (pl1) pl1.scrollTop = st0;
         if (Math.abs(window.scrollY - wy) > 2) window.scrollTo(0, wy);
@@ -1277,6 +1385,8 @@
         if ($("gwRevWa")) $("gwRevWa").onclick = function () { review(null, "wa"); };
         $("gwReChk").onclick = function () { this.disabled = true; this.textContent = "Yenileniyor…"; checkPeople(true); };
         if ($("gwDupOut")) $("gwDupOut").onclick = function () { dupBox(g, dupG, maybe); };
+        if ($("gwBans")) $("gwBans").onclick = function () { bansBox(); };
+        Array.prototype.forEach.call(box.querySelectorAll("[data-ban]"), function (b) { b.onclick = function () { banUser(l.filter(function (y) { return y.uid === b.getAttribute("data-ban"); })[0]); }; });
         Array.prototype.forEach.call(box.querySelectorAll("[data-out]"), function (b) {
             b.onclick = function () {
                 var uid = b.getAttribute("data-out"), x = l.filter(function (y) { return y.uid === uid; })[0];
