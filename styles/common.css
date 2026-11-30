@@ -1316,56 +1316,65 @@ html[data-skin="halloween"] body::after { content: ""; position: fixed; left: 14
 @media (max-width: 600px) { html[data-skin="halloween"] body::before { width: 90px; height: 90px; } html[data-skin="halloween"] body::after { width: 34px; height: 34px; } }
 @media print { html[data-skin="halloween"] body::before, html[data-skin="halloween"] body::after { display: none; } }
 
-/* ---------- Yılbaşı (1 Aralık – 7 Ocak) ---------- */
+/* ---------- Yılbaşı (1 Aralık – 7 Ocak) ----------
+   Sade "kış gecesi" görünümü: okunaklı başlık yazısı (sitenin Plus Jakarta Sans'ı — el yazısı font kaldırıldı),
+   kırmızı vurgu + altın ayrıntı, çam yeşili ikincil renk, hafif kar. */
 html[data-skin="yilbasi"], html[data-skin="yilbasi"] body {
-    --tint-red: #ffe8e8; --tint-orange: #fff0e3; --tint-yellow: #fff7da; --tint-green: #e6f6ec; --tint-blue: #e8f0fb; --tint-purple: #f1ecfb;
-    --ink: #e2e6ee; --card-bw: 1px;
-    --ui-accent: #dc2626; --ui-accent-hover: #b91c1c; --ui-accent-text: #ffffff; --ui-accent-soft: #fee2e2;
-    --background: #f6f8fc; --surface: #ffffff; --surface-soft: #eef2f8;
-    --primary: #b91c1c; --primary-dark: #991b1b; --primary-light: #fee2e2;
-    --text: #0f172a; --text-soft: #52607a; --border: #e2e7f0; --card-border: #e2e6ee;
-    --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 10px 26px rgba(15, 23, 42, .08);
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 3px 10px rgba(15, 23, 42, .05);
-    --shadow-hover: 0 2px 4px rgba(15, 23, 42, .06), 0 18px 38px rgba(220, 38, 38, .14);
-    --diagram-bg: #eef2f8;
-    --badge-bg: #fee2e2; --badge-text: #b91c1c;
-    --hero-bg: linear-gradient(135deg, #fee2e2 0%, #f6f8fc 50%, #dcfce7 100%); --hero-border: #e2e6ee;
-    --btn-bg: #dc2626; --btn-hover-bg: #b91c1c; --btn-text: #ffffff;
-    --bottom-bg: #fee2e2; --bottom-border: #e2e6ee;
-    --nav-bg: rgba(246, 248, 252, .88);
+    --tint-red: #fdecee; --tint-orange: #fff1e4; --tint-yellow: #fdf5dc; --tint-green: #e5f4ec; --tint-blue: #e9f1fa; --tint-purple: #f0edfa;
+    --ink: #dfe6ef; --card-bw: 1px;
+    --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+    --ui-accent: #c8102e; --ui-accent-hover: #a50d26; --ui-accent-text: #ffffff; --ui-accent-soft: #fdecee;
+    --background: #f4f7fb; --surface: #ffffff; --surface-soft: #edf2f8;
+    --primary: #c8102e; --primary-dark: #a50d26; --primary-light: #fdecee;
+    --text: #13213a; --text-soft: #56657d; --border: #dfe6ef; --card-border: #dfe6ef;
+    --shadow: 0 1px 2px rgba(19, 33, 58, .05), 0 8px 24px rgba(19, 33, 58, .07);
+    --shadow-sm: 0 1px 2px rgba(19, 33, 58, .06), 0 3px 10px rgba(19, 33, 58, .05);
+    --shadow-hover: 0 2px 4px rgba(19, 33, 58, .06), 0 16px 34px rgba(19, 33, 58, .12);
+    --diagram-bg: #edf2f8;
+    --badge-bg: #fdecee; --badge-text: #a50d26;
+    --hero-bg: radial-gradient(90% 130% at 0% 0%, rgba(200, 16, 46, .09), transparent 60%), radial-gradient(80% 120% at 100% 100%, rgba(21, 128, 61, .09), transparent 60%), #ffffff; --hero-border: #dfe6ef;
+    --btn-bg: #c8102e; --btn-hover-bg: #a50d26; --btn-text: #ffffff;
+    --bottom-bg: #ffffff; --bottom-border: #dfe6ef;
+    --nav-bg: rgba(244, 247, 251, .9);
+    --xm-gold: #b7791f; --xm-pine: #15803d; --xm-snow: #b9cde3;
 }
 html.dark-mode[data-skin="yilbasi"], html.dark-mode[data-skin="yilbasi"] body {
-    --tint-red: #2e1014; --tint-orange: #2e1a0c; --tint-yellow: #2a230b; --tint-green: #0d2618; --tint-blue: #0f1c33; --tint-purple: #1d1532;
-    --ink: #1c2a44;
-    --ui-accent: #ef4444; --ui-accent-hover: #f87171; --ui-accent-text: #ffffff; --ui-accent-soft: #3b1116;
-    --background: #070d19; --surface: #0e1728; --surface-soft: #142036;
-    --primary: #f87171; --primary-dark: #fca5a5; --primary-light: #3b1116;
-    --text: #eef4ff; --text-soft: #9fb0c8; --border: #182540; --card-border: #1c2a44;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35), 0 3px 12px rgba(0, 0, 0, .3);
-    --shadow-hover: 0 0 0 1px rgba(251, 191, 36, .35), 0 0 24px rgba(251, 191, 36, .18), 0 18px 40px rgba(22, 163, 74, .18);
-    --diagram-bg: #0b1322;
-    --badge-bg: #3b1116; --badge-text: #fca5a5;
-    --hero-bg: radial-gradient(120% 140% at 0% 0%, #3b0d12 0%, #0e1728 48%, #0b3320 100%); --hero-border: #1c2a44;
-    --btn-bg: #dc2626; --btn-hover-bg: #ef4444; --btn-text: #ffffff;
-    --bottom-bg: #2e1014; --bottom-border: #1c2a44;
-    --nav-bg-dark: rgba(7, 13, 25, .86);
+    --tint-red: #2c1219; --tint-orange: #2c1b10; --tint-yellow: #2a2410; --tint-green: #10261c; --tint-blue: #12203a; --tint-purple: #1d1a36;
+    --ink: #22324f;
+    --ui-accent: #ef4056; --ui-accent-hover: #f6687a; --ui-accent-text: #ffffff; --ui-accent-soft: #351420;
+    --background: #0b1322; --surface: #111c30; --surface-soft: #17243c;
+    --primary: #f6687a; --primary-dark: #fb98a5; --primary-light: #351420;
+    --text: #edf3fb; --text-soft: #a3b3c9; --border: #1e2c46; --card-border: #22324f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .3);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 3px 10px rgba(0, 0, 0, .25);
+    --shadow-hover: 0 0 0 1px rgba(232, 185, 79, .3), 0 16px 36px rgba(0, 0, 0, .4);
+    --diagram-bg: #0e182b;
+    --badge-bg: #351420; --badge-text: #fb98a5;
+    --hero-bg: radial-gradient(90% 130% at 0% 0%, rgba(239, 64, 86, .2), transparent 60%), radial-gradient(80% 120% at 100% 100%, rgba(34, 197, 94, .12), transparent 60%), #111c30; --hero-border: #22324f;
+    --btn-bg: #d9223c; --btn-hover-bg: #ef4056; --btn-text: #ffffff;
+    --bottom-bg: #111c30; --bottom-border: #22324f;
+    --nav-bg-dark: rgba(11, 19, 34, .88);
+    --xm-gold: #e8b94f; --xm-pine: #34c46e; --xm-snow: #ffffff;
 }
-html[data-skin="yilbasi"] .navbar::after { background: linear-gradient(90deg, transparent, #dc2626 25%, #fbbf24 50%, #16a34a 75%, transparent); opacity: .8; }
-html[data-skin="yilbasi"] .gradient-text { background-image: linear-gradient(90deg, #ef4444 0%, #fbbf24 50%, #22c55e 100%); }
-html[data-skin="yilbasi"] h1 { font-family: "Mountains of Christmas", var(--font-display, "Inter"), serif; font-weight: 700 !important; letter-spacing: .5px; }
-html.dark-mode[data-skin="yilbasi"] h1 { text-shadow: 0 0 22px rgba(251, 191, 36, .25); }
-html[data-skin="yilbasi"] h1 .gradient-text { text-shadow: none; }
-html[data-skin="yilbasi"] .bg-glow::before { background: #dc2626; }
-html[data-skin="yilbasi"] .bg-glow::after { background: #16a34a; }
-/* yağan kar (iki katman, hareketi azaltma tercihine uyar) */
-html[data-skin="yilbasi"] body::before, html[data-skin="yilbasi"] body::after { content: ""; position: fixed; inset: -10% 0 0 0; pointer-events: none; z-index: 0;
-    background-image: radial-gradient(2.5px 2.5px at 20px 30px, #fff, transparent), radial-gradient(2px 2px at 90px 120px, #fff, transparent), radial-gradient(3px 3px at 160px 60px, #fff, transparent), radial-gradient(2px 2px at 230px 170px, #fff, transparent), radial-gradient(2.5px 2.5px at 300px 90px, #fff, transparent);
-    background-size: 320px 220px; opacity: .55; animation: raSnow 14s linear infinite; }
-html[data-skin="yilbasi"] body::after { background-size: 230px 180px; opacity: .35; animation: raSnow2 22s linear infinite; filter: blur(.6px); }
-html[data-skin="yilbasi"]:not(.dark-mode) body::before, html[data-skin="yilbasi"]:not(.dark-mode) body::after { filter: drop-shadow(0 0 1px rgba(100, 116, 139, .9)); opacity: .5; }
-@keyframes raSnow { from { background-position: 0 0; } to { background-position: 40px 220px; } }
-@keyframes raSnow2 { from { background-position: 0 0; } to { background-position: -30px 180px; } }
+html[data-skin="yilbasi"] h1, html[data-skin="yilbasi"] h2, html[data-skin="yilbasi"] h3 { font-family: var(--font-display); letter-spacing: -.02em; }
+/* menü altında yılbaşı ışıkları (kırmızı · altın · yeşil boncuklar) */
+html[data-skin="yilbasi"] .navbar::after { bottom: -6px; height: 6px; opacity: .9;
+    background: radial-gradient(circle, #ef4056 0 2.2px, transparent 2.8px) 0 50% / 54px 6px repeat-x,
+                radial-gradient(circle, var(--xm-gold) 0 2.2px, transparent 2.8px) 18px 50% / 54px 6px repeat-x,
+                radial-gradient(circle, var(--xm-pine) 0 2.2px, transparent 2.8px) 36px 50% / 54px 6px repeat-x; }
+html[data-skin="yilbasi"] .gradient-text { background-image: linear-gradient(90deg, var(--ui-accent) 0%, var(--xm-gold) 100%); }
+html[data-skin="yilbasi"] .bg-glow::before { background: #c8102e; }
+html[data-skin="yilbasi"] .bg-glow::after { background: #15803d; }
+/* yağan kar: iki katman, yalnız transform ile hareket eder (telefonda takılmaz); hareketi azaltma tercihine uyar */
+html[data-skin="yilbasi"] body::before, html[data-skin="yilbasi"] body::after { content: ""; position: fixed; left: 0; right: 0; top: -240px; height: calc(100vh + 480px); pointer-events: none; z-index: 0;
+    background-image: radial-gradient(circle at 20px 30px, var(--xm-snow) 0 1.6px, transparent 2.2px), radial-gradient(circle at 95px 140px, var(--xm-snow) 0 1.2px, transparent 1.8px), radial-gradient(circle at 170px 70px, var(--xm-snow) 0 2px, transparent 2.6px), radial-gradient(circle at 250px 190px, var(--xm-snow) 0 1.3px, transparent 1.9px);
+    background-size: 300px 240px; opacity: .55; will-change: transform; animation: raSnow 18s linear infinite; }
+html[data-skin="yilbasi"] body::after { top: -200px; background-size: 220px 200px; opacity: .3; animation-name: raSnow2; animation-duration: 26s; }
+html[data-skin="yilbasi"]:not(.dark-mode) body::before { opacity: .7; }
+html[data-skin="yilbasi"]:not(.dark-mode) body::after { opacity: .45; }
+@keyframes raSnow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 240px, 0); } }
+@keyframes raSnow2 { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 200px, 0); } }
+@media (max-width: 600px) { html[data-skin="yilbasi"] body::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { html[data-skin="yilbasi"] body::before, html[data-skin="yilbasi"] body::after { animation: none; } }
 @media print { html[data-skin="yilbasi"] body::before, html[data-skin="yilbasi"] body::after { display: none; } }
 
