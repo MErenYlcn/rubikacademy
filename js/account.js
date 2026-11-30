@@ -415,7 +415,25 @@
         for (x in a) o[x] = a[x];
         return JSON.stringify(o);
     }
-    var syncing = false, pushTimer = 0, synced1 = false;
+    var syncing = false, pushTimer = 0, synced1 = false, STAMP_KEY = "ra-stamp";
+    // Bu cihazın kimliği (senkron damgasında kendi yazdığını tanımak için; buluta senkronlanmaz)
+    function devId() {
+        var d = lsGet("ra-dev-id");
+        if (!d) { d = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); lsSet("ra-dev-id", d); }
+        return d;
+    }
+    // Başka cihazda (ör. mobil uygulama) yeni kayıt var mı? Tek belge okur; varsa tam senkron yapar.
+    // Önceden tam senkron 6 saatte bir olduğu için uygulamadaki çözümler siteye saatlerce geçmiyordu.
+    var lastCheck = 0;
+    function checkRemote() {
+        if (!user || syncing || !synced1 || Date.now() - lastCheck < 45000) return;
+        var meta = loadMeta(); if (meta.uid !== user.uid) return;
+        lastCheck = Date.now();
+        api("/users/" + user.uid + "/kv/" + STAMP_KEY, { method: "GET" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+            var f = (d && d.fields) || {}, t = +((f.t && f.t.integerValue) || 0), v = f.v && f.v.stringValue;
+            if (t > (loadMeta().stamp || 0) && v !== devId()) fullSync();
+        }).catch(function () {});
+    }
     function pull() {
         return api("/users/" + user.uid + "/kv?pageSize=300").then(function (r) {
             if (!r.ok) throw new Error("pull " + r.status);
@@ -436,10 +454,13 @@
                 var v = lsGet(k);
                 return { update: { name: docName("users/" + user.uid + "/kv/" + encodeURIComponent(k)), fields: { v: { stringValue: v == null ? "" : v }, t: { integerValue: String(now) } } } };
             });
+            // Değişiklik damgası: diğer cihazlar (uygulama ↔ site) tek okumayla yeni veri olduğunu anlar
+            writes.push({ update: { name: docName("users/" + user.uid + "/kv/" + STAMP_KEY), fields: { v: { stringValue: devId() }, t: { integerValue: String(now) } } } });
             return fetch(base() + ":commit", { method: "POST", keepalive: !!keepalive, headers: { "Authorization": "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify({ writes: writes }) })
                 .then(function (r) {
                     if (!r.ok) throw new Error("push " + r.status);
                     keys.forEach(function (k) { meta.h[k] = hash(lsGet(k)); meta.t[k] = now; });
+                    meta.stamp = Math.max(meta.stamp || 0, now);
                     saveMeta(meta);
                 });
         });
@@ -456,6 +477,7 @@
         return pull().then(function (cloud) {
             if (firstSync) { if (cloud["wipe-v1"]) lsSet("ra-wipe-seen", String(+cloud["wipe-v1"].v || cloud["wipe-v1"].t)); }
             else if (applyRemoteWipe(cloud)) { meta = { uid: user.uid, h: {}, t: {} }; applied++; }
+            if (cloud[STAMP_KEY]) meta.stamp = Math.max(meta.stamp || 0, cloud[STAMP_KEY].t);
             var keys = {}, up = [], prefs0 = lsGet("site-prefs-v1");
             localKeys().forEach(function (k) { keys[k] = 1; });
             Object.keys(cloud).forEach(function (k) { if (synced(k)) keys[k] = 1; });
@@ -509,12 +531,16 @@
         if (meta.uid === user.uid && !every("sync", 6 * 3600000)) {
             synced1 = true;
             try { document.dispatchEvent(new CustomEvent("account-synced", { detail: { applied: 0, quick: true } })); } catch (e) {}
+            checkRemote();
         } else fullSync();
         clearInterval(pushTimer);
         pushTimer = setInterval(function () { pushChanged(false); }, 20000);
     }
     function stopSync() { clearInterval(pushTimer); synced1 = false; }
-    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") pushChanged(true); });
+    document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") pushChanged(true);
+        else { checkRemote(); beat(); } // uygulama/sekme geri açılınca: diğer cihazdaki değişiklikleri al, çevrimiçi göster
+    });
     window.addEventListener("pagehide", function () { pushChanged(true); });
 
     /* ---------- hesap işlemleri ---------- */
@@ -901,7 +927,14 @@
         var mask = "?" + ["email", "provider", "name", "theme", "cvd", "skin", "lang", "seen", "dev", "marks"].concat(cr ? ["created"] : []).concat(li ? ["lastIn"] : []).map(function (k) { return "updateMask.fieldPaths=" + k; }).join("&");
         return api("/users/" + user.uid + "/meta/self" + mask, { method: "PATCH", body: JSON.stringify({ fields: fields }) }).catch(function () {});
     }
-    document.addEventListener("account-synced", function () { if (every("prof", 30 * 60000)) { writeProfile(); writeMeta(); } logVisit(); syncCompOk(); });
+    document.addEventListener("account-synced", function () { if (every("prof", 30 * 60000)) { writeProfile(); writeMeta(); } else beat(); logVisit(); syncCompOk(); });
+    // Çevrimiçi nabzı: sayfa açıkken (uygulamada sayfa saatlerce yenilenmeden kalabiliyor) yalnız "seen" alanı
+    // en çok 4 dakikada bir yazılır → yönetim panelindeki "şu an aktif" yeşil noktası mobil kullanıcılarda da görünür
+    function beat() {
+        if (!user || !synced1 || document.visibilityState === "hidden" || !every("beat", 4 * 60000)) return;
+        api("/users/" + user.uid + "?updateMask.fieldPaths=seen&currentDocument.exists=true", { method: "PATCH", body: JSON.stringify({ fields: { seen: { integerValue: String(Date.now()) } } }) }).catch(function () {});
+    }
+    setInterval(function () { beat(); checkRemote(); }, 120000);
 
     /* ---------- sosyal: takip, beğeni, bildirim ---------- */
     function pubUrl(path) { return base() + path + (path.indexOf("?") < 0 ? "?" : "&") + "key=" + encodeURIComponent(cfg.apiKey); }

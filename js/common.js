@@ -648,7 +648,7 @@ function raSeasonOn(k) { var o = raSeasonOf(k), n = Date.now(); return !!o && n 
 function raSeasonNow() { for (var i = 0; i < RA_SEASONS.length; i++) if (raSeasonOn(RA_SEASONS[i].k)) return RA_SEASONS[i]; return null; }
 function raHwOn() { return raSeasonOn("halloween"); }
 RA_SEASONS.forEach(function (o) { if (raSeasonOn(o.k)) RA_SKINS.push([o.k, o.sw]); });
-var RA_SKIN_FONTS = { halloween: "Creepster", yilbasi: "Mountains+of+Christmas:wght@700", rubik: "Rubik:wght@500;600;700;800;900", neon: "Space+Grotesk:wght@500;600;700", gunbatimi: "Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900" };
+var RA_SKIN_FONTS = { halloween: "Creepster",rubik: "Rubik:wght@500;600;700;800;900", neon: "Space+Grotesk:wght@500;600;700", gunbatimi: "Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900" };
 function raSkin() { try { return localStorage.getItem("site-skin") || "standart"; } catch (e) { return "standart"; } }
 function raApplySkin(k) {
     var d = document.documentElement;
@@ -712,9 +712,9 @@ var RA_SEASON_UI = {
         bg: "radial-gradient(120% 120% at 0% 0%,#3a1a08 0%,#150e1d 48%,#2a0f45 100%)", bd: "#f97316", tc: "#fb923c", pc: "#e9d8f4", sc: "#8f7aa0", nc: "#b9a3c4", nb: "#3b2a52", btn: "linear-gradient(120deg,#f97316,#c2410c)",
         icon: '<svg class="ra-hw-pk" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14c-3 0-4-6 0-9" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="37" rx="13" ry="19" fill="#ea580c"/><ellipse cx="42" cy="37" rx="13" ry="19" fill="#ea580c"/><ellipse cx="32" cy="37" rx="12" ry="21" fill="#f97316"/><path d="M20 31l6 4-7 2zM44 31l-6 4 7 2zM21 45q11 9 22 0l-4 1-3-3-3 3-3-3-3 3-3-3z" fill="#1a0d02"/></svg>',
         deco: function (css) { return '<svg class="ra-hw-bat" style="' + css + '" viewBox="0 0 48 24" aria-hidden="true"><path d="M24 8c2-3 4-3 5 0 3-4 9-5 15-2-4 1-6 4-6 8-3-2-6-2-8 1-2-2-4-3-6-3s-4 1-6 3c-2-3-5-3-8-1 0-4-2-7-6-8 6-3 12-2 15 2 1-3 3-3 5 0z" fill="#a855f7"/></svg>'; } },
-    yilbasi: { font: "Mountains+of+Christmas:wght@700", ff: "'Mountains of Christmas',Georgia,serif", title: "Yılbaşı Teması", yes: "🎄 Evet, temayı aç",
-        text: "Rubik Academy yeni yıla hazır! Kırmızı-yeşil renkler, yağan kar ve parıldayan süsler… Denemek ister misin?",
-        bg: "radial-gradient(120% 120% at 0% 0%,#3b0d12 0%,#0b1426 50%,#0b3320 100%)", bd: "#fbbf24", tc: "#fde68a", pc: "#dbe7f5", sc: "#8ea3bd", nc: "#b6c6da", nb: "#24344d", btn: "linear-gradient(120deg,#dc2626,#16a34a)",
+    yilbasi: { font: "Plus+Jakarta+Sans:wght@800", ff: "'Plus Jakarta Sans',Inter,sans-serif", title: "Yılbaşı Teması", yes: "🎄 Evet, temayı aç",
+        text: "Rubik Academy yeni yıla hazır! Kış gecesi renkleri, yılbaşı ışıkları ve hafif kar… Denemek ister misin?",
+        bg: "radial-gradient(90% 120% at 0% 0%,rgba(239,64,86,.28),transparent 60%),radial-gradient(80% 120% at 100% 100%,rgba(34,197,94,.16),transparent 60%),#111c30", bd: "#e8b94f", tc: "#f7dc9c", pc: "#dbe7f5", sc: "#8ea3bd", nc: "#b6c6da", nb: "#24344d", btn: "linear-gradient(120deg,#dc2626,#16a34a)",
         icon: '<svg class="ra-hw-pk" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5l4 6h-8z" fill="#fbbf24"/><path d="M32 9 16 30h8L12 45h12L10 58h44L40 45h12L40 30h8z" fill="#16a34a"/><rect x="28" y="57" width="8" height="6" rx="1" fill="#7c2d12"/><circle cx="26" cy="36" r="2.4" fill="#dc2626"/><circle cx="38" cy="44" r="2.4" fill="#fbbf24"/><circle cx="30" cy="50" r="2.4" fill="#3b82f6"/><circle cx="35" cy="26" r="2" fill="#dc2626"/><circle cx="22" cy="52" r="2" fill="#fbbf24"/></svg>',
         deco: function (css) { return '<svg class="ra-hw-bat" style="' + css + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>'; } }
 };

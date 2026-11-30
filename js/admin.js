@@ -380,6 +380,7 @@
         var q = ($id("uSearch") ? $id("uSearch").value : "").trim().toLocaleLowerCase("tr");
         if (q && (u.name || "").toLocaleLowerCase("tr").indexOf(q) < 0) return false;
         var f = $id("uFilter") ? $id("uFilter").value : "all", now = Date.now(), d1 = 86400000;
+        if (f === "a0") return u.seen && now - u.seen < 10 * 60000;
         if (f === "a1") return u.seen && now - u.seen < d1;
         if (f === "a7") return u.seen && now - u.seen < 7 * d1;
         if (f === "pasif") return !u.seen || now - u.seen > 30 * d1;
@@ -520,7 +521,7 @@
             if (ov) {
                 var now = Date.now(), d1 = 86400000, d7 = 7 * d1;
                 function cnt(f) { return users.filter(f).length; }
-                var tiles = [["Toplam üye", users.length], ["Son 24 saat aktif", cnt(function (u) { return u.seen && now - u.seen < d1; })], ["Son 7 gün aktif", cnt(function (u) { return u.seen && now - u.seen < d7; })], ["Bu hafta katılan", cnt(function (u) { return u.joined && now - u.joined < d7; })]];
+                var tiles = [["Toplam üye", users.length], ["🟢 Şu an aktif (10 dk)", cnt(function (u) { return u.seen && now - u.seen < 10 * 60000; })], ["Son 24 saat aktif", cnt(function (u) { return u.seen && now - u.seen < d1; })], ["Son 7 gün aktif", cnt(function (u) { return u.seen && now - u.seen < d7; })], ["Bu hafta katılan", cnt(function (u) { return u.joined && now - u.joined < d7; })]];
                 ov.innerHTML = tiles.map(function (t) { return '<div class="stat-tile"><b>' + t[1] + '</b><span>' + t[0] + '</span></div>'; }).join("") + '<div class="stat-tile"><b id="ovDaily">…</b><span>Bugün günlük gönderim</span></div><div class="stat-tile"><b id="ovPush">…</b><span>Bildirim abonesi (cihaz)</span></div>';
                 countPushSubs().then(function (n) { var e = $id("ovPush"); if (e) e.textContent = n; });
                 window.Leaderboard.fetchDay(dayNumOf(todayStr()), 300).then(function (rows) { var e = $id("ovDaily"); if (e) e.textContent = rows.length; }, function () {});
@@ -1740,7 +1741,7 @@
             '<div class="box"><h2>📜 Duyuru geçmişi <button class="a-btn sm" id="bcReload" style="float:right">↻</button></h2><div id="aBcList"><p class="a-note">Yükleniyor…</p></div></div>' +
             '<div class="box"><h2>👥 Kullanıcılar <span class="a-sub" id="aUsersCount" style="margin:0"></span></h2>' +
             '<div class="u-tools"><input id="uSearch" type="search" placeholder="Ada göre ara…" autocomplete="off">' +
-            '<div class="u-tools-row"><select id="uFilter" aria-label="Süz"><option value="all">Tümü</option><optgroup label="Aktiflik"><option value="a1">Son 24 saat aktif</option><option value="a7">Son 7 gün aktif</option><option value="new">Bu hafta katılan</option><option value="pasif">30 günden eski</option></optgroup><optgroup label="Rol"><option value="r:any">Rolü olanlar</option><option value="r:admin">Admin</option><option value="r:gelistirici">Geliştirici</option><option value="r:tester">Tester</option><option value="r:organizator">Organizatör</option></optgroup></select>' +
+            '<div class="u-tools-row"><select id="uFilter" aria-label="Süz"><option value="all">Tümü</option><optgroup label="Aktiflik"><option value="a0">🟢 Şu an aktif (10 dk)</option><option value="a1">Son 24 saat aktif</option><option value="a7">Son 7 gün aktif</option><option value="new">Bu hafta katılan</option><option value="pasif">30 günden eski</option></optgroup><optgroup label="Rol"><option value="r:any">Rolü olanlar</option><option value="r:admin">Admin</option><option value="r:gelistirici">Geliştirici</option><option value="r:tester">Tester</option><option value="r:organizator">Organizatör</option></optgroup></select>' +
             '<select id="uSort" aria-label="Sırala"><option value="seen">Son giriş</option><option value="joined">Yeni üye</option><option value="name">A–Z</option></select>' +
             '<button class="a-btn sm" id="uSelMode" type="button" aria-pressed="false" title="Toplu işlem için seç">☑ Seç</button>' +
             '<button class="a-btn sm" id="aUsersLoad" type="button" title="Yenile" aria-label="Yenile">↻</button>' +
