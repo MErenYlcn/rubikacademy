@@ -1,0 +1,892 @@
+# Dersler (js/lessons.js) — ders listesi, ders içerikleri ve arayüz
+
+= {0} / {1} ders · %{2}
+en {0} / {1} lessons · {2}%
+fr {0} / {1} leçons · {2} %
+ru {0} / {1} уроков · {2}%
+de {0} / {1} Lektionen · {2} %
+ar {0} / {1} درسًا · {2}%
+
+= ← Tüm dersler
+en ← All lessons
+fr ← Toutes les leçons
+ru ← Все уроки
+de ← Alle Lektionen
+ar ← كل الدروس
+
+= {0} · Ders {1} / {2} · ~{3} dk
+en {0} · Lesson {1} / {2} · ~{3} min
+fr {0} · Leçon {1} / {2} · ~{3} min
+ru {0} · Урок {1} / {2} · ~{3} мин
+de {0} · Lektion {1} / {2} · ~{3} Min.
+ar {0} · الدرس {1} / {2} · ~{3} د
+
+= Bu derste
+en In this lesson
+fr Dans cette leçon
+ru В этом уроке
+de In dieser Lektion
+ar في هذا الدرس
+
+= 3B örnek yükleniyor…
+en Loading 3D example…
+fr Chargement de l'exemple 3D…
+ru Загрузка 3D-примера…
+de 3D-Beispiel wird geladen…
+ar جارٍ تحميل المثال ثلاثي الأبعاد…
+
+= 3B örnek yüklenemedi.
+en Couldn't load the 3D example.
+fr Impossible de charger l'exemple 3D.
+ru Не удалось загрузить 3D-пример.
+de 3D-Beispiel konnte nicht geladen werden.
+ar تعذّر تحميل المثال ثلاثي الأبعاد.
+
+= ✓ Tamamlandı
+en ✓ Completed
+fr ✓ Terminée
+ru ✓ Пройден
+de ✓ Abgeschlossen
+ar ✓ مكتمل
+
+= Dersi tamamladım ✓
+en I finished this lesson ✓
+fr J'ai terminé la leçon ✓
+ru Урок пройден ✓
+de Lektion abgeschlossen ✓
+ar أنهيت الدرس ✓
+
+= ← {0}
+en ← {0}
+fr ← {0}
+ru ← {0}
+de ← {0}
+ar ← {0}
+
+# --- Başlangıç yöntemi ---
+= Merkez, kenar ve köşe parçaları
+en Center, edge and corner pieces
+fr Les centres, arêtes et coins
+ru Центры, рёбра и углы
+de Mitten-, Kanten- und Eckteile
+ar قطع المراكز والحواف والزوايا
+
+= R, L, U, D, F, B hamleleri
+en The R, L, U, D, F, B moves
+fr Les mouvements R, L, U, D, F, B
+ru Ходы R, L, U, D, F, B
+de Die Züge R, L, U, D, F, B
+ar الحركات R وL وU وD وF وB
+
+= ' (ters) ve 2 (çift) işaretleri
+en The ' (prime) and 2 (double) marks
+fr Les signes ' (inverse) et 2 (double)
+ru Знаки ' (обратный) и 2 (двойной)
+de Die Zeichen ' (gegen den Uhrzeigersinn) und 2 (doppelt)
+ar علامتا ' (عكسي) و2 (مزدوج)
+
+= Küpte 6 merkez, 12 kenar ve 8 köşe vardır.
+en The cube has 6 centers, 12 edges and 8 corners.
+fr Le cube a 6 centres, 12 arêtes et 8 coins.
+ru В кубике 6 центров, 12 рёбер и 8 углов.
+de Der Würfel hat 6 Mitten, 12 Kanten und 8 Ecken.
+ar في المكعب 6 مراكز و12 حافة و8 زوايا.
+
+= Merkezler hiç yer değiştirmez
+en Centers never move
+fr Les centres ne bougent jamais
+ru Центры никогда не перемещаются
+de Mitten bewegen sich nie
+ar المراكز لا تتحرّك أبدًا
+
+= : beyaz merkezin olduğu yüz her zaman beyaz yüzdür.
+en : the face with the white center is always the white face.
+fr : la face avec le centre blanc est toujours la face blanche.
+ru : грань с белым центром — всегда белая грань.
+de : Die Seite mit der weißen Mitte ist immer die weiße Seite.
+ar : الوجه الذي فيه المركز الأبيض هو دائمًا الوجه الأبيض.
+
+= Hamleler yüzün baş harfiyle yazılır:
+en Moves are written with the face's initial:
+fr Les mouvements s'écrivent avec l'initiale (anglaise) de la face :
+ru Ходы обозначаются первой (английской) буквой грани:
+de Züge werden mit dem (englischen) Anfangsbuchstaben der Seite geschrieben:
+ar تُكتب الحركات بالحرف الأول (الإنجليزي) من اسم الوجه:
+
+= sağ,
+en right,
+fr droite,
+ru правая,
+de rechts,
+ar يمين،
+
+= sol,
+en left,
+fr gauche,
+ru левая,
+de links,
+ar يسار،
+
+= üst,
+en up,
+fr haut,
+ru верхняя,
+de oben,
+ar أعلى،
+
+= alt,
+en down,
+fr bas,
+ru нижняя,
+de unten,
+ar أسفل،
+
+= ön,
+en front,
+fr avant,
+ru передняя,
+de vorne,
+ar أمام،
+
+= arka. Harf tek başına o yüzü, yüze bakarken
+en back. A letter on its own means turn that face
+fr arrière. Une lettre seule signifie : tourne cette face
+ru задняя. Буква без знаков означает: поверни эту грань
+de hinten. Ein Buchstabe allein bedeutet: Drehe diese Seite
+ar خلف. الحرف وحده يعني أن تدير ذلك الوجه
+
+= saat yönünde
+en clockwise
+fr dans le sens des aiguilles d'une montre
+ru по часовой стрелке
+de im Uhrzeigersinn
+ar باتجاه عقارب الساعة
+
+= çevir demektir.
+en as you look at it.
+fr en la regardant de face.
+ru , если смотреть на неё.
+de , wenn du sie ansiehst.
+ar وأنت تنظر إليه.
+
+= ters (saat yönünün tersi),
+en means counter-clockwise,
+fr signifie inverse (sens contraire des aiguilles),
+ru — обратный ход (против часовой),
+de bedeutet gegen den Uhrzeigersinn,
+ar تعني عكسيًا (عكس عقارب الساعة)،
+
+= iki kez çevir demektir. Aşağıdaki örnekte en çok kullanılan dörtlü hamleyi izle.
+en means turn twice. Watch the most common four-move sequence in the example below.
+fr signifie tourner deux fois. Regarde la séquence de quatre mouvements la plus utilisée dans l'exemple ci-dessous.
+ru — поворот дважды. Посмотри самую популярную четвёрку ходов в примере ниже.
+de bedeutet zweimal drehen. Sieh dir im Beispiel unten die meistgenutzte Viererfolge an.
+ar تعني التدوير مرتين. شاهد أكثر رباعية حركات استخدامًا في المثال أدناه.
+
+= R U R' U' hamlesini 6 kez arka arkaya yaparsan küp başladığı yere döner. Dene!
+en Do R U R' U' 6 times in a row and the cube returns to where it started. Try it!
+fr Fais R U R' U' 6 fois de suite et le cube revient à son point de départ. Essaie !
+ru Сделай R U R' U' 6 раз подряд — и кубик вернётся в исходное состояние. Попробуй!
+de Mach R U R' U' 6-mal hintereinander und der Würfel kehrt in den Ausgangszustand zurück. Probier's aus!
+ar نفّذ R U R' U' ست مرات متتالية فيعود المكعب إلى حالته الأولى. جرّب!
+
+= 📘 Başlangıç rehberi: notasyon
+en 📘 Beginner guide: notation
+fr 📘 Guide débutant : notation
+ru 📘 Руководство: нотация
+de 📘 Anfängerguide: Notation
+ar 📘 دليل المبتدئين: الترميز
+
+= 🧊 Sanal küpte dene
+en 🧊 Try it on the virtual cube
+fr 🧊 Essaie sur le cube virtuel
+ru 🧊 Попробуй на виртуальном кубике
+de 🧊 Am virtuellen Würfel ausprobieren
+ar 🧊 جرّب على المكعب الافتراضي
+
+= Beyaz kenarları beyaz merkezin etrafına toplamak
+en Gathering the white edges around the white center
+fr Réunir les arêtes blanches autour du centre blanc
+ru Собрать белые рёбра вокруг белого центра
+de Die weißen Kanten um die weiße Mitte sammeln
+ar جمع الحواف البيضاء حول المركز الأبيض
+
+= Kenarın yan rengini merkezle eşleştirmek
+en Matching each edge's side color with its center
+fr Assortir la couleur latérale de l'arête à son centre
+ru Совместить боковой цвет ребра с центром
+de Die Seitenfarbe der Kante mit der Mitte abgleichen
+ar مطابقة اللون الجانبي للحافة مع المركز
+
+= İlk hedef üst yüzde
+en The first goal is to make
+fr Le premier objectif : faire
+ru Первая цель — собрать на верхней грани
+de Das erste Ziel ist
+ar الهدف الأول أن تصنع
+
+= beyaz bir artı
+en a white cross
+fr une croix blanche
+ru белый крест
+de ein weißes Kreuz
+ar صليبًا أبيض
+
+= yapmak. Önce beyaz kenarları beyaz merkezin etrafına getir.
+en on the top face. First bring the white edges around the white center.
+fr sur la face du haut. Amène d'abord les arêtes blanches autour du centre blanc.
+ru . Сначала поставь белые рёбра вокруг белого центра.
+de auf der oberen Seite. Bring zuerst die weißen Kanten um die weiße Mitte.
+ar على الوجه العلوي. أحضر أولًا الحواف البيضاء حول المركز الأبيض.
+
+= Artının her kenarının diğer rengi, yanındaki merkezin rengiyle aynı olmalı. Değilse o kenarı aşağı indir, alt katmanı doğru merkezin altına çevir ve tekrar yukarı al.
+en The other color of each cross edge must match the center next to it. If not, bring that edge down, turn the bottom layer under the correct center and bring it back up.
+fr L'autre couleur de chaque arête de la croix doit correspondre au centre voisin. Sinon, descends cette arête, tourne la couche du bas sous le bon centre et remonte-la.
+ru Второй цвет каждого ребра креста должен совпадать с соседним центром. Если нет — опусти ребро, поверни нижний слой под нужный центр и подними обратно.
+de Die andere Farbe jeder Kreuzkante muss zur benachbarten Mitte passen. Wenn nicht, bring die Kante nach unten, dreh die untere Ebene unter die richtige Mitte und hol sie wieder hoch.
+ar يجب أن يطابق اللون الآخر لكل حافة في الصليب المركز المجاور. وإلا فأنزل تلك الحافة، ودوّر الطبقة السفلى تحت المركز الصحيح، ثم ارفعها مجددًا.
+
+= Bu adımda algoritma ezberlemen gerekmez; hamleleri deneyerek parçaların nasıl hareket ettiğini öğrenirsin.
+en You don't need to memorize algorithms in this step; you learn how pieces move by trying moves.
+fr Pas besoin de mémoriser d'algorithme ici ; tu apprends comment les pièces bougent en essayant.
+ru На этом шаге алгоритмы не нужны — пробуя ходы, ты поймёшь, как двигаются детали.
+de In diesem Schritt musst du keine Algorithmen lernen; durch Ausprobieren lernst du, wie sich die Teile bewegen.
+ar لا تحتاج إلى حفظ خوارزميات في هذه الخطوة؛ ستتعلّم كيف تتحرّك القطع بالتجربة.
+
+= Acele etme: artıyı yaparken önceki kenarları bozmamaya çalış. Zamanla 8 hamlenin altında yapabilirsin.
+en Don't rush: try not to break edges you already placed. In time you'll do it in under 8 moves.
+fr Ne te précipite pas : essaie de ne pas casser les arêtes déjà placées. Avec le temps, tu le feras en moins de 8 mouvements.
+ru Не спеши: старайся не ломать уже поставленные рёбра. Со временем уложишься меньше чем в 8 ходов.
+de Keine Eile: Versuche, bereits gesetzte Kanten nicht zu zerstören. Mit der Zeit schaffst du es in unter 8 Zügen.
+ar لا تتعجّل: حاول ألا تُفسد الحواف التي وضعتها. ومع الوقت ستنجزه بأقل من 8 حركات.
+
+= 📘 Rehber: beyaz artı
+en 📘 Guide: white cross
+fr 📘 Guide : croix blanche
+ru 📘 Руководство: белый крест
+de 📘 Anleitung: weißes Kreuz
+ar 📘 الدليل: الصليب الأبيض
+
+= ✚ Cross antrenörü
+en ✚ Cross trainer
+fr ✚ Entraîneur de croix
+ru ✚ Тренажёр креста
+de ✚ Cross-Trainer
+ar ✚ مدرّب الصليب
+
+= Köşeyi doğru yuvanın altına getirmek
+en Bringing a corner under its correct slot
+fr Amener un coin sous le bon emplacement
+ru Поставить угол под нужный слот
+de Eine Ecke unter den richtigen Slot bringen
+ar إحضار الزاوية تحت خانتها الصحيحة
+
+= R U R' U' ile köşeyi yerine oturtmak
+en Inserting the corner with R U R' U'
+fr Insérer le coin avec R U R' U'
+ru Вставить угол с помощью R U R' U'
+de Die Ecke mit R U R' U' einsetzen
+ar إدخال الزاوية بـ R U R' U'
+
+= Beyaz artıyı alta çevir. Beyaz rengi olan bir köşeyi, gideceği yuvanın tam altına (sağ ön) getir.
+en Turn the white cross to the bottom. Bring a corner with white right under the slot it belongs to (front right).
+fr Mets la croix blanche en bas. Amène un coin blanc juste sous son emplacement (avant droit).
+ru Переверни белый крест вниз. Поставь угол с белым цветом прямо под его слот (спереди справа).
+de Dreh das weiße Kreuz nach unten. Bring eine Ecke mit Weiß direkt unter ihren Slot (vorne rechts).
+ar اقلب الصليب الأبيض إلى الأسفل. أحضر زاوية فيها الأبيض تحت خانتها مباشرة (الأمامية اليمنى).
+
+= Sonra
+en Then
+fr Ensuite,
+ru Затем
+de Dann
+ar ثم
+
+= hamlesini köşe yerine doğru oturana kadar tekrarla (en fazla 5 kez).
+en — repeat it until the corner sits correctly (at most 5 times).
+fr — répète-le jusqu'à ce que le coin soit bien placé (5 fois maximum).
+ru — повторяй, пока угол не встанет правильно (не больше 5 раз).
+de — wiederhole das, bis die Ecke richtig sitzt (höchstens 5-mal).
+ar — كرّرها حتى تستقرّ الزاوية في مكانها الصحيح (5 مرات على الأكثر).
+
+= 4 köşeyi de bitirince ilk katman tamamlanır.
+en Once all 4 corners are done, the first layer is complete.
+fr Une fois les 4 coins placés, la première couche est terminée.
+ru Когда все 4 угла на месте, первый слой готов.
+de Wenn alle 4 Ecken fertig sind, ist die erste Ebene komplett.
+ar عند إنهاء الزوايا الأربع تكتمل الطبقة الأولى.
+
+= Köşe yukarıda yanlış yerdeyse önce R U R' U' ile aşağı indir.
+en If the corner is in the wrong spot up top, first bring it down with R U R' U'.
+fr Si le coin est mal placé en haut, fais-le d'abord descendre avec R U R' U'.
+ru Если угол наверху не на своём месте, сначала опусти его ходом R U R' U'.
+de Ist die Ecke oben an der falschen Stelle, bring sie zuerst mit R U R' U' nach unten.
+ar إن كانت الزاوية في مكان خاطئ في الأعلى فأنزلها أولًا بـ R U R' U'.
+
+= 📘 Rehber: beyaz köşeler
+en 📘 Guide: white corners
+fr 📘 Guide : coins blancs
+ru 📘 Руководство: белые углы
+de 📘 Anleitung: weiße Ecken
+ar 📘 الدليل: الزوايا البيضاء
+
+= Kenarı sağa ya da sola yerleştiren iki algoritma
+en Two algorithms that insert an edge to the right or left
+fr Deux algorithmes pour insérer une arête à droite ou à gauche
+ru Два алгоритма: ребро вправо или влево
+de Zwei Algorithmen, die eine Kante rechts oder links einsetzen
+ar خوارزميتان لإدخال الحافة يمينًا أو يسارًا
+
+= Üst katmanda sarı olmayan bir kenar bul, ön yüzdeki rengi ön merkezle eşleşecek şekilde çevir.
+en Find an edge without yellow in the top layer and turn it so its front color matches the front center.
+fr Trouve une arête sans jaune dans la couche du haut et tourne pour que sa couleur avant corresponde au centre avant.
+ru Найди в верхнем слое ребро без жёлтого и поверни так, чтобы его передний цвет совпал с передним центром.
+de Such in der oberen Ebene eine Kante ohne Gelb und dreh, bis ihre vordere Farbe zur vorderen Mitte passt.
+ar ابحث في الطبقة العليا عن حافة بلا أصفر، ودوّرها حتى يطابق لونها الأمامي المركز الأمامي.
+
+= Kenar
+en If the edge goes
+fr Si l'arête va
+ru Если ребро идёт
+de Muss die Kante nach
+ar إن كانت الحافة ستذهب
+
+= sağa
+en right
+fr à droite
+ru вправо
+de rechts
+ar يمينًا
+
+= gidecekse:
+en :
+fr  :
+ru :
+de :
+ar :
+
+= , sola
+en ; if it goes left:
+fr ; si elle va à gauche :
+ru ; если влево:
+de ; nach links:
+ar ؛ وإن كانت ستذهب يسارًا:
+
+= sola
+en left
+fr à gauche
+ru влево
+de links
+ar يسارًا
+
+= 4 kenar yerleşince ilk iki katman bitmiş olur.
+en Once the 4 edges are in, the first two layers are done.
+fr Une fois les 4 arêtes placées, les deux premières couches sont finies.
+ru Когда 4 ребра на месте, первые два слоя готовы.
+de Sind die 4 Kanten drin, sind die ersten zwei Ebenen fertig.
+ar عند إدخال الحواف الأربع تكتمل أول طبقتين.
+
+= Kenar orta katmanda ters duruyorsa, aynı algoritmayla önce üste çıkar.
+en If an edge is flipped in the middle layer, first take it out to the top with the same algorithm.
+fr Si une arête est retournée dans la couche du milieu, sors-la d'abord en haut avec le même algorithme.
+ru Если ребро в среднем слое перевёрнуто, сначала выведи его наверх тем же алгоритмом.
+de Steckt eine Kante falsch herum in der Mittelschicht, hol sie zuerst mit demselben Algorithmus nach oben.
+ar إن كانت الحافة مقلوبة في الطبقة الوسطى فأخرجها أولًا إلى الأعلى بالخوارزمية نفسها.
+
+= 📘 Rehber: orta katman
+en 📘 Guide: middle layer
+fr 📘 Guide : couche du milieu
+ru 📘 Руководство: средний слой
+de 📘 Anleitung: Mittelschicht
+ar 📘 الدليل: الطبقة الوسطى
+
+= Nokta, L ve çizgi durumları
+en The dot, L and line cases
+fr Les cas point, L et ligne
+ru Случаи «точка», «L» и «линия»
+de Die Fälle Punkt, L und Linie
+ar حالات النقطة وL والخط
+
+= Üstte sarı kenarlara bak: nokta, L şekli ya da çizgi görürsün.
+en Look at the yellow edges on top: you'll see a dot, an L shape or a line.
+fr Regarde les arêtes jaunes en haut : tu verras un point, un L ou une ligne.
+ru Посмотри на жёлтые рёбра сверху: будет точка, буква L или линия.
+de Schau dir die gelben Kanten oben an: Du siehst einen Punkt, ein L oder eine Linie.
+ar انظر إلى الحواف الصفراء في الأعلى: سترى نقطة أو شكل L أو خطًا.
+
+= Çizgiyi yatay, L'yi sol arkaya bakacak şekilde tut ve
+en Hold the line horizontally or the L pointing to the back left, then do
+fr Tiens la ligne à l'horizontale, ou le L vers l'arrière gauche, et fais
+ru Держи линию горизонтально, а L — смотрящей влево назад, и сделай
+de Halte die Linie waagerecht bzw. das L nach hinten links und mache
+ar أمسك الخط أفقيًا، أو شكل L متّجهًا إلى الخلف يسارًا، ثم نفّذ
+
+= yap. Artı oluşana kadar tekrarla.
+en . Repeat until the cross appears.
+fr . Répète jusqu'à obtenir la croix.
+ru . Повторяй, пока не появится крест.
+de . Wiederhole, bis das Kreuz entsteht.
+ar . كرّر حتى يتكوّن الصليب.
+
+= 📘 Rehber: sarı artı
+en 📘 Guide: yellow cross
+fr 📘 Guide : croix jaune
+ru 📘 Руководство: жёлтый крест
+de 📘 Anleitung: gelbes Kreuz
+ar 📘 الدليل: الصليب الأصفر
+
+= Kenarları yan merkezlerle eşleştirmek
+en Matching the edges with the side centers
+fr Assortir les arêtes aux centres latéraux
+ru Совместить рёбра с боковыми центрами
+de Die Kanten mit den seitlichen Mitten abgleichen
+ar مطابقة الحواف مع المراكز الجانبية
+
+= Üstü çevirerek en az iki kenarın yan rengini merkezlerle eşleştir.
+en Turn the top until at least two edges match their side centers.
+fr Tourne le dessus jusqu'à ce qu'au moins deux arêtes correspondent à leurs centres.
+ru Поворачивай верх, пока минимум два ребра не совпадут с центрами.
+de Dreh die obere Ebene, bis mindestens zwei Kanten zu ihren Mitten passen.
+ar دوّر الطبقة العليا حتى تطابق حافتان على الأقل مراكزهما.
+
+= Eşleşen iki kenar arka ve sağdaysa
+en If the two matched edges are at the back and right, do
+fr Si les deux arêtes assorties sont derrière et à droite, fais
+ru Если два совпавших ребра сзади и справа, сделай
+de Liegen die zwei passenden Kanten hinten und rechts, mache
+ar إن كانت الحافتان المتطابقتان في الخلف واليمين فنفّذ
+
+= yap; gerekirse tekrarla.
+en ; repeat if needed.
+fr  ; répète si nécessaire.
+ru ; при необходимости повтори.
+de ; bei Bedarf wiederholen.
+ar ؛ وكرّر إن لزم.
+
+= 📘 Rehber
+en 📘 Guide
+fr 📘 Guide
+ru 📘 Руководство
+de 📘 Anleitung
+ar 📘 الدليل
+
+= Köşeleri doğru yerlerine taşımak
+en Moving the corners to their correct spots
+fr Placer les coins au bon endroit
+ru Расставить углы на свои места
+de Die Ecken an ihre richtigen Plätze bringen
+ar نقل الزوايا إلى أماكنها الصحيحة
+
+= Doğru yerde olan bir köşe bul (renkleri yönü yanlış olsa da o yuvaya ait). Onu sağ öne al.
+en Find a corner that's in the right spot (it belongs there even if its colors are twisted). Put it at the front right.
+fr Trouve un coin bien placé (il appartient à cet emplacement même si ses couleurs sont tournées). Mets-le à l'avant droit.
+ru Найди угол на своём месте (даже если цвета повёрнуты, он принадлежит этому слоту). Поставь его спереди справа.
+de Such eine Ecke an der richtigen Stelle (sie gehört dorthin, auch wenn sie verdreht ist). Bring sie nach vorne rechts.
+ar ابحث عن زاوية في مكانها الصحيح (تنتمي إلى تلك الخانة وإن كانت ألوانها ملتوية). ضعها في الأمام يمينًا.
+
+= ile diğer üç köşeyi döndür; hepsi yerine gelene kadar tekrarla.
+en cycles the other three corners; repeat until they're all in place.
+fr fait tourner les trois autres coins ; répète jusqu'à ce qu'ils soient tous en place.
+ru переставляет остальные три угла; повторяй, пока все не встанут на места.
+de vertauscht die anderen drei Ecken; wiederhole, bis alle richtig sitzen.
+ar يدوّر الزوايا الثلاث الأخرى؛ كرّر حتى تستقرّ جميعها.
+
+= R' D' R D ile köşe çevirmek
+en Twisting corners with R' D' R D
+fr Tourner les coins avec R' D' R D
+ru Поворот углов ходом R' D' R D
+de Ecken mit R' D' R D drehen
+ar تدوير الزوايا بـ R' D' R D
+
+= Küpü baştan sona çözmek
+en Solving the cube from start to finish
+fr Résoudre le cube du début à la fin
+ru Собрать кубик целиком
+de Den Würfel von Anfang bis Ende lösen
+ar حلّ المكعب من البداية إلى النهاية
+
+= Küpü ters çevir, sarı yüz altta kalsın. Sağ alt öndeki köşe sarı alta bakana kadar
+en Turn the cube over so yellow is on the bottom. Do
+fr Retourne le cube, face jaune en bas. Fais
+ru Переверни кубик жёлтой гранью вниз. Делай
+de Dreh den Würfel um, Gelb nach unten. Mache
+ar اقلب المكعب ليصبح الوجه الأصفر في الأسفل. نفّذ
+
+= yap.
+en until the front bottom right corner has yellow facing down.
+fr jusqu'à ce que le jaune du coin avant bas droit soit en bas.
+ru , пока у правого нижнего переднего угла жёлтый не окажется снизу.
+de , bis Gelb an der Ecke vorne unten rechts nach unten zeigt.
+ar حتى يتّجه الأصفر في الزاوية الأمامية السفلية اليمنى إلى الأسفل.
+
+= yalnız alt katmanı
+en turn only the bottom layer
+fr tourne uniquement la couche du bas
+ru поворачивай только нижний слой
+de dreh nur die untere Ebene
+ar دوّر الطبقة السفلى فقط
+
+= çevirerek sıradaki köşeyi aynı yere getir ve tekrarla. Küp ara aşamada bozuk görünür, merak etme; son köşede her şey yerine oturur. 🎉
+en to bring the next corner to the same spot, and repeat. The cube looks broken halfway through, don't worry; everything falls into place on the last corner. 🎉
+fr pour amener le coin suivant au même endroit, et répète. Le cube a l'air cassé en cours de route, pas d'inquiétude : tout se remet en place au dernier coin. 🎉
+ru , чтобы подвести следующий угол на то же место, и повторяй. В процессе кубик выглядит разобранным — не волнуйся, на последнем угле всё встанет на места. 🎉
+de , um die nächste Ecke an dieselbe Stelle zu bringen, und wiederhole. Zwischendurch sieht der Würfel kaputt aus, keine Sorge; bei der letzten Ecke fügt sich alles. 🎉
+ar لإحضار الزاوية التالية إلى المكان نفسه، وكرّر. يبدو المكعب مخرّبًا في المنتصف، لا تقلق؛ فكل شيء يستقرّ عند الزاوية الأخيرة. 🎉
+
+= Bu adımda küpü döndürme; sadece alt katmanı çevir.
+en Don't rotate the cube in this step; only turn the bottom layer.
+fr Ne fais pas pivoter le cube pendant cette étape ; tourne seulement la couche du bas.
+ru На этом шаге не поворачивай кубик целиком — крути только нижний слой.
+de Dreh in diesem Schritt nicht den ganzen Würfel; nur die untere Ebene.
+ar لا تدِر المكعب كله في هذه الخطوة؛ دوّر الطبقة السفلى فقط.
+
+= 🏠 Ev yarışmasına katıl
+en 🏠 Join a home competition
+fr 🏠 Rejoindre une compétition à domicile
+ru 🏠 Участвовать в домашнем соревновании
+de 🏠 Am Heimwettbewerb teilnehmen
+ar 🏠 انضم إلى مسابقة منزلية
+
+# --- CFOP ---
+= Daha iyi cross
+en A better cross
+fr Une meilleure croix
+ru Улучшаем крест
+de Ein besseres Cross
+ar صليب أفضل
+
+= Artıyı altta yapmak
+en Building the cross on the bottom
+fr Faire la croix en bas
+ru Собирать крест снизу
+de Das Kreuz unten bauen
+ar بناء الصليب في الأسفل
+
+= İncelemede planlamak
+en Planning during inspection
+fr Planifier pendant l'inspection
+ru Планировать во время осмотра
+de In der Inspektion planen
+ar التخطيط أثناء الفحص
+
+= Hızlı çözücüler artıyı
+en Fast solvers build the cross on the
+fr Les speedcubeurs font la croix
+ru Быстрые спидкуберы собирают крест
+de Schnelle Cuber bauen das Kreuz
+ar يبني المتسابقون السريعون الصليب في
+
+= altta
+en bottom
+fr en bas
+ru снизу
+de unten
+ar الأسفل
+
+= yapar; böylece sonraki adımları görmek kolaylaşır.
+en ; that makes the next steps easier to see.
+fr  ; ainsi les étapes suivantes sont plus faciles à voir.
+ru ; так легче видеть следующие шаги.
+de ; so sieht man die nächsten Schritte leichter.
+ar ؛ فيسهل رؤية الخطوات التالية.
+
+= 15 saniyelik incelemede artının tamamını planlamaya çalış. Çoğu artı 8 hamlede çözülebilir.
+en Try to plan the whole cross during the 15-second inspection. Most crosses can be solved in 8 moves.
+fr Essaie de planifier toute la croix pendant les 15 secondes d'inspection. La plupart des croix se font en 8 mouvements.
+ru Старайся спланировать весь крест за 15 секунд осмотра. Большинство крестов собирается за 8 ходов.
+de Versuche, das ganze Kreuz in der 15-sekündigen Inspektion zu planen. Die meisten Kreuze gehen in 8 Zügen.
+ar حاول تخطيط الصليب كله خلال 15 ثانية من الفحص. معظم الصلبان تُحل في 8 حركات.
+
+= Cross antrenörü her karıştırmanın en kısa çözümünü gösterir; kendi çözümünle karşılaştır.
+en The cross trainer shows the shortest solution for every scramble; compare it with yours.
+fr L'entraîneur de croix montre la solution la plus courte de chaque mélange ; compare-la à la tienne.
+ru Тренажёр креста показывает кратчайшее решение каждого скрамбла; сравни со своим.
+de Der Cross-Trainer zeigt für jeden Scramble die kürzeste Lösung; vergleiche sie mit deiner.
+ar يعرض مدرّب الصليب أقصر حل لكل خلط؛ قارنه بحلّك.
+
+= ✚ X-Cross antrenörü
+en ✚ X-Cross trainer
+fr ✚ Entraîneur X-Cross
+ru ✚ Тренажёр X-Cross
+de ✚ X-Cross-Trainer
+ar ✚ مدرّب X-Cross
+
+= Köşe + kenar çiftini birlikte yerleştirmek
+en Inserting a corner + edge pair together
+fr Insérer ensemble une paire coin + arête
+ru Вставлять пару угол + ребро вместе
+de Ein Ecke-Kante-Paar zusammen einsetzen
+ar إدخال زوج الزاوية + الحافة معًا
+
+= Temel 3 hamlelik eklemeler
+en Basic 3-move inserts
+fr Les insertions de base en 3 mouvements
+ru Базовые вставки в 3 хода
+de Grundlegende 3-Zug-Einsätze
+ar الإدخالات الأساسية بثلاث حركات
+
+= F2L'de beyaz köşeyi ve ona ait orta katman kenarını
+en In F2L you make the white corner and its middle-layer edge into a
+fr En F2L, tu formes une
+ru В F2L белый угол и его ребро среднего слоя собираются в
+de Bei F2L bildest du aus der weißen Ecke und ihrer Mittelkante ein
+ar في F2L تجعل الزاوية البيضاء وحافة الطبقة الوسطى الخاصة بها
+
+= çift
+en pair
+fr paire
+ru пару
+de Paar
+ar زوجًا
+
+= yapıp tek seferde yerleştirirsin.
+en and insert them in one go.
+fr avec le coin blanc et son arête du milieu, puis tu l'insères d'un coup.
+ru и вставляются за один раз.
+de und setzt es in einem Zug ein.
+ar وتدخلهما دفعة واحدة.
+
+= En temel ekleme: çift hazırsa
+en The most basic insert: if the pair is ready,
+fr L'insertion la plus simple : si la paire est prête,
+ru Самая простая вставка: если пара готова —
+de Der einfachste Einsatz: Ist das Paar fertig,
+ar أبسط إدخال: إن كان الزوج جاهزًا
+
+= . Diğer durumlar bunlara indirgenir.
+en . Other cases reduce to these.
+fr . Les autres cas s'y ramènent.
+ru . Остальные случаи сводятся к этим.
+de . Andere Fälle lassen sich darauf zurückführen.
+ar . وتُختزل الحالات الأخرى إليها.
+
+= ⏱️ F2L antrenörü
+en ⏱️ F2L trainer
+fr ⏱️ Entraîneur F2L
+ru ⏱️ Тренажёр F2L
+de ⏱️ F2L-Trainer
+ar ⏱️ مدرّب F2L
+
+= Önce sarı artı, sonra 7 durumla sarı yüz
+en First the yellow cross, then the yellow face with 7 cases
+fr D'abord la croix jaune, puis la face jaune en 7 cas
+ru Сначала жёлтый крест, затем жёлтая грань — 7 случаев
+de Erst das gelbe Kreuz, dann die gelbe Seite mit 7 Fällen
+ar أولًا الصليب الأصفر، ثم الوجه الأصفر بـ 7 حالات
+
+= Tam OLL 57 algoritmadır; başlarken iki adıma bölünür: sarı artı (3 durum) + köşeler (7 durum).
+en Full OLL is 57 algorithms; when starting out it's split into two steps: yellow cross (3 cases) + corners (7 cases).
+fr L'OLL complet compte 57 algorithmes ; au début, on le divise en deux étapes : croix jaune (3 cas) + coins (7 cas).
+ru Полный OLL — 57 алгоритмов; для начала его делят на два шага: жёлтый крест (3 случая) + углы (7 случаев).
+de Volles OLL hat 57 Algorithmen; am Anfang teilt man es in zwei Schritte: gelbes Kreuz (3 Fälle) + Ecken (7 Fälle).
+ar OLL الكامل 57 خوارزمية؛ وفي البداية يُقسّم إلى خطوتين: الصليب الأصفر (3 حالات) + الزوايا (7 حالات).
+
+= En çok kullanılan köşe algoritması
+en The most used corner algorithm is
+fr L'algorithme de coins le plus utilisé est
+ru Самый популярный алгоритм для углов —
+de Der meistgenutzte Ecken-Algorithmus ist
+ar أكثر خوارزميات الزوايا استخدامًا هي
+
+= 🟨 2-Look OLL
+en 🟨 2-Look OLL
+fr 🟨 2-Look OLL
+ru 🟨 2-Look OLL
+de 🟨 2-Look OLL
+ar 🟨 2-Look OLL
+
+= 🎯 Antrenörde çalış
+en 🎯 Practice in the trainer
+fr 🎯 S'entraîner
+ru 🎯 Тренироваться
+de 🎯 Im Trainer üben
+ar 🎯 تدرّب في المدرّب
+
+= Önce köşeler, sonra kenarlar
+en Corners first, then edges
+fr D'abord les coins, puis les arêtes
+ru Сначала углы, потом рёбра
+de Erst Ecken, dann Kanten
+ar الزوايا أولًا ثم الحواف
+
+= Son katmanın parçalarını iki adımda yerleştir: köşeler (2 algoritma), kenarlar (4 algoritma).
+en Place the last-layer pieces in two steps: corners (2 algorithms), edges (4 algorithms).
+fr Place les pièces de la dernière couche en deux étapes : coins (2 algorithmes), arêtes (4 algorithmes).
+ru Расставь детали последнего слоя в два шага: углы (2 алгоритма), рёбра (4 алгоритма).
+de Platziere die Teile der letzten Ebene in zwei Schritten: Ecken (2 Algorithmen), Kanten (4 Algorithmen).
+ar ضع قطع الطبقة الأخيرة في خطوتين: الزوايا (خوارزميتان) والحواف (4 خوارزميات).
+
+= Köşe değişimi için T perm:
+en T perm for swapping corners:
+fr Le T perm pour échanger les coins :
+ru T perm для обмена углов:
+de T-Perm zum Tauschen der Ecken:
+ar T perm لتبديل الزوايا:
+
+= Tam PLL (21)
+en Full PLL (21)
+fr PLL complet (21)
+ru Полный PLL (21)
+de Volles PLL (21)
+ar PLL الكامل (21)
+
+= 21 PLL'i tanımak ve çözmek
+en Recognizing and solving the 21 PLLs
+fr Reconnaître et résoudre les 21 PLL
+ru Распознавать и собирать 21 PLL
+de Die 21 PLLs erkennen und lösen
+ar التعرّف على الـ21 PLL وحلّها
+
+= Tam PLL ile son adım tek algoritmaya iner. Önce sık çıkanları (Ua, Ub, T, Aa, Ab) öğren.
+en With full PLL the last step is a single algorithm. Learn the common ones first (Ua, Ub, T, Aa, Ab).
+fr Avec le PLL complet, la dernière étape se fait en un algorithme. Apprends d'abord les plus fréquents (Ua, Ub, T, Aa, Ab).
+ru С полным PLL последний шаг — один алгоритм. Начни с частых (Ua, Ub, T, Aa, Ab).
+de Mit vollem PLL ist der letzte Schritt ein einziger Algorithmus. Lerne zuerst die häufigen (Ua, Ub, T, Aa, Ab).
+ar مع PLL الكامل تصبح الخطوة الأخيرة خوارزمية واحدة. تعلّم الشائعة أولًا (Ua وUb وT وAa وAb).
+
+= Tanıma çok önemli: yan yüzlerdeki
+en Recognition matters a lot: look at the
+fr La reconnaissance est essentielle : regarde les
+ru Распознавание очень важно: смотри на
+de Erkennung ist sehr wichtig: Achte auf die
+ar التعرّف مهم جدًا: انظر إلى
+
+= far
+en headlights
+fr phares
+ru «фары»
+de Scheinwerfer
+ar المصابيح (headlights)
+
+= blok
+en block
+fr bloc
+ru блок
+de Block
+ar الكتل
+
+= lara bakarak durumu 1 saniyenin altında tanımaya çalış.
+en s on the side faces and try to recognize the case in under 1 second.
+fr s sur les faces latérales et essaie de reconnaître le cas en moins d'1 seconde.
+ru и на боковых гранях и старайся узнавать случай меньше чем за секунду.
+de s auf den Seitenflächen und versuche, den Fall in unter 1 Sekunde zu erkennen.
+ar على الأوجه الجانبية، وحاول تمييز الحالة في أقل من ثانية.
+
+= 📋 PLL algoritmaları
+en 📋 PLL algorithms
+fr 📋 Algorithmes PLL
+ru 📋 Алгоритмы PLL
+de 📋 PLL-Algorithmen
+ar 📋 خوارزميات PLL
+
+= 🎯 PLL antrenörü
+en 🎯 PLL trainer
+fr 🎯 Entraîneur PLL
+ru 🎯 Тренажёр PLL
+de 🎯 PLL-Trainer
+ar 🎯 مدرّب PLL
+
+= Tam OLL (57)
+en Full OLL (57)
+fr OLL complet (57)
+ru Полный OLL (57)
+de Volles OLL (57)
+ar OLL الكامل (57)
+
+= 57 OLL'i gruplar halinde öğrenmek
+en Learning the 57 OLLs in groups
+fr Apprendre les 57 OLL par groupes
+ru Учить 57 OLL группами
+de Die 57 OLLs in Gruppen lernen
+ar تعلّم الـ57 OLL في مجموعات
+
+= Tam OLL'ü gruplar halinde öğren: önce artı olan 7 durum (zaten biliyorsun), sonra benzer şekilliler.
+en Learn full OLL in groups: first the 7 cases with a cross (you already know them), then similar shapes.
+fr Apprends l'OLL complet par groupes : d'abord les 7 cas avec croix (tu les connais déjà), puis les formes similaires.
+ru Учи полный OLL группами: сначала 7 случаев с крестом (ты их уже знаешь), затем похожие по форме.
+de Lerne volles OLL in Gruppen: zuerst die 7 Fälle mit Kreuz (kennst du schon), dann ähnliche Formen.
+ar تعلّم OLL الكامل في مجموعات: أولًا الحالات السبع التي فيها صليب (تعرفها بالفعل)، ثم الأشكال المتشابهة.
+
+= Günde 2-3 yeni OLL yeterli; antrenör zorlandıklarını daha sık sorar.
+en 2–3 new OLLs a day is enough; the trainer asks the ones you struggle with more often.
+fr 2 ou 3 nouveaux OLL par jour suffisent ; l'entraîneur repose plus souvent ceux qui te posent problème.
+ru 2–3 новых OLL в день достаточно; тренажёр чаще даёт те, что даются труднее.
+de 2–3 neue OLLs pro Tag reichen; der Trainer fragt schwierige öfter ab.
+ar يكفي 2–3 خوارزميات OLL جديدة يوميًا؛ يكرّر المدرّب الصعبة عليك أكثر.
+
+= 📋 OLL algoritmaları
+en 📋 OLL algorithms
+fr 📋 Algorithmes OLL
+ru 📋 Алгоритмы OLL
+de 📋 OLL-Algorithmen
+ar 📋 خوارزميات OLL
+
+= 🎯 OLL antrenörü
+en 🎯 OLL trainer
+fr 🎯 Entraîneur OLL
+ru 🎯 Тренажёр OLL
+de 🎯 OLL-Trainer
+ar 🎯 مدرّب OLL
+
+= Ortalama (Ao5) mantığı
+en How averages (Ao5) work
+fr Le principe de la moyenne (Ao5)
+ru Как считается среднее (Ao5)
+de Wie Durchschnitte (Ao5) funktionieren
+ar كيف يُحسب المتوسط (Ao5)
+
+= Günlük pratik ve yarışmalar
+en Daily practice and competitions
+fr Pratique quotidienne et compétitions
+ru Ежедневная практика и соревнования
+de Tägliches Üben und Wettbewerbe
+ar التمرين اليومي والمسابقات
+
+= Yarışmalarda 5 çözüm yapılır, en iyi ve en kötü atılır, kalan üçün ortalaması (
+en In competitions you do 5 solves; the best and worst are dropped and the average of the other three (
+fr En compétition, on fait 5 résolutions ; la meilleure et la pire sont retirées, et la moyenne des trois restantes (
+ru На соревнованиях делают 5 сборок; лучшую и худшую отбрасывают и берут среднее оставшихся трёх (
+de Bei Wettbewerben macht man 5 Solves; die beste und schlechteste fallen weg, der Durchschnitt der übrigen drei (
+ar في المسابقات تُجرى 5 حلول؛ يُحذف الأفضل والأسوأ ويؤخذ متوسط الثلاثة الباقية (
+
+= ) alınır.
+en ) is taken.
+fr ) est retenue.
+ru ).
+de ) zählt.
+ar ).
+
+= Her gün
+en Solve the
+fr Résous chaque jour le
+ru Каждый день собирай
+de Löse jeden Tag den
+ar حلّ كل يوم
+
+= Günün karıştırması
+en daily scramble
+fr mélange du jour
+ru скрамбл дня
+de Tages-Scramble
+ar خلط اليوم
+
+= nı çöz, ev yarışmalarına katıl, rekorlarını profilinde biriktir.
+en every day, join home competitions and collect your records on your profile.
+fr , participe aux compétitions à domicile et accumule tes records sur ton profil.
+ru , участвуй в домашних соревнованиях и собирай рекорды в профиле.
+de , nimm an Heimwettbewerben teil und sammle deine Rekorde im Profil.
+ar ، وشارك في المسابقات المنزلية، واجمع أرقامك القياسية في ملفك.
+
+= 🏠 Ev yarışması
+en 🏠 Home competition
+fr 🏠 Compétition à domicile
+ru 🏠 Домашнее соревнование
+de 🏠 Heimwettbewerb
+ar 🏠 المسابقة المنزلية
+
+= 🥇 Rekor tablosu
+en 🥇 Records table
+fr 🥇 Tableau des records
+ru 🥇 Таблица рекордов
+de 🥇 Rekordtabelle
+ar 🥇 جدول الأرقام القياسية

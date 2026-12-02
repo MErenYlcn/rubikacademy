@@ -1,0 +1,1962 @@
+# Çözüm analizi ve ev yarışması (js/akilli-kup.js) — JS ile yazılan metinler
+# {0#} = yalnız sayı/süre yerine geçer.
+
+= Tur {0#}
+en Round {0}
+fr Manche {0}
+ru Раунд {0}
+de Runde {0}
+ar الجولة {0}
+
+= 🏆 Final
+en 🏆 Final
+fr 🏆 Finale
+ru 🏆 Финал
+de 🏆 Finale
+ar 🏆 النهائي
+
+= 🏆 Final · Ao12
+en 🏆 Final · Ao12
+fr 🏆 Finale · Ao12
+ru 🏆 Финал · Ao12
+de 🏆 Finale · Ao12
+ar 🏆 النهائي · Ao12
+
+= 🏆 Final turu
+en 🏆 Final round
+fr 🏆 Manche finale
+ru 🏆 Финальный раунд
+de 🏆 Finalrunde
+ar 🏆 الجولة النهائية
+
+# --- Çözüm analizi ---
+= Küpü çözülmüş hale getir, beyaz üstte yeşil önde tutarak karıştırmayı uygula.
+en Solve the cube, then apply the scramble holding white on top and green in front.
+fr Remets le cube résolu, puis applique le mélange blanc en haut, vert devant.
+ru Собери кубик, затем выполни скрамбл: белый сверху, зелёный спереди.
+de Löse den Würfel und führe dann den Scramble mit Weiß oben und Grün vorne aus.
+ar أعد المكعب محلولًا، ثم طبّق الخلط والأبيض في الأعلى والأخضر في الأمام.
+
+= ⚠️ Yanlış hamle — geri al:
+en ⚠️ Wrong move — undo:
+fr ⚠️ Mauvais mouvement — annule :
+ru ⚠️ Неверный ход — отмени:
+de ⚠️ Falscher Zug — rückgängig:
+ar ⚠️ حركة خاطئة — تراجع:
+
+= Karıştırmayı uygula ({0#} / {1#})
+en Apply the scramble ({0} / {1})
+fr Applique le mélange ({0} / {1})
+ru Выполни скрамбл ({0} / {1})
+de Führe den Scramble aus ({0} / {1})
+ar طبّق الخلط ({0} / {1})
+
+= ✅ Karıştırma tamam.
+en ✅ Scramble done.
+fr ✅ Mélange terminé.
+ru ✅ Скрамбл выполнен.
+de ✅ Scramble fertig.
+ar ✅ اكتمل الخلط.
+
+= İlk hamlende süre başlar.
+en The timer starts with your first move.
+fr Le chrono démarre au premier mouvement.
+ru Время пойдёт с первого хода.
+de Die Zeit startet mit deinem ersten Zug.
+ar يبدأ الوقت مع حركتك الأولى.
+
+= Kaydedildi ✓
+en Saved ✓
+fr Enregistré ✓
+ru Сохранено ✓
+de Gespeichert ✓
+ar حُفظ ✓
+
+= Bitti! Yeni karıştırma için butona bas.
+en Done! Press the button for a new scramble.
+fr Terminé ! Appuie sur le bouton pour un nouveau mélange.
+ru Готово! Нажми кнопку для нового скрамбла.
+de Fertig! Drück den Knopf für einen neuen Scramble.
+ar انتهى! اضغط الزر لخلط جديد.
+
+= ✅ Bitti! Yeni karıştırma hazır, uygula.
+en ✅ Done! A new scramble is ready, apply it.
+fr ✅ Terminé ! Un nouveau mélange est prêt, applique-le.
+ru ✅ Готово! Новый скрамбл готов, выполняй.
+de ✅ Fertig! Ein neuer Scramble ist bereit, führe ihn aus.
+ar ✅ انتهى! خلط جديد جاهز، طبّقه.
+
+= Bırakınca süre başlar…
+en The timer starts when you let go…
+fr Le chrono démarre au relâchement…
+ru Время пойдёт, когда отпустишь…
+de Die Zeit startet beim Loslassen…
+ar يبدأ الوقت عند الإفلات…
+
+= 🔗 Başlamak için akıllı küpünü bağla.
+en 🔗 Connect your smart cube to start.
+fr 🔗 Connecte ton cube connecté pour commencer.
+ru 🔗 Подключи смарт-куб, чтобы начать.
+de 🔗 Verbinde deinen Smartcube, um zu starten.
+ar 🔗 اربط مكعبك الذكي لتبدأ.
+
+= ↩︎ DNF'yi kaldır
+en ↩︎ Remove DNF
+fr ↩︎ Retirer le DNF
+ru ↩︎ Убрать DNF
+de ↩︎ DNF entfernen
+ar ↩︎ إزالة DNF
+
+= Aşamalar CFOP'a uymadı (cross bulunamadı). Analiz CFOP çözümleri için çalışır.
+en The steps didn't match CFOP (no cross found). The analysis works for CFOP solves.
+fr Les étapes ne correspondent pas à CFOP (croix introuvable). L'analyse fonctionne pour les résolutions CFOP.
+ru Этапы не совпали с CFOP (крест не найден). Анализ работает для сборок по CFOP.
+de Die Schritte passen nicht zu CFOP (kein Cross gefunden). Die Analyse funktioniert für CFOP-Solves.
+ar لم تطابق المراحل CFOP (لم يُعثر على صليب). يعمل التحليل لحلول CFOP.
+
+= Cross {0#} hamle sürdü: inceleme sırasında cross'u
+en Your cross took {0} moves: during inspection, try to plan it in
+fr Ta croix a pris {0} mouvements : pendant l'inspection, essaie de la planifier en
+ru Крест занял {0} ходов: во время осмотра старайся планировать его в
+de Dein Cross hat {0} Züge gebraucht: Versuche, es in der Inspektion in
+ar استغرق الصليب {0} حركة: حاول أثناء الفحص أن تخطّطه في
+
+= 8 hamle ve altı
+en 8 moves or fewer
+fr 8 mouvements ou moins
+ru 8 ходов или меньше
+de 8 Zügen oder weniger
+ar 8 حركات أو أقل
+
+= planlamaya çalış.
+en .
+fr .
+ru .
+de zu planen.
+ar .
+
+= Cross antrenörü
+en Cross trainer
+fr Entraîneur de croix
+ru Тренажёр креста
+de Cross-Trainer
+ar مدرّب الصليب
+
+= Sürenin
+en
+fr
+ru
+de
+ar
+
+= %{0#}
+en {0}%
+fr {0} %
+ru {0}%
+de {0} %
+ar {0}%
+
+= 'i F2L'de geçti. Çiftler arasındaki duraksamaları azaltmak için yavaş ama kesintisiz (look-ahead) çöz.
+en of your time was spent on F2L. To cut pauses between pairs, solve slowly but without stopping (look-ahead).
+fr de ton temps est passé en F2L. Pour réduire les pauses entre les paires, résous lentement mais sans t'arrêter (look-ahead).
+ru времени ушло на F2L. Чтобы сократить паузы между парами, собирай медленно, но без остановок (look-ahead).
+de deiner Zeit ging auf F2L. Um Pausen zwischen den Paaren zu verkürzen, löse langsam, aber ohne Stopp (Look-ahead).
+ar من وقتك ذهب في F2L. لتقليل التوقّف بين الأزواج حلّ ببطء لكن دون انقطاع (look-ahead).
+
+= OLL'de hamle hızın düşük ({0#} TPS): tanıma süresi uzun.
+en Your OLL turn speed is low ({0} TPS): recognition is taking long.
+fr Ta vitesse en OLL est faible ({0} TPS) : la reconnaissance prend du temps.
+ru Скорость на OLL низкая ({0} TPS): долгое распознавание.
+de Dein OLL-Tempo ist niedrig ({0} TPS): die Erkennung dauert lange.
+ar سرعتك في OLL منخفضة ({0} TPS): التعرّف يستغرق وقتًا طويلًا.
+
+= Tanıma antrenörü
+en Recognition trainer
+fr Entraîneur de reconnaissance
+ru Тренажёр распознавания
+de Erkennungs-Trainer
+ar مدرّب التعرّف
+
+= PLL'de tanıma/duraksama var ({0#} TPS). PLL'leri AUF'tan önce tanımaya çalış.
+en There's recognition/pausing in PLL ({0} TPS). Try to recognize PLLs before the AUF.
+fr Il y a de la reconnaissance/des pauses en PLL ({0} TPS). Essaie de reconnaître les PLL avant l'AUF.
+ru На PLL есть распознавание/паузы ({0} TPS). Старайся узнавать PLL до AUF.
+de Bei PLL gibt es Erkennungspausen ({0} TPS). Versuche, PLLs vor dem AUF zu erkennen.
+ar هناك تعرّف/توقّف في PLL ({0} TPS). حاول التعرّف على PLL قبل AUF.
+
+= Dengeli bir çözüm! En uzun aşaman:
+en A balanced solve! Your longest step:
+fr Une résolution équilibrée ! Ton étape la plus longue :
+ru Сбалансированная сборка! Самый долгий этап:
+de Ein ausgewogener Solve! Dein längster Schritt:
+ar حلّ متوازن! أطول مرحلة لديك:
+
+= 📊 Çözüm analizi
+en 📊 Solve analysis
+fr 📊 Analyse de résolution
+ru 📊 Анализ сборки
+de 📊 Lösungsanalyse
+ar 📊 تحليل الحل
+
+= Hamle
+en Moves
+fr Mouvements
+ru Ходы
+de Züge
+ar الحركات
+
+= Cross yüzü
+en Cross face
+fr Face de la croix
+ru Грань креста
+de Cross-Seite
+ar وجه الصليب
+
+= Alt
+en Bottom
+fr Bas
+ru Низ
+de Unten
+ar الأسفل
+
+= Üst
+en Top
+fr Haut
+ru Верх
+de Oben
+ar الأعلى
+
+= Ön
+en Front
+fr Avant
+ru Перед
+de Vorne
+ar الأمام
+
+= Arka
+en Back
+fr Arrière
+ru Зад
+de Hinten
+ar الخلف
+
+= Sağ
+en Right
+fr Droite
+ru Право
+de Rechts
+ar اليمين
+
+= Sol
+en Left
+fr Gauche
+ru Лево
+de Links
+ar اليسار
+
+= Aşama
+en Step
+fr Étape
+ru Этап
+de Schritt
+ar المرحلة
+
+= Hamleler
+en Moves
+fr Mouvements
+ru Ходы
+de Züge
+ar الحركات
+
+= Geçmişi temizle
+en Clear history
+fr Effacer l'historique
+ru Очистить историю
+de Verlauf löschen
+ar امسح السجل
+
+= Analiz geçmişi silinsin mi?
+en Delete the analysis history?
+fr Supprimer l'historique d'analyse ?
+ru Удалить историю анализа?
+de Analyseverlauf löschen?
+ar هل يُحذف سجل التحليل؟
+
+= Sil
+en Delete
+fr Supprimer
+ru Удалить
+de Löschen
+ar حذف
+
+= Geçerli bir MAC adresi yaz (ör. AB:12:CD:34:EF:56).
+en Enter a valid MAC address (e.g. AB:12:CD:34:EF:56).
+fr Saisis une adresse MAC valide (ex. AB:12:CD:34:EF:56).
+ru Введи правильный MAC-адрес (напр. AB:12:CD:34:EF:56).
+de Gib eine gültige MAC-Adresse ein (z. B. AB:12:CD:34:EF:56).
+ar أدخل عنوان MAC صالحًا (مثل AB:12:CD:34:EF:56).
+
+= Bağlı: {0}
+en Connected: {0}
+fr Connecté : {0}
+ru Подключено: {0}
+de Verbunden: {0}
+ar متصل: {0}
+
+= akıllı küp
+en smart cube
+fr cube connecté
+ru смарт-куб
+de Smartcube
+ar مكعب ذكي
+
+= Bağlanamadı
+en Couldn't connect
+fr Connexion impossible
+ru Не удалось подключиться
+de Verbindung fehlgeschlagen
+ar تعذّر الاتصال
+
+= Bağlanamadı: {0}
+en Couldn't connect: {0}
+fr Connexion impossible : {0}
+ru Не удалось подключиться: {0}
+de Verbindung fehlgeschlagen: {0}
+ar تعذّر الاتصال: {0}
+
+= Bağlantı koptu
+en Connection lost
+fr Connexion perdue
+ru Связь потеряна
+de Verbindung verloren
+ar انقطع الاتصال
+
+# --- Oda yönetimi ---
+= Bu yarışmacı
+en This competitor
+fr Ce participant
+ru Этот участник
+de Dieser Teilnehmer
+ar هذا المتسابق
+
+= odadan atılsın mı? Bu yarışmaya tekrar katılamaz.
+en — remove from the room? They won't be able to rejoin this competition.
+fr — exclure de la salle ? Cette personne ne pourra plus rejoindre la compétition.
+ru — удалить из комнаты? Повторно в это соревнование войти нельзя.
+de — aus dem Raum entfernen? Diese Person kann dem Wettbewerb nicht wieder beitreten.
+ar — هل يُطرد من الغرفة؟ لن يستطيع الانضمام إلى هذه المسابقة مجددًا.
+
+= Odadan at
+en Remove from room
+fr Exclure
+ru Удалить из комнаты
+de Aus dem Raum entfernen
+ar اطرد من الغرفة
+
+= Atılamadı ({0}). Firebase kurallarını yayımladın mı?
+en Couldn't remove ({0}). Did you publish the Firebase rules?
+fr Exclusion impossible ({0}). As-tu publié les règles Firebase ?
+ru Не удалось удалить ({0}). Ты опубликовал правила Firebase?
+de Entfernen fehlgeschlagen ({0}). Hast du die Firebase-Regeln veröffentlicht?
+ar تعذّر الطرد ({0}). هل نشرت قواعد Firebase؟
+
+= Atılamadı: bağlantı hatası.
+en Couldn't remove: connection error.
+fr Exclusion impossible : erreur de connexion.
+ru Не удалось удалить: ошибка соединения.
+de Entfernen fehlgeschlagen: Verbindungsfehler.
+ar تعذّر الطرد: خطأ في الاتصال.
+
+= Bu kişi
+en This person
+fr Cette personne
+ru Этот человек
+de Diese Person
+ar هذا الشخص
+
+= artık moderatör olmasın mı?
+en — no longer a moderator?
+fr — retirer le rôle de modérateur ?
+ru — больше не модератор?
+de — nicht mehr Moderator?
+ar — ألا يبقى مشرفًا؟
+
+= moderatör yapılsın mı? Turları başlatıp bitirebilir ve yarışmacıları odadan atabilir.
+en — make a moderator? They can start and end rounds and remove competitors from the room.
+fr — nommer modérateur ? Cette personne pourra lancer et terminer les manches et exclure des participants.
+ru — сделать модератором? Сможет начинать и завершать раунды и удалять участников из комнаты.
+de — zum Moderator machen? Die Person kann Runden starten und beenden sowie Teilnehmer entfernen.
+ar — هل يصبح مشرفًا؟ يمكنه بدء الجولات وإنهاؤها وطرد المتسابقين من الغرفة.
+
+= Moderatörlüğü al
+en Remove moderator
+fr Retirer modérateur
+ru Снять модератора
+de Moderator entziehen
+ar إزالة الإشراف
+
+= Moderatör yap
+en Make moderator
+fr Nommer modérateur
+ru Сделать модератором
+de Zum Moderator machen
+ar اجعله مشرفًا
+
+= Değiştirilemedi ({0}).
+en Couldn't change ({0}).
+fr Modification impossible ({0}).
+ru Не удалось изменить ({0}).
+de Ändern fehlgeschlagen ({0}).
+ar تعذّر التغيير ({0}).
+
+= kişisine oda devredilsin mi? Sen moderatör olarak kalırsın.
+en — hand the room over to them? You stay a moderator.
+fr — lui transférer la salle ? Tu restes modérateur.
+ru — передать ему комнату? Ты останешься модератором.
+de — den Raum an diese Person übergeben? Du bleibst Moderator.
+ar — هل تُسلَّم الغرفة له؟ ستبقى مشرفًا.
+
+= Odayı devret
+en Hand over room
+fr Transférer la salle
+ru Передать комнату
+de Raum übergeben
+ar سلّم الغرفة
+
+= Organizatör turu başlatınca karıştırmalar gelecek.
+en Scrambles will appear when the organizer starts the round.
+fr Les mélanges arriveront quand l'organisateur lancera la manche.
+ru Скрамблы появятся, когда организатор начнёт раунд.
+de Die Scrambles erscheinen, wenn der Organisator die Runde startet.
+ar ستظهر الخلطات عندما يبدأ المنظّم الجولة.
+
+= Tur bitti. Sonuçları gör; organizatör yeni turu başlatacak.
+en Round over. Check the results; the organizer will start the next round.
+fr Manche terminée. Regarde les résultats ; l'organisateur lancera la prochaine manche.
+ru Раунд окончен. Посмотри результаты; организатор начнёт новый раунд.
+de Runde vorbei. Sieh dir die Ergebnisse an; der Organisator startet die nächste Runde.
+ar انتهت الجولة. اطّلع على النتائج؛ سيبدأ المنظّم الجولة التالية.
+
+= Bu turda yoksun (bir sonraki tura kalmadın).
+en You're not in this round (you didn't advance).
+fr Tu n'es pas dans cette manche (tu n'es pas qualifié).
+ru Ты не участвуешь в этом раунде (не прошёл дальше).
+de Du bist in dieser Runde nicht dabei (nicht weitergekommen).
+ar لست في هذه الجولة (لم تتأهّل).
+
+= ✅ {0#} çözümün tamam. Diğerleri bekleniyor…
+en ✅ Your {0} solves are done. Waiting for the others…
+fr ✅ Tes {0} résolutions sont faites. On attend les autres…
+ru ✅ Все {0} сборок готовы. Ждём остальных…
+de ✅ Deine {0} Solves sind fertig. Warte auf die anderen…
+ar ✅ اكتملت حلولك الـ{0}. بانتظار الآخرين…
+
+= ⌨️ Karıştırmayı uygula, kendi timer'ınla çöz ve süreni aşağıya yaz. ({0#}. çözüm)
+en ⌨️ Apply the scramble, solve with your own timer and type your time below. (solve {0})
+fr ⌨️ Applique le mélange, résous avec ton chrono et saisis ton temps ci-dessous. (résolution {0})
+ru ⌨️ Выполни скрамбл, собери со своим таймером и введи время ниже. (сборка {0})
+de ⌨️ Führe den Scramble aus, löse mit deinem Timer und gib die Zeit unten ein. (Solve {0})
+ar ⌨️ طبّق الخلط وحلّ بمؤقّتك واكتب وقتك أدناه. (الحل {0})
+
+= Oda kapatılamadı ({0#}). {1}
+en Couldn't close the room ({0}). {1}
+fr Impossible de fermer la salle ({0}). {1}
+ru Не удалось закрыть комнату ({0}). {1}
+de Raum konnte nicht geschlossen werden ({0}). {1}
+ar تعذّر إغلاق الغرفة ({0}). {1}
+
+= Oda kapatılamadı. {0}
+en Couldn't close the room. {0}
+fr Impossible de fermer la salle. {0}
+ru Не удалось закрыть комнату. {0}
+de Raum konnte nicht geschlossen werden. {0}
+ar تعذّر إغلاق الغرفة. {0}
+
+= Tekrar dene.
+en Try again.
+fr Réessaie.
+ru Попробуй снова.
+de Versuche es erneut.
+ar حاول مجددًا.
+
+= Firebase kurallarının son halini yayımladığından emin ol.
+en Make sure you published the latest Firebase rules.
+fr Vérifie que tu as publié la dernière version des règles Firebase.
+ru Убедись, что опубликованы последние правила Firebase.
+de Stell sicher, dass die neuesten Firebase-Regeln veröffentlicht sind.
+ar تأكّد من نشر أحدث نسخة من قواعد Firebase.
+
+= Firebase günlük kotası dolmuş; yarın tekrar dene.
+en The daily Firebase quota is used up; try again tomorrow.
+fr Le quota Firebase du jour est épuisé ; réessaie demain.
+ru Дневная квота Firebase исчерпана; попробуй завтра.
+de Das tägliche Firebase-Kontingent ist aufgebraucht; versuche es morgen erneut.
+ar نفدت الحصة اليومية لـ Firebase؛ حاول غدًا.
+
+= Oda kapatılamadı: bağlantı hatası.
+en Couldn't close the room: connection error.
+fr Impossible de fermer la salle : erreur de connexion.
+ru Не удалось закрыть комнату: ошибка соединения.
+de Raum konnte nicht geschlossen werden: Verbindungsfehler.
+ar تعذّر إغلاق الغرفة: خطأ في الاتصال.
+
+= Açık bir odan var
+en You have an open room
+fr Tu as une salle ouverte
+ru У тебя есть открытая комната
+de Du hast einen offenen Raum
+ar لديك غرفة مفتوحة
+
+= Bir odadaydın
+en You were in a room
+fr Tu étais dans une salle
+ru Ты был в комнате
+de Du warst in einem Raum
+ar كنت في غرفة
+
+= {0} · {1} · başlamayı bekliyor
+en {0} · {1} · waiting to start
+fr {0} · {1} · en attente du départ
+ru {0} · {1} · ждёт начала
+de {0} · {1} · wartet auf den Start
+ar {0} · {1} · بانتظار البدء
+
+= {0} · {1} · {2} hazırlığı
+en {0} · {1} · {2} preparation
+fr {0} · {1} · préparation : {2}
+ru {0} · {1} · подготовка: {2}
+de {0} · {1} · Vorbereitung: {2}
+ar {0} · {1} · تحضير {2}
+
+= {0} · {1} · {2} sürüyor
+en {0} · {1} · {2} in progress
+fr {0} · {1} · {2} en cours
+ru {0} · {1} · идёт: {2}
+de {0} · {1} · {2} läuft
+ar {0} · {1} · {2} جارية
+
+= {0} · tur bitince hazırlıkta geri dönebilirsin
+en {0} · you can return during preparation after the round
+fr {0} · tu pourras revenir pendant la préparation après la manche
+ru {0} · вернуться можно во время подготовки после раунда
+de {0} · du kannst nach der Runde in der Vorbereitung zurückkehren
+ar {0} · يمكنك العودة أثناء التحضير بعد انتهاء الجولة
+
+= Odana dön
+en Back to your room
+fr Retourner dans ta salle
+ru Вернуться в комнату
+de Zurück in deinen Raum
+ar عد إلى غرفتك
+
+= 🗑 Odayı kapat
+en 🗑 Close room
+fr 🗑 Fermer la salle
+ru 🗑 Закрыть комнату
+de 🗑 Raum schließen
+ar 🗑 أغلق الغرفة
+
+= 👁 İzle
+en 👁 Watch
+fr 👁 Regarder
+ru 👁 Смотреть
+de 👁 Zuschauen
+ar 👁 شاهد
+
+= İzle
+en Watch
+fr Regarder
+ru Смотреть
+de Zuschauen
+ar شاهد
+
+= “{0}” odası kapatılsın mı? Oda ve içindeki kayıtlar silinir.
+en Close the “{0}” room? The room and its records will be deleted.
+fr Fermer la salle « {0} » ? La salle et ses données seront supprimées.
+ru Закрыть комнату «{0}»? Комната и её записи будут удалены.
+de Den Raum „{0}“ schließen? Raum und Einträge werden gelöscht.
+ar هل تُغلق غرفة “{0}”؟ ستُحذف الغرفة وسجلاتها.
+
+= Zaten açık bir odan var:
+en You already have an open room:
+fr Tu as déjà une salle ouverte :
+ru У тебя уже есть открытая комната:
+de Du hast bereits einen offenen Raum:
+ar لديك غرفة مفتوحة بالفعل:
+
+= . Önce ona dön ya da kapat.
+en . Go back to it or close it first.
+fr . Retournes-y ou ferme-la d'abord.
+ru . Сначала вернись в неё или закрой.
+de . Kehre zuerst dorthin zurück oder schließe ihn.
+ar . عد إليها أو أغلقها أولًا.
+
+= Oluşturuluyor…
+en Creating…
+fr Création…
+ru Создаём…
+de Wird erstellt…
+ar جارٍ الإنشاء…
+
+= Oluşturulamadı ({0}). Kurallar yayımlandı mı?
+en Couldn't create it ({0}). Have the rules been published?
+fr Création impossible ({0}). Les règles sont-elles publiées ?
+ru Не удалось создать ({0}). Правила опубликованы?
+de Erstellen fehlgeschlagen ({0}). Sind die Regeln veröffentlicht?
+ar تعذّر الإنشاء ({0}). هل نُشرت القواعد؟
+
+= Yarışma kodu 5 karakter olmalı.
+en The competition code must be 5 characters.
+fr Le code de compétition doit faire 5 caractères.
+ru Код соревнования — 5 символов.
+de Der Wettbewerbscode muss 5 Zeichen haben.
+ar يجب أن يتكوّن رمز المسابقة من 5 أحرف.
+
+= Yarışmaları izlemek için giriş yap.
+en Log in to watch competitions.
+fr Connecte-toi pour regarder les compétitions.
+ru Войди, чтобы смотреть соревнования.
+de Melde dich an, um Wettbewerbe anzusehen.
+ar سجّل الدخول لمشاهدة المسابقات.
+
+= Yarışmayı izlemek için giriş yap.
+en Log in to watch the competition.
+fr Connecte-toi pour regarder la compétition.
+ru Войди, чтобы смотреть соревнование.
+de Melde dich an, um den Wettbewerb anzusehen.
+ar سجّل الدخول لمشاهدة المسابقة.
+
+= Yarışmaya katılmak için giriş yap.
+en Log in to join the competition.
+fr Connecte-toi pour rejoindre la compétition.
+ru Войди, чтобы участвовать.
+de Melde dich an, um teilzunehmen.
+ar سجّل الدخول للانضمام إلى المسابقة.
+
+= Yarışma açılıyor…
+en Opening competition…
+fr Ouverture de la compétition…
+ru Открываем соревнование…
+de Wettbewerb wird geöffnet…
+ar جارٍ فتح المسابقة…
+
+= Bağlanılıyor…
+en Connecting…
+fr Connexion…
+ru Подключение…
+de Verbinde…
+ar جارٍ الاتصال…
+
+= Yarışma bulunamadı
+en Competition not found
+fr Compétition introuvable
+ru Соревнование не найдено
+de Wettbewerb nicht gefunden
+ar لم يُعثر على المسابقة
+
+= Bu yarışmadan çıkarıldın.
+en You were removed from this competition.
+fr Tu as été exclu de cette compétition.
+ru Тебя удалили из этого соревнования.
+de Du wurdest aus diesem Wettbewerb entfernt.
+ar طُردت من هذه المسابقة.
+
+= Yarışmadan çıkarıldın.
+en You were removed from the competition.
+fr Tu as été exclu de la compétition.
+ru Тебя удалили из соревнования.
+de Du wurdest aus dem Wettbewerb entfernt.
+ar طُردت من المسابقة.
+
+= Yarışma dolu ({0#} kişi)
+en Competition is full ({0} players)
+fr Compétition complète ({0} joueurs)
+ru Соревнование заполнено ({0} чел.)
+de Wettbewerb ist voll ({0} Personen)
+ar المسابقة ممتلئة ({0} أشخاص)
+
+= Tur sürüyor: çözümler sırasında katılım kapalı. Bir sonraki turun hazırlık süresinde girebilirsin; şimdilik 👁 İzle ile takip edebilirsin.
+en A round is in progress: joining is closed during solves. You can enter during the next round's preparation; for now you can follow with 👁 Watch.
+fr Une manche est en cours : impossible de rejoindre pendant les résolutions. Tu pourras entrer pendant la préparation de la prochaine manche ; en attendant, suis avec 👁 Regarder.
+ru Идёт раунд: во время сборок вход закрыт. Войти можно в подготовку следующего раунда; пока следи через 👁 Смотреть.
+de Eine Runde läuft: Während der Solves ist kein Beitritt möglich. Du kannst in der Vorbereitung der nächsten Runde beitreten; bis dahin mit 👁 Zuschauen verfolgen.
+ar جولة جارية: الانضمام مغلق أثناء الحلول. يمكنك الدخول في وقت تحضير الجولة التالية؛ وحاليًا تابع عبر 👁 شاهد.
+
+= Bağlantın koptuğu (sayfa kapandı ya da arka plana alındı) için odadan çıkarıldın. Bir sonraki turun hazırlık süresinde
+en You were removed from the room because your connection dropped (the page was closed or sent to the background). During the next round's preparation, use
+fr Tu as été retiré de la salle car ta connexion a été coupée (page fermée ou mise en arrière-plan). Pendant la préparation de la prochaine manche, utilise
+ru Тебя удалили из комнаты из-за обрыва связи (страница закрыта или свёрнута). В подготовку следующего раунда нажми
+de Du wurdest aus dem Raum entfernt, weil deine Verbindung abbrach (Seite geschlossen oder im Hintergrund). In der Vorbereitung der nächsten Runde nutze
+ar أُخرجت من الغرفة لانقطاع اتصالك (أُغلقت الصفحة أو انتقلت إلى الخلفية). في وقت تحضير الجولة التالية استخدم
+
+= ile geri dönebilirsin.
+en to come back.
+fr pour revenir.
+ru , чтобы вернуться.
+de , um zurückzukehren.
+ar للعودة.
+
+= {0} başladı: hazırlık süresi işliyor.
+en {0} has started: preparation time is running.
+fr {0} a commencé : la préparation est en cours.
+ru {0} начался: идёт время подготовки.
+de {0} hat begonnen: Die Vorbereitungszeit läuft.
+ar بدأت {0}: وقت التحضير يجري.
+
+= Yarışma silindi.
+en The competition was deleted.
+fr La compétition a été supprimée.
+ru Соревнование удалено.
+de Der Wettbewerb wurde gelöscht.
+ar حُذفت المسابقة.
+
+= Düzenlemeyi kaydet
+en Save edit
+fr Enregistrer la modification
+ru Сохранить изменение
+de Änderung speichern
+ar احفظ التعديل
+
+# --- Mıknatıs timer ---
+= Bekle… küpü oynatma (1 sn)
+en Wait… don't move the cube (1 s)
+fr Attends… ne bouge pas le cube (1 s)
+ru Подожди… не двигай кубик (1 с)
+de Warte… Würfel nicht bewegen (1 s)
+ar انتظر… لا تحرّك المكعب (ثانية)
+
+= Hazır! Küpü kaldırınca süre başlar
+en Ready! The timer starts when you lift the cube
+fr Prêt ! Le chrono démarre quand tu soulèves le cube
+ru Готово! Время пойдёт, когда поднимешь кубик
+de Bereit! Die Zeit startet, wenn du den Würfel anhebst
+ar جاهز! يبدأ الوقت عند رفع المكعب
+
+= Küpü kaldır, karıştır ve tekrar telefona koy
+en Lift the cube, scramble it and put it back on the phone
+fr Soulève le cube, mélange-le et repose-le sur le téléphone
+ru Подними кубик, запутай и положи обратно на телефон
+de Heb den Würfel an, verdrehe ihn und leg ihn zurück aufs Handy
+ar ارفع المكعب واخلطه ثم أعده إلى الهاتف
+
+= Çözülüyor… bitince küpü masaya bırak
+en Solving… put the cube down on the table when you finish
+fr Résolution… pose le cube sur la table à la fin
+ru Сборка… закончив, поставь кубик на стол
+de Löse… stell den Würfel am Ende auf den Tisch
+ar جارٍ الحل… ضع المكعب على الطاولة عند الانتهاء
+
+= Önce mıknatıs ayarını yap (aşağıda)
+en Do the magnet setup first (below)
+fr Fais d'abord le réglage de l'aimant (ci-dessous)
+ru Сначала настрой магнит (ниже)
+de Mach zuerst die Magnet-Einrichtung (unten)
+ar اضبط المغناطيس أولًا (في الأسفل)
+
+= İzin verilmedi.
+en Permission denied.
+fr Autorisation refusée.
+ru Разрешение не выдано.
+de Berechtigung verweigert.
+ar لم يُمنح الإذن.
+
+= iPhone izin penceresini bu oturumda tekrar göstermiyor. Safari sekmesini kapatıp siteyi yeniden aç ve
+en iPhone won't show the permission window again this session. Close the Safari tab, reopen the site and tap
+fr L'iPhone ne réaffiche pas la demande d'autorisation dans cette session. Ferme l'onglet Safari, rouvre le site et touche
+ru iPhone не покажет окно разрешения повторно в этой сессии. Закрой вкладку Safari, открой сайт снова и нажми
+de Das iPhone zeigt das Berechtigungsfenster in dieser Sitzung nicht erneut. Schließe den Safari-Tab, öffne die Seite neu und tippe auf
+ar لن يعرض iPhone نافذة الإذن مجددًا في هذه الجلسة. أغلق تبويب Safari وافتح الموقع من جديد واضغط
+
+= İzin Ver
+en Allow
+fr Autoriser
+ru Разрешить
+de Erlauben
+ar السماح
+
+= 'e dokun. Pencere hiç çıkmazsa:
+en . If the window never appears: delete rubikacademy.fun in
+fr . Si la fenêtre n'apparaît jamais : supprime rubikacademy.fun dans
+ru . Если окно не появляется: удали rubikacademy.fun в
+de . Erscheint das Fenster nie: Lösche rubikacademy.fun unter
+ar . إن لم تظهر النافذة أبدًا: احذف rubikacademy.fun من
+
+= Ayarlar › Safari › Gelişmiş › Web Sitesi Verileri
+en Settings › Safari › Advanced › Website Data
+fr Réglages › Safari › Avancé › Données de sites
+ru Настройки › Safari › Дополнения › Данные сайтов
+de Einstellungen › Safari › Erweitert › Website-Daten
+ar الإعدادات › Safari › متقدم › بيانات مواقع الويب
+
+= 'nden rubikacademy.fun'u sil (eski iOS'ta: Ayarlar › Safari › Hareket ve Yön Erişimi'ni aç).
+en (on older iOS: turn on Settings › Safari › Motion & Orientation Access).
+fr (sur un ancien iOS : active Réglages › Safari › Accès mouvement et orientation).
+ru (в старых iOS: включи Настройки › Safari › Доступ к движению и ориентации).
+de (bei älterem iOS: Einstellungen › Safari › Zugriff auf Bewegung & Ausrichtung aktivieren).
+ar (في iOS القديم: فعّل الإعدادات › Safari › الوصول إلى الحركة والاتجاه).
+
+= Sensör izni verilmedi. Tarayıcı ayarlarından hareket/yön iznine izin ver.
+en Sensor permission wasn't granted. Allow motion/orientation in your browser settings.
+fr L'autorisation des capteurs a été refusée. Autorise mouvement/orientation dans les réglages du navigateur.
+ru Разрешение на датчики не выдано. Разреши движение/ориентацию в настройках браузера.
+de Die Sensorberechtigung wurde nicht erteilt. Erlaube Bewegung/Ausrichtung in den Browsereinstellungen.
+ar لم يُمنح إذن المستشعرات. اسمح بالحركة/الاتجاه من إعدادات المتصفح.
+
+= Bu cihaz ya da tarayıcı pusula sensörünü vermiyor. Telefonda Chrome (Android) ya da Safari (iPhone) kullan.
+en This device or browser doesn't provide the compass sensor. Use Chrome (Android) or Safari (iPhone) on a phone.
+fr Cet appareil ou navigateur ne fournit pas la boussole. Utilise Chrome (Android) ou Safari (iPhone) sur un téléphone.
+ru Это устройство или браузер не даёт доступ к компасу. Используй на телефоне Chrome (Android) или Safari (iPhone).
+de Dieses Gerät oder dieser Browser liefert keinen Kompasssensor. Nutze Chrome (Android) oder Safari (iPhone) auf einem Handy.
+ar هذا الجهاز أو المتصفح لا يوفّر مستشعر البوصلة. استخدم Chrome (أندرويد) أو Safari (iPhone) على الهاتف.
+
+= iPhone'da hareket ve yön sensörü için izin gerekiyor
+en On iPhone, permission is needed for the motion and orientation sensor
+fr Sur iPhone, une autorisation est nécessaire pour le capteur de mouvement et d'orientation
+ru На iPhone нужно разрешение для датчика движения и ориентации
+de Auf dem iPhone wird eine Berechtigung für den Bewegungs- und Ausrichtungssensor benötigt
+ar على iPhone يلزم إذن لمستشعر الحركة والاتجاه
+
+= Sensör kapalı
+en Sensor off
+fr Capteur désactivé
+ru Датчик выключен
+de Sensor aus
+ar المستشعر مغلق
+
+= Sensöre izin ver
+en Allow sensor
+fr Autoriser le capteur
+ru Разрешить датчик
+de Sensor erlauben
+ar اسمح بالمستشعر
+
+= Sensörü başlat
+en Start sensor
+fr Démarrer le capteur
+ru Запустить датчик
+de Sensor starten
+ar شغّل المستشعر
+
+= Sıradaki karıştırmayı bekle
+en Wait for the next scramble
+fr Attends le prochain mélange
+ru Жди следующий скрамбл
+de Warte auf den nächsten Scramble
+ar انتظر الخلط التالي
+
+= Yeniden ayarla
+en Recalibrate
+fr Régler à nouveau
+ru Перенастроить
+de Neu kalibrieren
+ar أعد الضبط
+
+= + Yeni küp
+en + New cube
+fr + Nouveau cube
+ru + Новый кубик
+de + Neuer Würfel
+ar + مكعب جديد
+
+
+= Titreşimle durdurma hassasiyeti
+en Tap-to-stop sensitivity
+fr Sensibilité de l'arrêt par vibration
+ru Чувствительность остановки по вибрации
+de Empfindlichkeit für Stopp per Vibration
+ar حساسية الإيقاف بالاهتزاز
+
+= Az hassas
+en Low
+fr Peu sensible
+ru Низкая
+de Wenig empfindlich
+ar منخفضة
+
+= Normal
+en Normal
+fr Normale
+ru Обычная
+de Normal
+ar عادية
+
+= Çok hassas
+en Very sensitive
+fr Très sensible
+ru Очень чувствительно
+de Sehr empfindlich
+ar حساسة جدًا
+
+= Adım {0#}/3
+en Step {0}/3
+fr Étape {0}/3
+ru Шаг {0}/3
+de Schritt {0}/3
+ar الخطوة {0}/3
+
+= Telefonu masaya bırak
+en Put the phone on the table
+fr Pose le téléphone sur la table
+ru Положи телефон на стол
+de Leg das Handy auf den Tisch
+ar ضع الهاتف على الطاولة
+
+= Bu ayarla telefonunun küpündeki mıknatısları ne kadar güçlü algıladığını ölçüyoruz. Yaklaşık yarım dakika sürer.
+en This setup measures how strongly your phone detects your cube's magnets. It takes about half a minute.
+fr Ce réglage mesure avec quelle force ton téléphone détecte les aimants de ton cube. Ça prend environ 30 secondes.
+ru Эта настройка измеряет, насколько сильно телефон чувствует магниты кубика. Займёт около полуминуты.
+de Hier messen wir, wie stark dein Handy die Magnete deines Würfels erkennt. Das dauert etwa eine halbe Minute.
+ar نقيس بهذا الضبط مدى قوة التقاط هاتفك لمغناطيسات مكعبك. يستغرق نحو نصف دقيقة.
+
+= Ölçüm boyunca telefona dokunma.
+en Don't touch the phone during the measurement.
+fr Ne touche pas le téléphone pendant la mesure.
+ru Не трогай телефон во время измерения.
+de Berühre das Handy während der Messung nicht.
+ar لا تلمس الهاتف أثناء القياس.
+
+= Küpü de şimdilik telefondan uzak tut.
+en Keep the cube away from the phone for now.
+fr Garde aussi le cube loin du téléphone pour l'instant.
+ru Пока держи кубик подальше от телефона.
+de Halte den Würfel vorerst vom Handy fern.
+ar وأبقِ المكعب بعيدًا عن الهاتف حاليًا.
+
+= Başlamadan önce
+en Before you start
+fr Avant de commencer
+ru Перед началом
+de Bevor du startest
+ar قبل البدء
+
+= Mıknatıslı kılıf, MagSafe cüzdan ya da yüzük tutucu varsa çıkar. Kulaklık kutusu, akıllı saat ve hoparlörü telefondan uzaklaştır. Telefonu şarjdan çıkar.
+en Remove any magnetic case, MagSafe wallet or ring holder. Move earbud cases, smartwatches and speakers away from the phone. Unplug the charger.
+fr Retire coque magnétique, portefeuille MagSafe ou bague de maintien. Éloigne étui d'écouteurs, montre connectée et enceinte du téléphone. Débranche le chargeur.
+ru Сними магнитный чехол, кошелёк MagSafe или кольцо-держатель. Убери от телефона кейс наушников, смарт-часы и колонку. Отключи зарядку.
+de Entferne magnetische Hüllen, MagSafe-Wallets oder Ringhalter. Halte Kopfhörer-Etui, Smartwatch und Lautsprecher vom Handy fern. Zieh das Ladekabel ab.
+ar انزع الغطاء المغناطيسي أو محفظة MagSafe أو حامل الخاتم. أبعِد علبة السماعات والساعة الذكية ومكبّر الصوت عن الهاتف. افصل الشاحن.
+
+= Küpünün adı
+en Your cube's name
+fr Nom de ton cube
+ru Название кубика
+de Name deines Würfels
+ar اسم مكعبك
+
+= ör. XMan V3
+en e.g. XMan V3
+fr ex. XMan V3
+ru напр. XMan V3
+de z. B. XMan V3
+ar مثل XMan V3
+
+= Başla
+en Start
+fr Commencer
+ru Начать
+de Start
+ar ابدأ
+
+= Ölçülüyor… telefona dokunma, küpü uzak tut.
+en Measuring… don't touch the phone, keep the cube away.
+fr Mesure… ne touche pas le téléphone, garde le cube à distance.
+ru Измеряем… не трогай телефон, держи кубик подальше.
+de Messe… Handy nicht berühren, Würfel fernhalten.
+ar جارٍ القياس… لا تلمس الهاتف وأبقِ المكعب بعيدًا.
+
+= Sensör verisi gelmiyor. Telefonda Chrome ya da Safari kullan ve hareket iznine izin ver.
+en No sensor data. Use Chrome or Safari on a phone and allow motion access.
+fr Aucune donnée du capteur. Utilise Chrome ou Safari sur un téléphone et autorise le mouvement.
+ru Нет данных с датчика. Используй на телефоне Chrome или Safari и разреши доступ к движению.
+de Keine Sensordaten. Nutze Chrome oder Safari auf dem Handy und erlaube den Bewegungszugriff.
+ar لا توجد بيانات من المستشعر. استخدم Chrome أو Safari على الهاتف واسمح بالوصول إلى الحركة.
+
+= Sensör bekleniyor…
+en Waiting for the sensor…
+fr En attente du capteur…
+ru Ожидание датчика…
+de Warte auf den Sensor…
+ar بانتظار المستشعر…
+
+= Sinyal oynuyor: telefon kıpırdıyor ya da yakında mıknatıslı bir eşya var.
+en The signal is unstable: the phone is moving or there's a magnetic object nearby.
+fr Le signal varie : le téléphone bouge ou un objet magnétique est proche.
+ru Сигнал скачет: телефон двигается или рядом магнитный предмет.
+de Das Signal schwankt: Das Handy bewegt sich oder ein magnetischer Gegenstand ist in der Nähe.
+ar الإشارة غير مستقرة: الهاتف يتحرّك أو يوجد جسم مغناطيسي قريب.
+
+= Küpü, çözüme başlamadan önce hep koyacağın yere (ekranın ortası) koy ve elini çek.
+en Put the cube where you'll always place it before a solve (the middle of the screen) and take your hand away.
+fr Pose le cube à l'endroit où tu le mettras toujours avant de résoudre (milieu de l'écran) et retire ta main.
+ru Положи кубик туда, где он всегда будет лежать перед сборкой (центр экрана), и убери руку.
+de Leg den Würfel dorthin, wo er vor jedem Solve liegen wird (Bildschirmmitte), und nimm die Hand weg.
+ar ضع المكعب في المكان الذي ستضعه فيه دائمًا قبل الحل (منتصف الشاشة) وارفع يدك.
+
+= Küp algılanmadı. Küpü telefona daha yakın koy (ekranın üst/orta kısmı).
+en Cube not detected. Place it closer to the phone (top/middle of the screen).
+fr Cube non détecté. Rapproche-le du téléphone (haut/milieu de l'écran).
+ru Кубик не обнаружен. Положи его ближе к телефону (верх/центр экрана).
+de Würfel nicht erkannt. Leg ihn näher ans Handy (oberer/mittlerer Bildschirm).
+ar لم يُكتشف المكعب. ضعه أقرب إلى الهاتف (أعلى/منتصف الشاشة).
+
+= Ölçülüyor… küpü oynatma
+en Measuring… don't move the cube
+fr Mesure… ne bouge pas le cube
+ru Измеряем… не двигай кубик
+de Messe… Würfel nicht bewegen
+ar جارٍ القياس… لا تحرّك المكعب
+
+= Küpü sabit tut
+en Hold the cube still
+fr Garde le cube immobile
+ru Держи кубик неподвижно
+de Halte den Würfel still
+ar أبقِ المكعب ثابتًا
+
+= Küpü kaldır
+en Lift the cube
+fr Soulève le cube
+ru Подними кубик
+de Würfel anheben
+ar ارفع المكعب
+
+= Şimdi telefona dokunmadan küpü alıp uzaklaştır.
+en Now pick up the cube and move it away without touching the phone.
+fr Maintenant, prends le cube et éloigne-le sans toucher le téléphone.
+ru Теперь, не касаясь телефона, возьми кубик и убери его.
+de Nimm jetzt den Würfel und entferne ihn, ohne das Handy zu berühren.
+ar الآن خذ المكعب وأبعده دون لمس الهاتف.
+
+= Hazır
+en Ready
+fr Prêt
+ru Готово
+de Fertig
+ar جاهز
+
+= yerindeyken bu telefonda
+en , when in place, reads
+fr , en place, affiche sur ce téléphone
+ru на своём месте показывает на этом телефоне
+de zeigt an seinem Platz auf diesem Handy
+ar في مكانه يعطي على هذا الهاتف
+
+= değerini gösteriyor.
+en on this phone.
+fr .
+ru .
+de an.
+ar .
+
+= üzerindeki değerler hazır sayılır.
+en or more counts as ready.
+fr ou plus compte comme prêt.
+ru и выше — считается готовым.
+de oder mehr gilt als bereit.
+ar فما فوق يُعدّ جاهزًا.
+
+= Çözüme başlamadan önce küpü hep bu noktaya koy. Ekrandaki süre yeşile döndüğünde küpü kaldırman yeterli.
+en Always put the cube on this spot before a solve. When the timer on screen turns green, just lift the cube.
+fr Pose toujours le cube à cet endroit avant de résoudre. Quand le chrono passe au vert, soulève simplement le cube.
+ru Перед сборкой всегда клади кубик в эту точку. Когда время на экране станет зелёным, просто подними кубик.
+de Leg den Würfel vor jedem Solve immer auf diese Stelle. Wird die Zeit grün, heb den Würfel einfach an.
+ar ضع المكعب دائمًا في هذه النقطة قبل الحل. وعندما يصبح الوقت أخضر يكفي أن ترفع المكعب.
+
+= Küpün
+en Your cube
+fr Ton cube
+ru Твой кубик
+de Dein Würfel
+ar مكعبك
+
+= Süreyi rakamla yaz: 1943 = 19.43 · 10234 = 1:02.34
+en Type the time as digits: 1943 = 19.43 · 10234 = 1:02.34
+fr Saisis le temps en chiffres : 1943 = 19.43 · 10234 = 1:02.34
+ru Вводи время цифрами: 1943 = 19.43 · 10234 = 1:02.34
+de Gib die Zeit als Ziffern ein: 1943 = 19.43 · 10234 = 1:02.34
+ar اكتب الوقت أرقامًا: 1943 = 19.43 · 10234 = 1:02.34
+
+= Geçersiz süre
+en Invalid time
+fr Temps invalide
+ru Неверное время
+de Ungültige Zeit
+ar وقت غير صالح
+
+= 📶 Akıllı timer
+en 📶 Smart timer
+fr 📶 Chrono connecté
+ru 📶 Смарт-таймер
+de 📶 Smart-Timer
+ar 📶 المؤقّت الذكي
+
+= Hazır: timer'ı başlat, süre kendiliğinden kaydedilir
+en Ready: start the timer, the time is saved automatically
+fr Prêt : lance le chrono, le temps s'enregistre tout seul
+ru Готово: запусти таймер, время сохранится само
+de Bereit: Starte den Timer, die Zeit wird automatisch gespeichert
+ar جاهز: شغّل المؤقّت وسيُحفظ الوقت تلقائيًا
+
+= 📶 Timer'a bağlan
+en 📶 Connect to timer
+fr 📶 Se connecter au chrono
+ru 📶 Подключить таймер
+de 📶 Mit Timer verbinden
+ar 📶 اتصل بالمؤقّت
+
+= 🎙️ Kablolu timer'ı dinle
+en 🎙️ Listen to wired timer
+fr 🎙️ Écouter le chrono filaire
+ru 🎙️ Слушать проводной таймер
+de 🎙️ Kabel-Timer abhören
+ar 🎙️ استمع للمؤقّت السلكي
+
+= Akıllı timer
+en Smart timer
+fr Chrono connecté
+ru Смарт-таймер
+de Smart-Timer
+ar المؤقّت الذكي
+
+= {0} · bağlı
+en {0} · connected
+fr {0} · connecté
+ru {0} · подключён
+de {0} · verbunden
+ar {0} · متصل
+
+= Son sinyal:
+en Last signal:
+fr Dernier signal :
+ru Последний сигнал:
+de Letztes Signal:
+ar آخر إشارة:
+
+= henüz yok (timer'ı başlatıp durdur)
+en none yet (start and stop the timer)
+fr aucun pour l'instant (lance et arrête le chrono)
+ru пока нет (запусти и останови таймер)
+de noch keins (Timer starten und stoppen)
+ar لا شيء بعد (شغّل المؤقّت وأوقفه)
+
+= Desteklenenler:
+en Supported:
+fr Pris en charge :
+ru Поддерживаются:
+de Unterstützt:
+ar المدعومة:
+
+= . Timer'ı aç,
+en . Turn on the timer, tap
+fr . Allume le chrono, touche
+ru . Включи таймер, нажми
+de . Schalte den Timer ein, tippe auf
+ar . شغّل المؤقّت واضغط
+
+= 'a dokun ve listeden seç. Bir kez eşleştikten sonra sonraki girişlerde kendiliğinden bağlanır; timer durunca süre otomatik kaydedilir.
+en and pick it from the list. After pairing once, it reconnects automatically next time; the time is saved when the timer stops.
+fr et choisis-le dans la liste. Après un premier appairage, il se reconnecte tout seul ; le temps s'enregistre quand le chrono s'arrête.
+ru и выбери его в списке. После первого сопряжения подключается сам; время сохраняется, когда таймер останавливается.
+de und wähle ihn aus der Liste. Nach einmaligem Koppeln verbindet er sich künftig automatisch; die Zeit wird beim Stoppen gespeichert.
+ar واختره من القائمة. بعد الاقتران مرة واحدة يتصل تلقائيًا في المرات التالية؛ ويُحفظ الوقت عند توقّف المؤقّت.
+
+= Bluetooth için Android'de ya da bilgisayarda
+en Bluetooth needs
+fr Le Bluetooth nécessite
+ru Для Bluetooth на Android или компьютере нужен
+de Für Bluetooth brauchst du auf Android oder dem Computer
+ar يحتاج البلوتوث على أندرويد أو الحاسوب إلى
+
+= gerekir (iPhone'da Safari desteklemez,
+en on Android or a computer (Safari on iPhone doesn't support it; use the
+fr sur Android ou ordinateur (Safari sur iPhone ne le gère pas ; utilise le navigateur
+ru (Safari на iPhone не поддерживает — используй браузер
+de (Safari auf dem iPhone unterstützt es nicht; nutze den Browser
+ar (Safari على iPhone لا يدعمه؛ استخدم متصفح
+
+= tarayıcısı kullan). MoYu, QiYi ve diğer markalar Bluetooth protokollerini yayımlamadığı için bu listede yok: timer'ında
+en browser). MoYu, QiYi and other brands aren't listed because they don't publish their Bluetooth protocols: if your timer has a
+fr ). MoYu, QiYi et les autres marques ne figurent pas ici car elles ne publient pas leurs protocoles Bluetooth : si ton chrono a une
+ru ). MoYu, QiYi и другие бренды не публикуют свои Bluetooth-протоколы, поэтому их нет в списке: если у таймера есть
+de ). MoYu, QiYi und andere Marken fehlen, da sie ihre Bluetooth-Protokolle nicht veröffentlichen: Hat dein Timer einen
+ar ). لا تظهر MoYu وQiYi وغيرها لأنها لا تنشر بروتوكولات البلوتوث: إن كان لمؤقّتك
+
+= veri çıkışı
+en data port
+fr sortie de données
+ru выход данных
+de Datenausgang
+ar مخرج بيانات
+
+= varsa
+en , connect it with the
+fr , branche-le avec l'option
+ru , подключи через
+de , verbinde ihn über
+ar فاربطه بخيار
+
+= seçeneğiyle bağla.
+en option.
+fr .
+ru .
+de .
+ar .
+
+= Veri çıkışı olan her timer çalışır (SpeedStacks Gen 2–5, MoYu, YJ ve Stackmat uyumlu diğerleri). Timer'ın
+en Any timer with a data port works (SpeedStacks Gen 2–5, MoYu, YJ and other Stackmat-compatible ones). Plug the timer's
+fr Tout chrono avec sortie de données fonctionne (SpeedStacks Gen 2–5, MoYu, YJ et autres compatibles Stackmat). Branche la
+ru Подходит любой таймер с выходом данных (SpeedStacks Gen 2–5, MoYu, YJ и другие Stackmat-совместимые). Подключи
+de Jeder Timer mit Datenausgang funktioniert (SpeedStacks Gen 2–5, MoYu, YJ und andere Stackmat-kompatible). Verbinde den
+ar يعمل أي مؤقّت بمخرج بيانات (SpeedStacks Gen 2–5 وMoYu وYJ وغيرها المتوافقة مع Stackmat). صِل
+
+= veri çıkışını
+en data port
+fr sortie de données
+ru выход данных
+de Datenausgang
+ar مخرج بيانات المؤقّت
+
+= (3,5 mm) ses kablosuyla telefonun ya da bilgisayarın
+en (3.5 mm) with an audio cable to the phone's or computer's
+fr (3,5 mm) avec un câble audio à l'
+ru (3,5 мм) аудиокабелем к
+de (3,5 mm) per Audiokabel mit dem
+ar (3.5 مم) بكابل صوت إلى
+
+= mikrofon girişine
+en microphone input
+fr entrée micro du téléphone ou de l'ordinateur
+ru микрофонному входу телефона или компьютера
+de Mikrofoneingang des Handys oder Computers
+ar مدخل الميكروفون في الهاتف أو الحاسوب
+
+= tak (telefonda 4 kutuplu TRRS adaptör gerekir). Mikrofon izni ver; timer açılınca kendiliğinden algılanır, durunca süre otomatik kaydedilir.
+en (phones need a 4-pole TRRS adapter). Allow microphone access; the timer is detected when turned on and the time is saved when it stops.
+fr (un adaptateur TRRS 4 pôles est nécessaire sur téléphone). Autorise le micro ; le chrono est détecté à l'allumage et le temps s'enregistre à l'arrêt.
+ru (для телефона нужен 4-контактный переходник TRRS). Разреши доступ к микрофону; таймер определится при включении, время сохранится при остановке.
+de (am Handy brauchst du einen 4-poligen TRRS-Adapter). Erlaube den Mikrofonzugriff; der Timer wird beim Einschalten erkannt, die Zeit beim Stoppen gespeichert.
+ar (يحتاج الهاتف محوّل TRRS رباعي الأقطاب). اسمح بالميكروفون؛ يُكتشف المؤقّت عند تشغيله ويُحفظ الوقت عند توقّفه.
+
+= 📶 Akıllı timer algılandı: süreler otomatik girilecek.
+en 📶 Smart timer detected: times will be entered automatically.
+fr 📶 Chrono connecté détecté : les temps seront saisis automatiquement.
+ru 📶 Обнаружен смарт-таймер: время будет вводиться автоматически.
+de 📶 Smart-Timer erkannt: Zeiten werden automatisch eingetragen.
+ar 📶 اكتُشف مؤقّت ذكي: ستُدخل الأوقات تلقائيًا.
+
+= ⏱️ Kablolu timer algılandı: süreler otomatik girilecek.
+en ⏱️ Wired timer detected: times will be entered automatically.
+fr ⏱️ Chrono filaire détecté : les temps seront saisis automatiquement.
+ru ⏱️ Обнаружен проводной таймер: время будет вводиться автоматически.
+de ⏱️ Kabel-Timer erkannt: Zeiten werden automatisch eingetragen.
+ar ⏱️ اكتُشف مؤقّت سلكي: ستُدخل الأوقات تلقائيًا.
+
+= Süre kaydedilmedi: şu an sıradaki karıştırma bekleniyor.
+en Time not saved: waiting for the next scramble.
+fr Temps non enregistré : en attente du prochain mélange.
+ru Время не сохранено: ожидается следующий скрамбл.
+de Zeit nicht gespeichert: Es wird auf den nächsten Scramble gewartet.
+ar لم يُحفظ الوقت: بانتظار الخلط التالي.
+
+= 🧲 Küp
+en 🧲 Cube
+fr 🧲 Cube
+ru 🧲 Кубик
+de 🧲 Würfel
+ar 🧲 المكعب
+
+# --- Yarışma ekranı ---
+= ✕ Yayın modundan çık
+en ✕ Exit stream mode
+fr ✕ Quitter le mode diffusion
+ru ✕ Выйти из режима трансляции
+de ✕ Stream-Modus beenden
+ar ✕ اخرج من وضع البث
+
+= {0} · {1#}. sırada
+en {0} · #{1}
+fr {0} · {1}e
+ru {0} · {1}-е место
+de {0} · Platz {1}
+ar {0} · المركز {1}
+
+= {0#}. sırada
+en #{0}
+fr {0}e
+ru {0}-е место
+de Platz {0}
+ar المركز {0}
+
+= {0#}/{1#} çözüm
+en {0}/{1} solves
+fr {0}/{1} résolutions
+ru {0}/{1} сборок
+de {0}/{1} Solves
+ar {0}/{1} حلول
+
+= Diğer yarışmacılar bekleniyor…
+en Waiting for the other competitors…
+fr En attente des autres participants…
+ru Ждём остальных участников…
+de Warte auf die anderen Teilnehmer…
+ar بانتظار المتسابقين الآخرين…
+
+= Tur başka bir yönetici tarafından zaten başlatıldı.
+en The round was already started by another admin.
+fr La manche a déjà été lancée par un autre administrateur.
+ru Раунд уже начат другим администратором.
+de Die Runde wurde bereits von einem anderen Admin gestartet.
+ar بدأ مشرف آخر الجولة بالفعل.
+
+= Yarışma burada bitirilsin mi? Son turun birincisi şampiyon olur.
+en End the competition here? The winner of the last round becomes champion.
+fr Terminer la compétition ici ? Le premier de la dernière manche devient champion.
+ru Завершить соревнование? Победитель последнего раунда станет чемпионом.
+de Den Wettbewerb hier beenden? Der Erste der letzten Runde wird Champion.
+ar هل تُنهى المسابقة هنا؟ يصبح الأول في الجولة الأخيرة بطلًا.
+
+
+= Turu bitir
+en End round
+fr Terminer la manche
+ru Завершить раунд
+de Runde beenden
+ar أنهِ الجولة
+
+= Engellediğin bir kişinin mesajı gizlendi ·
+en A message from someone you blocked is hidden ·
+fr Un message d'une personne bloquée est masqué ·
+ru Сообщение заблокированного пользователя скрыто ·
+de Eine Nachricht einer blockierten Person ist ausgeblendet ·
+ar أُخفيت رسالة من شخص حظرته ·
+
+= Engeli kaldır
+en Unblock
+fr Débloquer
+ru Разблокировать
+de Blockierung aufheben
+ar إلغاء الحظر
+
+= Şikayet et / engelle
+en Report / block
+fr Signaler / bloquer
+ru Пожаловаться / заблокировать
+de Melden / blockieren
+ar إبلاغ / حظر
+
+= Henüz mesaj yok. İlk mesajı sen yaz 👋
+en No messages yet. Write the first one 👋
+fr Pas encore de message. Écris le premier 👋
+ru Сообщений пока нет. Напиши первым 👋
+de Noch keine Nachrichten. Schreib die erste 👋
+ar لا توجد رسائل بعد. اكتب أول رسالة 👋
+
+= Biraz yavaş 🙂
+en Slow down a bit 🙂
+fr Doucement 🙂
+ru Чуть помедленнее 🙂
+de Etwas langsamer 🙂
+ar على مهلك قليلًا 🙂
+
+= Mesaj gönderilemedi.
+en Couldn't send the message.
+fr Impossible d'envoyer le message.
+ru Не удалось отправить сообщение.
+de Nachricht konnte nicht gesendet werden.
+ar تعذّر إرسال الرسالة.
+
+= 👁 İzleyiciler sohbete yazamaz; yalnızca yarışmacılar yazabilir.
+en 👁 Viewers can't write in the chat; only competitors can.
+fr 👁 Les spectateurs ne peuvent pas écrire dans le chat ; seuls les participants le peuvent.
+ru 👁 Зрители не могут писать в чат — только участники.
+de 👁 Zuschauer können nicht im Chat schreiben; nur Teilnehmer.
+ar 👁 لا يستطيع المشاهدون الكتابة في الدردشة؛ المتسابقون فقط.
+
+= Mesaj yaz…
+en Write a message…
+fr Écris un message…
+ru Напиши сообщение…
+de Nachricht schreiben…
+ar اكتب رسالة…
+
+= ⭐ Kişisel rekor
+en ⭐ Personal best
+fr ⭐ Record personnel
+ru ⭐ Личный рекорд
+de ⭐ Persönliche Bestzeit
+ar ⭐ رقم شخصي
+
+= 🏆 Şampiyon:
+en 🏆 Champion:
+fr 🏆 Champion :
+ru 🏆 Чемпион:
+de 🏆 Champion:
+ar 🏆 البطل:
+
+= 🏁 {0} sonuçları
+en 🏁 {0} results
+fr 🏁 Résultats : {0}
+ru 🏁 Итоги: {0}
+de 🏁 {0} – Ergebnisse
+ar 🏁 نتائج {0}
+
+= 🖼️ Görsel paylaş
+en 🖼️ Share image
+fr 🖼️ Partager l'image
+ru 🖼️ Поделиться картинкой
+de 🖼️ Bild teilen
+ar 🖼️ شارك صورة
+
+= 📝 Metin paylaş
+en 📝 Share text
+fr 📝 Partager le texte
+ru 📝 Поделиться текстом
+de 📝 Text teilen
+ar 📝 شارك نصًا
+
+= Sonraki tura geçenler
+en Advancing to the next round
+fr Qualifiés pour la manche suivante
+ru Проходят в следующий раунд
+de In die nächste Runde kommen
+ar المتأهّلون للجولة التالية
+
+= Herkes
+en Everyone
+fr Tout le monde
+ru Все
+de Alle
+ar الجميع
+
+= İlk {0#}
+en Top {0}
+fr Les {0} premiers
+ru Первые {0}
+de Top {0}
+ar أول {0}
+
+= ▶ Yeni tur başlat
+en ▶ Start new round
+fr ▶ Lancer une nouvelle manche
+ru ▶ Начать новый раунд
+de ▶ Neue Runde starten
+ar ▶ ابدأ جولة جديدة
+
+= 🏆 Final turu başlat
+en 🏆 Start final round
+fr 🏆 Lancer la finale
+ru 🏆 Начать финал
+de 🏆 Finalrunde starten
+ar 🏆 ابدأ الجولة النهائية
+
+= Final formatı
+en Final format
+fr Format de la finale
+ru Формат финала
+de Finalformat
+ar صيغة النهائي
+
+= Ao5 (5 çözüm)
+en Ao5 (5 solves)
+fr Ao5 (5 résolutions)
+ru Ao5 (5 сборок)
+de Ao5 (5 Solves)
+ar Ao5 (5 حلول)
+
+= Ao12 (12 çözüm)
+en Ao12 (12 solves)
+fr Ao12 (12 résolutions)
+ru Ao12 (12 сборок)
+de Ao12 (12 Solves)
+ar Ao12 (12 حلًا)
+
+= 🏁 Final olmadan yarışmayı bitir
+en 🏁 End the competition without a final
+fr 🏁 Terminer sans finale
+ru 🏁 Завершить без финала
+de 🏁 Ohne Finale beenden
+ar 🏁 أنهِ المسابقة دون نهائي
+
+= Yarışma bitti 🎉
+en Competition over 🎉
+fr Compétition terminée 🎉
+ru Соревнование окончено 🎉
+de Wettbewerb beendet 🎉
+ar انتهت المسابقة 🎉
+
+= ⏳ Sonuçlar yönetici kontrolünden (double check) sonra rekorlara, profillere ve sertifikalara işlenir.
+en ⏳ Results are added to records, profiles and certificates after an admin double check.
+fr ⏳ Les résultats sont ajoutés aux records, profils et certificats après vérification par un administrateur.
+ru ⏳ Результаты попадут в рекорды, профили и сертификаты после проверки администратором.
+de ⏳ Ergebnisse werden nach einer Admin-Prüfung in Rekorde, Profile und Zertifikate übernommen.
+ar ⏳ تُضاف النتائج إلى الأرقام القياسية والملفات والشهادات بعد مراجعة المدير.
+
+= 🎓 Sertifika:
+en 🎓 Certificate:
+fr 🎓 Certificat :
+ru 🎓 Сертификат:
+de 🎓 Zertifikat:
+ar 🎓 الشهادة:
+
+= Metin kopyalandı ✓
+en Text copied ✓
+fr Texte copié ✓
+ru Текст скопирован ✓
+de Text kopiert ✓
+ar نُسخ النص ✓
+
+= Sonuçlar:
+en Results:
+fr Résultats :
+ru Результаты:
+de Ergebnisse:
+ar النتائج:
+
+= Görsel indirildi ✓
+en Image downloaded ✓
+fr Image téléchargée ✓
+ru Картинка скачана ✓
+de Bild heruntergeladen ✓
+ar نُزّلت الصورة ✓
+
+= {0#} / {1#} kişi {2#}. çözümü bitirdi
+en {0} / {1} finished solve {2}
+fr {0} / {1} ont terminé la résolution {2}
+ru {0} / {1} закончили сборку {2}
+de {0} / {1} haben Solve {2} beendet
+ar {0} / {1} أنهوا الحل {2}
+
+= ⏳ Hazırlık
+en ⏳ Preparation
+fr ⏳ Préparation
+ru ⏳ Подготовка
+de ⏳ Vorbereitung
+ar ⏳ التحضير
+
+= Organizatör turu başlatınca karıştırma yukarıda görünecek.
+en The scramble will appear above when the organizer starts the round.
+fr Le mélange apparaîtra en haut quand l'organisateur lancera la manche.
+ru Скрамбл появится выше, когда организатор начнёт раунд.
+de Der Scramble erscheint oben, wenn der Organisator die Runde startet.
+ar سيظهر الخلط في الأعلى عندما يبدأ المنظّم الجولة.
+
+= ⏳ {0} · hazırlık
+en ⏳ {0} · preparation
+fr ⏳ {0} · préparation
+ru ⏳ {0} · подготовка
+de ⏳ {0} · Vorbereitung
+ar ⏳ {0} · التحضير
+
+= sonra başlıyor
+en until start
+fr avant le départ
+ru до начала
+de bis zum Start
+ar حتى البدء
+
+= Hazırlık süresi: odaya katılım şu an açık. Tur başlayınca (1-{0#}. çözümler) kimse katılamaz.
+en Preparation time: the room is open to join now. Once the round starts (solves 1–{0}) no one can join.
+fr Temps de préparation : la salle est ouverte. Une fois la manche lancée (résolutions 1 à {0}), plus personne ne peut rejoindre.
+ru Время подготовки: вход в комнату открыт. После старта раунда (сборки 1–{0}) войти нельзя.
+de Vorbereitungszeit: Der Raum ist jetzt offen. Sobald die Runde startet (Solves 1–{0}), kann niemand mehr beitreten.
+ar وقت التحضير: الانضمام إلى الغرفة مفتوح الآن. وعند بدء الجولة (الحلول 1–{0}) لا يمكن لأحد الانضمام.
+
+= ▶ Hemen başlat
+en ▶ Start now
+fr ▶ Lancer maintenant
+ru ▶ Начать сейчас
+de ▶ Jetzt starten
+ar ▶ ابدأ الآن
+
+= 🏁 {0} bitti
+en 🏁 {0} finished
+fr 🏁 {0} terminée
+ru 🏁 {0}: завершено
+de 🏁 {0} beendet
+ar 🏁 انتهت {0}
+
+= Yarışma bitti, sonuçlara bak! 🏆
+en The competition is over, check the results! 🏆
+fr La compétition est terminée, regarde les résultats ! 🏆
+ru Соревнование окончено, смотри результаты! 🏆
+de Der Wettbewerb ist vorbei, sieh dir die Ergebnisse an! 🏆
+ar انتهت المسابقة، اطّلع على النتائج! 🏆
+
+= Organizatör yeni turu başlatacak.
+en The organizer will start the next round.
+fr L'organisateur lancera la prochaine manche.
+ru Организатор начнёт новый раунд.
+de Der Organisator startet die nächste Runde.
+ar سيبدأ المنظّم الجولة التالية.
+
+= 👁 Canlı izliyorsun.
+en 👁 You're watching live.
+fr 👁 Tu regardes en direct.
+ru 👁 Ты смотришь в прямом эфире.
+de 👁 Du schaust live zu.
+ar 👁 أنت تشاهد مباشرة.
+
+= {0} · {1#}. çözüm
+en {0} · solve {1}
+fr {0} · résolution {1}
+ru {0} · сборка {1}
+de {0} · Solve {1}
+ar {0} · الحل {1}
+
+= ✏️ {0#}. çözümü düzenle · şu an
+en ✏️ Edit solve {0} · currently
+fr ✏️ Modifier la résolution {0} · actuellement
+ru ✏️ Изменить сборку {0} · сейчас
+de ✏️ Solve {0} bearbeiten · aktuell
+ar ✏️ عدّل الحل {0} · حاليًا
+
+= {0} · {1#} çözüm tamam
+en {0} · {1} solves done
+fr {0} · {1} résolutions faites
+ru {0} · {1} сборок готово
+de {0} · {1} Solves fertig
+ar {0} · اكتملت {1} حلول
+
+= ✅ {0#} çözümün tamam · diğerleri bekleniyor
+en ✅ Your {0} solves are done · waiting for the others
+fr ✅ Tes {0} résolutions sont faites · on attend les autres
+ru ✅ Все {0} сборок готовы · ждём остальных
+de ✅ Deine {0} Solves sind fertig · warte auf die anderen
+ar ✅ اكتملت حلولك الـ{0} · بانتظار الآخرين
+
+= {0} · {1#}. çözüm birazdan
+en {0} · solve {1} coming up
+fr {0} · résolution {1} bientôt
+ru {0} · скоро сборка {1}
+de {0} · Solve {1} gleich
+ar {0} · الحل {1} قريبًا
+
+= ✅ {0#}. çözüm kaydedildi · herkes bitirince {1#}. karıştırma
+en ✅ Solve {0} saved · scramble {1} once everyone finishes
+fr ✅ Résolution {0} enregistrée · mélange {1} quand tout le monde aura fini
+ru ✅ Сборка {0} сохранена · скрамбл {1} — когда все закончат
+de ✅ Solve {0} gespeichert · Scramble {1}, sobald alle fertig sind
+ar ✅ حُفظ الحل {0} · الخلط {1} عندما ينتهي الجميع
+
+= {0} · Çözüm {1#} / {2#}
+en {0} · Solve {1} / {2}
+fr {0} · Résolution {1} / {2}
+ru {0} · Сборка {1} / {2}
+de {0} · Solve {1} / {2}
+ar {0} · الحل {1} / {2}
+
+= ⏱ İlk süre girilince 1:30 geri sayım başlar
+en ⏱ A 1:30 countdown starts once the first time is entered
+fr ⏱ Un compte à rebours de 1:30 démarre dès le premier temps saisi
+ru ⏱ После первого введённого времени начнётся отсчёт 1:30
+de ⏱ Nach der ersten eingegebenen Zeit startet ein 1:30-Countdown
+ar ⏱ يبدأ عدّ تنازلي 1:30 عند إدخال أول وقت
+
+= ⏱ {0#} · süre girmezsen
+en ⏱ {0} · if you don't enter a time:
+fr ⏱ {0} · sans temps saisi :
+ru ⏱ {0} · если не введёшь время —
+de ⏱ {0} · ohne Zeiteingabe:
+ar ⏱ {0} · إن لم تُدخل وقتًا:
+
+= ⏱ {0#} · süre doldu, DNF yazılıyor
+en ⏱ {0} · time's up, recording DNF
+fr ⏱ {0} · temps écoulé, DNF enregistré
+ru ⏱ {0} · время вышло, ставится DNF
+de ⏱ {0} · Zeit abgelaufen, DNF wird eingetragen
+ar ⏱ {0} · انتهى الوقت، يُسجّل DNF
+
+= ⏭ Bekleyenleri atla ({0#} kişi DNF)
+en ⏭ Skip those waiting ({0} DNF)
+fr ⏭ Passer les retardataires ({0} DNF)
+ru ⏭ Пропустить ожидающих ({0} DNF)
+de ⏭ Wartende überspringen ({0} DNF)
+ar ⏭ تخطَّ المتأخرين ({0} DNF)
+
+= {0} bu çözümü girmedi. Atlansın mı? Onlara bu çözüm için DNF yazılır.
+en {0} didn't enter this solve. Skip? They'll get a DNF for this solve.
+fr {0} n'a pas saisi cette résolution. Passer ? Un DNF sera inscrit pour cette résolution.
+ru {0} не ввёл(и) эту сборку. Пропустить? Им будет поставлен DNF.
+de {0} hat diesen Solve nicht eingetragen. Überspringen? Dafür wird ein DNF eingetragen.
+ar {0} لم يُدخل هذا الحل. هل نتخطّاه؟ سيُسجَّل له DNF في هذا الحل.
+
+= ⏳ Sıradaki karıştırma, herkes bitirince gelecek
+en ⏳ The next scramble comes once everyone finishes
+fr ⏳ Le prochain mélange arrivera quand tout le monde aura fini
+ru ⏳ Следующий скрамбл — когда все закончат
+de ⏳ Der nächste Scramble kommt, wenn alle fertig sind
+ar ⏳ يأتي الخلط التالي عندما ينتهي الجميع
+
+= {0} karıştırmaları
+en {0} scrambles
+fr Mélanges : {0}
+ru Скрамблы: {0}
+de {0} – Scrambles
+ar خلطات {0}
+
+= Sürelerin
+en Your times
+fr Tes temps
+ru Твоё время
+de Deine Zeiten
+ar أوقاتك
+
+= ✏️ Son süreyi düzenle
+en ✏️ Edit last time
+fr ✏️ Modifier le dernier temps
+ru ✏️ Изменить последнее время
+de ✏️ Letzte Zeit bearbeiten
+ar ✏️ عدّل آخر وقت
+
+= DNF yap / kaldır
+en Set / remove DNF
+fr Mettre / retirer DNF
+ru Поставить / снять DNF
+de DNF setzen / entfernen
+ar تعيين / إزالة DNF
+
+= {0#}. çözüm DNF yapılsın mı?
+en Mark solve {0} as DNF?
+fr Passer la résolution {0} en DNF ?
+ru Поставить DNF за сборку {0}?
+de Solve {0} als DNF werten?
+ar هل يُسجَّل الحل {0} DNF؟
+
+= DNF yap
+en Mark DNF
+fr Mettre DNF
+ru Поставить DNF
+de DNF setzen
+ar سجّل DNF
+
+= EN İYİ AO5
+en BEST AO5
+fr MEILLEURE AO5
+ru ЛУЧШЕЕ AO5
+de BESTE AO5
+ar أفضل AO5
+
+= Henüz yarışmacı yok.
+en No competitors yet.
+fr Pas encore de participants.
+ru Участников пока нет.
+de Noch keine Teilnehmer.
+ar لا يوجد متسابقون بعد.
+
+= Kontrol et
+en Check
+fr À vérifier
+ru Проверить
+de Prüfen
+ar تحقّق
+
+= (yalnız yöneticiler görür):
+en (only admins see this):
+fr (visible uniquement par les admins) :
+ru (видят только администраторы):
+de (nur für Admins sichtbar):
+ar (يراه المديرون فقط):
+
+= Oda sahibi
+en Room owner
+fr Hôte
+ru Владелец комнаты
+de Raumbesitzer
+ar صاحب الغرفة
+
+= Moderatör
+en Moderator
+fr Modérateur
+ru Модератор
+de Moderator
+ar مشرف
+
+= 👁 İzleyici modundasın: tablo canlı güncellenir.
+en 👁 You're in viewer mode: the table updates live.
+fr 👁 Tu es en mode spectateur : le tableau se met à jour en direct.
+ru 👁 Ты в режиме зрителя: таблица обновляется в реальном времени.
+de 👁 Du bist im Zuschauermodus: Die Tabelle aktualisiert sich live.
+ar 👁 أنت في وضع المشاهدة: يُحدَّث الجدول مباشرة.
+
+= Turu başlatabilirsin (geliştirici: tek başına da olur).
+en You can start the round (developer: works solo too).
+fr Tu peux lancer la manche (développeur : possible en solo).
+ru Можешь начинать раунд (разработчик: можно и одному).
+de Du kannst die Runde starten (Entwickler: auch allein möglich).
+ar يمكنك بدء الجولة (للمطوّر: ممكن منفردًا أيضًا).
+
+= Yarışmacılar katılınca turu başlat (en az 2 kişi).
+en Start the round once competitors join (at least 2 people).
+fr Lance la manche quand des participants ont rejoint (au moins 2).
+ru Начни раунд, когда присоединятся участники (минимум 2).
+de Starte die Runde, sobald Teilnehmer da sind (mindestens 2).
+ar ابدأ الجولة عند انضمام المتسابقين (شخصان على الأقل).
+
+= Organizatörün turu başlatması bekleniyor.
+en Waiting for the organizer to start the round.
+fr En attente du lancement de la manche par l'organisateur.
+ru Ждём, когда организатор начнёт раунд.
+de Warte darauf, dass der Organisator die Runde startet.
+ar بانتظار أن يبدأ المنظّم الجولة.
+
+= Herkes {0#} çözümü bitirince tur kendiliğinden biter.
+en The round ends automatically once everyone finishes {0} solves.
+fr La manche se termine d'elle-même quand tout le monde a fait {0} résolutions.
+ru Раунд закончится сам, когда все сделают {0} сборок.
+de Die Runde endet automatisch, wenn alle {0} Solves beendet haben.
+ar تنتهي الجولة تلقائيًا عندما يُنهي الجميع {0} حلول.
+
+= Hazırlık: yeni katılımcılar şimdi girebilir.
+en Preparation: new competitors can join now.
+fr Préparation : de nouveaux participants peuvent rejoindre.
+ru Подготовка: новые участники могут войти.
+de Vorbereitung: Neue Teilnehmer können jetzt beitreten.
+ar التحضير: يمكن للمشاركين الجدد الانضمام الآن.
+
+= Final bitti.
+en The final is over.
+fr La finale est terminée.
+ru Финал окончен.
+de Das Finale ist vorbei.
+ar انتهى النهائي.
+
+= Tur bitti.
+en Round over.
+fr Manche terminée.
+ru Раунд окончен.
+de Runde vorbei.
+ar انتهت الجولة.
+
+= Dön
+en Return
+fr Revenir
+ru Вернуться
+de Zurück
+ar عودة
+
+
+= {0} · Başlamayı bekliyor · 👤 {1}
+en {0} · Waiting to start · 👤 {1}
+fr {0} · En attente du départ · 👤 {1}
+ru {0} · Ждёт начала · 👤 {1}
+de {0} · Wartet auf den Start · 👤 {1}
+ar {0} · بانتظار البدء · 👤 {1}
+
+= {0} · {1} hazırlığı · katılım açık · 👤 {2}
+en {0} · {1} preparation · open to join · 👤 {2}
+fr {0} · préparation : {1} · inscriptions ouvertes · 👤 {2}
+ru {0} · подготовка: {1} · вход открыт · 👤 {2}
+de {0} · Vorbereitung: {1} · Beitritt offen · 👤 {2}
+ar {0} · تحضير {1} · الانضمام مفتوح · 👤 {2}
+
+= {0} · {1} bitti, yeni tur bekleniyor · 👤 {2}
+en {0} · {1} over, waiting for a new round · 👤 {2}
+fr {0} · {1} terminée, nouvelle manche en attente · 👤 {2}
+ru {0} · {1} окончен, ждём новый раунд · 👤 {2}
+de {0} · {1} vorbei, warte auf neue Runde · 👤 {2}
+ar {0} · انتهت {1}، بانتظار جولة جديدة · 👤 {2}
+
+= Bu oda kapatılsın mı? Oda ve içindeki kayıtlar silinir.
+en Close this room? The room and its records will be deleted.
+fr Fermer cette salle ? La salle et ses données seront supprimées.
+ru Закрыть эту комнату? Комната и её записи будут удалены.
+de Diesen Raum schließen? Raum und Einträge werden gelöscht.
+ar هل تُغلق هذه الغرفة؟ ستُحذف الغرفة وسجلاتها.
+
+= 🔒 Ev yarışması şu an
+en 🔒 Home competition is currently
+fr 🔒 La compétition à domicile est actuellement
+ru 🔒 Домашнее соревнование сейчас
+de 🔒 Der Heimwettbewerb ist gerade
+ar 🔒 المسابقة المنزلية حاليًا
+
+= : yalnızca
+en : only
+fr  : seuls les rôles
+ru : пользоваться могут только роли
+de : nur
+ar : لا يستخدمها إلا أصحاب أدوار
+
+= tester
+en tester
+fr testeur
+ru тестер
+de Tester
+ar المختبِر
+
+= rolündekiler kullanabilir. Yakında herkese açılacak!
+en roles can use it. It opens to everyone soon!
+fr peuvent l'utiliser. Bientôt ouverte à tous !
+ru . Скоро откроется для всех!
+de können es nutzen. Bald für alle offen!
+ar . قريبًا تُفتح للجميع!
+
+= İzlemeyi bırakıp odadan çıkılsın mı?
+en Stop watching and leave the room?
+fr Arrêter de regarder et quitter la salle ?
+ru Перестать смотреть и выйти из комнаты?
+de Zuschauen beenden und den Raum verlassen?
+ar هل تتوقّف عن المشاهدة وتغادر الغرفة؟
+
+= Odada senden başka kimse yok. Çıkarsan
+en No one else is in the room. If you leave,
+fr Il n'y a personne d'autre dans la salle. Si tu pars,
+ru В комнате, кроме тебя, никого. Если выйдешь,
+de Außer dir ist niemand im Raum. Wenn du gehst,
+ar لا أحد غيرك في الغرفة. إن خرجت
+
+= oda kapanır
+en the room closes
+fr la salle se ferme
+ru комната закроется
+de wird der Raum geschlossen
+ar تُغلق الغرفة
+
+= Yarışmadan çıkılsın mı? Bu turdaki sürelerin sayılmaz; bir sonraki turun hazırlık süresinde geri dönebilirsin.
+en Leave the competition? Your times in this round won't count; you can come back during the next round's preparation.
+fr Quitter la compétition ? Tes temps de cette manche ne compteront pas ; tu pourras revenir pendant la préparation de la suivante.
+ru Выйти из соревнования? Время этого раунда не засчитается; вернуться можно в подготовку следующего.
+de Den Wettbewerb verlassen? Deine Zeiten dieser Runde zählen nicht; du kannst in der Vorbereitung der nächsten Runde zurückkommen.
+ar هل تغادر المسابقة؟ لن تُحتسب أوقاتك في هذه الجولة؛ ويمكنك العودة في تحضير الجولة التالية.
+
+= Yarışmadan çıkılsın mı?
+en Leave the competition?
+fr Quitter la compétition ?
+ru Выйти из соревнования?
+de Den Wettbewerb verlassen?
+ar هل تغادر المسابقة؟
+
+= Oda kapatılsın mı? Oda ve içindeki kayıtlar silinir, herkes odadan çıkar.
+en Close the room? The room and its records will be deleted and everyone will leave.
+fr Fermer la salle ? La salle et ses données seront supprimées et tout le monde sortira.
+ru Закрыть комнату? Комната и её записи будут удалены, все выйдут.
+de Raum schließen? Raum und Einträge werden gelöscht, alle verlassen ihn.
+ar هل تُغلق الغرفة؟ ستُحذف الغرفة وسجلاتها ويخرج الجميع.
+
+= Oda kapatıldı.
+en Room closed.
+fr Salle fermée.
+ru Комната закрыта.
+de Raum geschlossen.
+ar أُغلقت الغرفة.
+
+= Tur şimdi bitirilsin mi? Eksik çözümü olanların ortalaması olmaz.
+en End the round now? Anyone with missing solves won't get an average.
+fr Terminer la manche maintenant ? Ceux à qui il manque des résolutions n'auront pas de moyenne.
+ru Завершить раунд сейчас? У тех, у кого не все сборки, не будет среднего.
+de Runde jetzt beenden? Wer Solves fehlen hat, bekommt keinen Durchschnitt.
+ar هل تُنهى الجولة الآن؟ من لديه حلول ناقصة لن يحصل على متوسط.
+
+= 🔗 Davet bağlantısı
+en 🔗 Invite link
+fr 🔗 Lien d'invitation
+ru 🔗 Ссылка-приглашение
+de 🔗 Einladungslink
+ar 🔗 رابط الدعوة
+
+= {0} ev yarışması
+en {0}'s home competition
+fr Compétition à domicile de {0}
+ru Домашнее соревнование: {0}
+de Heimwettbewerb von {0}
+ar مسابقة {0} المنزلية

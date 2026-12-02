@@ -1,0 +1,513 @@
+# Kullanım koşulları (kosullar.html) ve hesap silme (hesap-silme.html)
+
+= KOŞULLAR
+en TERMS
+fr CONDITIONS
+ru УСЛОВИЯ
+de BEDINGUNGEN
+ar الشروط
+
+= Kullanım
+en Terms
+fr Conditions
+ru Условия
+de Nutzungs­
+ar شروط
+
+= Koşulları
+en of Use
+fr d'utilisation
+ru использования
+de bedingungen
+ar الاستخدام
+
+= Rubik Academy'yi kullanırken uyduğumuz kurallar. Kısaca: saygılı ol, dürüst yarış, kuralları bozanı şikayet et.
+en The rules we follow when using Rubik Academy. In short: be respectful, compete fairly, report rule breakers.
+fr Les règles que nous suivons sur Rubik Academy. En bref : sois respectueux, joue franc-jeu, signale ceux qui enfreignent les règles.
+ru Правила, которых мы придерживаемся в Rubik Academy. Коротко: будь вежлив, соревнуйся честно, сообщай о нарушителях.
+de Die Regeln, an die wir uns bei Rubik Academy halten. Kurz: sei respektvoll, tritt fair an, melde Regelverstöße.
+ar القواعد التي نلتزم بها عند استخدام Rubik Academy. باختصار: كن محترمًا، وتنافس بنزاهة، وأبلغ عمّن يخالف القواعد.
+
+= 1. Kabul
+en 1. Acceptance
+fr 1. Acceptation
+ru 1. Принятие
+de 1. Zustimmung
+ar 1. القبول
+
+= Rubik Academy'yi (rubikacademy.fun ve Android uygulaması) kullanarak bu koşulları kabul etmiş olursun. Hizmet ücretsizdir. Kişisel verilerin nasıl işlendiği
+en By using Rubik Academy (rubikacademy.fun and the Android app) you accept these terms. The service is free. How your personal data is processed is explained in the
+fr En utilisant Rubik Academy (rubikacademy.fun et l'application Android), tu acceptes ces conditions. Le service est gratuit. Le traitement de tes données personnelles est expliqué dans la
+ru Пользуясь Rubik Academy (rubikacademy.fun и Android-приложением), ты принимаешь эти условия. Сервис бесплатный. Как обрабатываются персональные данные, описано в документе
+de Mit der Nutzung von Rubik Academy (rubikacademy.fun und Android-App) akzeptierst du diese Bedingungen. Der Dienst ist kostenlos. Wie deine personenbezogenen Daten verarbeitet werden, steht in der
+ar باستخدامك Rubik Academy (موقع rubikacademy.fun وتطبيق أندرويد) فإنك توافق على هذه الشروط. الخدمة مجانية. يُشرح كيف تُعالج بياناتك الشخصية في
+
+= Gizlilik Politikası
+en Privacy Policy
+fr Politique de confidentialité
+ru «Политика конфиденциальности»
+de Datenschutzerklärung
+ar سياسة الخصوصية
+
+= 'nda anlatılır.
+en .
+fr .
+ru .
+de .
+ar .
+
+= 2. Hesap
+en 2. Account
+fr 2. Compte
+ru 2. Аккаунт
+de 2. Konto
+ar 2. الحساب
+
+= Hesap açmak için en az 13 yaşında olmalısın; 18 yaşından küçüksen velinin izni gerekir.
+en You must be at least 13 to create an account; if you are under 18 you need your guardian's permission.
+fr Tu dois avoir au moins 13 ans pour créer un compte ; si tu as moins de 18 ans, il te faut l'accord d'un parent ou tuteur.
+ru Чтобы создать аккаунт, тебе должно быть не меньше 13 лет; если тебе меньше 18 — нужно разрешение родителей или опекуна.
+de Du musst mindestens 13 Jahre alt sein, um ein Konto anzulegen; unter 18 brauchst du die Erlaubnis deiner Eltern oder deines Vormunds.
+ar يجب أن يكون عمرك 13 عامًا على الأقل لإنشاء حساب؛ وإن كنت دون 18 فتحتاج إذن وليّ أمرك.
+
+= Hesabının güvenliğinden sen sorumlusun; başkasının hesabını kullanma, başkası adına hesap açma.
+en You are responsible for your account's security; do not use someone else's account or create an account on someone else's behalf.
+fr Tu es responsable de la sécurité de ton compte ; n'utilise pas le compte de quelqu'un d'autre et n'en crée pas au nom d'un autre.
+ru Ты отвечаешь за безопасность своего аккаунта; не пользуйся чужим аккаунтом и не создавай аккаунт от чужого имени.
+de Du bist für die Sicherheit deines Kontos verantwortlich; nutze kein fremdes Konto und lege kein Konto im Namen anderer an.
+ar أنت مسؤول عن أمان حسابك؛ لا تستخدم حساب غيرك ولا تنشئ حسابًا باسم شخص آخر.
+
+= Görünen adın ve profil fotoğrafın aşağıdaki içerik kurallarına uymalıdır.
+en Your display name and profile photo must follow the content rules below.
+fr Ton nom affiché et ta photo de profil doivent respecter les règles de contenu ci-dessous.
+ru Отображаемое имя и фото профиля должны соответствовать правилам ниже.
+de Dein Anzeigename und dein Profilbild müssen den folgenden Inhaltsregeln entsprechen.
+ar يجب أن يلتزم اسمك الظاهر وصورة ملفك بقواعد المحتوى أدناه.
+
+= 3. İçerik kuralları
+en 3. Content rules
+fr 3. Règles de contenu
+ru 3. Правила контента
+de 3. Inhaltsregeln
+ar 3. قواعد المحتوى
+
+= Görünen ad, profil fotoğrafı, bio, yarışma sohbeti, algoritma önerileri ve yorumlar dahil yazdığın her şey için şu kurallar geçerlidir. Aşağıdakiler
+en These rules apply to everything you write, including display names, profile photos, bios, competition chat, algorithm suggestions and comments. The following
+fr Ces règles s'appliquent à tout ce que tu écris, y compris nom affiché, photo de profil, bio, chat de compétition, suggestions d'algorithmes et commentaires. Ce qui suit
+ru Эти правила действуют для всего, что ты пишешь: имя, фото профиля, био, чат соревнований, предложенные алгоритмы и комментарии. Следующее
+de Diese Regeln gelten für alles, was du schreibst, auch Anzeigename, Profilbild, Bio, Wettbewerbs-Chat, Algorithmus-Vorschläge und Kommentare. Folgendes
+ar تسري هذه القواعد على كل ما تكتبه، بما في ذلك الاسم الظاهر وصورة الملف والنبذة ودردشة المسابقات واقتراحات الخوارزميات والتعليقات. ما يلي
+
+= yasaktır
+en is forbidden
+fr est interdit
+ru запрещено
+de ist verboten
+ar ممنوع
+
+= Hakaret, küfür, taciz, zorbalık, tehdit ya da nefret söylemi.
+en Insults, swearing, harassment, bullying, threats or hate speech.
+fr Insultes, grossièretés, harcèlement, intimidation, menaces ou discours haineux.
+ru Оскорбления, мат, домогательства, травля, угрозы или язык вражды.
+de Beleidigungen, Schimpfwörter, Belästigung, Mobbing, Drohungen oder Hassrede.
+ar الإهانة أو الشتم أو التحرّش أو التنمّر أو التهديد أو خطاب الكراهية.
+
+= Cinsel içerik, şiddet, yasa dışı faaliyetler ve bunların özendirilmesi.
+en Sexual content, violence, illegal activities and encouraging them.
+fr Contenu sexuel, violence, activités illégales et leur promotion.
+ru Сексуальный контент, насилие, незаконная деятельность и их пропаганда.
+de Sexuelle Inhalte, Gewalt, illegale Aktivitäten und deren Verherrlichung.
+ar المحتوى الجنسي والعنف والأنشطة غير القانونية والتشجيع عليها.
+
+= Spam, reklam ya da izinsiz tanıtım.
+en Spam, advertising or unauthorized promotion.
+fr Spam, publicité ou promotion non autorisée.
+ru Спам, реклама или несанкционированное продвижение.
+de Spam, Werbung oder unerlaubte Eigenwerbung.
+ar الرسائل المزعجة أو الإعلانات أو الترويج دون إذن.
+
+= Başkasının kişisel bilgilerini (telefon, adres vb.) paylaşmak.
+en Sharing other people's personal information (phone, address, etc.).
+fr Partager les informations personnelles d'autrui (téléphone, adresse, etc.).
+ru Публикация чужих личных данных (телефон, адрес и т. п.).
+de Persönliche Daten anderer teilen (Telefon, Adresse usw.).
+ar نشر المعلومات الشخصية للآخرين (الهاتف والعنوان وغيرها).
+
+= Başkasını taklit etmek ya da yanıltıcı ad kullanmak.
+en Impersonating others or using a misleading name.
+fr Se faire passer pour quelqu'un ou utiliser un nom trompeur.
+ru Выдавать себя за другого или использовать вводящее в заблуждение имя.
+de Sich als jemand anderes ausgeben oder einen irreführenden Namen verwenden.
+ar انتحال شخصية الآخرين أو استخدام اسم مضلِّل.
+
+= 4. Yarışma kuralları ve hile
+en 4. Competition rules and cheating
+fr 4. Règles de compétition et triche
+ru 4. Правила соревнований и обман
+de 4. Wettbewerbsregeln und Betrug
+ar 4. قواعد المسابقة والغش
+
+= Ev yarışmalarında sürelerini dürüstçe gir; karıştırmayı değiştirmek, süreyi gerçekte olduğundan kısa yazmak ya da başkasının yerine çözmek hiledir.
+en Enter your times honestly in home competitions; changing the scramble, entering a shorter time than the real one or solving for someone else is cheating.
+fr Saisis tes temps honnêtement en compétition à domicile ; modifier le mélange, saisir un temps plus court que le vrai ou résoudre à la place d'un autre est de la triche.
+ru Вводи время честно; изменить скрамбл, указать время меньше реального или собирать за другого — это обман.
+de Trage deine Zeiten bei Heimwettbewerben ehrlich ein; den Scramble ändern, eine kürzere Zeit als die echte eintragen oder für jemand anderen lösen ist Betrug.
+ar أدخل أوقاتك بصدق في المسابقات المنزلية؛ تغيير الخلط أو كتابة وقت أقصر من الحقيقي أو الحل بدلًا من شخص آخر يُعدّ غشًا.
+
+= Biten yarışmaların süreleri site yöneticisi tarafından kontrol edilir; yönetici yanlış ya da hileli süreleri düzeltebilir, DNF yapabilir, kişiyi diskalifiye edebilir ya da yarışmayı geçersiz sayabilir.
+en Times from finished competitions are checked by the site administrator; the administrator may correct wrong or fraudulent times, mark them DNF, disqualify a person or void the competition.
+fr Les temps des compétitions terminées sont vérifiés par l'administrateur ; il peut corriger des temps erronés ou frauduleux, les passer en DNF, disqualifier une personne ou annuler la compétition.
+ru Результаты завершённых соревнований проверяет администратор; он может исправить неверное или поддельное время, поставить DNF, дисквалифицировать участника или аннулировать соревнование.
+de Zeiten beendeter Wettbewerbe prüft der Administrator; er kann falsche oder betrügerische Zeiten korrigieren, auf DNF setzen, Personen disqualifizieren oder den Wettbewerb für ungültig erklären.
+ar يراجع مدير الموقع أوقات المسابقات المنتهية؛ وله أن يصحّح الأوقات الخاطئة أو المزوّرة، أو يجعلها DNF، أو يستبعد الشخص، أو يلغي المسابقة.
+
+= Rekorlar, şampiyonluklar ve sertifikalar ancak bu kontrolden sonra geçerlidir.
+en Records, wins and certificates only become valid after this review.
+fr Records, victoires et certificats ne sont valides qu'après cette vérification.
+ru Рекорды, победы и сертификаты действительны только после этой проверки.
+de Rekorde, Siege und Zertifikate gelten erst nach dieser Prüfung.
+ar لا تصبح الأرقام القياسية والبطولات والشهادات سارية إلا بعد هذه المراجعة.
+
+= Çekiliş ödülleri, çekiliş sayfasında yazan koşullara bağlıdır; süresi içinde teslimat bilgisi girilmezse hak yeni bir kazanana geçebilir.
+en Giveaway prizes depend on the conditions on the giveaway page; if delivery details are not entered in time, the prize may pass to a new winner.
+fr Les lots dépendent des conditions indiquées sur la page du tirage ; si les informations de livraison ne sont pas saisies à temps, le lot peut revenir à un nouveau gagnant.
+ru Призы зависят от условий на странице розыгрыша; если данные доставки не указаны вовремя, приз может перейти новому победителю.
+de Gewinnspielpreise hängen von den Bedingungen auf der Gewinnspielseite ab; werden die Lieferdaten nicht rechtzeitig eingetragen, kann der Preis an einen neuen Gewinner gehen.
+ar تخضع جوائز السحب للشروط المكتوبة في صفحة السحب؛ وإن لم تُدخل بيانات التوصيل في الوقت المحدّد فقد ينتقل الحق إلى فائز جديد.
+
+= 5. Şikayet, engelleme ve yaptırımlar
+en 5. Reports, blocking and sanctions
+fr 5. Signalements, blocage et sanctions
+ru 5. Жалобы, блокировка и санкции
+de 5. Meldungen, Blockieren und Sanktionen
+ar 5. البلاغات والحظر والعقوبات
+
+= Kurallara aykırı bir mesajı ya da kullanıcıyı
+en You can report a message or user that breaks the rules with the
+fr Tu peux signaler un message ou un utilisateur qui enfreint les règles avec le bouton
+ru О сообщении или пользователе, нарушающем правила, можно сообщить кнопкой
+de Eine Nachricht oder einen Nutzer, der gegen die Regeln verstößt, kannst du mit dem Knopf
+ar يمكنك الإبلاغ عن رسالة أو مستخدم يخالف القواعد بزر
+
+= ⚑ Şikayet et
+en ⚑ Report
+fr ⚑ Signaler
+ru ⚑ Пожаловаться
+de ⚑ Melden
+ar ⚑ إبلاغ
+
+= düğmesiyle bildirebilirsin; şikayetin yalnız yöneticiye gider. Aynı pencereden o kişiyi engelleyip mesajlarını gizleyebilirsin.
+en button; your report goes only to the administrator. From the same window you can block that person and hide their messages.
+fr ; ton signalement ne va qu'à l'administrateur. Depuis la même fenêtre, tu peux bloquer cette personne et masquer ses messages.
+ru ; жалоба уходит только администратору. В том же окне можно заблокировать человека и скрыть его сообщения.
+de melden; die Meldung geht nur an den Administrator. Im selben Fenster kannst du die Person blockieren und ihre Nachrichten ausblenden.
+ar ؛ يصل بلاغك إلى المدير فقط. ومن النافذة نفسها يمكنك حظر ذلك الشخص وإخفاء رسائله.
+
+= Yönetici kurallara aykırı içeriği kaldırabilir, kişiyi yarışma odasından çıkarabilir, hesabı geçici ya da kalıcı olarak askıya alabilir ya da silebilir.
+en The administrator may remove content that breaks the rules, remove a person from a competition room, or suspend or delete an account temporarily or permanently.
+fr L'administrateur peut supprimer un contenu contraire aux règles, exclure une personne d'une salle de compétition, suspendre ou supprimer un compte, temporairement ou définitivement.
+ru Администратор может удалить нарушающий правила контент, удалить человека из комнаты соревнования, временно или навсегда заблокировать либо удалить аккаунт.
+de Der Administrator kann regelwidrige Inhalte entfernen, Personen aus dem Wettbewerbsraum entfernen sowie Konten vorübergehend oder dauerhaft sperren oder löschen.
+ar يمكن للمدير إزالة المحتوى المخالف، وإخراج الشخص من غرفة المسابقة، وتعليق الحساب مؤقتًا أو نهائيًا أو حذفه.
+
+= Şikayetler ve itirazlar için:
+en For reports and appeals:
+fr Pour les signalements et contestations :
+ru Жалобы и апелляции:
+de Für Meldungen und Einsprüche:
+ar للبلاغات والاعتراضات:
+
+= 6. Fikri haklar
+en 6. Intellectual property
+fr 6. Propriété intellectuelle
+ru 6. Интеллектуальные права
+de 6. Geistiges Eigentum
+ar 6. الملكية الفكرية
+
+= Sitenin tasarımı, metinleri, görselleri ve yazılımı Rubik Academy'ye aittir. Algoritmalar küp topluluğunun ortak bilgisidir; kendi yazdığın içeriklerin sorumluluğu ve hakları sende kalır, ancak sitede gösterilmesi için bize izin vermiş olursun.
+en The site's design, texts, images and software belong to Rubik Academy. Algorithms are the shared knowledge of the cubing community; you keep responsibility for and rights to the content you write, but you give us permission to show it on the site.
+fr Le design, les textes, les images et le logiciel du site appartiennent à Rubik Academy. Les algorithmes sont un savoir commun de la communauté du cube ; tu restes responsable et titulaire des droits de tes contenus, mais tu nous autorises à les afficher sur le site.
+ru Дизайн, тексты, изображения и программный код сайта принадлежат Rubik Academy. Алгоритмы — общее знание сообщества спидкуберов; за свой контент отвечаешь ты и права остаются у тебя, но ты разрешаешь нам показывать его на сайте.
+de Design, Texte, Bilder und Software der Seite gehören Rubik Academy. Algorithmen sind gemeinsames Wissen der Cubing-Community; Verantwortung und Rechte an deinen eigenen Inhalten bleiben bei dir, du erlaubst uns aber, sie auf der Seite zu zeigen.
+ar تصميم الموقع ونصوصه وصوره وبرمجياته ملك لـ Rubik Academy. الخوارزميات معرفة مشتركة لمجتمع المكعب؛ تبقى مسؤولية المحتوى الذي تكتبه وحقوقه لك، لكنك تمنحنا الإذن بعرضه على الموقع.
+
+= 7. Sorumluluğun sınırı
+en 7. Limitation of liability
+fr 7. Limitation de responsabilité
+ru 7. Ограничение ответственности
+de 7. Haftungsbeschränkung
+ar 7. حدود المسؤولية
+
+= Hizmet “olduğu gibi” sunulur. Kesintisiz ya da hatasız çalışacağını garanti etmeyiz. Sponsor alanındaki ürün ve mağazalardan, bu mağazalar sorumludur.
+en The service is provided “as is”. We do not guarantee it will work without interruption or errors. The shops in the sponsor section are responsible for their products and stores.
+fr Le service est fourni « tel quel ». Nous ne garantissons pas un fonctionnement sans interruption ni erreur. Les boutiques de l'espace sponsor sont responsables de leurs produits.
+ru Сервис предоставляется «как есть». Мы не гарантируем бесперебойную и безошибочную работу. За товары и магазины в блоке спонсора отвечают сами магазины.
+de Der Dienst wird „wie besehen“ bereitgestellt. Wir garantieren keinen unterbrechungs- oder fehlerfreien Betrieb. Für Produkte und Shops im Sponsorenbereich sind diese Shops verantwortlich.
+ar تُقدَّم الخدمة “كما هي”. لا نضمن عملها دون انقطاع أو أخطاء. المتاجر في مساحة الراعي مسؤولة عن منتجاتها.
+
+= 8. Değişiklikler ve iletişim
+en 8. Changes and contact
+fr 8. Modifications et contact
+ru 8. Изменения и контакты
+de 8. Änderungen und Kontakt
+ar 8. التغييرات والتواصل
+
+= Koşulları güncellediğimizde aşağıdaki tarih değişir; önemli değişiklikleri sitede duyururuz. İletişim:
+en When we update the terms, the date below changes; we announce important changes on the site. Contact:
+fr Quand nous mettons à jour les conditions, la date ci-dessous change ; nous annonçons les changements importants sur le site. Contact :
+ru При обновлении условий меняется дата ниже; о важных изменениях мы сообщаем на сайте. Контакты:
+de Wenn wir die Bedingungen aktualisieren, ändert sich das Datum unten; wichtige Änderungen kündigen wir auf der Seite an. Kontakt:
+ar عند تحديث الشروط يتغيّر التاريخ أدناه؛ ونعلن التغييرات المهمة على الموقع. التواصل:
+
+# --- Hesap silme ---
+= HESAP SİLME
+en ACCOUNT DELETION
+fr SUPPRESSION DU COMPTE
+ru УДАЛЕНИЕ АККАУНТА
+de KONTOLÖSCHUNG
+ar حذف الحساب
+
+= Hesap ve Veri
+en Account and Data
+fr Suppression du compte
+ru Удаление аккаунта
+de Konto- und Daten­
+ar حذف الحساب
+
+= Silme
+en Deletion
+fr et des données
+ru и данных
+de löschung
+ar والبيانات
+
+= Rubik Academy hesabını ve verilerini nasıl silebileceğin. Uygulamayı silmiş olsan bile buradaki yollarla silme isteyebilirsin.
+en How to delete your Rubik Academy account and data. Even if you have deleted the app, you can request deletion in the ways below.
+fr Comment supprimer ton compte et tes données Rubik Academy. Même si tu as supprimé l'application, tu peux demander la suppression par les moyens ci-dessous.
+ru Как удалить аккаунт и данные Rubik Academy. Даже если приложение уже удалено, можно запросить удаление способами ниже.
+de So löschst du dein Rubik-Academy-Konto und deine Daten. Auch wenn du die App schon gelöscht hast, kannst du die Löschung auf den folgenden Wegen beantragen.
+ar كيف تحذف حسابك وبياناتك في Rubik Academy. حتى لو حذفت التطبيق يمكنك طلب الحذف بالطرق التالية.
+
+= Uygulamadan ya da siteden silme
+en Deleting from the app or the site
+fr Supprimer depuis l'application ou le site
+ru Удаление в приложении или на сайте
+de Löschen in der App oder auf der Seite
+ar الحذف من التطبيق أو الموقع
+
+= Rubik Academy uygulamasını aç ya da
+en Open the Rubik Academy app or go to
+fr Ouvre l'application Rubik Academy ou va sur
+ru Открой приложение Rubik Academy или перейди на
+de Öffne die Rubik-Academy-App oder gehe zu
+ar افتح تطبيق Rubik Academy أو اذهب إلى
+
+= adresine git ve hesabınla giriş yap.
+en and log in with your account.
+fr et connecte-toi avec ton compte.
+ru и войди в свой аккаунт.
+de und melde dich mit deinem Konto an.
+ar وسجّل الدخول بحسابك.
+
+= sekmesinde aşağı in ve
+en tab, scroll down and tap
+fr : descends dans l'onglet et touche
+ru : прокрути вкладку вниз и нажми
+de -Tab: scrolle nach unten und tippe auf
+ar : انزل في التبويب واضغط
+
+= e dokun (ya da
+en (or
+fr (ou
+ru (или
+de (oder
+ar (أو
+
+= Onayla. Hesabın ve aşağıda listelenen veriler hemen ve kalıcı olarak silinir.
+en Confirm. Your account and the data listed below are deleted immediately and permanently.
+fr Confirme. Ton compte et les données listées ci-dessous sont supprimés immédiatement et définitivement.
+ru Подтверди. Аккаунт и перечисленные ниже данные удаляются сразу и навсегда.
+de Bestätige. Dein Konto und die unten aufgeführten Daten werden sofort und dauerhaft gelöscht.
+ar أكّد. يُحذف حسابك والبيانات المذكورة أدناه فورًا ونهائيًا.
+
+= Profilime git
+en Go to my profile
+fr Aller à mon profil
+ru Перейти в профиль
+de Zu meinem Profil
+ar اذهب إلى ملفي
+
+= Uygulamayı sildiysen ya da giriş yapamıyorsan
+en If you deleted the app or cannot log in
+fr Si tu as supprimé l'application ou ne peux pas te connecter
+ru Если приложение удалено или не получается войти
+de Wenn du die App gelöscht hast oder dich nicht anmelden kannst
+ar إذا حذفت التطبيق أو لا تستطيع تسجيل الدخول
+
+= Hesabına kayıtlı e-posta adresinden
+en From the email address registered to your account, send an email to
+fr Depuis l'adresse e-mail liée à ton compte, envoie un e-mail à
+ru С почты, привязанной к аккаунту, отправь письмо на
+de Sende von der E-Mail-Adresse deines Kontos eine E-Mail an
+ar من البريد الإلكتروني المسجّل في حسابك أرسل رسالة إلى
+
+= adresine “Hesap silme isteği” konulu bir e-posta gönder. Kimliğini doğruladıktan sonra hesabını ve verilerini
+en with the subject “Account deletion request”. After verifying your identity, we delete your account and data
+fr avec l'objet « Demande de suppression de compte ». Après vérification de ton identité, nous supprimons ton compte et tes données
+ru с темой «Запрос на удаление аккаунта». После проверки личности мы удалим аккаунт и данные
+de mit dem Betreff „Antrag auf Kontolöschung“. Nach Prüfung deiner Identität löschen wir dein Konto und deine Daten
+ar بعنوان “طلب حذف الحساب”. بعد التحقّق من هويتك نحذف حسابك وبياناتك
+
+= en geç 30 gün içinde
+en within 30 days at the latest
+fr sous 30 jours maximum
+ru не позднее чем за 30 дней
+de spätestens innerhalb von 30 Tagen
+ar خلال 30 يومًا على الأكثر
+
+= sileriz ve sana bildiririz.
+en and let you know.
+fr et te prévenons.
+ru и сообщим тебе.
+de und benachrichtigen dich.
+ar ونُعلمك بذلك.
+
+= Neler silinir
+en What is deleted
+fr Ce qui est supprimé
+ru Что удаляется
+de Was gelöscht wird
+ar ما الذي يُحذف
+
+= Hesabın (giriş bilgilerin) ve profilin (ad, fotoğraf, bio).
+en Your account (login details) and profile (name, photo, bio).
+fr Ton compte (identifiants) et ton profil (nom, photo, bio).
+ru Аккаунт (данные для входа) и профиль (имя, фото, био).
+de Dein Konto (Anmeldedaten) und Profil (Name, Foto, Bio).
+ar حسابك (بيانات الدخول) وملفك (الاسم والصورة والنبذة).
+
+= Buluttaki ilerlemen, çözüm geçmişlerin, tercihlerin, sayfa ziyareti kayıtların ve oturum bilgilerin.
+en Your cloud progress, solve histories, preferences, page visit logs and session info.
+fr Ta progression dans le cloud, tes historiques de résolutions, préférences, journaux de visites et informations de session.
+ru Прогресс в облаке, история сборок, настройки, журнал посещений и данные сессий.
+de Dein Cloud-Fortschritt, Solve-Verläufe, Einstellungen, Seitenaufrufprotokolle und Sitzungsdaten.
+ar تقدّمك في السحابة وسجلات حلولك وتفضيلاتك وسجلات زيارة الصفحات وبيانات الجلسات.
+
+= Günün karıştırması sıralamasındaki girdilerin ve rekor tablosundaki kaydın.
+en Your entries in the daily scramble ranking and your record in the records table.
+fr Tes entrées dans le classement du mélange du jour et ta fiche dans le tableau des records.
+ru Записи в рейтинге скрамбла дня и запись в таблице рекордов.
+de Deine Einträge in der Rangliste des Tages-Scrambles und dein Eintrag in der Rekordtabelle.
+ar إدخالاتك في ترتيب خلط اليوم وسجلك في جدول الأرقام القياسية.
+
+= Bildirim aboneliklerin ve sana gönderilmiş bildirimler.
+en Your notification subscriptions and notifications sent to you.
+fr Tes abonnements aux notifications et les notifications qui t'ont été envoyées.
+ru Подписки на уведомления и отправленные тебе уведомления.
+de Deine Benachrichtigungs-Abos und an dich gesendete Benachrichtigungen.
+ar اشتراكاتك في الإشعارات والإشعارات المرسلة إليك.
+
+= Küp Arena oyun kaydın.
+en Your Küp Arena game record.
+fr Ta sauvegarde de jeu Küp Arena.
+ru Игровая запись Küp Arena.
+de Dein Küp-Arena-Spielstand.
+ar سجل لعبتك في Küp Arena.
+
+= Neler kalabilir
+en What may remain
+fr Ce qui peut rester
+ru Что может остаться
+de Was bleiben kann
+ar ما قد يبقى
+
+= Biten ev yarışmalarının sonuç tablolarında adın ve sürelerin, diğer yarışmacıların sonuçlarının parçası olduğu için yarışma geçmişinde kalabilir. Bunların da kaldırılmasını istersen e-postanda belirt; adını tablolardan kaldırırız.
+en Your name and times in the result tables of finished home competitions may remain in the competition history, since they are part of other competitors' results. If you want them removed too, say so in your email; we will remove your name from the tables.
+fr Ton nom et tes temps dans les résultats des compétitions terminées peuvent rester dans l'historique, car ils font partie des résultats des autres participants. Si tu veux aussi les retirer, précise-le dans ton e-mail ; nous retirerons ton nom des tableaux.
+ru Имя и время в таблицах завершённых соревнований могут остаться в истории, так как это часть результатов других участников. Если хочешь удалить и их — укажи это в письме; мы уберём твоё имя из таблиц.
+de Dein Name und deine Zeiten in Ergebnistabellen beendeter Heimwettbewerbe können im Verlauf bleiben, da sie Teil der Ergebnisse anderer Teilnehmer sind. Soll auch das entfernt werden, schreib es in deine E-Mail; wir entfernen deinen Namen aus den Tabellen.
+ar قد يبقى اسمك وأوقاتك في جداول نتائج المسابقات المنزلية المنتهية ضمن سجل المسابقات، لأنها جزء من نتائج المتسابقين الآخرين. إن أردت إزالتها أيضًا فاذكر ذلك في رسالتك؛ وسنزيل اسمك من الجداول.
+
+= Çekiliş kazandıysan girdiğin teslimat bilgileri; silinmesini e-postayla isteyebilirsin.
+en If you won a giveaway, the delivery details you entered; you can request their deletion by email.
+fr Si tu as gagné un tirage, les informations de livraison saisies ; tu peux demander leur suppression par e-mail.
+ru Если ты выиграл розыгрыш — указанные данные доставки; их удаление можно запросить по почте.
+de Falls du ein Gewinnspiel gewonnen hast: die eingegebenen Lieferdaten; ihre Löschung kannst du per E-Mail beantragen.
+ar إن فزت في سحب: بيانات التوصيل التي أدخلتها؛ ويمكنك طلب حذفها بالبريد.
+
+= Kimliksiz (anonim) ziyaret istatistikleri ve Google Analytics verileri; bunlar seninle eşleştirilemez.
+en Anonymous visit statistics and Google Analytics data; these cannot be linked to you.
+fr Statistiques de visite anonymes et données Google Analytics ; elles ne peuvent pas être associées à toi.
+ru Анонимная статистика посещений и данные Google Analytics; их нельзя связать с тобой.
+de Anonyme Besuchsstatistiken und Google-Analytics-Daten; diese lassen sich dir nicht zuordnen.
+ar إحصاءات الزيارات المجهولة وبيانات Google Analytics؛ ولا يمكن ربطها بك.
+
+= Yalnız bazı verileri silmek
+en Deleting only some data
+fr Supprimer seulement certaines données
+ru Удаление только части данных
+de Nur bestimmte Daten löschen
+ar حذف بعض البيانات فقط
+
+= Bildirimler:
+en Notifications:
+fr Notifications :
+ru Уведомления:
+de Benachrichtigungen:
+ar الإشعارات:
+
+= telefonun ya da tarayıcının ayarlarından Rubik Academy bildirimlerini kapat.
+en turn off Rubik Academy notifications in your phone or browser settings.
+fr désactive les notifications Rubik Academy dans les réglages du téléphone ou du navigateur.
+ru отключи уведомления Rubik Academy в настройках телефона или браузера.
+de schalte Rubik-Academy-Benachrichtigungen in den Telefon- oder Browsereinstellungen aus.
+ar أوقف إشعارات Rubik Academy من إعدادات الهاتف أو المتصفح.
+
+= Profil fotoğrafı ve bio:
+en Profile photo and bio:
+fr Photo de profil et bio :
+ru Фото профиля и био:
+de Profilbild und Bio:
+ar صورة الملف والنبذة:
+
+= Profili düzenle.
+en Edit profile.
+fr Modifier le profil.
+ru Редактировать профиль.
+de Profil bearbeiten.
+ar تعديل الملف.
+
+= Profili düzenle
+en Edit profile
+fr Modifier le profil
+ru Редактировать профиль
+de Profil bearbeiten
+ar تعديل الملف
+
+= Cihazdaki veriler:
+en Data on the device:
+fr Données sur l'appareil :
+ru Данные на устройстве:
+de Daten auf dem Gerät:
+ar البيانات على الجهاز:
+
+= Tüm verilerimi sil (bu cihazdaki ilerleme ve tercihleri siler).
+en Delete all my data (deletes progress and preferences on this device).
+fr Supprimer toutes mes données (efface la progression et les préférences sur cet appareil).
+ru Удалить все мои данные (удаляет прогресс и настройки на этом устройстве).
+de Alle meine Daten löschen (löscht Fortschritt und Einstellungen auf diesem Gerät).
+ar حذف كل بياناتي (يحذف التقدّم والتفضيلات على هذا الجهاز).
+
+= Küp Arena kaydı:
+en Küp Arena record:
+fr Sauvegarde Küp Arena :
+ru Запись Küp Arena:
+de Küp-Arena-Spielstand:
+ar سجل Küp Arena:
+
+= oyunun içindeki “Küp Arena kaydımı sil”.
+en “Delete my Küp Arena record” inside the game.
+fr « Supprimer ma sauvegarde Küp Arena » dans le jeu.
+ru «Удалить мою запись Küp Arena» в игре.
+de „Meinen Küp-Arena-Spielstand löschen“ im Spiel.
+ar “احذف سجلي في Küp Arena” داخل اللعبة.

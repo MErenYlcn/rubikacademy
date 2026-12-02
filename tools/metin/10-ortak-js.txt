@@ -1,0 +1,556 @@
+# Ortak JS ile yazılan metinler (sekme çubuğu, Bluetooth seçici, bildirim izni, mevsimlik tema,
+# sürüm uyarısı, bakım, hesap uyarıları)
+
+= Yarışma
+en Compete
+fr Compétition
+ru Соревнования
+de Wettbewerb
+ar المسابقات
+
+= Yönetim
+en Admin
+fr Admin
+ru Админ
+de Verwaltung
+ar الإدارة
+
+= Uygulama menüsü
+en App menu
+fr Menu de l'application
+ru Меню приложения
+de App-Menü
+ar قائمة التطبيق
+
+= Geri
+en Back
+fr Retour
+ru Назад
+de Zurück
+ar رجوع
+
+= Bluetooth cihazı seç
+en Choose a Bluetooth device
+fr Choisir un appareil Bluetooth
+ru Выбери Bluetooth-устройство
+de Bluetooth-Gerät wählen
+ar اختر جهاز بلوتوث
+
+= Küpü/timer'ı uyandır (bir yüzü çevir) ve telefona yaklaştır. Aranıyor…
+en Wake the cube/timer (turn a face) and bring it close to the phone. Searching…
+fr Réveille le cube/chrono (tourne une face) et approche-le du téléphone. Recherche…
+ru Разбуди кубик/таймер (поверни грань) и поднеси к телефону. Поиск…
+de Weck den Würfel/Timer auf (eine Seite drehen) und halte ihn nah ans Handy. Suche…
+ar أيقظ المكعب/المؤقّت (دوّر وجهًا) وقرّبه من الهاتف. جارٍ البحث…
+
+= İptal
+en Cancel
+fr Annuler
+ru Отмена
+de Abbrechen
+ar إلغاء
+
+= Bağlanmak için cihaza dokun.
+en Tap a device to connect.
+fr Touche un appareil pour te connecter.
+ru Нажми на устройство, чтобы подключиться.
+de Tippe auf ein Gerät, um dich zu verbinden.
+ar اضغط على جهاز للاتصال.
+
+= Son bağlandığın cihaz bulundu, bağlanılıyor… Başka cihaz için ona dokun.
+en Found the device you last connected to, connecting… Tap another device to pick it instead.
+fr Dernier appareil connecté trouvé, connexion… Touche un autre appareil pour le choisir.
+ru Найдено последнее подключённое устройство, подключаемся… Чтобы выбрать другое, нажми на него.
+de Zuletzt verbundenes Gerät gefunden, verbinde… Tippe auf ein anderes Gerät, um es zu wählen.
+ar عُثر على آخر جهاز اتصلت به، جارٍ الاتصال… اضغط على جهاز آخر لاختياره.
+
+= Daha önce bağlandı · {0}
+en Connected before · {0}
+fr Déjà connecté · {0}
+ru Подключался раньше · {0}
+de Früher verbunden · {0}
+ar اتصلت به من قبل · {0}
+
+= Bluetooth kapalı. Açıp tekrar dene.
+en Bluetooth is off. Turn it on and try again.
+fr Le Bluetooth est désactivé. Active-le et réessaie.
+ru Bluetooth выключен. Включи его и попробуй снова.
+de Bluetooth ist aus. Schalte es ein und versuche es erneut.
+ar البلوتوث مغلق. شغّله وحاول مجددًا.
+
+= Bluetooth'u aç
+en Turn on Bluetooth
+fr Activer le Bluetooth
+ru Включить Bluetooth
+de Bluetooth einschalten
+ar شغّل البلوتوث
+
+= Akıllı küpü bulmak için Bluetooth (Yakındaki cihazlar) izni gerekli.
+en Bluetooth (Nearby devices) permission is needed to find the smart cube.
+fr L'autorisation Bluetooth (Appareils à proximité) est nécessaire pour trouver le cube connecté.
+ru Чтобы найти смарт-куб, нужно разрешение Bluetooth («Устройства поблизости»).
+de Zum Finden des Smartcubes wird die Bluetooth-Berechtigung (Geräte in der Nähe) benötigt.
+ar يلزم إذن البلوتوث (الأجهزة المجاورة) للعثور على المكعب الذكي.
+
+= İzin ver
+en Allow
+fr Autoriser
+ru Разрешить
+de Erlauben
+ar اسمح
+
+= Bluetooth izni kapalı. Ayarlar → İzinler → Yakındaki cihazlar'ı aç.
+en Bluetooth permission is off. Turn on Settings → Permissions → Nearby devices.
+fr L'autorisation Bluetooth est désactivée. Active Réglages → Autorisations → Appareils à proximité.
+ru Разрешение Bluetooth отключено. Включи Настройки → Разрешения → Устройства поблизости.
+de Die Bluetooth-Berechtigung ist aus. Aktiviere Einstellungen → Berechtigungen → Geräte in der Nähe.
+ar إذن البلوتوث مغلق. فعّل الإعدادات ← الأذونات ← الأجهزة المجاورة.
+
+= Ayarları aç
+en Open settings
+fr Ouvrir les réglages
+ru Открыть настройки
+de Einstellungen öffnen
+ar افتح الإعدادات
+
+= Bu Android sürümünde Bluetooth araması için Konum açık olmalı.
+en On this Android version, Location must be on to search for Bluetooth devices.
+fr Sur cette version d'Android, la localisation doit être activée pour rechercher en Bluetooth.
+ru В этой версии Android для поиска Bluetooth нужно включить геолокацию.
+de Bei dieser Android-Version muss der Standort für die Bluetooth-Suche eingeschaltet sein.
+ar في هذا الإصدار من أندرويد يجب تشغيل الموقع للبحث عبر البلوتوث.
+
+= Konumu aç
+en Turn on location
+fr Activer la localisation
+ru Включить геолокацию
+de Standort einschalten
+ar شغّل الموقع
+
+= Bu telefonda Bluetooth LE yok.
+en This phone doesn't have Bluetooth LE.
+fr Ce téléphone n'a pas de Bluetooth LE.
+ru На этом телефоне нет Bluetooth LE.
+de Dieses Handy hat kein Bluetooth LE.
+ar هذا الهاتف لا يدعم Bluetooth LE.
+
+= Arama başlatılamadı. Bluetooth'u kapatıp açmayı dene.
+en Couldn't start searching. Try turning Bluetooth off and on.
+fr Impossible de lancer la recherche. Essaie de désactiver puis réactiver le Bluetooth.
+ru Не удалось начать поиск. Попробуй выключить и включить Bluetooth.
+de Suche konnte nicht gestartet werden. Schalte Bluetooth aus und wieder ein.
+ar تعذّر بدء البحث. جرّب إطفاء البلوتوث وتشغيله.
+
+= Bluetooth başlatılamadı.
+en Couldn't start Bluetooth.
+fr Impossible de démarrer le Bluetooth.
+ru Не удалось запустить Bluetooth.
+de Bluetooth konnte nicht gestartet werden.
+ar تعذّر تشغيل البلوتوث.
+
+= Açtıktan sonra buraya dön; arama kendiliğinden başlar.
+en Come back here after turning it on; the search will start by itself.
+fr Reviens ici après l'avoir activé ; la recherche démarrera toute seule.
+ru Включи и вернись сюда — поиск начнётся сам.
+de Komm nach dem Einschalten hierher zurück; die Suche startet von selbst.
+ar بعد تشغيله عد إلى هنا؛ وسيبدأ البحث تلقائيًا.
+
+= Henüz cihaz bulunamadı. Küp başka bir telefona/bilgisayara bağlı olmasın; bir yüzünü çevirip bekle.
+en No device found yet. Make sure the cube isn't connected to another phone/computer; turn a face and wait.
+fr Aucun appareil trouvé pour l'instant. Vérifie que le cube n'est pas connecté à un autre téléphone/ordinateur ; tourne une face et patiente.
+ru Устройства пока не найдены. Убедись, что кубик не подключён к другому телефону/компьютеру; поверни грань и подожди.
+de Noch kein Gerät gefunden. Der Würfel darf nicht mit einem anderen Handy/Computer verbunden sein; dreh eine Seite und warte.
+ar لم يُعثر على جهاز بعد. تأكّد أن المكعب غير متصل بهاتف/حاسوب آخر؛ دوّر وجهًا وانتظر.
+
+= Karanlık
+en Dark
+fr Sombre
+ru Тёмная
+de Dunkel
+ar داكن
+
+= Halloween Teması
+en Halloween Theme
+fr Thème Halloween
+ru Тема Хэллоуина
+de Halloween-Design
+ar سمة الهالوين
+
+= Yılbaşı Teması
+en New Year Theme
+fr Thème Nouvel An
+ru Новогодняя тема
+de Neujahrs-Design
+ar سمة رأس السنة
+
+= 🎃 Evet, temayı aç
+en 🎃 Yes, turn on the theme
+fr 🎃 Oui, activer le thème
+ru 🎃 Да, включить тему
+de 🎃 Ja, Design aktivieren
+ar 🎃 نعم، فعّل السمة
+
+= 🎄 Evet, temayı aç
+en 🎄 Yes, turn on the theme
+fr 🎄 Oui, activer le thème
+ru 🎄 Да, включить тему
+de 🎄 Ja, Design aktivieren
+ar 🎄 نعم، فعّل السمة
+
+= Rubik Academy cadılar bayramı kostümünü giydi! Turuncu-mor renkler, örümcek ağları ve balkabakları… Denemek ister misin?
+en Rubik Academy has put on its Halloween costume! Orange-purple colors, spider webs and pumpkins… Want to try it?
+fr Rubik Academy a enfilé son costume d'Halloween ! Couleurs orange-violet, toiles d'araignée et citrouilles… Tu veux essayer ?
+ru Rubik Academy надела костюм на Хэллоуин! Оранжево-фиолетовые цвета, паутина и тыквы… Хочешь попробовать?
+de Rubik Academy hat sein Halloween-Kostüm an! Orange-lila Farben, Spinnennetze und Kürbisse… Willst du es ausprobieren?
+ar ارتدت Rubik Academy زيّ الهالوين! ألوان برتقالية وبنفسجية وشباك عناكب ويقطين… هل تريد التجربة؟
+
+= Rubik Academy yeni yıla hazır! Kış gecesi renkleri, yılbaşı ışıkları ve hafif kar… Denemek ister misin?
+en Rubik Academy is ready for the New Year! Winter night colors, festive lights and gentle snow… Want to try it?
+fr Rubik Academy est prête pour le Nouvel An ! Couleurs de nuit d'hiver, guirlandes lumineuses et neige légère… Tu veux essayer ?
+ru Rubik Academy готова к Новому году! Цвета зимней ночи, гирлянды и лёгкий снег… Хочешь попробовать?
+de Rubik Academy ist bereit fürs neue Jahr! Winternachtfarben, Lichterketten und leichter Schnee… Willst du es ausprobieren?
+ar Rubik Academy جاهزة للعام الجديد! ألوان ليلة شتوية وأضواء احتفالية وثلج خفيف… هل تريد التجربة؟
+
+= 🗓 {0} tarihine kadar · {1} gün kaldı
+en 🗓 Until {0} · {1} days left
+fr 🗓 Jusqu'au {0} · encore {1} jours
+ru 🗓 До {0} · осталось дней: {1}
+de 🗓 Bis {0} · noch {1} Tage
+ar 🗓 حتى {0} · بقي {1} يوم
+
+= {0} gün kaldı
+en {0} days left
+fr encore {0} jours
+ru осталось дней: {0}
+de noch {0} Tage
+ar بقي {0} يوم
+
+= Hayır, teşekkürler
+en No, thanks
+fr Non merci
+ru Нет, спасибо
+de Nein, danke
+ar لا، شكرًا
+
+= İstediğin zaman ⚙ Ayarlar › Tema stili’nden değiştirebilirsin.
+en You can change it any time in ⚙ Settings › Theme style.
+fr Tu peux le changer quand tu veux dans ⚙ Réglages › Style du thème.
+ru Изменить можно в любой момент: ⚙ Настройки › Стиль темы.
+de Du kannst es jederzeit unter ⚙ Einstellungen › Designstil ändern.
+ar يمكنك تغييرها متى شئت من ⚙ الإعدادات › نمط السمة.
+
+= {0} teması bitti
+en The {0} theme has ended
+fr Le thème {0} est terminé
+ru Тема «{0}» закончилась
+de Das {0}-Design ist vorbei
+ar انتهت سمة {0}
+
+= Bir süre {0} temasını kullandın. Beğendin mi? Puanın bir sonraki temayı daha güzel yapmamıza yardım eder.
+en You used the {0} theme for a while. Did you like it? Your rating helps us make the next theme even better.
+fr Tu as utilisé le thème {0} pendant un moment. Il t'a plu ? Ta note nous aide à rendre le prochain thème encore plus beau.
+ru Ты какое-то время пользовался темой «{0}». Понравилось? Твоя оценка поможет сделать следующую тему ещё лучше.
+de Du hast das {0}-Design eine Weile genutzt. Hat es dir gefallen? Deine Bewertung hilft uns, das nächste noch schöner zu machen.
+ar استخدمت سمة {0} لفترة. هل أعجبتك؟ يساعدنا تقييمك على جعل السمة التالية أجمل.
+
+= Halloween
+en Halloween
+fr Halloween
+ru Хэллоуин
+de Halloween
+ar الهالوين
+
+= Puan
+en Rating
+fr Note
+ru Оценка
+de Bewertung
+ar التقييم
+
+= {0} yıldız
+en {0} stars
+fr {0} étoiles
+ru {0} зв.
+de {0} Sterne
+ar {0} نجوم
+
+= Eklemek istediğin bir şey var mı? (isteğe bağlı)
+en Anything you'd like to add? (optional)
+fr Quelque chose à ajouter ? (facultatif)
+ru Хочешь что-то добавить? (необязательно)
+de Möchtest du etwas hinzufügen? (optional)
+ar هل تريد إضافة شيء؟ (اختياري)
+
+= Şimdi değil
+en Not now
+fr Pas maintenant
+ru Не сейчас
+de Nicht jetzt
+ar ليس الآن
+
+= Daha sonra
+en Later
+fr Plus tard
+ru Позже
+de Später
+ar لاحقًا
+
+= Teşekkürler!
+en Thank you!
+fr Merci !
+ru Спасибо!
+de Danke!
+ar شكرًا!
+
+= Puanın kaydedildi.
+en Your rating has been saved.
+fr Ta note a été enregistrée.
+ru Твоя оценка сохранена.
+de Deine Bewertung wurde gespeichert.
+ar حُفظ تقييمك.
+
+= Özel tema kendi açık/koyu görünümünü kullanıyor; seçimin tema değişince geçerli olur.
+en The custom theme uses its own light/dark look; your choice applies when the theme changes.
+fr Le thème personnalisé utilise son propre mode clair/sombre ; ton choix s'appliquera au changement de thème.
+ru Особая тема использует свой светлый/тёмный вид; выбор вступит в силу при смене темы.
+de Das Spezial-Design nutzt sein eigenes Hell/Dunkel; deine Wahl gilt, wenn sich das Design ändert.
+ar تستخدم السمة الخاصة مظهرها الفاتح/الداكن؛ ويسري اختيارك عند تغيير السمة.
+
+= Yeni sürüm hazır
+en New version ready
+fr Nouvelle version disponible
+ru Доступна новая версия
+de Neue Version bereit
+ar إصدار جديد جاهز
+
+= Yenile
+en Refresh
+fr Actualiser
+ru Обновить
+de Neu laden
+ar تحديث
+
+= 🎡 Çekiliş sonucu yükleniyor…
+en 🎡 Loading the giveaway result…
+fr 🎡 Chargement du résultat du tirage…
+ru 🎡 Загружаем итог розыгрыша…
+de 🎡 Gewinnspielergebnis wird geladen…
+ar 🎡 جارٍ تحميل نتيجة السحب…
+
+= Çekiliş sonucu
+en Giveaway result
+fr Résultat du tirage
+ru Итог розыгрыша
+de Gewinnspielergebnis
+ar نتيجة السحب
+
+# --- Hesap modülü ---
+= Bildirimleri aç
+en Turn on notifications
+fr Activer les notifications
+ru Включить уведомления
+de Benachrichtigungen aktivieren
+ar فعّل الإشعارات
+
+= Çekiliş sonuçları, yarışmalar ve duyurular için bildirimler gerekli.
+en Notifications are needed for giveaway results, competitions and announcements.
+fr Les notifications sont nécessaires pour les résultats de tirages, les compétitions et les annonces.
+ru Уведомления нужны для итогов розыгрышей, соревнований и объявлений.
+de Benachrichtigungen werden für Gewinnspielergebnisse, Wettbewerbe und Ankündigungen benötigt.
+ar الإشعارات ضرورية لنتائج السحوبات والمسابقات والإعلانات.
+
+= Çekilişi kazanırsan 2 dakika içinde onaylaman gerekiyor
+en If you win a giveaway, you must confirm within 2 minutes
+fr Si tu gagnes un tirage, tu dois confirmer dans les 2 minutes
+ru Если выиграешь розыгрыш, нужно подтвердить в течение 2 минут
+de Wenn du ein Gewinnspiel gewinnst, musst du innerhalb von 2 Minuten bestätigen
+ar إذا فزت في سحب يجب أن تؤكّد خلال دقيقتين
+
+= ; bildirim kapalıysa haberin olmaz.
+en ; with notifications off, you won't know.
+fr  ; sans notifications, tu ne le sauras pas.
+ru ; без уведомлений ты об этом не узнаешь.
+de ; ohne Benachrichtigungen erfährst du es nicht.
+ar ؛ وإن كانت الإشعارات مغلقة فلن تعلم.
+
+= 🔔 Bildirimlere izin ver
+en 🔔 Allow notifications
+fr 🔔 Autoriser les notifications
+ru 🔔 Разрешить уведомления
+de 🔔 Benachrichtigungen erlauben
+ar 🔔 اسمح بالإشعارات
+
+= Bildirimler açıldı ✓
+en Notifications on ✓
+fr Notifications activées ✓
+ru Уведомления включены ✓
+de Benachrichtigungen aktiviert ✓
+ar فُعّلت الإشعارات ✓
+
+= iPhone'da bildirim almak için siteyi uygulama gibi ekle: Safari'de
+en To get notifications on iPhone, add the site like an app: in Safari tap
+fr Pour recevoir des notifications sur iPhone, ajoute le site comme une application : dans Safari, touche
+ru Чтобы получать уведомления на iPhone, добавь сайт как приложение: в Safari нажми
+de Um auf dem iPhone Benachrichtigungen zu erhalten, füge die Seite wie eine App hinzu: tippe in Safari auf
+ar لتلقّي الإشعارات على iPhone أضف الموقع كتطبيق: في Safari اضغط
+
+= Paylaş
+en Share
+fr Partager
+ru Поделиться
+de Teilen
+ar مشاركة
+
+= (kare + ok)
+en (square + arrow)
+fr (carré + flèche)
+ru (квадрат со стрелкой)
+de (Quadrat + Pfeil)
+ar (مربع + سهم)
+
+= Ana Ekrana Ekle
+en Add to Home Screen
+fr Sur l'écran d'accueil
+ru На экран «Домой»
+de Zum Home-Bildschirm
+ar الإضافة إلى الشاشة الرئيسية
+
+= . Sonra Ana Ekran'daki Rubik Academy simgesinden aç ve bildirimlere izin ver.
+en . Then open Rubik Academy from the Home Screen icon and allow notifications.
+fr . Ensuite, ouvre Rubik Academy depuis l'icône de l'écran d'accueil et autorise les notifications.
+ru . Затем открой Rubik Academy со значка на экране «Домой» и разреши уведомления.
+de . Öffne Rubik Academy dann über das Symbol auf dem Home-Bildschirm und erlaube Benachrichtigungen.
+ar . ثم افتح Rubik Academy من أيقونة الشاشة الرئيسية واسمح بالإشعارات.
+
+= İzin penceresi açılmadı. Uygulamayı Play Store'dan güncelle; olmazsa telefonun
+en The permission window didn't open. Update the app from the Play Store; if that doesn't help, turn them on in your phone's
+fr La fenêtre d'autorisation ne s'est pas ouverte. Mets à jour l'application depuis le Play Store ; sinon, active-les dans
+ru Окно разрешения не открылось. Обнови приложение в Play Store; если не поможет, включи в разделе
+de Das Berechtigungsfenster hat sich nicht geöffnet. Aktualisiere die App im Play Store; sonst aktiviere sie unter
+ar لم تُفتح نافذة الإذن. حدّث التطبيق من Play Store؛ وإلا ففعّلها من
+
+= Ayarlar → Uygulamalar → Rubik Academy → Bildirimler
+en Settings → Apps → Rubik Academy → Notifications
+fr Réglages → Applications → Rubik Academy → Notifications
+ru Настройки → Приложения → Rubik Academy → Уведомления
+de Einstellungen → Apps → Rubik Academy → Benachrichtigungen
+ar الإعدادات ← التطبيقات ← Rubik Academy ← الإشعارات
+
+= bölümünden aç.
+en .
+fr .
+ru .
+de .
+ar .
+
+= Bildirimleri daha önce kapatmışsın. Telefonun
+en You turned notifications off earlier. Turn them on in your phone's
+fr Tu as désactivé les notifications. Active-les dans
+ru Ты ранее отключил уведомления. Включи их в разделе
+de Du hast Benachrichtigungen zuvor deaktiviert. Aktiviere sie unter
+ar لقد أغلقت الإشعارات سابقًا. فعّلها من
+
+= bölümünden aç, sonra uygulamaya dön.
+en , then return to the app.
+fr , puis reviens dans l'application.
+ru , затем вернись в приложение.
+de und kehre dann zur App zurück.
+ar ، ثم عد إلى التطبيق.
+
+= Bildirimleri daha önce engellemişsin. Adres çubuğundaki
+en You blocked notifications earlier. Tap the
+fr Tu as bloqué les notifications. Touche l'icône
+ru Ты ранее заблокировал уведомления. Нажми на значок
+de Du hast Benachrichtigungen zuvor blockiert. Tippe in der Adressleiste auf das
+ar لقد حظرت الإشعارات سابقًا. اضغط رمز
+
+= kilit / ayar
+en lock / settings
+fr cadenas / réglages
+ru замка / настроек
+de Schloss-/Einstellungs-
+ar القفل / الإعدادات
+
+= simgesine dokun →
+en icon in the address bar →
+fr dans la barre d'adresse →
+ru в адресной строке →
+de Symbol →
+ar في شريط العنوان ←
+
+= Bildirimler
+en Notifications
+fr Notifications
+ru Уведомления
+de Benachrichtigungen
+ar الإشعارات
+
+= , sonra sayfayı yenile.
+en , then reload the page.
+fr , puis recharge la page.
+ru , затем обнови страницу.
+de und lade die Seite neu.
+ar ، ثم أعد تحميل الصفحة.
+
+= Bu tarayıcı bildirimleri desteklemiyor. Chrome, Edge, Firefox ya da Safari'nin güncel sürümünü kullan.
+en This browser doesn't support notifications. Use an up-to-date version of Chrome, Edge, Firefox or Safari.
+fr Ce navigateur ne prend pas en charge les notifications. Utilise une version récente de Chrome, Edge, Firefox ou Safari.
+ru Этот браузер не поддерживает уведомления. Используй свежую версию Chrome, Edge, Firefox или Safari.
+de Dieser Browser unterstützt keine Benachrichtigungen. Nutze eine aktuelle Version von Chrome, Edge, Firefox oder Safari.
+ar هذا المتصفح لا يدعم الإشعارات. استخدم إصدارًا حديثًا من Chrome أو Edge أو Firefox أو Safari.
+
+= 📅 Günün karıştırmasını henüz çözmedin. Bugünkü sıralamada yerini al!
+en 📅 You haven't solved today's scramble yet. Take your place in today's ranking!
+fr 📅 Tu n'as pas encore résolu le mélange du jour. Prends ta place dans le classement !
+ru 📅 Ты ещё не собрал скрамбл дня. Займи место в сегодняшнем рейтинге!
+de 📅 Du hast den Tages-Scramble noch nicht gelöst. Hol dir deinen Platz in der heutigen Rangliste!
+ar 📅 لم تحلّ خلط اليوم بعد. خذ مكانك في ترتيب اليوم!
+
+= 🎉 Tebrikler! “{0}” çekilişini kazandın. 2 dakika içinde onaylamak için dokun!
+en 🎉 Congratulations! You won the “{0}” giveaway. Tap to confirm within 2 minutes!
+fr 🎉 Félicitations ! Tu as gagné le tirage « {0} ». Touche pour confirmer dans les 2 minutes !
+ru 🎉 Поздравляем! Ты выиграл розыгрыш «{0}». Нажми, чтобы подтвердить в течение 2 минут!
+de 🎉 Glückwunsch! Du hast das Gewinnspiel „{0}“ gewonnen. Tippe, um innerhalb von 2 Minuten zu bestätigen!
+ar 🎉 تهانينا! فزت في سحب “{0}”. اضغط للتأكيد خلال دقيقتين!
+
+= Hesabın yönetici tarafından silindi.
+en Your account was deleted by the administrator.
+fr Ton compte a été supprimé par l'administrateur.
+ru Твой аккаунт удалён администратором.
+de Dein Konto wurde vom Administrator gelöscht.
+ar حذف المدير حسابك.
+
+= Hesabın yönetici tarafından askıya alındı. Bir hata olduğunu düşünüyorsan bizimle iletişime geç.
+en Your account was suspended by the administrator. If you think this is a mistake, contact us.
+fr Ton compte a été suspendu par l'administrateur. Si tu penses que c'est une erreur, contacte-nous.
+ru Твой аккаунт заблокирован администратором. Если считаешь, что это ошибка, свяжись с нами.
+de Dein Konto wurde vom Administrator gesperrt. Wenn du das für einen Fehler hältst, kontaktiere uns.
+ar علّق المدير حسابك. إن كنت تظن أن ذلك خطأ فتواصل معنا.
+
+= Bakımdayız
+en We're under maintenance
+fr Maintenance en cours
+ru Идут технические работы
+de Wartungsarbeiten
+ar الموقع قيد الصيانة
+
+= Yönetici girişi
+en Admin login
+fr Connexion administrateur
+ru Вход для администратора
+de Admin-Anmeldung
+ar دخول المدير
+
+= Site kısa süreliğine bakımda. Birazdan tekrar dene.
+en The site is briefly under maintenance. Try again in a moment.
+fr Le site est brièvement en maintenance. Réessaie dans un instant.
+ru Сайт ненадолго на обслуживании. Попробуй чуть позже.
+de Die Seite wird kurz gewartet. Versuche es gleich noch einmal.
+ar الموقع في صيانة قصيرة. حاول مجددًا بعد قليل.
+
+= Tarayıcı
+en Browser
+fr Navigateur
+ru Браузер
+de Browser
+ar المتصفح

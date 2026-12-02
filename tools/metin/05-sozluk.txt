@@ -1,0 +1,477 @@
+# SSS sayfasındaki küp sözlüğü (icerikler/sss.html)
+
+= Küp sözlüğü
+en Cube glossary
+fr Lexique du cube
+ru Словарь кубера
+de Würfel-Glossar
+ar قاموس المكعب
+
+= Terim ara (ör. F2L, ao5, parity)
+en Search a term (e.g. F2L, ao5, parity)
+fr Chercher un terme (ex. F2L, ao5, parity)
+ru Поиск термина (напр. F2L, ao5, parity)
+de Begriff suchen (z. B. F2L, ao5, Parity)
+ar ابحث عن مصطلح (مثل F2L وao5 وparity)
+
+= Terim ara
+en Search a term
+fr Chercher un terme
+ru Поиск термина
+de Begriff suchen
+ar ابحث عن مصطلح
+
+= Sonuç bulunamadı.
+en No results found.
+fr Aucun résultat.
+ru Ничего не найдено.
+de Keine Ergebnisse.
+ar لا توجد نتائج.
+
+= En yaygın hız çözme yöntemi: Cross
+en The most common speedsolving method: Cross
+fr La méthode de speedcubing la plus répandue : Cross
+ru Самый популярный метод скоростной сборки: Cross
+de Die verbreitetste Speedcubing-Methode: Cross
+ar أشهر طريقة للحل السريع: Cross
+
+= PLL. Jessica Fridrich ile anıldığı için “Fridrich” de denir.
+en PLL. Also called “Fridrich”, after Jessica Fridrich.
+fr PLL. On l'appelle aussi « Fridrich », d'après Jessica Fridrich.
+ru PLL. Также называется «Фридрих» — в честь Джессики Фридрих.
+de PLL. Wird nach Jessica Fridrich auch „Fridrich“ genannt.
+ar PLL. وتُسمّى أيضًا “Fridrich” نسبةً إلى جيسيكا فريدريش.
+
+= Bloklar ve
+en A low-move-count alternative method that solves with blocks and
+fr Méthode alternative à peu de mouvements, qui résout par blocs et mouvements
+ru Альтернативный метод с малым числом ходов: блоки и ходы
+de Eine alternative Methode mit wenigen Zügen, die mit Blöcken und
+ar طريقة بديلة قليلة الحركات تحلّ بالكتل وحركات
+
+= hamleleriyle çözen, az hamle kullanan alternatif yöntem. Rotasyon neredeyse yoktur.
+en moves. Almost no rotations.
+fr . Presque aucune rotation.
+ru . Поворотов кубика почти нет.
+de -Zügen löst. Fast keine Rotationen.
+ar . لا توجد تدويرات تقريبًا.
+
+= Önce kenar yönelimi (EO) çözülür, ardından blok ve son katman.
+en Edge orientation (EO) is solved first, then blocks and the last layer.
+fr On résout d'abord l'orientation des arêtes (EO), puis les blocs et la dernière couche.
+ru Сначала ориентация рёбер (EO), затем блоки и последний слой.
+de Zuerst wird die Kantenorientierung (EO) gelöst, dann Blöcke und letzte Ebene.
+ar تُحلّ أولًا توجيهات الحواف (EO) ثم الكتل والطبقة الأخيرة.
+
+= ağırlıklıdır.
+en heavy.
+fr surtout.
+ru в основном.
+de -lastig.
+ar في الغالب.
+
+= Blok kurup kenarları yöneltme üzerine kurulu, düşük hamleli bir yöntem.
+en A low-move-count method based on building blocks and orienting edges.
+fr Une méthode à peu de mouvements, basée sur la construction de blocs et l'orientation des arêtes.
+ru Метод с малым числом ходов: строим блоки и ориентируем рёбра.
+de Eine Methode mit wenigen Zügen, die auf Blockbau und Kantenorientierung beruht.
+ar طريقة قليلة الحركات تقوم على بناء الكتل وتوجيه الحواف.
+
+= CFOP’un ilk adımı: bir yüzde artı (kenarlar) kurma. Genelde beyaz ile başlanır.
+en The first step of CFOP: building a cross (edges) on one face. Usually started on white.
+fr La première étape de CFOP : faire une croix (arêtes) sur une face. On commence généralement par le blanc.
+ru Первый шаг CFOP: собрать крест (рёбра) на одной грани. Обычно начинают с белого.
+de Der erste Schritt von CFOP: ein Kreuz (Kanten) auf einer Seite bauen. Meist beginnt man mit Weiß.
+ar الخطوة الأولى في CFOP: بناء صليب (الحواف) على وجه واحد. يُبدأ عادةً بالأبيض.
+
+= First Two Layers — ilk iki katman. Köşe + kenar çiftlerini sezgisel ya da algoritmayla birlikte yerleştirme.
+en First Two Layers. Inserting corner + edge pairs together, intuitively or with algorithms.
+fr First Two Layers — les deux premières couches. Insérer ensemble les paires coin + arête, intuitivement ou par algorithme.
+ru First Two Layers — первые два слоя. Установка пар угол + ребро вместе, интуитивно или по алгоритму.
+de First Two Layers — die ersten zwei Ebenen. Ecke-Kante-Paare zusammen einsetzen, intuitiv oder per Algorithmus.
+ar First Two Layers — أول طبقتين. إدخال أزواج الزاوية + الحافة معًا بالحدس أو بالخوارزميات.
+
+= Orientation of the Last Layer — son katmanın üst rengini tamamlama. 57 vaka.
+en Orientation of the Last Layer: completing the top color of the last layer. 57 cases.
+fr Orientation of the Last Layer — compléter la couleur du dessus de la dernière couche. 57 cas.
+ru Orientation of the Last Layer — сбор верхнего цвета последнего слоя. 57 случаев.
+de Orientation of the Last Layer — die obere Farbe der letzten Ebene vervollständigen. 57 Fälle.
+ar Orientation of the Last Layer — إكمال اللون العلوي للطبقة الأخيرة. 57 حالة.
+
+= Permutation of the Last Layer — son katman taşlarını yerine dizme. 21 vaka.
+en Permutation of the Last Layer: moving the last-layer pieces into place. 21 cases.
+fr Permutation of the Last Layer — placer les pièces de la dernière couche. 21 cas.
+ru Permutation of the Last Layer — расстановка деталей последнего слоя. 21 случай.
+de Permutation of the Last Layer — die Teile der letzten Ebene an ihren Platz bringen. 21 Fälle.
+ar Permutation of the Last Layer — ترتيب قطع الطبقة الأخيرة في أماكنها. 21 حالة.
+
+= OLL ve PLL’i ikişer adıma bölerek daha az algoritmayla çözme. Başlangıç için idealdir.
+en Splitting OLL and PLL into two steps each to solve with fewer algorithms. Ideal for beginners.
+fr Découper OLL et PLL en deux étapes chacune pour résoudre avec moins d'algorithmes. Idéal pour débuter.
+ru Разбивка OLL и PLL на два шага каждый, чтобы обходиться меньшим числом алгоритмов. Идеально для начала.
+de OLL und PLL in je zwei Schritte teilen, um mit weniger Algorithmen auszukommen. Ideal für den Einstieg.
+ar تقسيم OLL وPLL إلى خطوتين لكل منهما للحل بخوارزميات أقل. مثالي للمبتدئين.
+
+= Son katman köşelerini üst yüz ve sıralama birlikte çözen set (kenarlar yönelmiş olmalı).
+en A set that solves the last-layer corners' orientation and permutation together (edges must be oriented).
+fr Un set qui oriente et permute en même temps les coins de la dernière couche (les arêtes doivent être orientées).
+ru Набор, который одновременно ориентирует и расставляет углы последнего слоя (рёбра должны быть ориентированы).
+de Ein Set, das die Ecken der letzten Ebene gleichzeitig orientiert und permutiert (Kanten müssen orientiert sein).
+ar مجموعة تحلّ توجيه زوايا الطبقة الأخيرة وترتيبها معًا (يجب أن تكون الحواف موجّهة).
+
+= Winter Variation — son F2L çifti yerleşirken üst yüzü aynı anda çözen set.
+en Winter Variation: a set that solves the top face while inserting the last F2L pair.
+fr Winter Variation — un set qui résout la face du dessus en insérant la dernière paire F2L.
+ru Winter Variation — набор, который собирает верхнюю грань одновременно с установкой последней пары F2L.
+de Winter Variation — ein Set, das beim Einsetzen des letzten F2L-Paars gleichzeitig die obere Seite löst.
+ar Winter Variation — مجموعة تحلّ الوجه العلوي أثناء إدخال آخر زوج F2L.
+
+= Kenarlar yönelmişken son katmanı tek algoritmayla bitiren ileri set (çok sayıda vaka).
+en An advanced set that finishes the last layer with one algorithm when edges are oriented (many cases).
+fr Un set avancé qui termine la dernière couche en un algorithme quand les arêtes sont orientées (beaucoup de cas).
+ru Продвинутый набор: собирает последний слой одним алгоритмом при ориентированных рёбрах (очень много случаев).
+de Ein fortgeschrittenes Set, das bei orientierten Kanten die letzte Ebene mit einem Algorithmus löst (sehr viele Fälle).
+ar مجموعة متقدّمة تُنهي الطبقة الأخيرة بخوارزمية واحدة عندما تكون الحواف موجّهة (حالات كثيرة).
+
+= 2x2’de son katmanı çözen setler. EG-1 ve EG-2, yüz çözülmediğinde devreye girer.
+en Sets that solve the last layer on 2x2. EG-1 and EG-2 come in when the face isn't solved.
+fr Sets qui résolvent la dernière couche du 2x2. EG-1 et EG-2 servent quand la face n'est pas résolue.
+ru Наборы для последнего слоя 2x2. EG-1 и EG-2 используются, когда грань не собрана.
+de Sets für die letzte Ebene am 2x2. EG-1 und EG-2 kommen zum Einsatz, wenn die Seite nicht gelöst ist.
+ar مجموعات تحلّ الطبقة الأخيرة في 2x2. تُستخدم EG-1 وEG-2 عندما لا يكون الوجه محلولًا.
+
+= 2x2 için orta seviye yöntem: yüz
+en An intermediate method for 2x2: face
+fr Méthode intermédiaire pour le 2x2 : face
+ru Метод среднего уровня для 2x2: грань
+de Eine Methode für Fortgeschrittene am 2x2: Seite
+ar طريقة متوسطة لـ 2x2: الوجه
+
+= yön
+en orientation
+fr orientation
+ru ориентация
+de Orientierung
+ar التوجيه
+
+= PBL. Az algoritma, iyi hız.
+en PBL. Few algorithms, good speed.
+fr PBL. Peu d'algorithmes, bonne vitesse.
+ru PBL. Мало алгоритмов, хорошая скорость.
+de PBL. Wenige Algorithmen, gutes Tempo.
+ar PBL. خوارزميات قليلة وسرعة جيدة.
+
+= En sık görülen iki OLL deseni;
+en The two most common OLL patterns;
+fr Les deux motifs OLL les plus fréquents ;
+ru Два самых частых случая OLL;
+de Die zwei häufigsten OLL-Muster;
+ar أكثر نمطين شيوعًا في OLL؛
+
+= en temel algoritmalardandır.
+en is one of the most basic algorithms.
+fr est l'un des algorithmes les plus basiques.
+ru — один из самых базовых алгоритмов.
+de gehört zu den grundlegendsten Algorithmen.
+ar من أبسط الخوارزميات وأهمّها.
+
+= Adjust Upper Face — algoritma öncesi/sonrası üst yüzü
+en Adjust Upper Face: aligning the top face with
+fr Adjust Upper Face — aligner la face du dessus avec
+ru Adjust Upper Face — подгонка верхней грани ходом
+de Adjust Upper Face — die obere Seite vor/nach dem Algorithmus mit
+ar Adjust Upper Face — محاذاة الوجه العلوي بـ
+
+= ile hizalama.
+en before/after an algorithm.
+fr avant/après un algorithme.
+ru до/после алгоритма.
+de ausrichten.
+ar قبل الخوارزمية أو بعدها.
+
+= Mevcut hamleyi yaparken bir sonraki çifti gözle takip etme. Hızın en kritik becerisi.
+en Tracking the next pair with your eyes while doing the current moves. The most important skill for speed.
+fr Suivre des yeux la paire suivante pendant les mouvements en cours. La compétence clé pour la vitesse.
+ru Отслеживать следующую пару глазами, пока делаешь текущие ходы. Самый важный навык скорости.
+de Das nächste Paar mit den Augen verfolgen, während man die aktuellen Züge macht. Die wichtigste Fähigkeit für Tempo.
+ar تتبّع الزوج التالي بعينيك أثناء تنفيذ الحركات الحالية. أهم مهارة للسرعة.
+
+= Turns Per Second — saniyedeki hamle sayısı. Ham hız ölçüsü.
+en Turns Per Second: the number of moves per second. A raw speed measure.
+fr Turns Per Second — nombre de mouvements par seconde. Mesure de vitesse brute.
+ru Turns Per Second — ходов в секунду. Мера «чистой» скорости.
+de Turns Per Second — Züge pro Sekunde. Ein Maß für rohe Geschwindigkeit.
+ar Turns Per Second — عدد الحركات في الثانية. مقياس للسرعة الخام.
+
+= Çözüme başlamadan önceki inceleme süresi (WCA’da 15 saniye).
+en The inspection time before starting a solve (15 seconds in WCA).
+fr Le temps d'inspection avant la résolution (15 secondes en WCA).
+ru Время осмотра перед сборкой (в WCA — 15 секунд).
+de Die Inspektionszeit vor dem Solve (bei der WCA 15 Sekunden).
+ar وقت الفحص قبل بدء الحل (15 ثانية في WCA).
+
+= Son 5 / 12 çözümün ortalaması; en iyi ve en kötü atılarak hesaplanır. Tutarlılık ölçüsü.
+en The average of the last 5 / 12 solves, dropping the best and worst. A consistency measure.
+fr La moyenne des 5 / 12 dernières résolutions, sans la meilleure ni la pire. Mesure de régularité.
+ru Среднее последних 5 / 12 сборок без лучшей и худшей. Мера стабильности.
+de Durchschnitt der letzten 5 / 12 Solves ohne beste und schlechteste Zeit. Ein Maß für Konstanz.
+ar متوسط آخر 5 / 12 حلًا بعد حذف الأفضل والأسوأ. مقياس للثبات.
+
+= Mean of 3 — son 3 çözümün düz ortalaması (atma yok).
+en Mean of 3: the plain average of the last 3 solves (nothing dropped).
+fr Mean of 3 — moyenne simple des 3 dernières résolutions (rien n'est retiré).
+ru Mean of 3 — простое среднее последних 3 сборок (без отбрасывания).
+de Mean of 3 — einfacher Durchschnitt der letzten 3 Solves (nichts gestrichen).
+ar Mean of 3 — المتوسط البسيط لآخر 3 حلول (دون حذف).
+
+= Personal Best — kişisel rekor (tek çözüm ya da ortalama).
+en Personal Best: your personal record (single or average).
+fr Personal Best — record personnel (single ou moyenne).
+ru Personal Best — личный рекорд (single или среднее).
+de Personal Best — persönliche Bestzeit (Single oder Durchschnitt).
+ar Personal Best — رقمك الشخصي (حل مفرد أو متوسط).
+
+= Did Not Finish — geçersiz çözüm (küp çözülmedi ya da ceza). Sıralamada en sona yazılır.
+en Did Not Finish: an invalid solve (cube not solved, or a penalty). Ranked last.
+fr Did Not Finish — résolution invalide (cube non résolu ou pénalité). Classée en dernier.
+ru Did Not Finish — незачтённая сборка (куб не собран или штраф). В рейтинге ставится последней.
+de Did Not Finish — ungültiger Solve (Würfel nicht gelöst oder Strafe). Wird ganz hinten gewertet.
+ar Did Not Finish — حل غير صالح (لم يُحل المكعب أو عقوبة). يُوضع في آخر الترتيب.
+
+= İki saniye ceza: inspection aşımı ya da bitişte tek hamle eksik kalması.
+en A two-second penalty: going over inspection time, or being one move off at the end.
+fr Pénalité de deux secondes : dépassement de l'inspection ou un mouvement manquant à la fin.
+ru Штраф две секунды: превышение времени осмотра или один недокрученный ход в конце.
+de Zwei Sekunden Strafe: Inspektionszeit überschritten oder am Ende fehlt ein Zug.
+ar عقوبة ثانيتين: تجاوز وقت الفحص أو نقص حركة واحدة في النهاية.
+
+= “X saniyenin altı” demek. Örn. sub-20 = 20 saniyenin altında ortalama.
+en Means “under X seconds”. E.g. sub-20 = an average under 20 seconds.
+fr Signifie « moins de X secondes ». Ex. sub-20 = une moyenne sous les 20 secondes.
+ru Означает «меньше X секунд». Напр. sub-20 = среднее меньше 20 секунд.
+de Bedeutet „unter X Sekunden“. Z. B. sub-20 = Durchschnitt unter 20 Sekunden.
+ar تعني “أقل من X ثانية”. مثلًا sub-20 = متوسط أقل من 20 ثانية.
+
+= Küpü rastgele karıştıran resmi hamle dizisi. Herkes aynı scramble ile yarışır.
+en The official move sequence that randomly scrambles the cube. Everyone competes with the same scramble.
+fr La séquence officielle de mouvements qui mélange le cube au hasard. Tout le monde concourt avec le même mélange.
+ru Официальная последовательность ходов для случайного запутывания кубика. Все соревнуются с одним скрамблом.
+de Die offizielle Zugfolge, die den Würfel zufällig verdreht. Alle treten mit demselben Scramble an.
+ar سلسلة الحركات الرسمية التي تخلط المكعب عشوائيًا. يتنافس الجميع بالخلط نفسه.
+
+= Notasyon
+en Notation
+fr Notation
+ru Нотация
+de Notation
+ar الترميز
+
+= yüz hamleleri;
+en are face turns;
+fr sont les mouvements de faces ;
+ru — повороты граней;
+de sind Seitendrehungen;
+ar حركات الأوجه؛
+
+= ters,
+en means counter-clockwise,
+fr signifie inverse,
+ru — против часовой,
+de bedeutet gegen den Uhrzeigersinn,
+ar تعني عكسية،
+
+= çift tur demektir.
+en means a double turn.
+fr signifie un double tour.
+ru — двойной поворот.
+de bedeutet eine doppelte Drehung.
+ar تعني دورة مزدوجة.
+
+= Orta katman hamleleri:
+en Middle-layer moves:
+fr Mouvements de tranche :
+ru Ходы средних слоёв:
+de Mittelschicht-Züge:
+ar حركات الطبقة الوسطى:
+
+= (R-L arası),
+en (between R and L),
+fr (entre R et L),
+ru (между R и L),
+de (zwischen R und L),
+ar (بين R وL)،
+
+= (U-D arası),
+en (between U and D),
+fr (entre U et D),
+ru (между U и D),
+de (zwischen U und D),
+ar (بين U وD)،
+
+= (F-B arası).
+en (between F and B).
+fr (entre F et B).
+ru (между F и B).
+de (zwischen F und B).
+ar (بين F وB).
+
+= Küçük harf ya da
+en Lowercase or
+fr Minuscule ou
+ru Строчная буква или
+de Kleinbuchstabe oder
+ar حرف صغير أو
+
+= : iki katmanı birlikte çevirme (ör.
+en : turning two layers together (e.g.
+fr : tourner deux couches ensemble (ex.
+ru : поворот двух слоёв вместе (напр.
+de : zwei Ebenen zusammen drehen (z. B.
+ar : تدوير طبقتين معًا (مثل
+
+= Rotasyon (x y z)
+en Rotation (x y z)
+fr Rotation (x y z)
+ru Поворот (x y z)
+de Rotation (x y z)
+ar التدوير (x y z)
+
+= Tüm küpü çevirme.
+en Turning the whole cube.
+fr Tourner tout le cube.
+ru Поворот всего кубика.
+de Den ganzen Würfel drehen.
+ar تدوير المكعب كله.
+
+= R ekseni,
+en around R,
+fr autour de R,
+ru вокруг R,
+de um R,
+ar حول R،
+
+= U ekseni,
+en around U,
+fr autour de U,
+ru вокруг U,
+de um U,
+ar حول U،
+
+= F ekseni etrafında.
+en around F.
+fr autour de F.
+ru вокруг F.
+de um F.
+ar حول F.
+
+= dörtlüsü. Pek çok algoritmanın yapı taşıdır.
+en four-move sequence. A building block of many algorithms.
+fr — une séquence de quatre mouvements. La brique de base de nombreux algorithmes.
+ru — четыре хода. Основа многих алгоритмов.
+de — eine Viererfolge. Baustein vieler Algorithmen.
+ar — رباعية حركات. حجر أساس في كثير من الخوارزميات.
+
+= Bir taşı tanıdık konuma getirip algoritma sonrası geri alınan hazırlık hamlesi (özellikle BLD’de).
+en A setup move that brings a piece to a familiar spot and is undone after the algorithm (especially in BLD).
+fr Un mouvement de préparation qui amène une pièce à une position connue, annulé après l'algorithme (surtout en BLD).
+ru Подготовительный ход, ставящий деталь в знакомую позицию и отменяемый после алгоритма (особенно в BLD).
+de Ein Vorbereitungszug, der ein Teil an eine bekannte Stelle bringt und nach dem Algorithmus rückgängig gemacht wird (v. a. bei BLD).
+ar حركة تحضيرية تضع القطعة في موضع مألوف وتُعكس بعد الخوارزمية (خاصة في BLD).
+
+= Çift sayılı küplerde (4x4, 6x6…) tek küpte olmayan, ekstra algoritma gerektiren son katman durumu.
+en A last-layer case on even cubes (4x4, 6x6…) that doesn't exist on odd cubes and needs an extra algorithm.
+fr Un cas de dernière couche sur les cubes pairs (4x4, 6x6…), inexistant sur les cubes impairs, qui demande un algorithme en plus.
+ru Ситуация последнего слоя на чётных кубах (4x4, 6x6…), которой нет на нечётных; требует дополнительного алгоритма.
+de Ein Fall der letzten Ebene bei geraden Würfeln (4x4, 6x6…), den es bei ungeraden nicht gibt und der einen Extra-Algorithmus braucht.
+ar حالة في الطبقة الأخيرة للمكعبات الزوجية (4x4 و6x6…) لا توجد في الفردية وتتطلّب خوارزمية إضافية.
+
+= yapısı; iki-üç taşı yan etki bırakmadan değiştirir. BLD’nin temeli.
+en structure; swaps two or three pieces without side effects. The basis of BLD.
+fr ; échange deux ou trois pièces sans effet secondaire. La base du BLD.
+ru ; меняет две-три детали без побочных эффектов. Основа BLD.
+de -Struktur; tauscht zwei bis drei Teile ohne Nebenwirkungen. Grundlage von BLD.
+ar ؛ يبدّل قطعتين أو ثلاثًا دون آثار جانبية. أساس BLD.
+
+= Blindfolded — küpü ezberleyip gözü kapalı çözme. 3BLD en yaygın olanıdır.
+en Blindfolded: memorizing the cube and solving it with your eyes closed. 3BLD is the most common.
+fr Blindfolded — mémoriser le cube et le résoudre les yeux bandés. Le 3BLD est le plus courant.
+ru Blindfolded — запомнить кубик и собрать его вслепую. Чаще всего это 3BLD.
+de Blindfolded — den Würfel einprägen und blind lösen. 3BLD ist am verbreitetsten.
+ar Blindfolded — حفظ المكعب وحلّه معصوب العينين. 3BLD هو الأشيع.
+
+= BLD’de taşların geçici olarak uğradığı sabit konum.
+en In BLD, the fixed position pieces pass through temporarily.
+fr En BLD, la position fixe par laquelle les pièces passent temporairement.
+ru В BLD — фиксированная позиция, через которую временно проходят детали.
+de Bei BLD die feste Position, die Teile vorübergehend durchlaufen.
+ar في BLD، الموضع الثابت الذي تمرّ به القطع مؤقتًا.
+
+= Cubie: tek bir küçük küp (köşe/kenar/merkez). Sticker: üzerindeki renkli kare.
+en Cubie: a single small cube (corner/edge/center). Sticker: the colored square on it.
+fr Cubie : un petit cube (coin/arête/centre). Sticker : le carré coloré dessus.
+ru Cubie: отдельная деталь (угол/ребро/центр). Sticker: цветной квадрат на ней.
+de Cubie: ein einzelner kleiner Würfel (Ecke/Kante/Mitte). Sticker: das farbige Quadrat darauf.
+ar Cubie: مكعب صغير واحد (زاوية/حافة/مركز). Sticker: المربع الملوّن عليه.
+
+= Küpün tam hizalanmamış katmanlarda bile hamleyi tamamlayabilmesi. İyi küpün göstergesi.
+en The cube's ability to complete a turn even when layers are not fully aligned. A sign of a good cube.
+fr La capacité du cube à tourner même quand les couches ne sont pas parfaitement alignées. Signe d'un bon cube.
+ru Способность кубика провернуться даже при не до конца выровненных слоях. Признак хорошего кубика.
+de Die Fähigkeit des Würfels, auch bei nicht ganz ausgerichteten Ebenen zu drehen. Zeichen eines guten Würfels.
+ar قدرة المكعب على إتمام الحركة حتى مع عدم محاذاة الطبقات تمامًا. علامة على مكعب جيد.
+
+= Bir taşın küpten fırlaması. Gevşek küplerde olur.
+en A piece flying out of the cube. Happens with loose cubes.
+fr Une pièce qui saute hors du cube. Arrive avec les cubes trop lâches.
+ru Вылет детали из кубика. Бывает у слабо натянутых кубиков.
+de Ein Teil fliegt aus dem Würfel. Passiert bei lockeren Würfeln.
+ar خروج قطعة من المكعب. يحدث في المكعبات المرتخية.
+
+= Küpün bir hamlede takılıp akmaması. Genelde gerginlik/yağ ayarıyla düzelir.
+en The cube catching during a turn instead of flowing. Usually fixed by adjusting tension/lube.
+fr Le cube qui accroche pendant un mouvement. Se corrige souvent avec la tension ou la lubrification.
+ru Заедание кубика при повороте. Обычно лечится натяжкой/смазкой.
+de Der Würfel hakt bei einer Drehung. Meist durch Spannung/Schmiermittel behoben.
+ar تعلّق المكعب أثناء الحركة. يُصلح عادةً بضبط الشدّ أو التشحيم.
+
+= Mıknatıslı küp
+en Magnetic cube
+fr Cube magnétique
+ru Магнитный кубик
+de Magnetwürfel
+ar مكعب مغناطيسي
+
+= Katmanları hizaya oturtan mini mıknatıslar içeren küp. Daha stabil his verir.
+en A cube with mini magnets that snap the layers into alignment. Feels more stable.
+fr Un cube avec de mini-aimants qui alignent les couches. Plus stable en main.
+ru Кубик с мини-магнитами, которые выравнивают слои. Ощущается стабильнее.
+de Ein Würfel mit Mini-Magneten, die die Ebenen ausrichten. Fühlt sich stabiler an.
+ar مكعب فيه مغناطيسات صغيرة تثبّت الطبقات في محاذاتها. يعطي إحساسًا أكثر ثباتًا.
+
+= Vida gerginliğini ayarlayarak küpün hızını ve stabilitesini dengeleme.
+en Balancing the cube's speed and stability by adjusting screw tension.
+fr Équilibrer vitesse et stabilité du cube en réglant la tension des vis.
+ru Баланс скорости и стабильности кубика за счёт натяжки винтов.
+de Tempo und Stabilität des Würfels durch Einstellen der Schraubenspannung ausbalancieren.
+ar موازنة سرعة المكعب وثباته بضبط شدّ البراغي.
+
+= Yağlama. Küpü yumuşatır (akışkan) ya da yavaşlatıp stabilize eder (kıvamlı).
+en Lubrication. Makes the cube smoother (thin) or slows and stabilizes it (thick).
+fr Lubrification. Rend le cube plus fluide (fluide) ou le ralentit et le stabilise (épais).
+ru Смазка. Делает кубик мягче (жидкая) или замедляет и стабилизирует (густая).
+de Schmierung. Macht den Würfel geschmeidiger (dünn) oder bremst und stabilisiert ihn (dick).
+ar التشحيم. يجعل المكعب أنعم (شحم سائل) أو يبطئه ويثبّته (شحم كثيف).
+
+= Bir sporcunun yarışmalarda kullandığı baş küp (ana küpü).
+en The main cube a cuber uses in competitions.
+fr Le cube principal qu'un cubeur utilise en compétition.
+ru Основной кубик, с которым спортсмен выступает на соревнованиях.
+de Der Hauptwürfel, den jemand bei Wettbewerben benutzt.
+ar المكعب الرئيسي الذي يستخدمه اللاعب في المسابقات.
+
+= Bluetooth ile hamleleri uygulamaya gönderen küp (GAN, MoYu, QiYi…). Antrenörle takip edilir.
+en A cube that sends its moves to an app over Bluetooth (GAN, MoYu, QiYi…). Tracked by the trainer.
+fr Un cube qui envoie ses mouvements à une application en Bluetooth (GAN, MoYu, QiYi…). Suivi par l'entraîneur.
+ru Кубик, передающий ходы в приложение по Bluetooth (GAN, MoYu, QiYi…). Отслеживается тренажёром.
+de Ein Würfel, der seine Züge per Bluetooth an eine App sendet (GAN, MoYu, QiYi…). Wird vom Trainer verfolgt.
+ar مكعب يرسل حركاته إلى التطبيق عبر البلوتوث (GAN وMoYu وQiYi…). يتابعه المدرّب.

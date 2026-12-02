@@ -1,0 +1,827 @@
+# Gizlilik politikası (gizlilik.html)
+
+= GİZLİLİK
+en PRIVACY
+fr CONFIDENTIALITÉ
+ru КОНФИДЕНЦИАЛЬНОСТЬ
+de DATENSCHUTZ
+ar الخصوصية
+
+= Gizlilik
+en Privacy
+fr Politique de
+ru Политика
+de Datenschutz­
+ar سياسة
+
+= Politikası
+en Policy
+fr confidentialité
+ru конфиденциальности
+de erklärung
+ar الخصوصية
+
+= Rubik Academy'de hangi verilerin neden saklandığını, kimlerin görebildiğini ve nasıl silebileceğini burada bulabilirsin.
+en Here you can find which data Rubik Academy stores and why, who can see it and how you can delete it.
+fr Tu trouveras ici quelles données Rubik Academy conserve et pourquoi, qui peut les voir et comment les supprimer.
+ru Здесь описано, какие данные хранит Rubik Academy и зачем, кто их видит и как их удалить.
+de Hier erfährst du, welche Daten Rubik Academy warum speichert, wer sie sehen kann und wie du sie löschen kannst.
+ar تجد هنا ما البيانات التي تحفظها Rubik Academy ولماذا، ومن يمكنه رؤيتها، وكيف يمكنك حذفها.
+
+= Kısaca
+en In short
+fr En bref
+ru Коротко
+de Kurz gesagt
+ar باختصار
+
+= Rubik Academy (rubikacademy.fun ve Android uygulaması), Rubik küp öğrenme ve yarışma sitesidir. Verilerini
+en Rubik Academy (rubikacademy.fun and the Android app) is a site for learning the Rubik's cube and competing. We
+fr Rubik Academy (rubikacademy.fun et l'application Android) est un site pour apprendre le Rubik's cube et participer à des compétitions. Nous ne
+ru Rubik Academy (rubikacademy.fun и Android-приложение) — сайт для изучения кубика Рубика и соревнований. Мы
+de Rubik Academy (rubikacademy.fun und die Android-App) ist eine Seite zum Lernen des Zauberwürfels und für Wettbewerbe. Wir
+ar Rubik Academy (موقع rubikacademy.fun وتطبيق أندرويد) موقع لتعلّم مكعب روبيك والمسابقات. نحن
+
+= satmayız
+en do not sell
+fr vendons pas
+ru не продаём
+de verkaufen
+ar لا نبيع
+
+= ve reklam ağlarıyla
+en your data and do not share it
+fr tes données et ne les partageons pas
+ru твои данные и не передаём
+de deine Daten nicht und geben sie
+ar بياناتك ولا
+
+= paylaşmayız
+en with ad networks
+fr avec des régies publicitaires
+ru их рекламным сетям
+de nicht an Werbenetzwerke weiter
+ar نشاركها مع شبكات الإعلانات
+
+= . Hesap açmadan da siteyi kullanabilirsin; o durumda ilerlemen yalnız kendi cihazında kalır. Hesap açarsan aşağıdaki veriler, aşağıdaki amaçlarla saklanır. Sorun ve istekler için:
+en . You can use the site without an account; your progress then stays on your own device only. If you create an account, the data below is stored for the purposes below. For problems and requests:
+fr . Tu peux utiliser le site sans compte ; ta progression reste alors uniquement sur ton appareil. Si tu crées un compte, les données ci-dessous sont conservées pour les finalités ci-dessous. Pour tout problème ou demande :
+ru . Сайтом можно пользоваться без аккаунта — тогда прогресс остаётся только на твоём устройстве. Если ты создашь аккаунт, данные ниже хранятся для указанных ниже целей. По вопросам и просьбам:
+de . Du kannst die Seite auch ohne Konto nutzen; dein Fortschritt bleibt dann nur auf deinem Gerät. Wenn du ein Konto anlegst, werden die unten genannten Daten zu den unten genannten Zwecken gespeichert. Bei Problemen und Anfragen:
+ar . يمكنك استخدام الموقع دون حساب؛ وعندها يبقى تقدّمك على جهازك فقط. إذا أنشأت حسابًا فتُحفظ البيانات التالية للأغراض المذكورة أدناه. للمشكلات والطلبات:
+
+= 1. Hesap
+en 1. Account
+fr 1. Compte
+ru 1. Аккаунт
+de 1. Konto
+ar 1. الحساب
+
+= Ne:
+en What:
+fr Quoi :
+ru Что:
+de Was:
+ar ماذا:
+
+= Nerede:
+en Where:
+fr Où :
+ru Где:
+de Wo:
+ar أين:
+
+= Neden:
+en Why:
+fr Pourquoi :
+ru Зачем:
+de Warum:
+ar لماذا:
+
+= görünen adın, e-posta adresin, Google ile giriş yaptıysan Google profil fotoğrafın ve giriş türün (Google ya da e-posta/şifre).
+en your display name, your email address, your Google profile photo if you signed in with Google, and your sign-in type (Google or email/password).
+fr ton nom affiché, ton adresse e-mail, ta photo de profil Google si tu t'es connecté avec Google, et ton type de connexion (Google ou e-mail/mot de passe).
+ru твоё отображаемое имя, адрес электронной почты, фото профиля Google (если вход через Google) и способ входа (Google или почта/пароль).
+de dein Anzeigename, deine E-Mail-Adresse, dein Google-Profilbild (bei Anmeldung mit Google) und deine Anmeldeart (Google oder E-Mail/Passwort).
+ar اسمك الظاهر وبريدك الإلكتروني وصورة ملفك في Google إذا سجّلت الدخول بـ Google ونوع تسجيل الدخول (Google أو بريد/كلمة مرور).
+
+= Google Firebase Authentication. Şifreni biz görmeyiz.
+en Google Firebase Authentication. We never see your password.
+fr Google Firebase Authentication. Nous ne voyons jamais ton mot de passe.
+ru Google Firebase Authentication. Мы не видим твой пароль.
+de Google Firebase Authentication. Wir sehen dein Passwort nie.
+ar Google Firebase Authentication. لا نرى كلمة مرورك أبدًا.
+
+= giriş yapabilmen ve verilerinin hesabına bağlı kalması için.
+en so you can log in and your data stays linked to your account.
+fr pour que tu puisses te connecter et que tes données restent liées à ton compte.
+ru чтобы ты мог входить, а данные оставались привязаны к аккаунту.
+de damit du dich anmelden kannst und deine Daten mit deinem Konto verknüpft bleiben.
+ar لتتمكّن من تسجيل الدخول وتبقى بياناتك مرتبطة بحسابك.
+
+= 2. İlerleme ve senkron
+en 2. Progress and sync
+fr 2. Progression et synchronisation
+ru 2. Прогресс и синхронизация
+de 2. Fortschritt und Synchronisierung
+ar 2. التقدّم والمزامنة
+
+= Giriş yaptığında algoritma ilerlemen (Öğreniyorum/Biliyorum), kendi yazdığın algoritmalar, antrenör ve tanıma istatistiklerin, yol haritası ve ders ilerlemen, zamanlayıcı / akıllı küp / sanal küp çözüm geçmişin, günün karıştırması sonuçların ve tercihlerin (tema, dil, renk körlüğü modu) hesabına kaydedilir, böylece her cihazda aynı ilerlemeyi görürsün. Bu verileri yalnız sen ve site yöneticisi görebilir.
+en When you are logged in, your algorithm progress (Learning/Known), your own algorithms, trainer and recognition stats, roadmap and lesson progress, timer / smart cube / virtual cube solve history, daily scramble results and preferences (theme, language, color-blind mode) are saved to your account, so you see the same progress on every device. Only you and the site administrator can see this data.
+fr Une fois connecté, ta progression sur les algorithmes (J'apprends/Je connais), tes propres algorithmes, tes statistiques d'entraînement et de reconnaissance, ta progression dans la feuille de route et les leçons, ton historique de résolutions (chrono / cube connecté / cube virtuel), tes résultats du mélange du jour et tes préférences (thème, langue, mode daltonien) sont enregistrés sur ton compte, pour retrouver la même progression sur chaque appareil. Seuls toi et l'administrateur du site pouvez voir ces données.
+ru После входа в аккаунт сохраняются: прогресс по алгоритмам (Учу/Знаю), твои собственные алгоритмы, статистика тренажёра и распознавания, прогресс по дорожной карте и урокам, история сборок (таймер / смарт-куб / виртуальный куб), результаты скрамбла дня и настройки (тема, язык, режим для дальтоников) — так ты видишь одинаковый прогресс на любом устройстве. Эти данные видишь только ты и администратор сайта.
+de Wenn du angemeldet bist, werden dein Algorithmus-Fortschritt (Lerne ich/Kann ich), deine eigenen Algorithmen, Trainer- und Erkennungsstatistiken, Lernpfad- und Lektionsfortschritt, Solve-Verlauf (Timer / Smartcube / virtueller Würfel), Ergebnisse des Tages-Scrambles und deine Einstellungen (Design, Sprache, Farbenblind-Modus) in deinem Konto gespeichert, damit du auf jedem Gerät denselben Fortschritt siehst. Diese Daten sehen nur du und der Seitenadministrator.
+ar عند تسجيل الدخول يُحفظ في حسابك تقدّمك في الخوارزميات (أتعلّمها/أعرفها)، وخوارزمياتك الخاصة، وإحصاءات المدرّب والتعرّف، وتقدّمك في خريطة التعلّم والدروس، وسجل حلولك (المؤقّت / المكعب الذكي / المكعب الافتراضي)، ونتائج خلط اليوم، وتفضيلاتك (السمة واللغة ووضع عمى الألوان)، لترى التقدّم نفسه على كل جهاز. لا يرى هذه البيانات إلا أنت ومدير الموقع.
+
+= 3. Üye bilgileri ve kullanım kayıtları
+en 3. Member info and usage logs
+fr 3. Informations de membre et journaux d'utilisation
+ru 3. Данные участника и журналы использования
+de 3. Mitgliedsdaten und Nutzungsprotokolle
+ar 3. بيانات العضو وسجلات الاستخدام
+
+= Üye bilgileri:
+en Member info:
+fr Informations de membre :
+ru Данные участника:
+de Mitgliedsdaten:
+ar بيانات العضو:
+
+= e-posta adresin, giriş türün, cihaz ve tarayıcı türü (ör. “Chrome · Android”), dil, tema, renk körlüğü modu ve son görülme zamanı. Yalnız sen ve site yöneticisi görür.
+en your email address, sign-in type, device and browser type (e.g. “Chrome · Android”), language, theme, color-blind mode and last-seen time. Only you and the site administrator see these.
+fr ton adresse e-mail, ton type de connexion, le type d'appareil et de navigateur (ex. « Chrome · Android »), la langue, le thème, le mode daltonien et la dernière connexion. Seuls toi et l'administrateur les voyez.
+ru адрес почты, способ входа, тип устройства и браузера (напр. «Chrome · Android»), язык, тема, режим для дальтоников и время последнего визита. Видишь только ты и администратор.
+de deine E-Mail-Adresse, Anmeldeart, Geräte- und Browsertyp (z. B. „Chrome · Android“), Sprache, Design, Farbenblind-Modus und zuletzt gesehen. Nur du und der Administrator sehen das.
+ar بريدك الإلكتروني ونوع تسجيل الدخول ونوع الجهاز والمتصفح (مثل “Chrome · Android”) واللغة والسمة ووضع عمى الألوان ووقت آخر ظهور. لا يراها إلا أنت ومدير الموقع.
+
+= Sayfa ziyaretleri:
+en Page visits:
+fr Pages visitées :
+ru Посещения страниц:
+de Seitenaufrufe:
+ar زيارات الصفحات:
+
+= giriş yapmışken açtığın sayfaların adresi ve zamanı hesabında tutulur; kötüye kullanımı önlemek ve siteyi geliştirmek için yalnız site yöneticisi görür. Giriş yapmazsan tutulmaz.
+en the address and time of pages you open while logged in are kept in your account; only the site administrator sees them, to prevent abuse and improve the site. Nothing is kept if you are not logged in.
+fr l'adresse et l'heure des pages ouvertes lorsque tu es connecté sont conservées dans ton compte ; seul l'administrateur les voit, pour éviter les abus et améliorer le site. Rien n'est conservé si tu n'es pas connecté.
+ru адреса и время открытых страниц при входе в аккаунт сохраняются в нём; их видит только администратор — для защиты от злоупотреблений и улучшения сайта. Без входа ничего не сохраняется.
+de Adresse und Zeit der Seiten, die du angemeldet öffnest, werden in deinem Konto gespeichert; nur der Administrator sieht sie, um Missbrauch zu verhindern und die Seite zu verbessern. Ohne Anmeldung wird nichts gespeichert.
+ar يُحفظ في حسابك عنوان ووقت الصفحات التي تفتحها وأنت مسجّل الدخول؛ لا يراها إلا مدير الموقع لمنع إساءة الاستخدام وتحسين الموقع. لا يُحفظ شيء إذا لم تسجّل الدخول.
+
+= Hata kayıtları:
+en Error logs:
+fr Journaux d'erreurs :
+ru Журналы ошибок:
+de Fehlerprotokolle:
+ar سجلات الأخطاء:
+
+= sitede bir hata oluşursa hata mesajı, sayfa adresi, tarayıcı bilgisi (user agent) ve giriş yaptıysan kullanıcı kimliğin yöneticiye iletilir; hataları düzeltmek için kullanılır.
+en if an error occurs on the site, the error message, page address, browser info (user agent) and, if you are logged in, your user ID are sent to the administrator; they are used to fix bugs.
+fr si une erreur survient, le message d'erreur, l'adresse de la page, les infos du navigateur (user agent) et, si tu es connecté, ton identifiant utilisateur sont transmis à l'administrateur ; ils servent à corriger les bugs.
+ru при ошибке на сайте администратору передаются текст ошибки, адрес страницы, данные браузера (user agent) и, если ты вошёл, твой ID пользователя; это нужно для исправления ошибок.
+de tritt ein Fehler auf, werden Fehlermeldung, Seitenadresse, Browserinfo (User Agent) und, falls angemeldet, deine Benutzer-ID an den Administrator gesendet; sie dienen zur Fehlerbehebung.
+ar إذا حدث خطأ في الموقع تُرسل إلى المدير رسالة الخطأ وعنوان الصفحة ومعلومات المتصفح (user agent) ومعرّف المستخدم إن كنت مسجّل الدخول؛ وتُستخدم لإصلاح الأخطاء.
+
+= 4. Herkese açık bilgiler
+en 4. Public information
+fr 4. Informations publiques
+ru 4. Публичная информация
+de 4. Öffentliche Informationen
+ar 4. المعلومات العامة
+
+= Aşağıdakiler, sitenin doğası gereği
+en By the nature of the site, the following
+fr Par la nature du site, les éléments suivants
+ru По характеру сайта следующее
+de Folgendes ist naturgemäß
+ar بطبيعة الموقع، ما يلي
+
+= herkes tarafından görülebilir
+en can be seen by everyone
+fr sont visibles par tous
+ru видно всем
+de für alle sichtbar
+ar يمكن للجميع رؤيته
+
+= . E-posta adresin hiçbir zaman herkese açık olmaz.
+en . Your email address is never made public.
+fr . Ton adresse e-mail n'est jamais publique.
+ru . Твой адрес почты никогда не публикуется.
+de . Deine E-Mail-Adresse ist nie öffentlich.
+ar . بريدك الإلكتروني لا يكون عامًا أبدًا.
+
+= Profil:
+en Profile:
+fr Profil :
+ru Профиль:
+de Profil:
+ar الملف الشخصي:
+
+= görünen adın, varsa profil fotoğrafın ve bio'n, ilerleme özetin (bildiğin case sayısı, çözüm sayıları), ev yarışması geçmişin ve sertifikaların. Profil bağlantını paylaştığın kişiler görür.
+en your display name, profile photo and bio if any, progress summary (number of known cases, solve counts), home competition history and certificates. People you share your profile link with can see it.
+fr ton nom affiché, ta photo de profil et ta bio s'il y en a, ton résumé de progression (nombre de cas connus, nombre de résolutions), ton historique de compétitions à domicile et tes certificats. Les personnes avec qui tu partages le lien de ton profil les voient.
+ru отображаемое имя, фото профиля и био (если есть), сводка прогресса (число известных кейсов, число сборок), история домашних соревнований и сертификаты. Это видят те, с кем ты поделился ссылкой на профиль.
+de dein Anzeigename, ggf. Profilbild und Bio, Fortschrittsübersicht (Anzahl bekannter Cases, Anzahl Solves), Heimwettbewerbs-Verlauf und Zertifikate. Sichtbar für alle, mit denen du deinen Profillink teilst.
+ar اسمك الظاهر، وصورة ملفك ونبذتك إن وُجدتا، وملخص تقدّمك (عدد الحالات التي تعرفها وعدد الحلول)، وسجل مسابقاتك المنزلية وشهاداتك. يراها من تشارك معهم رابط ملفك.
+
+= Günün karıştırması sıralaması:
+en Daily scramble ranking:
+fr Classement du mélange du jour :
+ru Рейтинг скрамбла дня:
+de Rangliste des Tages-Scrambles:
+ar ترتيب خلط اليوم:
+
+= gönderdiğin ad ve süre.
+en the name and time you submit.
+fr le nom et le temps que tu envoies.
+ru отправленные тобой имя и время.
+de der Name und die Zeit, die du einreichst.
+ar الاسم والوقت اللذان ترسلهما.
+
+= Ev yarışması:
+en Home competition:
+fr Compétition à domicile :
+ru Домашнее соревнование:
+de Heimwettbewerb:
+ar المسابقة المنزلية:
+
+= odadaki adın, süren, kullandığın süre giriş yöntemi ve sohbete yazdığın mesajlar; odadaki yarışmacılar, izleyiciler ve yayın ekranını açanlar görür. Biten yarışmaların sonuç tabloları yarışma geçmişi olarak saklanır.
+en your name in the room, your times, the timing method you use and the messages you write in the chat; competitors, viewers and anyone opening the stream screen in the room see them. Result tables of finished competitions are kept as competition history.
+fr ton nom dans la salle, tes temps, la méthode de saisie du temps et les messages écrits dans le chat ; les participants, spectateurs et personnes ouvrant l'écran de diffusion les voient. Les tableaux de résultats des compétitions terminées sont conservés comme historique.
+ru имя в комнате, твои результаты, способ ввода времени и сообщения в чате; их видят участники, зрители и те, кто открыл экран трансляции. Таблицы результатов завершённых соревнований хранятся как история.
+de dein Name im Raum, deine Zeiten, deine Zeiteingabemethode und deine Chatnachrichten; sichtbar für Teilnehmer, Zuschauer und alle mit geöffnetem Stream-Bildschirm. Ergebnistabellen beendeter Wettbewerbe bleiben als Wettbewerbsverlauf gespeichert.
+ar اسمك في الغرفة وأوقاتك وطريقة إدخال الوقت التي تستخدمها ورسائلك في الدردشة؛ يراها المتسابقون والمشاهدون ومن يفتح شاشة البث في الغرفة. تُحفظ جداول نتائج المسابقات المنتهية كسجل للمسابقات.
+
+= Rekor tablosu:
+en Records table:
+fr Tableau des records :
+ru Таблица рекордов:
+de Rekordtabelle:
+ar جدول الأرقام القياسية:
+
+= adın, ev yarışmalarındaki en iyi tekil ve ortalama sürelerin, tur ve şampiyonluk sayın (sonuçlar yönetici kontrolünden sonra).
+en your name, your best single and average times in home competitions, and your number of rounds and wins (results after admin review).
+fr ton nom, tes meilleurs temps single et moyenne en compétition à domicile, ton nombre de manches et de victoires (résultats après vérification par l'administrateur).
+ru имя, лучшие single и среднее в домашних соревнованиях, число раундов и побед (результаты после проверки администратором).
+de dein Name, deine besten Single- und Durchschnittszeiten bei Heimwettbewerben, Anzahl Runden und Siege (Ergebnisse nach Prüfung durch den Administrator).
+ar اسمك وأفضل أوقاتك المفردة والمتوسطة في المسابقات المنزلية وعدد الجولات والبطولات (النتائج بعد مراجعة المدير).
+
+= 5. Çekiliş
+en 5. Giveaways
+fr 5. Tirages au sort
+ru 5. Розыгрыши
+de 5. Gewinnspiele
+ar 5. السحوبات
+
+= Katılım:
+en Entry:
+fr Participation :
+ru Участие:
+de Teilnahme:
+ar المشاركة:
+
+= çekilişe katılınca kullanıcı kimliğin ve görünen adın kaydedilir; kazananın adı herkese gösterilir.
+en when you enter a giveaway, your user ID and display name are saved; the winner's name is shown to everyone.
+fr en participant à un tirage, ton identifiant et ton nom affiché sont enregistrés ; le nom du gagnant est montré à tous.
+ru при участии в розыгрыше сохраняются твой ID и отображаемое имя; имя победителя показывается всем.
+de bei der Teilnahme werden deine Benutzer-ID und dein Anzeigename gespeichert; der Name des Gewinners wird allen angezeigt.
+ar عند المشاركة في سحب يُحفظ معرّفك واسمك الظاهر؛ ويُعرض اسم الفائز للجميع.
+
+= Kazanırsan:
+en If you win:
+fr Si tu gagnes :
+ru Если выиграешь:
+de Wenn du gewinnst:
+ar إذا فزت:
+
+= ödülün gönderilebilmesi için girdiğin teslimat bilgileri (ad soyad, telefon, e-posta, il, ilçe, açık adres, posta kodu ve not) kaydedilir. Bu bilgileri yalnız sen, site yöneticisi ve çekiliş yetkilisi görür; ödülü göndermek için kargo firmasıyla paylaşılır.
+en the delivery details you enter so the prize can be sent (full name, phone, email, province, district, full address, postal code and note) are saved. Only you, the site administrator and the giveaway organizer see them; they are shared with the shipping company to send the prize.
+fr les informations de livraison saisies pour l'envoi du lot (nom complet, téléphone, e-mail, région, ville, adresse complète, code postal et note) sont enregistrées. Seuls toi, l'administrateur et l'organisateur du tirage les voient ; elles sont transmises au transporteur pour envoyer le lot.
+ru сохраняются данные доставки для отправки приза (ФИО, телефон, почта, регион, район, полный адрес, индекс и примечание). Их видят только ты, администратор и организатор розыгрыша; они передаются курьерской службе для отправки приза.
+de die Lieferdaten, die du für den Versand des Preises angibst (Vor- und Nachname, Telefon, E-Mail, Provinz, Bezirk, vollständige Adresse, PLZ und Notiz), werden gespeichert. Nur du, der Administrator und der Veranstalter sehen sie; zum Versand werden sie an das Versandunternehmen weitergegeben.
+ar تُحفظ بيانات التوصيل التي تدخلها لإرسال الجائزة (الاسم الكامل والهاتف والبريد والمحافظة والمنطقة والعنوان الكامل والرمز البريدي والملاحظة). لا يراها إلا أنت ومدير الموقع ومنظّم السحب، وتُشارك مع شركة الشحن لإرسال الجائزة.
+
+= 6. Bildirimler
+en 6. Notifications
+fr 6. Notifications
+ru 6. Уведомления
+de 6. Benachrichtigungen
+ar 6. الإشعارات
+
+= Bildirimlere izin verirsen tarayıcının/uygulamanın bildirim aboneliği (bildirim adresi ve şifreleme anahtarları), giriş yaptıysan kullanıcı kimliğin ve hatırlatma tercihin saklanır.
+en If you allow notifications, your browser's/app's push subscription (notification endpoint and encryption keys), your user ID if logged in, and your reminder preference are stored.
+fr Si tu autorises les notifications, l'abonnement de ton navigateur/application (adresse de notification et clés de chiffrement), ton identifiant si tu es connecté et ta préférence de rappel sont conservés.
+ru Если ты разрешишь уведомления, сохраняются подписка браузера/приложения (адрес уведомлений и ключи шифрования), твой ID (если ты вошёл) и настройка напоминаний.
+de Wenn du Benachrichtigungen erlaubst, werden das Push-Abo deines Browsers/der App (Endpunkt und Schlüssel), deine Benutzer-ID (falls angemeldet) und deine Erinnerungseinstellung gespeichert.
+ar إذا سمحت بالإشعارات يُحفظ اشتراك المتصفح/التطبيق (عنوان الإشعار ومفاتيح التشفير) ومعرّفك إن كنت مسجّل الدخول وتفضيل التذكير.
+
+= Bildirimler: yeni ev yarışması duyuruları, yönetici duyuruları, sana özel bildirimler (ör. çekiliş sonucu) ve açtıysan günün karıştırması hatırlatması.
+en Notifications: new home competition announcements, admin announcements, personal notifications (e.g. a giveaway result) and, if enabled, the daily scramble reminder.
+fr Notifications : annonces de nouvelles compétitions à domicile, annonces de l'administrateur, notifications personnelles (ex. résultat d'un tirage) et, si activé, le rappel du mélange du jour.
+ru Уведомления: анонсы новых домашних соревнований, объявления администратора, личные уведомления (напр. итог розыгрыша) и, если включено, напоминание о скрамбле дня.
+de Benachrichtigungen: neue Heimwettbewerbe, Ankündigungen des Administrators, persönliche Benachrichtigungen (z. B. Gewinnspielergebnis) und, falls aktiviert, die Erinnerung an den Tages-Scramble.
+ar الإشعارات: إعلانات المسابقات المنزلية الجديدة، وإعلانات المدير، وإشعارات خاصة بك (مثل نتيجة السحب)، وتذكير خلط اليوم إن فعّلته.
+
+= İzni istediğin zaman tarayıcı / telefon ayarlarından kapatabilirsin; kapatınca aboneliğin silinir.
+en You can turn the permission off at any time in your browser / phone settings; your subscription is deleted when you do.
+fr Tu peux retirer l'autorisation à tout moment dans les réglages du navigateur / téléphone ; ton abonnement est alors supprimé.
+ru Разрешение можно отключить в любой момент в настройках браузера / телефона; подписка при этом удаляется.
+de Du kannst die Erlaubnis jederzeit in den Browser-/Telefoneinstellungen entziehen; dein Abo wird dann gelöscht.
+ar يمكنك إيقاف الإذن متى شئت من إعدادات المتصفح / الهاتف، وعندها يُحذف اشتراكك.
+
+= 7. Cihaz izinleri (yalnız sen kullanırsan)
+en 7. Device permissions (only if you use them)
+fr 7. Autorisations de l'appareil (seulement si tu les utilises)
+ru 7. Разрешения устройства (только если пользуешься)
+de 7. Geräteberechtigungen (nur wenn du sie nutzt)
+ar 7. أذونات الجهاز (فقط إن استخدمتها)
+
+= Aşağıdaki izinler yalnız ilgili özelliği açtığında istenir. Bu sensörlerden gelen ham veri
+en The permissions below are only requested when you open the related feature. Raw data from these sensors
+fr Les autorisations ci-dessous ne sont demandées que lorsque tu ouvres la fonction concernée. Les données brutes de ces capteurs
+ru Эти разрешения запрашиваются только при включении соответствующей функции. Сырые данные с датчиков
+de Die folgenden Berechtigungen werden nur angefragt, wenn du die jeweilige Funktion öffnest. Rohdaten dieser Sensoren
+ar لا تُطلب الأذونات التالية إلا عند فتح الميزة المعنية. البيانات الخام من هذه المستشعرات
+
+= cihazından çıkmaz
+en never leave your device
+fr ne quittent pas ton appareil
+ru не покидают устройство
+de verlassen dein Gerät nicht
+ar لا تغادر جهازك
+
+= , sunucuya gönderilmez ve kaydedilmez; yalnız sonuçlar (ör. çözüm süresi) kaydedilir.
+en , are not sent to a server and are not stored; only the results (e.g. solve time) are saved.
+fr , ne sont pas envoyées à un serveur ni enregistrées ; seuls les résultats (ex. temps de résolution) sont conservés.
+ru , не отправляются на сервер и не сохраняются; сохраняются только результаты (напр. время сборки).
+de , werden nicht an einen Server gesendet und nicht gespeichert; nur Ergebnisse (z. B. Lösungszeit) werden gespeichert.
+ar ، ولا تُرسل إلى خادم ولا تُحفظ؛ تُحفظ النتائج فقط (مثل زمن الحل).
+
+= Kamera
+en Camera
+fr Caméra
+ru Камера
+de Kamera
+ar الكاميرا
+
+= (Küp Çözücü): küpün renklerini taramak için; görüntü cihazda işlenir.
+en (Cube Solver): to scan the cube's colors; the image is processed on the device.
+fr (Solveur de cube) : pour scanner les couleurs du cube ; l'image est traitée sur l'appareil.
+ru (Решатель кубика): для сканирования цветов кубика; изображение обрабатывается на устройстве.
+de (Würfel-Löser): zum Scannen der Würfelfarben; das Bild wird auf dem Gerät verarbeitet.
+ar (حلّال المكعب): لمسح ألوان المكعب؛ تُعالج الصورة على الجهاز.
+
+= Mikrofon
+en Microphone
+fr Microphone
+ru Микрофон
+de Mikrofon
+ar الميكروفون
+
+= (kablolu timer): Stackmat / SpeedStacks timer'ın veri sinyalini okumak için; ses kaydedilmez.
+en (wired timer): to read the data signal of a Stackmat / SpeedStacks timer; no audio is recorded.
+fr (chrono filaire) : pour lire le signal de données d'un chrono Stackmat / SpeedStacks ; aucun son n'est enregistré.
+ru (проводной таймер): для чтения сигнала таймера Stackmat / SpeedStacks; звук не записывается.
+de (Kabel-Timer): zum Lesen des Datensignals eines Stackmat-/SpeedStacks-Timers; es wird kein Ton aufgenommen.
+ar (مؤقّت سلكي): لقراءة إشارة بيانات مؤقّت Stackmat / SpeedStacks؛ لا يُسجّل أي صوت.
+
+= (akıllı küp ve akıllı timer): hamleleri ve süreleri okumak için. Giriş yaptıysan çözüm geçmişin ve kullandığın küp modelinin adı hesabına kaydedilir.
+en (smart cube and smart timer): to read moves and times. If you are logged in, your solve history and the name of your cube model are saved to your account.
+fr (cube et chrono connectés) : pour lire les mouvements et les temps. Si tu es connecté, ton historique de résolutions et le nom de ton modèle de cube sont enregistrés sur ton compte.
+ru (смарт-куб и смарт-таймер): для чтения ходов и времени. Если ты вошёл, история сборок и название модели кубика сохраняются в аккаунте.
+de (Smartcube und Smart-Timer): zum Lesen von Zügen und Zeiten. Falls angemeldet, werden dein Solve-Verlauf und der Name deines Würfelmodells in deinem Konto gespeichert.
+ar (المكعب الذكي والمؤقّت الذكي): لقراءة الحركات والأوقات. إن كنت مسجّل الدخول يُحفظ سجل حلولك واسم طراز مكعبك في حسابك.
+
+= Hareket ve pusula sensörleri
+en Motion and compass sensors
+fr Capteurs de mouvement et boussole
+ru Датчики движения и компас
+de Bewegungs- und Kompasssensoren
+ar مستشعرات الحركة والبوصلة
+
+= (mıknatıs timer): küpün telefona konup kaldırıldığını algılamak için.
+en (magnet timer): to detect the cube being placed on and lifted off the phone.
+fr (chrono magnétique) : pour détecter quand le cube est posé sur le téléphone puis soulevé.
+ru (магнитный таймер): чтобы определять, когда кубик кладут на телефон и поднимают.
+de (Magnet-Timer): um zu erkennen, wann der Würfel aufs Handy gelegt und angehoben wird.
+ar (المؤقّت المغناطيسي): لاكتشاف وضع المكعب على الهاتف ورفعه عنه.
+
+= 8. Geri bildirim ve şikayetler
+en 8. Feedback and reports
+fr 8. Avis et signalements
+ru 8. Отзывы и жалобы
+de 8. Feedback und Meldungen
+ar 8. الملاحظات والبلاغات
+
+= Geri bildirim:
+en Feedback:
+fr Avis :
+ru Отзывы:
+de Feedback:
+ar الملاحظات:
+
+= Puan ve yorumlar:
+en Ratings and comments:
+fr Notes et commentaires :
+ru Оценки и комментарии:
+de Bewertungen und Kommentare:
+ar التقييمات والتعليقات:
+
+= tema gibi konularda verdiğin puan ve yazdığın yorum (giriş yaptıysan kullanıcı kimliğinle) saklanır.
+en ratings you give and comments you write on topics such as themes are stored (with your user ID if you are logged in).
+fr les notes et commentaires que tu donnes (par ex. sur un thème) sont conservés (avec ton identifiant si tu es connecté).
+ru сохраняются твои оценки и комментарии (например, к темам) — с твоим ID, если ты вошёл.
+de deine Bewertungen und Kommentare (z. B. zu Designs) werden gespeichert (mit deiner Benutzer-ID, falls angemeldet).
+ar تُحفظ تقييماتك وتعليقاتك في مواضيع مثل السمات (مع معرّفك إن كنت مسجّل الدخول).
+
+= Şikayetler:
+en Reports:
+fr Signalements :
+ru Жалобы:
+de Meldungen:
+ar البلاغات:
+
+= bir mesajı ya da kullanıcıyı şikayet edersen şikayet edilen içerik, neden, açıklaman ve senin kullanıcı kimliğin kaydedilir; yalnız site yöneticisi görür, şikayet edilen kişi kimin bildirdiğini görmez.
+en if you report a message or user, the reported content, the reason, your description and your user ID are saved; only the site administrator sees them, and the reported person does not see who reported them.
+fr si tu signales un message ou un utilisateur, le contenu signalé, le motif, ta description et ton identifiant sont enregistrés ; seul l'administrateur les voit, la personne signalée ne sait pas qui l'a signalée.
+ru если ты пожалуешься на сообщение или пользователя, сохраняются содержимое, причина, твоё описание и твой ID; их видит только администратор, и тот, на кого жалуются, не узнает, кто это сделал.
+de wenn du eine Nachricht oder einen Nutzer meldest, werden Inhalt, Grund, deine Beschreibung und deine Benutzer-ID gespeichert; nur der Administrator sieht sie, die gemeldete Person erfährt nicht, wer gemeldet hat.
+ar إذا أبلغت عن رسالة أو مستخدم يُحفظ المحتوى والسبب ووصفك ومعرّفك؛ لا يراها إلا مدير الموقع، ولا يعرف الشخص المُبلَّغ عنه من أبلغ.
+
+= Engelleme:
+en Blocking:
+fr Blocage :
+ru Блокировка:
+de Blockieren:
+ar الحظر:
+
+= engellediğin kişilerin listesi yalnız kendi cihazında tutulur.
+en the list of people you block is kept only on your own device.
+fr la liste des personnes bloquées est conservée uniquement sur ton appareil.
+ru список заблокированных хранится только на твоём устройстве.
+de die Liste blockierter Personen wird nur auf deinem Gerät gespeichert.
+ar تُحفظ قائمة من تحظرهم على جهازك فقط.
+
+= 9. Ziyaret istatistikleri ve çerezler
+en 9. Visit statistics and cookies
+fr 9. Statistiques de visite et cookies
+ru 9. Статистика посещений и cookie
+de 9. Besuchsstatistiken und Cookies
+ar 9. إحصاءات الزيارات وملفات تعريف الارتباط
+
+= sitenin nasıl kullanıldığını anlamak için sayfa görüntüleme, yaklaşık konum (ülke/şehir), cihaz ve tarayıcı türü gibi bilgiler Google'a gönderilir. Google Analytics bunun için çerez ve benzeri tanımlayıcılar kullanır. Bu bilgiler reklam amacıyla kullanılmaz.
+en to understand how the site is used, information such as page views, approximate location (country/city), and device and browser type is sent to Google. Google Analytics uses cookies and similar identifiers for this. This information is not used for advertising.
+fr pour comprendre l'utilisation du site, des informations comme les pages vues, la localisation approximative (pays/ville) et le type d'appareil et de navigateur sont envoyées à Google. Google Analytics utilise pour cela des cookies et identifiants similaires. Ces informations ne servent pas à la publicité.
+ru чтобы понять, как используется сайт, в Google отправляются просмотры страниц, примерное местоположение (страна/город), тип устройства и браузера. Google Analytics использует для этого cookie и похожие идентификаторы. Эти данные не используются для рекламы.
+de um zu verstehen, wie die Seite genutzt wird, werden Seitenaufrufe, ungefährer Standort (Land/Stadt) sowie Geräte- und Browsertyp an Google gesendet. Google Analytics nutzt dafür Cookies und ähnliche Kennungen. Diese Daten werden nicht für Werbung verwendet.
+ar لفهم كيفية استخدام الموقع تُرسل إلى Google معلومات مثل مشاهدات الصفحات والموقع التقريبي (الدولة/المدينة) ونوع الجهاز والمتصفح. يستخدم Google Analytics لذلك ملفات تعريف الارتباط ومعرّفات مشابهة. لا تُستخدم هذه المعلومات للإعلانات.
+
+= Hesapsız cihaz sayacı:
+en Account-free device counter:
+fr Compteur d'appareils sans compte :
+ru Счётчик устройств без аккаунта:
+de Gerätezähler ohne Konto:
+ar عدّاد الأجهزة بلا حساب:
+
+= giriş yapmadan gelen her cihaz için rastgele bir kimlikle ilk/son ziyaret zamanı, ziyaret sayısı, girilen sayfa ve tarayıcı/işletim sistemi türü tutulur; ad, e-posta ya da IP adresi kaydedilmez.
+en for each device visiting without logging in, the first/last visit time, number of visits, entry page and browser/OS type are kept under a random ID; no name, email or IP address is stored.
+fr pour chaque appareil non connecté, l'heure de première/dernière visite, le nombre de visites, la page d'entrée et le type de navigateur/système sont conservés sous un identifiant aléatoire ; aucun nom, e-mail ni adresse IP n'est enregistré.
+ru для каждого устройства без входа под случайным ID хранятся время первого/последнего визита, число визитов, страница входа и тип браузера/ОС; имя, почта и IP-адрес не сохраняются.
+de für jedes Gerät ohne Anmeldung werden unter einer Zufalls-ID erster/letzter Besuch, Anzahl der Besuche, Einstiegsseite und Browser-/Betriebssystemtyp gespeichert; Name, E-Mail oder IP-Adresse werden nicht gespeichert.
+ar لكل جهاز يزور دون تسجيل دخول يُحفظ بمعرّف عشوائي وقت أول/آخر زيارة وعدد الزيارات وصفحة الدخول ونوع المتصفح/النظام؛ ولا يُحفظ اسم أو بريد أو عنوان IP.
+
+= Yerel depolama:
+en Local storage:
+fr Stockage local :
+ru Локальное хранилище:
+de Lokaler Speicher:
+ar التخزين المحلي:
+
+= tercihlerin ve (giriş yapmadıysan) ilerlemen tarayıcının yerel deposunda (localStorage) tutulur.
+en your preferences and (if not logged in) your progress are kept in your browser's local storage (localStorage).
+fr tes préférences et (si tu n'es pas connecté) ta progression sont conservées dans le stockage local du navigateur (localStorage).
+ru настройки и (если ты не вошёл) прогресс хранятся в локальном хранилище браузера (localStorage).
+de deine Einstellungen und (ohne Anmeldung) dein Fortschritt werden im lokalen Speicher des Browsers (localStorage) gespeichert.
+ar تُحفظ تفضيلاتك وتقدّمك (إن لم تسجّل الدخول) في التخزين المحلي للمتصفح (localStorage).
+
+= 10. Sponsor alanı
+en 10. Sponsor section
+fr 10. Espace sponsor
+ru 10. Блок спонсора
+de 10. Sponsorenbereich
+ar 10. مساحة الراعي
+
+= Sitede bir sponsorun (ör. küp mağazası) tanıtımı gösterilebilir. Bu alan reklam ağı kullanmaz, seni izlemez ve hakkında veri toplamaz. Tanıtıma dokunursan sponsorun sitesine gidersin; bağlantıya yalnız nereden geldiğini gösteren bir etiket (utm) eklenir. Sponsorun sitesinde onun gizlilik politikası geçerlidir.
+en A sponsor's promotion (e.g. a cube shop) may be shown on the site. This section uses no ad network, does not track you and collects no data about you. If you tap the promotion you go to the sponsor's site; only a tag showing where you came from (utm) is added to the link. The sponsor's own privacy policy applies on its site.
+fr Une promotion d'un sponsor (ex. boutique de cubes) peut être affichée. Cet espace n'utilise aucune régie publicitaire, ne te suit pas et ne collecte aucune donnée sur toi. Si tu touches la promotion, tu vas sur le site du sponsor ; seule une étiquette indiquant ta provenance (utm) est ajoutée au lien. La politique de confidentialité du sponsor s'applique sur son site.
+ru На сайте может показываться реклама спонсора (напр. магазина кубиков). Этот блок не использует рекламные сети, не отслеживает тебя и не собирает данные. Нажав на неё, ты перейдёшь на сайт спонсора; к ссылке добавляется лишь метка источника (utm). На сайте спонсора действует его политика конфиденциальности.
+de Auf der Seite kann Werbung eines Sponsors (z. B. eines Würfelshops) erscheinen. Dieser Bereich nutzt kein Werbenetzwerk, verfolgt dich nicht und sammelt keine Daten über dich. Tippst du darauf, gelangst du zur Seite des Sponsors; an den Link wird nur eine Herkunftsmarkierung (utm) angehängt. Auf der Sponsorenseite gilt dessen Datenschutzerklärung.
+ar قد يُعرض على الموقع ترويج لراعٍ (مثل متجر مكعبات). لا تستخدم هذه المساحة شبكات إعلانية ولا تتتبّعك ولا تجمع بيانات عنك. إذا نقرت على الترويج تنتقل إلى موقع الراعي؛ ولا يُضاف إلى الرابط إلا وسم يبيّن مصدرك (utm). تسري على موقع الراعي سياسة خصوصيته.
+
+= Küp Arena oyunu
+en Küp Arena game
+fr Jeu Küp Arena
+ru Игра Küp Arena
+de Spiel Küp Arena
+ar لعبة Küp Arena
+
+= , Rubik Academy'nin Android oyunudur ve Rubik Academy hesabını (RA ID) kullanır.
+en is Rubik Academy's Android game and uses your Rubik Academy account (RA ID).
+fr est le jeu Android de Rubik Academy et utilise ton compte Rubik Academy (RA ID).
+ru — Android-игра Rubik Academy, она использует аккаунт Rubik Academy (RA ID).
+de ist das Android-Spiel von Rubik Academy und nutzt dein Rubik-Academy-Konto (RA ID).
+ar هي لعبة أندرويد من Rubik Academy وتستخدم حساب Rubik Academy (RA ID).
+
+= Saklanan veri:
+en Stored data:
+fr Données conservées :
+ru Хранимые данные:
+de Gespeicherte Daten:
+ar البيانات المحفوظة:
+
+= Oyun ilerlemen (seviye, küp koleksiyonu, yıldızlar, kupalar, galibiyetler) ve oyuncu adın. Oyuncu adı olarak Rubik Academy profilindeki görünen adın kullanılır.
+en Your game progress (level, cube collection, stars, trophies, wins) and your player name. Your display name from your Rubik Academy profile is used as the player name.
+fr Ta progression dans le jeu (niveau, collection de cubes, étoiles, trophées, victoires) et ton nom de joueur. Le nom affiché de ton profil Rubik Academy sert de nom de joueur.
+ru Прогресс в игре (уровень, коллекция кубиков, звёзды, кубки, победы) и имя игрока. В качестве имени используется отображаемое имя из профиля Rubik Academy.
+de Dein Spielfortschritt (Level, Würfelsammlung, Sterne, Pokale, Siege) und dein Spielername. Als Spielername wird dein Anzeigename aus dem Rubik-Academy-Profil verwendet.
+ar تقدّمك في اللعبة (المستوى ومجموعة المكعبات والنجوم والكؤوس والانتصارات) واسم اللاعب. يُستخدم اسمك الظاهر في ملف Rubik Academy اسمًا للاعب.
+
+= Rubik Academy hesabına bağlı, yalnız senin (ve site yöneticisinin) okuyabildiği bir kayıtta, Google Firebase sunucularında.
+en In a record linked to your Rubik Academy account that only you (and the site administrator) can read, on Google Firebase servers.
+fr Dans un enregistrement lié à ton compte Rubik Academy, lisible uniquement par toi (et l'administrateur), sur les serveurs Google Firebase.
+ru В записи, привязанной к аккаунту Rubik Academy, которую можешь читать только ты (и администратор), на серверах Google Firebase.
+de In einem mit deinem Rubik-Academy-Konto verknüpften Datensatz, den nur du (und der Administrator) lesen kannst, auf Google-Firebase-Servern.
+ar في سجل مرتبط بحسابك في Rubik Academy لا يقرؤه إلا أنت (ومدير الموقع)، على خوادم Google Firebase.
+
+= İlerlemenin telefon değiştirince ya da oyunu yeniden kurunca kaybolmaması için.
+en So your progress is not lost when you change phones or reinstall the game.
+fr Pour ne pas perdre ta progression si tu changes de téléphone ou réinstalles le jeu.
+ru Чтобы прогресс не пропал при смене телефона или переустановке игры.
+de Damit dein Fortschritt beim Handywechsel oder Neuinstallieren nicht verloren geht.
+ar كي لا يضيع تقدّمك عند تغيير الهاتف أو إعادة تثبيت اللعبة.
+
+= Google ile giriş:
+en Sign in with Google:
+fr Connexion avec Google :
+ru Вход через Google:
+de Anmeldung mit Google:
+ar تسجيل الدخول بـ Google:
+
+= Oyun, Google girişi için bu siteyi telefonunun tarayıcısında açar. Site, Google'ın verdiği tek kullanımlık giriş belgesini yalnızca oyuna geri iletir; bu belge sitede saklanmaz ya da kaydedilmez.
+en For Google sign-in, the game opens this site in your phone's browser. The site only passes the one-time sign-in token from Google back to the game; this token is not stored or saved on the site.
+fr Pour la connexion Google, le jeu ouvre ce site dans le navigateur du téléphone. Le site ne fait que renvoyer au jeu le jeton de connexion à usage unique fourni par Google ; ce jeton n'est ni conservé ni enregistré sur le site.
+ru Для входа через Google игра открывает этот сайт в браузере телефона. Сайт лишь передаёт игре одноразовый токен входа от Google; токен не хранится и не сохраняется на сайте.
+de Für die Google-Anmeldung öffnet das Spiel diese Seite im Browser deines Handys. Die Seite gibt nur das einmalige Anmelde-Token von Google an das Spiel weiter; es wird auf der Seite weder gespeichert noch protokolliert.
+ar لتسجيل الدخول بـ Google تفتح اللعبة هذا الموقع في متصفح هاتفك. لا يفعل الموقع إلا إعادة رمز الدخول لمرة واحدة من Google إلى اللعبة؛ ولا يُحفظ هذا الرمز في الموقع.
+
+= Silme:
+en Deletion:
+fr Suppression :
+ru Удаление:
+de Löschen:
+ar الحذف:
+
+= Yalnız oyun kaydını silmek için oyunun içindeki
+en To delete only your game record, use
+fr Pour supprimer uniquement ta sauvegarde de jeu, utilise
+ru Чтобы удалить только игровую запись, используй в игре
+de Um nur deinen Spielstand zu löschen, nutze im Spiel
+ar لحذف سجل اللعبة فقط استخدم داخل اللعبة
+
+= “Küp Arena kaydımı sil”
+en “Delete my Küp Arena record”
+fr « Supprimer ma sauvegarde Küp Arena »
+ru «Удалить мою запись Küp Arena»
+de „Meinen Küp-Arena-Spielstand löschen“
+ar “احذف سجلي في Küp Arena”
+
+= i kullan. Hesabının tamamını (oyun kaydı dahil) silmek için
+en in the game. To delete your whole account (including the game record), go to
+fr dans le jeu. Pour supprimer tout ton compte (sauvegarde comprise) :
+ru . Чтобы удалить весь аккаунт (включая игровую запись):
+de . Um dein gesamtes Konto (inkl. Spielstand) zu löschen:
+ar . لحذف حسابك بالكامل (بما فيه سجل اللعبة) اذهب إلى
+
+= Ayarlar
+en Settings
+fr Réglages
+ru Настройки
+de Einstellungen
+ar الإعدادات
+
+= “Hesabımı sil”
+en “Delete my account”
+fr « Supprimer mon compte »
+ru «Удалить мой аккаунт»
+de „Mein Konto löschen“
+ar “احذف حسابي”
+
+= Çocuklar:
+en Children:
+fr Enfants :
+ru Дети:
+de Kinder:
+ar الأطفال:
+
+= Küp Arena'yı çocuklar da oynayabilir. 13 yaşından küçükler hesap açamaz; 13–18 yaş arasındaysan hesap açmadan önce anne, baba ya da velinden izin al; veliler istedikleri zaman yukarıdaki yollarla verileri sildirebilir.
+en Children can play Küp Arena too. Under-13s cannot create an account; if you are 13–18, get permission from your parent or guardian before creating one; parents can have the data deleted at any time in the ways above.
+fr Les enfants peuvent aussi jouer à Küp Arena. Les moins de 13 ans ne peuvent pas créer de compte ; entre 13 et 18 ans, demande l'autorisation d'un parent ou tuteur avant ; les parents peuvent faire supprimer les données à tout moment par les moyens ci-dessus.
+ru В Küp Arena могут играть и дети. До 13 лет создать аккаунт нельзя; если тебе 13–18, спроси разрешения у родителей или опекуна; родители могут в любой момент удалить данные способами выше.
+de Auch Kinder können Küp Arena spielen. Unter 13 Jahren ist kein Konto möglich; bist du 13–18, frag vorher deine Eltern oder deinen Vormund; Eltern können die Daten jederzeit auf den oben genannten Wegen löschen lassen.
+ar يمكن للأطفال أيضًا لعب Küp Arena. لا يمكن لمن هم دون 13 عامًا إنشاء حساب؛ وإن كان عمرك بين 13 و18 فاستأذن والديك أو وليّ أمرك قبل ذلك؛ ويمكن للأولياء حذف البيانات في أي وقت بالطرق المذكورة أعلاه.
+
+= 11. Verilerin nerede tutulduğu ve kimlerle paylaşıldığı
+en 11. Where data is kept and who it is shared with
+fr 11. Où sont conservées les données et avec qui elles sont partagées
+ru 11. Где хранятся данные и с кем ими делятся
+de 11. Wo Daten gespeichert und mit wem sie geteilt werden
+ar 11. أين تُحفظ البيانات ومع من تُشارك
+
+= Hesap ve site verileri Google Firebase (Authentication ve Firestore) sunucularında, Avrupa bölgesinde tutulur. Google bu verileri Türkiye dışında da işleyebilir.
+en Account and site data are kept on Google Firebase (Authentication and Firestore) servers in the European region. Google may also process this data outside Türkiye.
+fr Les données du compte et du site sont conservées sur les serveurs Google Firebase (Authentication et Firestore), dans la région Europe. Google peut aussi traiter ces données hors de Turquie.
+ru Данные аккаунта и сайта хранятся на серверах Google Firebase (Authentication и Firestore) в европейском регионе. Google может обрабатывать их и за пределами Турции.
+de Konto- und Seitendaten liegen auf Google-Firebase-Servern (Authentication und Firestore) in der Region Europa. Google kann sie auch außerhalb der Türkei verarbeiten.
+ar تُحفظ بيانات الحساب والموقع على خوادم Google Firebase (Authentication وFirestore) في المنطقة الأوروبية. وقد تعالج Google هذه البيانات خارج تركيا أيضًا.
+
+= Site GitHub Pages üzerinde yayımlanır; GitHub sunucu güvenliği için erişim kayıtları (IP adresi gibi) tutabilir.
+en The site is hosted on GitHub Pages; GitHub may keep access logs (such as IP addresses) for server security.
+fr Le site est hébergé sur GitHub Pages ; GitHub peut conserver des journaux d'accès (comme l'adresse IP) pour la sécurité des serveurs.
+ru Сайт размещён на GitHub Pages; GitHub может хранить журналы доступа (например, IP-адреса) для безопасности серверов.
+de Die Seite wird über GitHub Pages bereitgestellt; GitHub kann zur Serversicherheit Zugriffsprotokolle (etwa IP-Adressen) speichern.
+ar يُستضاف الموقع على GitHub Pages؛ وقد يحتفظ GitHub بسجلات الوصول (مثل عنوان IP) لأمان الخوادم.
+
+= Yazı tipleri Google Fonts'tan yüklenir.
+en Fonts are loaded from Google Fonts.
+fr Les polices sont chargées depuis Google Fonts.
+ru Шрифты загружаются из Google Fonts.
+de Schriftarten werden von Google Fonts geladen.
+ar تُحمَّل الخطوط من Google Fonts.
+
+= Verilerin bunlar dışında hiçbir üçüncü tarafa satılmaz ya da verilmez; tek istisna, çekiliş ödülünün gönderimi için kargo firmasıdır.
+en Apart from these, your data is never sold or given to any third party; the only exception is the shipping company for sending a giveaway prize.
+fr En dehors de cela, tes données ne sont jamais vendues ni données à un tiers ; la seule exception est le transporteur pour l'envoi d'un lot.
+ru Кроме этого, твои данные никогда не продаются и не передаются третьим лицам; единственное исключение — курьерская служба для отправки приза.
+de Darüber hinaus werden deine Daten nie an Dritte verkauft oder weitergegeben; einzige Ausnahme ist das Versandunternehmen für einen Gewinnspielpreis.
+ar لا تُباع بياناتك ولا تُعطى لأي طرف ثالث عدا ذلك؛ والاستثناء الوحيد شركة الشحن لإرسال جائزة السحب.
+
+= Bütün bağlantılar şifrelidir (HTTPS); veritabanı erişimi güvenlik kurallarıyla sınırlıdır.
+en All connections are encrypted (HTTPS); database access is restricted by security rules.
+fr Toutes les connexions sont chiffrées (HTTPS) ; l'accès à la base de données est limité par des règles de sécurité.
+ru Все соединения зашифрованы (HTTPS); доступ к базе данных ограничен правилами безопасности.
+de Alle Verbindungen sind verschlüsselt (HTTPS); der Datenbankzugriff ist durch Sicherheitsregeln beschränkt.
+ar كل الاتصالات مشفّرة (HTTPS)؛ والوصول إلى قاعدة البيانات مقيّد بقواعد أمان.
+
+= 12. Saklama süresi
+en 12. Retention period
+fr 12. Durée de conservation
+ru 12. Срок хранения
+de 12. Speicherdauer
+ar 12. مدة الاحتفاظ
+
+= Hesap verilerin, hesabını silene kadar saklanır.
+en Your account data is kept until you delete your account.
+fr Les données de ton compte sont conservées jusqu'à la suppression de ton compte.
+ru Данные аккаунта хранятся, пока ты его не удалишь.
+de Deine Kontodaten werden gespeichert, bis du dein Konto löschst.
+ar تُحفظ بيانات حسابك إلى أن تحذفه.
+
+= Ev yarışması sonuç tabloları ve rekorlar yarışma geçmişinin parçası olarak saklanır; hesabını silince profilin, rekor kaydın ve sıralamadaki girdilerin silinir. Biten yarışmaların sonuç tablolarında adının da kaldırılmasını istersen bize yaz.
+en Home competition result tables and records are kept as part of the competition history; when you delete your account, your profile, record entry and ranking entries are deleted. If you also want your name removed from result tables of finished competitions, write to us.
+fr Les tableaux de résultats et records des compétitions à domicile sont conservés dans l'historique ; si tu supprimes ton compte, ton profil, ta fiche de records et tes entrées de classement sont supprimés. Si tu veux aussi retirer ton nom des résultats des compétitions terminées, écris-nous.
+ru Таблицы результатов и рекорды домашних соревнований хранятся как часть истории; при удалении аккаунта удаляются профиль, запись в рекордах и записи в рейтингах. Если хочешь убрать имя и из таблиц завершённых соревнований — напиши нам.
+de Ergebnistabellen und Rekorde der Heimwettbewerbe bleiben als Teil des Verlaufs erhalten; beim Löschen deines Kontos werden Profil, Rekordeintrag und Ranglisteneinträge gelöscht. Soll dein Name auch aus Ergebnistabellen beendeter Wettbewerbe entfernt werden, schreib uns.
+ar تُحفظ جداول نتائج المسابقات المنزلية والأرقام القياسية جزءًا من سجل المسابقات؛ وعند حذف حسابك يُحذف ملفك وسجلك في الأرقام القياسية وإدخالاتك في الترتيب. إن أردت إزالة اسمك أيضًا من جداول المسابقات المنتهية فراسلنا.
+
+= Hata kayıtları ve şikayetler, işlem bittikten sonra yönetici tarafından silinir.
+en Error logs and reports are deleted by the administrator once they have been handled.
+fr Les journaux d'erreurs et les signalements sont supprimés par l'administrateur une fois traités.
+ru Журналы ошибок и жалобы удаляются администратором после обработки.
+de Fehlerprotokolle und Meldungen löscht der Administrator nach der Bearbeitung.
+ar يحذف المدير سجلات الأخطاء والبلاغات بعد معالجتها.
+
+= Hesapsız cihaz sayacı ve Google Analytics verileri, Google Analytics'in saklama süresine göre tutulur.
+en Account-free device counter and Google Analytics data are kept according to Google Analytics' retention period.
+fr Les données du compteur d'appareils sans compte et de Google Analytics sont conservées selon la durée de conservation de Google Analytics.
+ru Данные счётчика устройств и Google Analytics хранятся в течение срока хранения Google Analytics.
+de Daten des Gerätezählers und von Google Analytics werden gemäß der Aufbewahrungsfrist von Google Analytics gespeichert.
+ar تُحفظ بيانات عدّاد الأجهزة وGoogle Analytics وفق مدة الاحتفاظ في Google Analytics.
+
+= 13. Verilerini silme
+en 13. Deleting your data
+fr 13. Supprimer tes données
+ru 13. Удаление данных
+de 13. Deine Daten löschen
+ar 13. حذف بياناتك
+
+= Hesabını ve buluttaki verilerinin tamamını istediğin zaman silebilirsin:
+en You can delete your account and all your cloud data at any time:
+fr Tu peux supprimer ton compte et toutes tes données cloud à tout moment :
+ru Ты можешь в любой момент удалить аккаунт и все данные в облаке:
+de Du kannst dein Konto und alle Cloud-Daten jederzeit löschen:
+ar يمكنك حذف حسابك وكل بياناتك السحابية في أي وقت:
+
+= Profil
+en Profile
+fr Profil
+ru Профиль
+de Profil
+ar الملف الشخصي
+
+= Hesabı sil
+en Delete account
+fr Supprimer le compte
+ru Удалить аккаунт
+de Konto löschen
+ar حذف الحساب
+
+= ya da
+en or
+fr ou
+ru или
+de oder
+ar أو
+
+= Hesabımı sil
+en Delete my account
+fr Supprimer mon compte
+ru Удалить мой аккаунт
+de Mein Konto löschen
+ar احذف حسابي
+
+= . Adım adım anlatım ve uygulamayı silmiş olsan da kullanabileceğin yollar için:
+en . For step-by-step instructions and ways that work even if you deleted the app:
+fr . Pour les étapes détaillées et les moyens utilisables même si tu as supprimé l'application :
+ru . Пошаговая инструкция и способы, которые работают, даже если приложение удалено:
+de . Schritt-für-Schritt-Anleitung und Wege, die auch nach dem Löschen der App funktionieren:
+ar . للخطوات بالتفصيل والطرق المتاحة حتى لو حذفت التطبيق:
+
+= Hesap ve veri silme
+en Account and data deletion
+fr Suppression du compte et des données
+ru Удаление аккаунта и данных
+de Konto- und Datenlöschung
+ar حذف الحساب والبيانات
+
+= . E-postayla gelen silme isteklerini en geç 30 gün içinde yerine getiririz.
+en . We handle deletion requests sent by email within 30 days at the latest.
+fr . Nous traitons les demandes de suppression envoyées par e-mail sous 30 jours maximum.
+ru . Запросы на удаление по почте мы выполняем не позднее чем за 30 дней.
+de . Löschanfragen per E-Mail erledigen wir spätestens innerhalb von 30 Tagen.
+ar . ننفّذ طلبات الحذف الواردة بالبريد خلال 30 يومًا على الأكثر.
+
+= 14. Çocuklar
+en 14. Children
+fr 14. Enfants
+ru 14. Дети
+de 14. Kinder
+ar 14. الأطفال
+
+= 13 yaş altındaki çocuklara yönelik değildir
+en is not intended for children under 13
+fr ne s'adresse pas aux enfants de moins de 13 ans
+ru не предназначена для детей младше 13 лет
+de richtet sich nicht an Kinder unter 13 Jahren
+ar غير موجّهة للأطفال دون 13 عامًا
+
+= ; 13 yaşından küçükler hesap açmamalıdır. 13–18 yaş arasındaysan hesap açmadan önce anne, baba ya da velinden izin al. Veliler, çocuklarına ait verilerin silinmesini
+en ; under-13s should not create an account. If you are 13–18, get permission from your parent or guardian before creating one. Parents can request deletion of their child's data at
+fr ; les moins de 13 ans ne doivent pas créer de compte. Entre 13 et 18 ans, demande l'autorisation d'un parent ou tuteur avant. Les parents peuvent demander la suppression des données de leur enfant à
+ru ; детям до 13 лет нельзя создавать аккаунт. Если тебе 13–18, спроси разрешения у родителей или опекуна. Родители могут запросить удаление данных ребёнка по адресу
+de ; Kinder unter 13 sollten kein Konto anlegen. Bist du 13–18, frag vorher deine Eltern oder deinen Vormund. Eltern können die Löschung der Daten ihres Kindes anfordern unter
+ar ؛ يجب ألا ينشئ من هم دون 13 عامًا حسابًا. إن كان عمرك بين 13 و18 فاستأذن والديك أو وليّ أمرك قبل ذلك. يمكن للأولياء طلب حذف بيانات أطفالهم عبر
+
+= adresinden isteyebilir.
+en .
+fr .
+ru .
+de .
+ar .
+
+= 15. Değişiklikler ve iletişim
+en 15. Changes and contact
+fr 15. Modifications et contact
+ru 15. Изменения и контакты
+de 15. Änderungen und Kontakt
+ar 15. التغييرات والتواصل
+
+= Bu metni güncellediğimizde aşağıdaki tarih değişir. Önemli değişikliklerde sitede duyuru yaparız. Sorular, istekler ve şikayetler için:
+en When we update this text, the date below changes. We announce important changes on the site. For questions, requests and complaints:
+fr Quand nous mettons ce texte à jour, la date ci-dessous change. Nous annonçons les changements importants sur le site. Pour les questions, demandes et réclamations :
+ru При обновлении этого текста меняется дата ниже. О важных изменениях мы сообщаем на сайте. Вопросы, просьбы и жалобы:
+de Wenn wir diesen Text aktualisieren, ändert sich das Datum unten. Wichtige Änderungen kündigen wir auf der Seite an. Für Fragen, Anfragen und Beschwerden:
+ar عند تحديث هذا النص يتغيّر التاريخ أدناه. ونعلن التغييرات المهمة على الموقع. للأسئلة والطلبات والشكاوى:
+
+= Son güncelleme: {0}
+en Last updated: {0}
+fr Dernière mise à jour : {0}
+ru Последнее обновление: {0}
+de Zuletzt aktualisiert: {0}
+ar آخر تحديث: {0}
+
+= 12 Kasım 2026
+en November 12, 2026
+fr 12 novembre 2026
+ru 12 ноября 2026
+de 12. November 2026
+ar 12 نوفمبر 2026

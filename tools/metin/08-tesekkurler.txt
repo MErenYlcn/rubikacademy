@@ -1,0 +1,547 @@
+# Teşekkürler (tesekkurler.html)
+
+= TEŞEKKÜRLER
+en THANKS
+fr REMERCIEMENTS
+ru БЛАГОДАРНОСТИ
+de DANKSAGUNG
+ar شكر وتقدير
+
+= Teşekkürler 🙏
+en Thank you 🙏
+fr Merci 🙏
+ru Спасибо 🙏
+de Danke 🙏
+ar شكرًا 🙏
+
+= Rubik Academy, bilgisini ve emeğini paylaşan insanların ve projelerin üzerine kuruldu. Bu sayfa onlar için.
+en Rubik Academy is built on people and projects who shared their knowledge and work. This page is for them.
+fr Rubik Academy repose sur des personnes et des projets qui ont partagé leur savoir et leur travail. Cette page leur est dédiée.
+ru Rubik Academy построена на знаниях и труде людей и проектов, которые ими делятся. Эта страница — для них.
+de Rubik Academy baut auf Menschen und Projekten auf, die ihr Wissen und ihre Arbeit geteilt haben. Diese Seite ist für sie.
+ar بُنيت Rubik Academy على أشخاص ومشاريع شاركوا معرفتهم وجهدهم. هذه الصفحة من أجلهم.
+
+= Rubik Academy'yi, küp çözmeyi öğrenmek isteyen herkesin ihtiyaç duyduğu her şeyi Türkçe, ücretsiz ve tek bir yerde bulabilmesi için kurdum. İlk küpünü eline alan birinin de, saniyelerle uğraşan bir yarışmacının da burada kendine göre bir yol bulabilmesini istedim.
+en I built Rubik Academy so that anyone who wants to learn to solve the cube can find everything they need for free and in one place. I wanted both someone holding their first cube and a competitor chasing seconds to find their own path here.
+fr J'ai créé Rubik Academy pour que toute personne voulant apprendre à résoudre le cube trouve tout ce dont elle a besoin, gratuitement et au même endroit. Je voulais que celui qui tient son premier cube comme le compétiteur qui chasse les secondes y trouvent leur chemin.
+ru Я создал Rubik Academy, чтобы каждый, кто хочет научиться собирать кубик, мог найти всё нужное бесплатно и в одном месте. Я хотел, чтобы и тот, кто впервые взял кубик, и спортсмен, борющийся за секунды, нашли здесь свой путь.
+de Ich habe Rubik Academy gebaut, damit alle, die den Würfel lösen lernen wollen, alles Nötige kostenlos an einem Ort finden. Wer seinen ersten Würfel in der Hand hält, soll hier genauso seinen Weg finden wie jemand, der um Sekunden kämpft.
+ar أنشأت Rubik Academy ليجد كل من يريد تعلّم حلّ المكعب كل ما يحتاجه مجانًا وفي مكان واحد. أردت أن يجد هنا طريقه من يمسك مكعبه الأول ومن يتسابق على الثواني أيضًا.
+
+= Bu yolu tek başıma yürümedim. Küp dünyasının bilgisini cömertçe paylaşan bir geleneği var. Aşağıdaki projeleri inceledim, bazılarını doğrudan kullandım, bazılarından fikir aldım. Onların emeği olmasaydı Rubik Academy bu kadar kısa sürede bu noktaya gelemezdi.
+en I didn't walk this path alone. The cubing world has a tradition of generously sharing its knowledge. I studied the projects below, used some of them directly and took ideas from others. Without their work, Rubik Academy could not have come this far so quickly.
+fr Je n'ai pas fait ce chemin seul. Le monde du cube a une tradition de partage généreux du savoir. J'ai étudié les projets ci-dessous, j'en ai utilisé certains directement et je me suis inspiré d'autres. Sans leur travail, Rubik Academy n'en serait pas là aussi vite.
+ru Я прошёл этот путь не один. В мире кубиков есть традиция щедро делиться знаниями. Я изучил проекты ниже, некоторые использовал напрямую, у других взял идеи. Без их труда Rubik Academy не достигла бы этого так быстро.
+de Diesen Weg bin ich nicht allein gegangen. Die Cubing-Welt hat die Tradition, ihr Wissen großzügig zu teilen. Ich habe die folgenden Projekte studiert, einige direkt genutzt, mich von anderen inspirieren lassen. Ohne ihre Arbeit wäre Rubik Academy nicht so schnell so weit gekommen.
+ar لم أسلك هذا الطريق وحدي. لعالم المكعب تقليد في مشاركة المعرفة بسخاء. درست المشاريع أدناه، واستخدمت بعضها مباشرة، واستلهمت أفكارًا من بعضها. لولا جهدهم لما وصلت Rubik Academy إلى هنا بهذه السرعة.
+
+= Emeğini, zamanını ve bilgisini bu toplulukla paylaşan herkese içten teşekkürler. İyi ki varsınız.
+en Heartfelt thanks to everyone who shares their work, time and knowledge with this community. We're glad you're here.
+fr Un grand merci à toutes celles et ceux qui partagent leur travail, leur temps et leur savoir avec cette communauté. Merci d'être là.
+ru Искренняя благодарность всем, кто делится с сообществом трудом, временем и знаниями. Спасибо, что вы есть.
+de Herzlichen Dank an alle, die ihre Arbeit, Zeit und ihr Wissen mit dieser Community teilen. Schön, dass es euch gibt.
+ar شكر من القلب لكل من يشارك جهده ووقته ومعرفته مع هذا المجتمع. وجودكم نعمة.
+
+= Rubik Academy kurucusu
+en Founder of Rubik Academy
+fr Fondateur de Rubik Academy
+ru Основатель Rubik Academy
+de Gründer von Rubik Academy
+ar مؤسس Rubik Academy
+
+= Referanslar
+en References
+fr Références
+ru Источники
+de Referenzen
+ar المراجع
+
+= Yararlandığımız projeler
+en Projects we built on
+fr Projets dont nous nous servons
+ru Проекты, на которые мы опираемся
+de Projekte, auf denen wir aufbauen
+ar مشاريع استفدنا منها
+
+= Her birinden ne aldığımızı yazdık. Üstüne ne kurduğumuzu görmek için dokun.
+en We noted what we took from each one. Tap to see what we built on top.
+fr Nous avons indiqué ce que nous avons pris à chacun. Touche pour voir ce que nous avons construit par-dessus.
+ru Мы написали, что взяли у каждого. Нажми, чтобы увидеть, что мы построили сверху.
+de Wir haben notiert, was wir von jedem übernommen haben. Tippe, um zu sehen, was wir darauf aufgebaut haben.
+ar كتبنا ما أخذناه من كل مشروع. اضغط لترى ما بنيناه فوقه.
+
+= Mıknatıs Timer'ın tamamı: telefonun sensörüyle küpteki mıknatısları algılama, küp kalkınca başlayan ve masaya bırakılınca duran süre, küpe göre ayar.
+en The whole Magnet Timer: detecting the magnets in the cube with the phone's sensor, a timer that starts when the cube is lifted and stops when it is put down, and per-cube calibration.
+fr Tout le chrono magnétique : détection des aimants du cube avec le capteur du téléphone, chrono qui démarre quand le cube est soulevé et s'arrête quand il est reposé, réglage selon le cube.
+ru Весь магнитный таймер: обнаружение магнитов кубика датчиком телефона, время, которое стартует при подъёме кубика и останавливается, когда его ставят, настройка под кубик.
+de Der komplette Magnet-Timer: Erkennen der Würfelmagnete mit dem Handysensor, Zeit, die beim Anheben startet und beim Abstellen stoppt, Kalibrierung je Würfel.
+ar المؤقّت المغناطيسي كله: اكتشاف مغناطيسات المكعب بمستشعر الهاتف، ووقت يبدأ عند رفع المكعب ويتوقّف عند وضعه، وضبط حسب المكعب.
+
+= Üstüne ne kurduk:
+en What we built on top:
+fr Ce que nous avons ajouté :
+ru Что мы добавили:
+de Was wir darauf gebaut haben:
+ar ما بنيناه فوقه:
+
+= Kendi kodumuzla yazıp ev yarışmalarına bağladık. Yeni karıştırma yapılmadan süre başlamasın diye bir kilit ekledik; süre, küp telefona geri konunca ya da ekrana dokunulunca da durabiliyor.
+en We wrote it with our own code and connected it to home competitions. We added a lock so the timer can't start before a new scramble; the timer can also stop when the cube is put back on the phone or the screen is tapped.
+fr Nous l'avons écrit avec notre propre code et relié aux compétitions à domicile. Nous avons ajouté un verrou pour que le chrono ne démarre pas sans nouveau mélange ; il peut aussi s'arrêter quand le cube est reposé sur le téléphone ou quand on touche l'écran.
+ru Мы написали его своим кодом и подключили к домашним соревнованиям. Добавили блокировку, чтобы время не стартовало без нового скрамбла; остановить его можно и вернув кубик на телефон, и коснувшись экрана.
+de Wir haben ihn mit eigenem Code geschrieben und an die Heimwettbewerbe angebunden. Eine Sperre verhindert, dass die Zeit ohne neuen Scramble startet; sie stoppt auch, wenn der Würfel zurück aufs Handy gelegt oder der Bildschirm angetippt wird.
+ar كتبناه بشيفرتنا وربطناه بالمسابقات المنزلية. أضفنا قفلًا كي لا يبدأ الوقت دون خلط جديد؛ ويمكن أن يتوقّف الوقت أيضًا عند إعادة المكعب إلى الهاتف أو لمس الشاشة.
+
+= Timer akışı, iki elle hızlı çevirmeye uygun klavye tuş düzeni ve donanım timer ile akıllı küp protokollerine dair notlar.
+en The timer flow, a keyboard layout suited to fast two-handed turning, and notes on hardware timer and smart cube protocols.
+fr Le déroulement du chrono, une disposition de clavier adaptée aux mouvements rapides à deux mains, et des notes sur les protocoles des chronos matériels et cubes connectés.
+ru Логика таймера, раскладка клавиш для быстрого вращения двумя руками и заметки о протоколах аппаратных таймеров и смарт-кубов.
+de Der Timer-Ablauf, eine Tastenbelegung für schnelles beidhändiges Drehen und Notizen zu Protokollen von Hardware-Timern und Smartcubes.
+ar مسار المؤقّت، وتوزيع مفاتيح يناسب التدوير السريع باليدين، وملاحظات حول بروتوكولات المؤقّتات والمكعبات الذكية.
+
+= Sanal küpte aynı tuş düzenini kullandık. Stackmat / SpeedStacks / YJ timer'ları ses kablosu üzerinden okuyan donanım timer'ı kendimiz yazdık (Gen 3, 4 ve 5, kutup otomatik bulunur).
+en We used the same key layout in the virtual cube. We wrote our own hardware timer that reads Stackmat / SpeedStacks / YJ timers over an audio cable (Gen 3, 4 and 5, polarity detected automatically).
+fr Nous avons repris la même disposition de touches dans le cube virtuel. Nous avons écrit nous-mêmes le chrono matériel qui lit les chronos Stackmat / SpeedStacks / YJ par câble audio (Gen 3, 4 et 5, polarité détectée automatiquement).
+ru В виртуальном кубике мы использовали ту же раскладку. Аппаратный таймер, читающий Stackmat / SpeedStacks / YJ через аудиокабель, мы написали сами (Gen 3, 4 и 5, полярность определяется автоматически).
+de Im virtuellen Würfel nutzen wir dieselbe Tastenbelegung. Den Hardware-Timer, der Stackmat-/SpeedStacks-/YJ-Timer per Audiokabel ausliest, haben wir selbst geschrieben (Gen 3, 4 und 5, Polarität wird automatisch erkannt).
+ar استخدمنا توزيع المفاتيح نفسه في المكعب الافتراضي. وكتبنا بأنفسنا المؤقّت الذي يقرأ مؤقّتات Stackmat / SpeedStacks / YJ عبر كابل الصوت (الجيل 3 و4 و5، وتُكتشف القطبية تلقائيًا).
+
+= 3B küp oynatıcısı (TwistyPlayer), notasyon ve bulmaca geometrisi. Kütüphaneyi değiştirmeden kullanıyoruz.
+en The 3D cube player (TwistyPlayer), notation and puzzle geometry. We use the library unmodified.
+fr Le lecteur de cube 3D (TwistyPlayer), la notation et la géométrie des puzzles. Nous utilisons la bibliothèque sans la modifier.
+ru 3D-плеер кубика (TwistyPlayer), нотация и геометрия головоломок. Библиотеку используем без изменений.
+de Der 3D-Würfelplayer (TwistyPlayer), Notation und Puzzle-Geometrie. Wir nutzen die Bibliothek unverändert.
+ar مشغّل المكعب ثلاثي الأبعاد (TwistyPlayer) والترميز وهندسة الألغاز. نستخدم المكتبة دون تعديل.
+
+= Üstüne 54 etiketlik kendi küp modelimizi kurduk: sanal küp, çözülünce duran süre, akıllı küp çözüm tekrarı ve algoritma oynatıcısı.
+en On top of it we built our own 54-sticker cube model: the virtual cube, a timer that stops when solved, smart cube solve replay and the algorithm player.
+fr Par-dessus, nous avons construit notre propre modèle de cube à 54 stickers : cube virtuel, chrono qui s'arrête à la résolution, replay des résolutions du cube connecté et lecteur d'algorithmes.
+ru Поверх неё мы построили свою модель кубика из 54 наклеек: виртуальный кубик, время, останавливающееся при сборке, повтор сборок смарт-куба и плеер алгоритмов.
+de Darauf haben wir unser eigenes Würfelmodell mit 54 Stickern gebaut: virtueller Würfel, Zeit, die beim Lösen stoppt, Smartcube-Solve-Wiederholung und Algorithmus-Player.
+ar بنينا فوقها نموذج مكعب خاصًا بنا من 54 ملصقًا: المكعب الافتراضي، ووقت يتوقّف عند الحل، وإعادة حلول المكعب الذكي، ومشغّل الخوارزميات.
+
+= Lucas Garron ve cubing.js ekibi ·
+en Lucas Garron and the cubing.js team ·
+fr Lucas Garron et l'équipe cubing.js ·
+ru Лукас Гаррон и команда cubing.js ·
+de Lucas Garron und das cubing.js-Team ·
+ar لوكاس غارون وفريق cubing.js ·
+
+= cube.js ve Kociemba algoritması
+en cube.js and the Kociemba algorithm
+fr cube.js et l'algorithme de Kociemba
+ru cube.js и алгоритм Коцембы
+de cube.js und der Kociemba-Algorithmus
+ar cube.js وخوارزمية Kociemba
+
+= İki aşamalı (Kociemba) çözüm algoritması ve küp modeli.
+en The two-phase (Kociemba) solving algorithm and cube model.
+fr L'algorithme de résolution en deux phases (Kociemba) et le modèle de cube.
+ru Двухфазный алгоритм решения (Коцемба) и модель кубика.
+de Der Zwei-Phasen-Lösungsalgorithmus (Kociemba) und das Würfelmodell.
+ar خوارزمية الحل ذات المرحلتين (Kociemba) ونموذج المكعب.
+
+= Çözücüyü arayüzü dondurmasın diye Web Worker'da çalıştırdık, kamerayla renk taramayı ve durum doğrulamayı ekledik. Cross çözücüde Kociemba'nın kenar numaralandırmasıyla kendi BFS mesafe tablomuzu kurduk.
+en We run the solver in a Web Worker so it doesn't freeze the interface, and added camera color scanning and state validation. For the cross solver we built our own BFS distance table using Kociemba's edge numbering.
+fr Nous exécutons le solveur dans un Web Worker pour ne pas figer l'interface, et avons ajouté le scan des couleurs par caméra et la validation de l'état. Pour le solveur de croix, nous avons construit notre propre table de distances BFS avec la numérotation des arêtes de Kociemba.
+ru Решатель работает в Web Worker, чтобы не подвешивать интерфейс; мы добавили сканирование цветов камерой и проверку состояния. Для решателя креста построили свою BFS-таблицу расстояний на основе нумерации рёбер Коцембы.
+de Wir lassen den Löser in einem Web Worker laufen, damit die Oberfläche nicht einfriert, und haben Farbscan per Kamera und Zustandsprüfung ergänzt. Für den Cross-Löser haben wir mit Kociembas Kantennummerierung eine eigene BFS-Distanztabelle gebaut.
+ar نشغّل الحلّال في Web Worker كي لا تتجمّد الواجهة، وأضفنا مسح الألوان بالكاميرا والتحقّق من الحالة. وفي حلّال الصليب بنينا جدول مسافات BFS خاصًا بنا بترقيم الحواف لدى Kociemba.
+
+= cubecore ve gan-web-bluetooth
+en cubecore and gan-web-bluetooth
+fr cubecore et gan-web-bluetooth
+ru cubecore и gan-web-bluetooth
+de cubecore und gan-web-bluetooth
+ar cubecore وgan-web-bluetooth
+
+= GAN, MoYu, QiYi gibi akıllı küplere ve timer'lara Bluetooth ile bağlanma.
+en Connecting over Bluetooth to smart cubes and timers such as GAN, MoYu and QiYi.
+fr Connexion en Bluetooth aux cubes et chronos connectés comme GAN, MoYu, QiYi.
+ru Подключение по Bluetooth к смарт-кубам и таймерам GAN, MoYu, QiYi и др.
+de Bluetooth-Verbindung zu Smartcubes und Timern wie GAN, MoYu, QiYi.
+ar الاتصال عبر البلوتوث بالمكعبات والمؤقّتات الذكية مثل GAN وMoYu وQiYi.
+
+= Kütüphaneye GAN 251 ui 2x2 Gen4 desteğini (anahtar çifti ve hamle çözme) ekledik. Bağlantının üstüne CFOP aşama analizi, öneriler, çözüm geçmişi ve ev yarışması entegrasyonunu kurduk.
+en We added GAN 251 ui 2x2 Gen4 support (key pair and move decoding) to the library. On top of the connection we built CFOP step analysis, tips, solve history and home competition integration.
+fr Nous avons ajouté à la bibliothèque la prise en charge du GAN 251 ui 2x2 Gen4 (paire de clés et décodage des mouvements). Par-dessus la connexion, nous avons construit l'analyse des étapes CFOP, des conseils, l'historique des résolutions et l'intégration aux compétitions à domicile.
+ru Мы добавили в библиотеку поддержку GAN 251 ui 2x2 Gen4 (пара ключей и декодирование ходов). Поверх подключения построили анализ этапов CFOP, советы, историю сборок и интеграцию с домашними соревнованиями.
+de Wir haben der Bibliothek Unterstützung für den GAN 251 ui 2x2 Gen4 (Schlüsselpaar und Zugdekodierung) hinzugefügt. Darauf bauen CFOP-Schrittanalyse, Tipps, Solve-Verlauf und die Anbindung an Heimwettbewerbe auf.
+ar أضفنا إلى المكتبة دعم GAN 251 ui 2x2 Gen4 (زوج المفاتيح وفك ترميز الحركات). وبنينا فوق الاتصال تحليل مراحل CFOP والنصائح وسجل الحلول والتكامل مع المسابقات المنزلية.
+
+= 2x2 ve 3x3 algoritma setleri: hangi case için hangi algoritmanın kullanılacağı.
+en 2x2 and 3x3 algorithm sets: which algorithm to use for which case.
+fr Sets d'algorithmes 2x2 et 3x3 : quel algorithme utiliser pour quel cas.
+ru Наборы алгоритмов 2x2 и 3x3: какой алгоритм для какого кейса.
+de 2x2- und 3x3-Algorithmus-Sets: welcher Algorithmus für welchen Case.
+ar مجموعات خوارزميات 2x2 و3x3: أي خوارزمية تُستخدم لأي حالة.
+
+= Algoritmaları kendi veri yapımıza aktardık ve her case'i 3B oynatıcıda gösterdik. Üstüne öğreniyorum / biliyorum takibi, her case için kendi algoritmanı yazma, antrenör, tanıma pratiği ve yazdırılabilir listeler ekledik.
+en We moved the algorithms into our own data structure and show every case in the 3D player. On top we added learning / known tracking, writing your own algorithm for each case, the trainer, recognition practice and printable lists.
+fr Nous avons importé les algorithmes dans notre propre structure de données et montrons chaque cas dans le lecteur 3D. Nous avons ajouté le suivi « j'apprends / je connais », la saisie de ton propre algorithme pour chaque cas, l'entraîneur, la pratique de reconnaissance et des listes imprimables.
+ru Мы перенесли алгоритмы в свою структуру данных и показываем каждый кейс в 3D-плеере. Добавили отметки «учу / знаю», свои алгоритмы для каждого кейса, тренажёр, практику распознавания и списки для печати.
+de Wir haben die Algorithmen in unsere eigene Datenstruktur übernommen und zeigen jeden Case im 3D-Player. Dazu kamen „lerne ich / kann ich“-Tracking, eigene Algorithmen pro Case, der Trainer, Erkennungsübungen und druckbare Listen.
+ar نقلنا الخوارزميات إلى بنية بياناتنا وعرضنا كل حالة في المشغّل ثلاثي الأبعاد. وأضفنا متابعة «أتعلّمها / أعرفها»، وكتابة خوارزميتك لكل حالة، والمدرّب، وتمرين التعرّف، وقوائم قابلة للطباعة.
+
+= Square-1 algoritma setleri: 169 cubeshape durumu, CO, EO, CP, EP ve parite.
+en Square-1 algorithm sets: 169 cubeshape cases, CO, EO, CP, EP and parity.
+fr Sets d'algorithmes Square-1 : 169 cas de cubeshape, CO, EO, CP, EP et parité.
+ru Наборы алгоритмов Square-1: 169 случаев cubeshape, CO, EO, CP, EP и чётность.
+de Square-1-Algorithmus-Sets: 169 Cubeshape-Fälle, CO, EO, CP, EP und Parität.
+ar مجموعات خوارزميات Square-1: 169 حالة cubeshape وCO وEO وCP وEP والتكافؤ.
+
+= Her algoritmayı simülasyonda tek tek doğruladık, doğru renk şemasıyla kendi diyagramlarımızı çizdik ve setleri antrenöre bağladık.
+en We verified every algorithm one by one in a simulation, drew our own diagrams with the correct color scheme and connected the sets to the trainer.
+fr Nous avons vérifié chaque algorithme un par un en simulation, dessiné nos propres diagrammes avec le bon schéma de couleurs et relié les sets à l'entraîneur.
+ru Мы проверили каждый алгоритм в симуляции, нарисовали свои схемы с правильной цветовой схемой и подключили наборы к тренажёру.
+de Wir haben jeden Algorithmus einzeln in einer Simulation geprüft, eigene Diagramme mit dem richtigen Farbschema gezeichnet und die Sets an den Trainer angebunden.
+ar تحقّقنا من كل خوارزمية واحدة واحدة في المحاكاة، ورسمنا مخططاتنا بنظام الألوان الصحيح، وربطنا المجموعات بالمدرّب.
+
+= LowCubes ve CubeRoot
+en LowCubes and CubeRoot
+fr LowCubes et CubeRoot
+ru LowCubes и CubeRoot
+de LowCubes und CubeRoot
+ar LowCubes وCubeRoot
+
+= FTO L3T (3-Look, 2-Look, 1-Look) algoritma verisi.
+en FTO L3T (3-Look, 2-Look, 1-Look) algorithm data.
+fr Données d'algorithmes FTO L3T (3-Look, 2-Look, 1-Look).
+ru Данные алгоритмов FTO L3T (3-Look, 2-Look, 1-Look).
+de FTO-L3T-Algorithmusdaten (3-Look, 2-Look, 1-Look).
+ar بيانات خوارزميات FTO L3T (3-Look و2-Look و1-Look).
+
+= Algoritmaları simülasyonla doğruladık ve FTO diyagramlarını sayfada kendimiz çizdik.
+en We verified the algorithms by simulation and draw the FTO diagrams ourselves on the page.
+fr Nous avons vérifié les algorithmes par simulation et dessinons nous-mêmes les diagrammes FTO sur la page.
+ru Мы проверили алгоритмы симуляцией и сами рисуем схемы FTO на странице.
+de Wir haben die Algorithmen per Simulation geprüft und zeichnen die FTO-Diagramme selbst auf der Seite.
+ar تحقّقنا من الخوارزميات بالمحاكاة ونرسم مخططات FTO بأنفسنا في الصفحة.
+
+= El eklemlerini bulan Hand Landmarker modeli.
+en The Hand Landmarker model that finds hand joints.
+fr Le modèle Hand Landmarker qui repère les articulations de la main.
+ru Модель Hand Landmarker, находящая суставы руки.
+de Das Hand-Landmarker-Modell, das Handgelenkpunkte findet.
+ar نموذج Hand Landmarker الذي يحدّد مفاصل اليد.
+
+= Kamera Timer'ın tüm mantığı bize ait: el eşleme, titremeye dayanıklı sabitlik ölçümü, süre başlatma/durdurma durum makinesi ve hamle sayımı; hepsi arayüzü kasmasın diye Web Worker'da.
+en All of the Camera Timer's logic is ours: hand matching, jitter-resistant stillness measurement, the start/stop state machine and move counting; all in a Web Worker so the interface doesn't lag.
+fr Toute la logique du chrono caméra est la nôtre : appariement des mains, mesure d'immobilité résistante aux tremblements, machine d'états démarrage/arrêt et comptage des mouvements ; le tout dans un Web Worker pour ne pas ralentir l'interface.
+ru Вся логика камерного таймера — наша: сопоставление рук, устойчивое к дрожанию измерение неподвижности, конечный автомат старта/остановки и подсчёт ходов; всё в Web Worker, чтобы интерфейс не тормозил.
+de Die gesamte Logik des Kamera-Timers stammt von uns: Hand-Zuordnung, zitterfeste Ruhemessung, Start/Stopp-Zustandsautomat und Zugzählung; alles im Web Worker, damit die Oberfläche nicht ruckelt.
+ar منطق مؤقّت الكاميرا كله من صنعنا: مطابقة اليدين، وقياس الثبات المقاوم للارتجاف، وآلة حالات البدء/الإيقاف، وعدّ الحركات؛ وكلها في Web Worker كي لا تتباطأ الواجهة.
+
+= 3B sahne ve çizim motoru.
+en 3D scene and rendering engine.
+fr Moteur de scène et de rendu 3D.
+ru Движок 3D-сцены и рендеринга.
+de 3D-Szenen- und Rendering-Engine.
+ar محرّك المشهد والرسم ثلاثي الأبعاد.
+
+= Küp Arena oyununun 3B sahneleri ve oyun mantığı bu motorun üzerine yazıldı.
+en The 3D scenes and game logic of the Küp Arena game are built on this engine.
+fr Les scènes 3D et la logique du jeu Küp Arena sont construites sur ce moteur.
+ru 3D-сцены и игровая логика Küp Arena написаны на этом движке.
+de Die 3D-Szenen und die Spiellogik von Küp Arena bauen auf dieser Engine auf.
+ar بُنيت مشاهد لعبة Küp Arena ثلاثية الأبعاد ومنطقها على هذا المحرّك.
+
+= mrdoob ve katkıcılar ·
+en mrdoob and contributors ·
+fr mrdoob et contributeurs ·
+ru mrdoob и участники ·
+de mrdoob und Mitwirkende ·
+ar mrdoob والمساهمون ·
+
+= Siteler
+en Websites
+fr Sites
+ru Сайты
+de Websites
+ar المواقع
+
+= Kaynak ve ilham aldığımız yerler
+en Where we found sources and inspiration
+fr Nos sources et inspirations
+ru Источники и вдохновение
+de Quellen und Inspiration
+ar مصادرنا وإلهامنا
+
+= WhatsApp toplulukları
+en WhatsApp communities
+fr Communautés WhatsApp
+ru Сообщества в WhatsApp
+de WhatsApp-Communitys
+ar مجتمعات واتساب
+
+= Topluluk
+en Community
+fr Communauté
+ru Сообщество
+de Community
+ar المجتمع
+
+= Ve en çok size
+en And most of all, to you
+fr Et surtout, à vous
+ru И больше всего — вам
+de Und vor allem euch
+ar وقبل كل شيء، لكم
+
+= Rubik Academy'yi asıl büyüten şey kod değil, insanlar.
+en What really grows Rubik Academy isn't code, it's people.
+fr Ce qui fait vraiment grandir Rubik Academy, ce n'est pas le code, ce sont les gens.
+ru Rubik Academy растёт не благодаря коду, а благодаря людям.
+de Was Rubik Academy wirklich wachsen lässt, ist nicht Code, sondern Menschen.
+ar ما يُنمّي Rubik Academy حقًا ليس الشيفرة بل الناس.
+
+= Rubik Academy topluluğu
+en The Rubik Academy community
+fr La communauté Rubik Academy
+ru Сообщество Rubik Academy
+de Die Rubik-Academy-Community
+ar مجتمع Rubik Academy
+
+= Geri bildirim gönderenler
+en Everyone who sent feedback
+fr Celles et ceux qui ont envoyé un avis
+ru Все, кто присылал отзывы
+de Alle, die Feedback geschickt haben
+ar من أرسلوا ملاحظاتهم
+
+= Test edenler
+en Testers
+fr Les testeurs
+ru Тестировщики
+de Tester
+ar المختبِرون
+
+= Ev yarışmacıları
+en Home competitors
+fr Les participants aux compétitions à domicile
+ru Участники домашних соревнований
+de Heimwettbewerb-Teilnehmer
+ar متسابقو المسابقات المنزلية
+
+= Çekiliş ve oda düzenleyenler
+en Giveaway and room organizers
+fr Les organisateurs de tirages et de salles
+ru Организаторы розыгрышей и комнат
+de Organisatoren von Gewinnspielen und Räumen
+ar منظّمو السحوبات والغرف
+
+= Aileler ve öğretmenler
+en Families and teachers
+fr Les familles et les enseignants
+ru Семьи и учителя
+de Familien und Lehrkräfte
+ar العائلات والمعلّمون
+
+= Dünya küp topluluğu ve WCA
+en The worldwide cubing community and the WCA
+fr La communauté mondiale du cube et la WCA
+ru Мировое сообщество кубистов и WCA
+de Die weltweite Cubing-Community und die WCA
+ar مجتمع المكعب العالمي وWCA
+
+= Kütüphaneler, lisanslar ve telif bildirimleri
+en Libraries, licenses and copyright notices
+fr Bibliothèques, licences et mentions de droits d'auteur
+ru Библиотеки, лицензии и уведомления об авторских правах
+de Bibliotheken, Lizenzen und Urheberrechtshinweise
+ar المكتبات والتراخيص وإشعارات حقوق النشر
+
+= Kullanılan kütüphaneler
+en Libraries used
+fr Bibliothèques utilisées
+ru Используемые библиотеки
+de Verwendete Bibliotheken
+ar المكتبات المستخدمة
+
+= · {0} ve katkıcılar
+en · {0} and contributors
+fr · {0} et contributeurs
+ru · {0} и участники
+de · {0} und Mitwirkende
+ar · {0} والمساهمون
+
+= · Simple Icons katkıcıları
+en · Simple Icons contributors
+fr · contributeurs de Simple Icons
+ru · участники Simple Icons
+de · Simple-Icons-Mitwirkende
+ar · مساهمو Simple Icons
+
+= Telif bildirimleri
+en Copyright notices
+fr Mentions de droits d'auteur
+ru Уведомления об авторских правах
+de Urheberrechtshinweise
+ar إشعارات حقوق النشر
+
+= Sitenin bazı bölümleri yukarıdaki projelerin kodlarını, verilerini ya da fikirlerini kullanır. Her proje kendi telif hakkını ve lisansını korur.
+en Some parts of the site use code, data or ideas from the projects above. Each project keeps its own copyright and license.
+fr Certaines parties du site utilisent le code, les données ou les idées des projets ci-dessus. Chaque projet conserve ses propres droits d'auteur et sa licence.
+ru Некоторые части сайта используют код, данные или идеи проектов выше. Каждый проект сохраняет свои авторские права и лицензию.
+de Einige Teile der Seite nutzen Code, Daten oder Ideen der oben genannten Projekte. Jedes Projekt behält sein eigenes Urheberrecht und seine Lizenz.
+ar تستخدم بعض أجزاء الموقع شيفرة المشاريع أعلاه أو بياناتها أو أفكارها. ويحتفظ كل مشروع بحقوق نشره وترخيصه.
+
+= © Lucas Garron ve cubing.js katkıcıları (cubing.js)
+en © Lucas Garron and cubing.js contributors (cubing.js)
+fr © Lucas Garron et les contributeurs de cubing.js (cubing.js)
+ru © Лукас Гаррон и участники cubing.js (cubing.js)
+de © Lucas Garron und cubing.js-Mitwirkende (cubing.js)
+ar © لوكاس غارون ومساهمو cubing.js ‏(cubing.js)
+
+= © Herbert Kociemba (iki aşamalı algoritma)
+en © Herbert Kociemba (two-phase algorithm)
+fr © Herbert Kociemba (algorithme en deux phases)
+ru © Герберт Коцемба (двухфазный алгоритм)
+de © Herbert Kociemba (Zwei-Phasen-Algorithmus)
+ar © هربرت كوتسيمبا (خوارزمية المرحلتين)
+
+= © J Perm (2x2 ve 3x3 algoritmaları)
+en © J Perm (2x2 and 3x3 algorithms)
+fr © J Perm (algorithmes 2x2 et 3x3)
+ru © J Perm (алгоритмы 2x2 и 3x3)
+de © J Perm (2x2- und 3x3-Algorithmen)
+ar © J Perm (خوارزميات 2x2 و3x3)
+
+= © three.js yazarları (Three.js)
+en © three.js authors (Three.js)
+fr © auteurs de three.js (Three.js)
+ru © авторы three.js (Three.js)
+de © three.js-Autoren (Three.js)
+ar © مؤلفو three.js ‏(Three.js)
+
+= (tasarım, içerik ve özellikler) — Tüm hakları saklıdır.
+en (design, content and features) — All rights reserved.
+fr (design, contenu et fonctionnalités) — Tous droits réservés.
+ru (дизайн, контент и функции) — Все права защищены.
+de (Design, Inhalte und Funktionen) — Alle Rechte vorbehalten.
+ar (التصميم والمحتوى والميزات) — جميع الحقوق محفوظة.
+
+= Bir projeyi eksik ya da yanlış andıysak, ya da katkı verip adının burada görünmesini istiyorsan bize yaz.
+en If we missed or misnamed a project, or you contributed and want your name here, write to us.
+fr Si nous avons oublié ou mal cité un projet, ou si tu as contribué et veux voir ton nom ici, écris-nous.
+ru Если мы упустили или неверно указали проект, или ты помог и хочешь видеть здесь своё имя — напиши нам.
+de Wenn wir ein Projekt vergessen oder falsch genannt haben oder du beigetragen hast und hier genannt werden möchtest, schreib uns.
+ar إن أغفلنا مشروعًا أو ذكرناه خطأً، أو ساهمت وتريد ظهور اسمك هنا، فراسلنا.
+
+= © 2026 Rubik Academy. Tüm hakları saklıdır.
+en © 2026 Rubik Academy. All rights reserved.
+fr © 2026 Rubik Academy. Tous droits réservés.
+ru © 2026 Rubik Academy. Все права защищены.
+de © 2026 Rubik Academy. Alle Rechte vorbehalten.
+ar © 2026 Rubik Academy. جميع الحقوق محفوظة.
+
+= Ana Sayfa
+en Home
+fr Accueil
+ru Главная
+de Startseite
+ar الرئيسية
+
+= İçerikler
+en Content
+fr Contenus
+ru Контент
+de Inhalte
+ar المحتوى
+
+= Türkiye'den çıkan küp zamanlayıcısı; Mıknatıs Timer'ın kaynağı.
+en A cube timer made in Türkiye; the source of the Magnet Timer.
+fr Un chrono de cube né en Turquie ; à l'origine du chrono magnétique.
+ru Таймер для кубика из Турции; основа магнитного таймера.
+de Ein Würfel-Timer aus der Türkei; die Grundlage des Magnet-Timers.
+ar مؤقّت مكعب من تركيا؛ ومصدر المؤقّت المغناطيسي.
+
+= Resmi kurallar, karıştırma standartları ve rekorlar.
+en Official regulations, scramble standards and records.
+fr Règlement officiel, normes de mélange et records.
+ru Официальные правила, стандарты скрамблов и рекорды.
+de Offizielle Regeln, Scramble-Standards und Rekorde.
+ar القواعد الرسمية ومعايير الخلط والأرقام القياسية.
+
+= Dünyanın en çok kullanılan online timer'ı.
+en The world's most used online timer.
+fr Le chrono en ligne le plus utilisé au monde.
+ru Самый популярный онлайн-таймер в мире.
+de Der meistgenutzte Online-Timer der Welt.
+ar أكثر مؤقّت إلكتروني استخدامًا في العالم.
+
+= 2x2 ve 3x3 algoritmalarımızın kaynağı.
+en The source of our 2x2 and 3x3 algorithms.
+fr La source de nos algorithmes 2x2 et 3x3.
+ru Источник наших алгоритмов 2x2 и 3x3.
+de Die Quelle unserer 2x2- und 3x3-Algorithmen.
+ar مصدر خوارزميات 2x2 و3x3 لدينا.
+
+= Square-1 algoritmalarımızın kaynağı.
+en The source of our Square-1 algorithms.
+fr La source de nos algorithmes Square-1.
+ru Источник наших алгоритмов Square-1.
+de Die Quelle unserer Square-1-Algorithmen.
+ar مصدر خوارزميات Square-1 لدينا.
+
+= FTO algoritmalarımızın kaynağı.
+en The source of our FTO algorithms.
+fr La source de nos algorithmes FTO.
+ru Источник наших алгоритмов FTO.
+de Die Quelle unserer FTO-Algorithmen.
+ar مصدر خوارزميات FTO لدينا.
+
+= FTO verisinin derlendiği küp platformu.
+en The cubing platform where the FTO data was compiled.
+fr La plateforme de cube où les données FTO ont été compilées.
+ru Платформа, где собраны данные по FTO.
+de Die Cubing-Plattform, auf der die FTO-Daten zusammengestellt wurden.
+ar منصة المكعب التي جُمعت فيها بيانات FTO.
+
+= cubing.js ekibinin algoritma oynatıcısı.
+en The cubing.js team's algorithm player.
+fr Le lecteur d'algorithmes de l'équipe cubing.js.
+ru Плеер алгоритмов от команды cubing.js.
+de Der Algorithmus-Player des cubing.js-Teams.
+ar مشغّل الخوارزميات من فريق cubing.js.
+
+= Sitede kullandığımız kamu malı fotoğraflar.
+en Public-domain photos we use on the site.
+fr Photos du domaine public utilisées sur le site.
+ru Фото из общественного достояния, которые мы используем.
+de Gemeinfreie Fotos, die wir auf der Seite verwenden.
+ar صور ملكية عامة نستخدمها في الموقع.
+
+= Sitenin kodu ve ücretsiz yayını (GitHub Pages).
+en The site's code and free hosting (GitHub Pages).
+fr Le code du site et son hébergement gratuit (GitHub Pages).
+ru Код сайта и бесплатный хостинг (GitHub Pages).
+de Der Code der Seite und kostenloses Hosting (GitHub Pages).
+ar شيفرة الموقع واستضافته المجانية (GitHub Pages).
+
+= Giriş, veri tabanı ve bildirim altyapısı.
+en Login, database and notification infrastructure.
+fr Infrastructure de connexion, base de données et notifications.
+ru Инфраструктура входа, базы данных и уведомлений.
+de Infrastruktur für Anmeldung, Datenbank und Benachrichtigungen.
+ar بنية تسجيل الدخول وقاعدة البيانات والإشعارات.
+
+= Inter ve JetBrains Mono yazı tipleri.
+en The Inter and JetBrains Mono fonts.
+fr Les polices Inter et JetBrains Mono.
+ru Шрифты Inter и JetBrains Mono.
+de Die Schriftarten Inter und JetBrains Mono.
+ar خطّا Inter وJetBrains Mono.
+
+= Android uygulamamızın mağazası.
+en The store for our Android app.
+fr La boutique de notre application Android.
+ru Магазин нашего Android-приложения.
+de Der Store für unsere Android-App.
+ar متجر تطبيقنا على أندرويد.
+
+= Çekilişlerde bir araya geldiğimiz küp grupları.
+en Cubing groups we get together with for giveaways.
+fr Les groupes de cubeurs avec qui nous nous retrouvons pour les tirages.
+ru Группы кубистов, с которыми мы собираемся на розыгрышах.
+de Cubing-Gruppen, mit denen wir bei Gewinnspielen zusammenkommen.
+ar مجموعات المكعب التي نجتمع معها في السحوبات.

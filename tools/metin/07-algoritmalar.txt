@@ -1,0 +1,274 @@
+# Algoritma sayfaları, antrenör, FTO, megaminx, yazdır
+
+= Tam OLL: üst yüz tek algoritmada
+en Full OLL: the top face in one algorithm
+fr OLL complet : la face du dessus en un algorithme
+ru Полный OLL: верхняя грань одним алгоритмом
+de Volles OLL: die obere Seite mit einem Algorithmus
+ar OLL الكامل: الوجه العلوي بخوارزمية واحدة
+
+= Bencisco · son üç üçgen (L3T)
+en Bencisco · last three triangles (L3T)
+fr Bencisco · trois derniers triangles (L3T)
+ru Bencisco · последние три треугольника (L3T)
+de Bencisco · letzte drei Dreiecke (L3T)
+ar Bencisco · آخر ثلاثة مثلثات (L3T)
+
+= LT: en kolay başlangıç
+en LT: the easiest start
+fr LT : le départ le plus facile
+ru LT: самый простой старт
+de LT: der einfachste Einstieg
+ar LT: أسهل بداية
+
+= 12 set, çift/tek parite grupları
+en 12 sets, even/odd parity groups
+fr 12 sets, groupes de parité paire/impaire
+ru 12 наборов, группы чётной/нечётной чётности
+de 12 Sets, Gruppen mit gerader/ungerader Parität
+ar 12 مجموعة، مجموعات تكافؤ زوجي/فردي
+
+= Köşeleri renge göre ayır
+en Separate corners by color
+fr Séparer les coins par couleur
+ru Раздели углы по цвету
+de Ecken nach Farbe trennen
+ar افصل الزوايا حسب اللون
+
+= Kenarları renge göre ayır
+en Separate edges by color
+fr Séparer les arêtes par couleur
+ru Раздели рёбра по цвету
+de Kanten nach Farbe trennen
+ar افصل الحواف حسب اللون
+
+= Köşeleri yerine diz
+en Permute the corners
+fr Permuter les coins
+ru Расставь углы
+de Ecken permutieren
+ar رتّب الزوايا في أماكنها
+
+= Kenarları diz, parite ve orta katman
+en Permute edges, parity and middle layer
+fr Permuter les arêtes, parité et couche du milieu
+ru Расставь рёбра, чётность и средний слой
+de Kanten permutieren, Parität und Mittelschicht
+ar رتّب الحواف، والتكافؤ والطبقة الوسطى
+
+= Küple
+en With a cube
+fr Avec un cube
+ru С кубиком
+de Mit Würfel
+ar بالمكعب
+
+= Tanıma
+en Recognition
+fr Reconnaissance
+ru Распознавание
+de Erkennung
+ar التعرّف
+
+= Akıllı küp bağla
+en Connect a smart cube
+fr Connecter un cube connecté
+ru Подключить смарт-куб
+de Smartcube verbinden
+ar اربط مكعبًا ذكيًا
+
+= Düzenle
+en Edit
+fr Modifier
+ru Изменить
+de Bearbeiten
+ar تعديل
+
+= Antrenör ayarları (renk, tutuş, süre)
+en Trainer settings (color, grip, time)
+fr Réglages de l'entraîneur (couleur, prise, temps)
+ru Настройки тренажёра (цвет, хват, время)
+de Trainer-Einstellungen (Farbe, Haltung, Zeit)
+ar إعدادات المدرّب (اللون، الإمساك، الوقت)
+
+= Antrenör ayarları
+en Trainer settings
+fr Réglages de l'entraîneur
+ru Настройки тренажёра
+de Trainer-Einstellungen
+ar إعدادات المدرّب
+
+= Cross · X-Cross · F2L · İleri F2L · Arka slotlar · 2-Look OLL · 2-Look PLL · OLL · PLL · COLL · ZBLL · WV
+en Cross · X-Cross · F2L · Advanced F2L · Back slots · 2-Look OLL · 2-Look PLL · OLL · PLL · COLL · ZBLL · WV
+fr Cross · X-Cross · F2L · F2L avancé · Emplacements arrière · 2-Look OLL · 2-Look PLL · OLL · PLL · COLL · ZBLL · WV
+ru Cross · X-Cross · F2L · Продвинутый F2L · Задние слоты · 2-Look OLL · 2-Look PLL · OLL · PLL · COLL · ZBLL · WV
+de Cross · X-Cross · F2L · Fortgeschrittenes F2L · Hintere Slots · 2-Look OLL · 2-Look PLL · OLL · PLL · COLL · ZBLL · WV
+ar Cross · X-Cross · F2L · F2L المتقدّم · الخانات الخلفية · 2-Look OLL · 2-Look PLL · OLL · PLL · COLL · ZBLL · WV
+
+= Bluetooth akıllı küp
+en Bluetooth smart cube
+fr Cube connecté Bluetooth
+ru Bluetooth смарт-куб
+de Bluetooth-Smartcube
+ar مكعب ذكي بالبلوتوث
+
+= Süre
+en Time
+fr Temps
+ru Время
+de Zeit
+ar الوقت
+
+= Son Üç Üçgen (L3T)
+en Last Three Triangles (L3T)
+fr Trois derniers triangles (L3T)
+ru Последние три треугольника (L3T)
+de Letzte drei Dreiecke (L3T)
+ar آخر ثلاثة مثلثات (L3T)
+
+= Bencisco yönteminin son adımı: 3-Look (PF
+en The last step of the Bencisco method: 3-Look (PF
+fr La dernière étape de la méthode Bencisco : 3-Look (PF
+ru Последний шаг метода Bencisco: 3-Look (PF
+de Der letzte Schritt der Bencisco-Methode: 3-Look (PF
+ar الخطوة الأخيرة في طريقة Bencisco: 3-Look (PF
+
+= TCP) ya da tek bakışta 1-Look L3T. Her algoritma bir FTO simülasyonunda çalıştırılıp yalnız son katmanı değiştirdiği doğrulandı; diyagramlar o simülasyondan çizildi.
+en TCP) or 1-Look L3T in a single look. Every algorithm was run in an FTO simulation and verified to change only the last layer; the diagrams were drawn from that simulation.
+fr TCP) ou 1-Look L3T en un seul coup d'œil. Chaque algorithme a été exécuté dans une simulation de FTO et vérifié pour ne modifier que la dernière couche ; les diagrammes en sont tirés.
+ru TCP) или 1-Look L3T с одного взгляда. Каждый алгоритм прогнан в симуляции FTO и проверен: он меняет только последний слой; схемы нарисованы по этой симуляции.
+de TCP) oder 1-Look L3T auf einen Blick. Jeder Algorithmus wurde in einer FTO-Simulation ausgeführt und geprüft, dass er nur die letzte Ebene ändert; die Diagramme stammen aus dieser Simulation.
+ar TCP) أو 1-Look L3T بنظرة واحدة. شُغّلت كل خوارزمية في محاكاة FTO وتُحقّق من أنها تغيّر الطبقة الأخيرة فقط؛ ورُسمت المخططات من تلك المحاكاة.
+
+= 3 adım: PF ile çiftleri oluştur, TL ile üst katmanı tamamla, LT ile son üçgenleri diz. 18 algoritma.
+en 3 steps: build pairs with PF, complete the top layer with TL, permute the last triangles with LT. 18 algorithms.
+fr 3 étapes : forme les paires avec PF, complète la couche du haut avec TL, place les derniers triangles avec LT. 18 algorithmes.
+ru 3 шага: PF — собрать пары, TL — завершить верхний слой, LT — расставить последние треугольники. 18 алгоритмов.
+de 3 Schritte: mit PF Paare bilden, mit TL die obere Ebene vervollständigen, mit LT die letzten Dreiecke permutieren. 18 Algorithmen.
+ar 3 خطوات: كوّن الأزواج بـ PF، وأكمل الطبقة العليا بـ TL، ورتّب المثلثات الأخيرة بـ LT. 18 خوارزمية.
+
+= PF · Çift oluşturma
+en PF · Pair forming
+fr PF · Formation des paires
+ru PF · Сборка пар
+de PF · Paarbildung
+ar PF · تكوين الأزواج
+
+= TL · Üst katman
+en TL · Top layer
+fr TL · Couche du haut
+ru TL · Верхний слой
+de TL · Obere Ebene
+ar TL · الطبقة العليا
+
+= LT · Son üçgenler
+en LT · Last triangles
+fr LT · Derniers triangles
+ru LT · Последние треугольники
+de LT · Letzte Dreiecke
+ar LT · المثلثات الأخيرة
+
+= Algoritma verisi yüklenemedi. Lütfen daha sonra tekrar dene.
+en Couldn't load the algorithm data. Please try again later.
+fr Impossible de charger les données d'algorithmes. Réessaie plus tard.
+ru Не удалось загрузить данные алгоритмов. Попробуй позже.
+de Algorithmusdaten konnten nicht geladen werden. Bitte versuche es später erneut.
+ar تعذّر تحميل بيانات الخوارزميات. حاول مجددًا لاحقًا.
+
+= Nereden başlamalı?
+en Where to start?
+fr Par où commencer ?
+ru С чего начать?
+de Wo anfangen?
+ar من أين أبدأ؟
+
+= Yeni başlıyorsan 3-Look L3T'nin 18 algoritmasıyla başla. Rahatlayınca 2-Look'a (PF + TCP) geç; 1-Look L3T'yi en sık gelen setlerden başlayarak yavaş yavaş öğren.
+en If you're new, start with the 18 algorithms of 3-Look L3T. Once comfortable, move to 2-Look (PF + TCP); learn 1-Look L3T gradually, starting with the most common sets.
+fr Si tu débutes, commence par les 18 algorithmes du 3-Look L3T. Une fois à l'aise, passe au 2-Look (PF + TCP) ; apprends le 1-Look L3T petit à petit en commençant par les sets les plus fréquents.
+ru Если ты новичок, начни с 18 алгоритмов 3-Look L3T. Освоившись, переходи к 2-Look (PF + TCP); 1-Look L3T учи постепенно, начиная с самых частых наборов.
+de Als Einsteiger beginne mit den 18 Algorithmen von 3-Look L3T. Wenn das sitzt, wechsle zu 2-Look (PF + TCP); lerne 1-Look L3T nach und nach, beginnend mit den häufigsten Sets.
+ar إن كنت مبتدئًا فابدأ بخوارزميات 3-Look L3T الثماني عشرة. وحين ترتاح انتقل إلى 2-Look (PF + TCP)؛ وتعلّم 1-Look L3T تدريجيًا بدءًا بالمجموعات الأكثر تكرارًا.
+
+= Adımlar
+en Steps
+fr Étapes
+ru Шаги
+de Schritte
+ar الخطوات
+
+= İki komşu kenar
+en Two adjacent edges
+fr Deux arêtes adjacentes
+ru Два соседних ребра
+de Zwei benachbarte Kanten
+ar حافتان متجاورتان
+
+= İki karşı kenar
+en Two opposite edges
+fr Deux arêtes opposées
+ru Два противоположных ребра
+de Zwei gegenüberliegende Kanten
+ar حافتان متقابلتان
+
+= Dört kenar
+en Four edges
+fr Quatre arêtes
+ru Четыре ребра
+de Vier Kanten
+ar أربع حواف
+
+= PDF hazır: aç / paylaş
+en PDF ready: open / share
+fr PDF prêt : ouvrir / partager
+ru PDF готов: открыть / поделиться
+de PDF fertig: öffnen / teilen
+ar ملف PDF جاهز: افتح / شارك
+
+= Sadece bilmediğim case'ler (işaretlerime göre)
+en Only cases I don't know (based on my marks)
+fr Seulement les cas que je ne connais pas (selon mes marques)
+ru Только кейсы, которые я не знаю (по моим отметкам)
+de Nur Cases, die ich nicht kann (laut meinen Markierungen)
+ar الحالات التي لا أعرفها فقط (حسب علاماتي)
+
+= Case adı veya hamle ara (ör. T1-3, R U R')
+en Search case name or moves (e.g. T1-3, R U R')
+fr Chercher un nom de cas ou des mouvements (ex. T1-3, R U R')
+ru Поиск по названию кейса или ходам (напр. T1-3, R U R')
+de Case-Name oder Züge suchen (z. B. T1-3, R U R')
+ar ابحث باسم الحالة أو الحركات (مثل T1-3 وR U R')
+
+= Ara
+en Search
+fr Rechercher
+ru Поиск
+de Suchen
+ar بحث
+
+= 🟡 Öğreniyorum
+en 🟡 Learning
+fr 🟡 J'apprends
+ru 🟡 Учу
+de 🟡 Lerne ich
+ar 🟡 أتعلّمها
+
+= Öğreniyorum
+en Learning
+fr J'apprends
+ru Учу
+de Lerne ich
+ar أتعلّمها
+
+= Biliyorum
+en Known
+fr Je connais
+ru Знаю
+de Kann ich
+ar أعرفها
+
+= Bu sayfadaki tüm case'lerin işaretleri temizlensin mi?
+en Clear the marks of all cases on this page?
+fr Effacer les marques de tous les cas de cette page ?
+ru Сбросить отметки всех кейсов на этой странице?
+de Markierungen aller Cases auf dieser Seite löschen?
+ar هل تُمسح علامات كل الحالات في هذه الصفحة؟

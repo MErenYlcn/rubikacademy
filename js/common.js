@@ -933,6 +933,210 @@ function applyLanguage(lang) {
         onLanguageApplied(lang);
     }
     try { document.dispatchEvent(new CustomEvent("site-lang-change", { detail: lang })); } catch (e) {}
+    raTxSetLang(lang);
+}
+
+/* =========================================
+   SABİT METİN ÇEVİRİSİ (yedek katman)
+   data-i18n anahtarı olmayan, HTML'e ya da JS'e doğrudan yazılmış
+   Türkçe metinleri SITE_I18N.text[dil] sözlüğüyle çevirir (anahtar:
+   boşlukları sadeleştirilmiş Türkçe metnin kendisi). "{0}" içeren
+   anahtarlar kalıptır: "{0} gün kaldı" → "{0} days left".
+   Metin düğümleri, placeholder/title/aria-label/alt, sayfa başlığı ve
+   açıklaması; sonradan eklenen içerik MutationObserver ile, alert/
+   confirm/prompt mesajları da çevrilir. Türkçe'ye dönünce asılları geri
+   yazılır. Çevrilmemesi gereken alan: translate="no" ya da .notranslate
+========================================= */
+var RA_TX = { lang: (function () { try { return localStorage.getItem("site-lang") || "tr"; } catch (e) { return "tr"; } })(), map: null, pats: null, obs: null, orig: new WeakMap(), attrs: ["placeholder", "title", "aria-label", "alt"] };
+
+function raTxNorm(s) { return String(s).replace(/\s+/g, " ").trim(); }
+
+function raTxPrep(lang) {
+    var src = (typeof SITE_I18N !== "undefined" && SITE_I18N.text && SITE_I18N.text[lang]) || null;
+    if (!src) return false;
+    if (src.__map) { RA_TX.map = src.__map; RA_TX.pats = src.__pats; return true; }
+    var map = Object.create(null), pats = [];
+    Object.keys(src).forEach(function (k) {
+        var v = src[k];
+        if (/\{\d#?\}/.test(k)) {
+            /* {0} = herhangi bir metin, {0#} = yalnız sayı/süre (12, 1:05.20, %40) */
+            var re = "^" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{(\d)#\\\}/g, "([-+%\\d.,:]+)").replace(/\\\{(\d)\\\}/g, "(.+?)") + "$";
+            pats.push({ re: new RegExp(re), out: v, n: k.length });
+        } else map[k] = v;
+    });
+    pats.sort(function (a, b) { return b.n - a.n; }); /* uzun (daha özel) kalıp önce */
+    Object.defineProperty(src, "__map", { value: map }); Object.defineProperty(src, "__pats", { value: pats });
+    RA_TX.map = map; RA_TX.pats = pats;
+    return true;
+}
+
+/* Tek bir metni çevirir; bulunamazsa null */
+function raTxLookup(s, depth) {
+    var k = raTxNorm(s);
+    if (!k || !RA_TX.map) return null;
+    var v = RA_TX.map[k];
+    if (v != null) return v;
+    if (!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(k)) return null;
+    var p = RA_TX.pats;
+    for (var i = 0; i < p.length; i++) {
+        var m = p[i].re.exec(k);
+        if (m) return p[i].out.replace(/\{(\d)\}/g, function (_, j) {
+            var g = m[+j + 1]; if (g == null) return "";
+            var t = (depth || 0) < 4 ? raTxLookup(g, (depth || 0) + 1) : null;
+            return t != null ? t : g;
+        });
+    }
+    if ((depth || 0) < 4) {
+        /* baştaki emoji/simge ve sondaki ok ("📮 Gönder →") ya da "A → B" zinciri */
+        var a = /^([^0-9A-Za-zÀ-ɏͰ-ϿЀ-ӿ؀-ۿ"“'(]+)(.+)$/.exec(k);
+        if (a) { var x = raTxLookup(a[2], (depth || 0) + 1); if (x != null) return a[1] + x; }
+        var z = /^(.+?)(\s*[→›»…]+)$/.exec(k);
+        if (z) { var y = raTxLookup(z[1], (depth || 0) + 1); if (y != null) return y + z[2]; }
+        if (k.indexOf(" → ") > 0) {
+            var parts = k.split(" → "), ok = false;
+            parts = parts.map(function (pt) { var q = raTxLookup(pt, (depth || 0) + 1); if (q != null) { ok = true; return q; } return pt; });
+            if (ok) return parts.join(" → ");
+        }
+    }
+    return null;
+}
+
+/* Metni çevirir (satır satır dener); bulunamazsa aynen döner */
+function raTxStr(s) {
+    if (RA_TX.lang === "tr" || !RA_TX.map || s == null) return s;
+    var str = String(s), t = raTxLookup(str);
+    if (t != null) return t;
+    if (str.indexOf("\n") < 0) return s;
+    return str.split("\n").map(function (ln) { var x = raTxLookup(ln); return x != null ? ln.match(/^\s*/)[0] + x : ln; }).join("\n");
+}
+
+function raTxSkip(el) {
+    for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
+        var tg = e.tagName;
+        if (tg === "SCRIPT" || tg === "STYLE" || tg === "NOSCRIPT" || tg === "TEXTAREA") return true;
+        if (e.getAttribute("translate") === "no" || (e.classList && e.classList.contains("notranslate")) || e.isContentEditable) return true;
+    }
+    return false;
+}
+
+/* Bir değer için: asıl (Türkçe) metni hatırla, çeviriyi döndür */
+function raTxValue(st, cur) {
+    var src = st && cur === st[1] ? st[0] : cur;
+    if (RA_TX.lang === "tr" || !RA_TX.map) return [src, src];
+    var t = raTxLookup(src);
+    if (t == null && src.indexOf("\n") >= 0) { var ml = raTxStr(src); if (ml !== src) return [src, ml]; }
+    if (t == null) return [src, src];
+    var lead = src.match(/^\s*/)[0], trail = src.match(/\s*$/)[0];
+    return [src, lead + t + trail];
+}
+
+function raTxText(n) {
+    var cur = n.nodeValue, st = RA_TX.orig.get(n);
+    if (!st && (RA_TX.lang === "tr" || !/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(cur))) return;
+    var r = raTxValue(st, cur);
+    if (r[0] === r[1]) { RA_TX.orig.delete(n); if (cur !== r[0]) n.nodeValue = r[0]; return; }
+    RA_TX.orig.set(n, r);
+    if (cur !== r[1]) n.nodeValue = r[1];
+}
+
+function raTxAttr(el, a) {
+    var cur = el.getAttribute(a); if (cur == null) return;
+    var store = RA_TX.orig.get(el), st = store && store[a];
+    if (!st && RA_TX.lang === "tr") return;
+    var r = raTxValue(st, cur);
+    if (r[0] === r[1]) { if (store) delete store[a]; if (cur !== r[0]) el.setAttribute(a, r[0]); return; }
+    if (!store) { store = {}; RA_TX.orig.set(el, store); }
+    store[a] = r;
+    if (cur !== r[1]) el.setAttribute(a, r[1]);
+}
+
+function raTxTree(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { if (!raTxSkip(root.parentElement)) raTxText(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1 && root.tagName === "TEXTAREA") { if (!raTxSkip(root.parentElement)) raTxAttrs(root); return; }
+    if (root.nodeType === 1 && raTxSkip(root)) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+        acceptNode: function (n) {
+            if (n.nodeType === 1) {
+                var tg = n.tagName;
+                if (n.getAttribute("translate") === "no" || n.classList.contains("notranslate")) return NodeFilter.FILTER_REJECT;
+                if (tg === "TEXTAREA") { raTxAttrs(n); return NodeFilter.FILTER_REJECT; }
+                if (tg === "SCRIPT" || tg === "STYLE" || tg === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+        }
+    });
+    var n = root.nodeType === 1 ? root : w.nextNode();
+    for (; n; n = w.nextNode()) {
+        if (n.nodeType === 3) raTxText(n);
+        else raTxAttrs(n);
+    }
+}
+function raTxAttrs(n) { for (var i = 0; i < RA_TX.attrs.length; i++) if (n.hasAttribute(RA_TX.attrs[i])) raTxAttr(n, RA_TX.attrs[i]); }
+
+function raTxAll() {
+    raTxTree(document.body);
+    if (document.title || RA_TX.titleSrc) {
+        var t = document.querySelector("title");
+        if (t) raTxTree(t);
+    }
+    var md = document.querySelector('meta[name="description"]');
+    if (md) raTxAttr(md, "content");
+}
+
+function raTxObserve() {
+    if (RA_TX.obs || typeof MutationObserver === "undefined") return;
+    RA_TX.obs = new MutationObserver(function (list) {
+        if (RA_TX.lang === "tr") return;
+        for (var i = 0; i < list.length; i++) {
+            var m = list[i];
+            if (m.type === "characterData") { if (!raTxSkip(m.target.parentElement)) raTxText(m.target); }
+            else if (m.type === "attributes") { var tgt = m.target; if (tgt.getAttribute("translate") !== "no" && !raTxSkip(tgt.parentElement)) raTxAttr(tgt, m.attributeName); }
+            else for (var j = 0; j < m.addedNodes.length; j++) raTxTree(m.addedNodes[j]);
+        }
+    });
+    RA_TX.obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: RA_TX.attrs });
+}
+
+(function () { /* canvas'a yazılan metinler (paylaşım görselleri, sertifikalar) */
+    var P = typeof CanvasRenderingContext2D !== "undefined" && CanvasRenderingContext2D.prototype;
+    if (!P) return;
+    ["fillText", "strokeText", "measureText"].forEach(function (fn) {
+        var o = P[fn]; if (typeof o !== "function") return;
+        P[fn] = function (t) { if (RA_TX.lang !== "tr" && typeof t === "string") { var a = Array.prototype.slice.call(arguments); a[0] = raTxStr(t); return o.apply(this, a); } return o.apply(this, arguments); };
+    });
+})();
+(function () { /* "tr-TR" ile biçimlenen tarih ve sayılar seçili dilin biçimine geçer */
+    var LOC = { en: "en-GB", fr: "fr-FR", ru: "ru-RU", de: "de-DE", ar: "ar-u-nu-latn" };
+    function loc(l) {
+        if (RA_TX.lang === "tr" || !LOC[RA_TX.lang]) return l;
+        if (l == null || (typeof l === "string" && /^tr\b/i.test(l))) return LOC[RA_TX.lang];
+        return l;
+    }
+    [[Date.prototype, ["toLocaleDateString", "toLocaleString", "toLocaleTimeString"]], [Number.prototype, ["toLocaleString"]]].forEach(function (p) {
+        p[1].forEach(function (fn) {
+            var o = p[0][fn]; if (typeof o !== "function") return;
+            p[0][fn] = function (l, opt) { return o.call(this, loc(l), opt); };
+        });
+    });
+})();
+(function () { /* tarayıcı pencereleri (alert/confirm/prompt) */
+    ["alert", "confirm", "prompt"].forEach(function (fn) {
+        var o = window[fn]; if (typeof o !== "function") return;
+        window[fn] = function (msg) { var a = Array.prototype.slice.call(arguments); if (a.length) a[0] = raTxStr(msg); return o.apply(window, a); };
+    });
+})();
+
+function raTxSetLang(lang) {
+    RA_TX.lang = lang || "tr";
+    if (RA_TX.lang === "tr") { RA_TX.map = null; if (RA_TX.obs) raTxAll(); return; }
+    var go = function () { if (RA_TX.lang !== lang || !raTxPrep(lang)) return; raTxAll(); raTxObserve(); };
+    if (typeof SITE_I18N !== "undefined" && SITE_I18N.text && SITE_I18N.text[lang]) return go();
+    var s = document.createElement("script");
+    s.src = "/js/metin/" + lang + ".js?v=" + ((typeof SITE_I18N !== "undefined" && SITE_I18N.textVersion) || "1");
+    s.onload = go;
+    document.head.appendChild(s);
 }
 
 function toggleLangMenu(e) {

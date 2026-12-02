@@ -1,0 +1,387 @@
+# Çekiliş sayfası sabit metinleri ve geliştiriciye açık timer sayfaları
+
+= Çekilişler
+en Giveaways
+fr Tirages au sort
+ru Розыгрыши
+de Gewinnspiele
+ar السحوبات
+
+= Küp, timer, mat, koçluk, akıllı küp ve lube. Üye ol, tek dokunuşla katıl; kazanan herkesin önünde çarkla, mini çekilişle ya da rastgele seçimle belirlenir.
+en Cubes, timers, mats, coaching, smart cubes and lube. Sign up and enter with one tap; the winner is picked in front of everyone with a wheel, a mini draw or a random pick.
+fr Cubes, chronos, tapis, coaching, cubes connectés et lubrifiant. Inscris-toi et participe en un geste ; le gagnant est désigné devant tout le monde par la roue, un mini-tirage ou un tirage aléatoire.
+ru Кубики, таймеры, коврики, коучинг, смарт-кубы и смазка. Зарегистрируйся и участвуй в одно касание; победителя выбирают у всех на глазах — колесом, мини-розыгрышем или случайно.
+de Würfel, Timer, Matten, Coaching, Smartcubes und Lube. Registrieren und mit einem Tipp mitmachen; der Gewinner wird vor allen per Glücksrad, Mini-Ziehung oder Zufallsauswahl bestimmt.
+ar مكعبات ومؤقّتات وحصائر وتدريب ومكعبات ذكية وشحم. سجّل واشترك بلمسة واحدة؛ يُختار الفائز أمام الجميع بالعجلة أو بسحب مصغّر أو اختيار عشوائي.
+
+= Şartları tamamla
+en Meet the requirements
+fr Remplis les conditions
+ru Выполни условия
+de Bedingungen erfüllen
+ar أكمل الشروط
+
+= Hesabın açık olsun, istenirse kanala abone olduğunu gösteren ekran görüntüsünü yükle.
+en Have an account and, if required, upload a screenshot showing you're subscribed to the channel.
+fr Aie un compte et, si demandé, importe une capture montrant ton abonnement à la chaîne.
+ru Нужен аккаунт и, если требуется, скриншот подписки на канал.
+de Hab ein Konto und lade, falls verlangt, einen Screenshot deines Kanal-Abos hoch.
+ar أن يكون لديك حساب، وإن طُلب فارفع صورة تُظهر اشتراكك في القناة.
+
+= Bekle
+en Wait
+fr Patiente
+ru Жди
+de Warten
+ar انتظر
+
+= Kayıtlar çekiliş anına kadar açık; mini çekilişte 10 dakika önce kapanır.
+en Entries stay open until the draw; in a mini draw they close 10 minutes before.
+fr Les inscriptions restent ouvertes jusqu'au tirage ; pour un mini-tirage, elles ferment 10 minutes avant.
+ru Запись открыта до розыгрыша; в мини-розыгрыше закрывается за 10 минут.
+de Die Teilnahme ist bis zur Ziehung offen; bei Mini-Ziehungen schließt sie 10 Minuten vorher.
+ar التسجيل مفتوح حتى السحب؛ وفي السحب المصغّر يُغلق قبل 10 دقائق.
+
+= Kazan
+en Win
+fr Gagne
+ru Выиграй
+de Gewinnen
+ar اربح
+
+= Kazanırsan 2 dakika içinde onayla, ödülün sana ulaştırılsın.
+en If you win, confirm within 2 minutes and your prize will be sent to you.
+fr Si tu gagnes, confirme dans les 2 minutes et ton lot te sera envoyé.
+ru Если выиграешь, подтверди в течение 2 минут — и приз отправят тебе.
+de Wenn du gewinnst, bestätige innerhalb von 2 Minuten und dein Preis wird dir geschickt.
+ar إن فزت فأكّد خلال دقيقتين لتصلك جائزتك.
+
+= Çekilişi düzenleyen
+en Giveaway organizer
+fr Organisateur du tirage
+ru Организатор розыгрыша
+de Veranstalter
+ar منظّم السحب
+
+= Katılımcı
+en Participants
+fr Participants
+ru Участники
+de Teilnehmer
+ar المشاركون
+
+= Ödül
+en Prize
+fr Lot
+ru Приз
+de Preis
+ar الجائزة
+
+= Çekilişe kalan
+en Time until the draw
+fr Avant le tirage
+ru До розыгрыша
+de Bis zur Ziehung
+ar الوقت المتبقي للسحب
+
+= Gün
+en Days
+fr Jours
+ru Дни
+de Tage
+ar أيام
+
+= Çekilişe katıl
+en Enter the giveaway
+fr Participer au tirage
+ru Участвовать
+de Mitmachen
+ar اشترك في السحب
+
+= Çekilişi paylaş
+en Share giveaway
+fr Partager le tirage
+ru Поделиться розыгрышем
+de Gewinnspiel teilen
+ar شارك السحب
+
+= 3x3 Koçluk
+en 3x3 Coaching
+fr Coaching 3x3
+ru Коучинг по 3x3
+de 3x3-Coaching
+ar تدريب 3x3
+
+= {0}'dan 3x3 Koçluk
+en 3x3 Coaching from {0}
+fr Coaching 3x3 par {0}
+ru Коучинг по 3x3 от {0}
+de 3x3-Coaching von {0}
+ar تدريب 3x3 مع {0}
+
+= {0} İmzalı {1} çekilişi
+en Signed {1} by {0} giveaway
+fr Tirage : {1} signé par {0}
+ru Розыгрыш: {1} с автографом {0}
+de Gewinnspiel: {1}, signiert von {0}
+ar سحب {1} موقّع من {0}
+
+= Çekiliş birazdan başlıyor…
+en The draw is about to start…
+fr Le tirage va bientôt commencer…
+ru Розыгрыш скоро начнётся…
+de Die Ziehung beginnt gleich…
+ar السحب على وشك البدء…
+
+# --- Geliştiriciye açık: kamera timer ve timer ---
+= Kamerayı aç: ellerin takip edilir.
+en Turn on the camera: your hands are tracked.
+fr Active la caméra : tes mains sont suivies.
+ru Включи камеру: руки будут отслеживаться.
+de Schalte die Kamera ein: Deine Hände werden verfolgt.
+ar شغّل الكاميرا: ستُتابَع يداك.
+
+= Görüntü cihazından çıkmaz.
+en The video never leaves your device.
+fr L'image ne quitte jamais ton appareil.
+ru Видео не покидает устройство.
+de Das Bild verlässt dein Gerät nicht.
+ar لا تغادر الصورة جهازك.
+
+= Kamera kapalı
+en Camera off
+fr Caméra désactivée
+ru Камера выключена
+de Kamera aus
+ar الكاميرا مغلقة
+
+= Kamerayı aç
+en Turn on camera
+fr Activer la caméra
+ru Включить камеру
+de Kamera einschalten
+ar شغّل الكاميرا
+
+= Karıştırmayı hareketle ilerlet
+en Advance the scramble with gestures
+fr Avancer le mélange par gestes
+ru Листать скрамбл жестами
+de Scramble per Geste weiterschalten
+ar تقدّم في الخلط بالإيماءات
+
+= Eller yerine dönünce dur
+en Stop when hands return
+fr Arrêter au retour des mains
+ru Стоп, когда руки вернулись
+de Stoppen, wenn die Hände zurück sind
+ar توقّف عند عودة اليدين
+
+= Hareket değerleri
+en Motion values
+fr Valeurs de mouvement
+ru Значения движения
+de Bewegungswerte
+ar قيم الحركة
+
+= Süreler ({0#})
+en Times ({0})
+fr Temps ({0})
+ru Время ({0})
+de Zeiten ({0})
+ar الأوقات ({0})
+
+= Süreler (
+en Times (
+fr Temps (
+ru Время (
+de Zeiten (
+ar الأوقات (
+
+= Süreler
+en Times
+fr Temps
+ru Время
+de Zeiten
+ar الأوقات
+
+= Çözüm sırasında dokununca süre durur
+en Tapping during a solve stops the timer
+fr Toucher pendant la résolution arrête le chrono
+ru Касание во время сборки останавливает время
+de Tippen während des Solves stoppt die Zeit
+ar اللمس أثناء الحل يوقف الوقت
+
+= Yeni karıştırma (N)
+en New scramble (N)
+fr Nouveau mélange (N)
+ru Новый скрамбл (N)
+de Neuer Scramble (N)
+ar خلط جديد (N)
+
+= Manuel giriş
+en Manual entry
+fr Saisie manuelle
+ru Ручной ввод
+de Manuelle Eingabe
+ar إدخال يدوي
+
+= Isınma
+en Warm-up
+fr Échauffement
+ru Разминка
+de Aufwärmen
+ar الإحماء
+
+= Çözümler
+en Solves
+fr Résolutions
+ru Сборки
+de Solves
+ar الحلول
+
+= Tümü
+en All
+fr Tous
+ru Все
+de Alle
+ar الكل
+
+= Notlu
+en With notes
+fr Avec notes
+ru С заметками
+de Mit Notiz
+ar بملاحظات
+
+= Süre grafiği
+en Time chart
+fr Graphique des temps
+ru График времени
+de Zeitdiagramm
+ar مخطط الأوقات
+
+= Dağılım
+en Distribution
+fr Répartition
+ru Распределение
+de Verteilung
+ar التوزيع
+
+= Önceki
+en Previous
+fr Précédent
+ru Назад
+de Zurück
+ar السابق
+
+= İstatistikler
+en Statistics
+fr Statistiques
+ru Статистика
+de Statistiken
+ar الإحصاءات
+
+= tıkla: ayrıntı
+en click: details
+fr clic : détails
+ru нажми: подробнее
+de Klick: Details
+ar انقر: التفاصيل
+
+= Karıştırma
+en Scramble
+fr Mélange
+ru Скрамбл
+de Scramble
+ar الخلط
+
+= İçeriklere dön
+en Back to content
+fr Retour aux contenus
+ru Назад к контенту
+de Zurück zu den Inhalten
+ar العودة إلى المحتوى
+
+= Giriş türü
+en Input type
+fr Type de saisie
+ru Способ ввода
+de Eingabeart
+ar نوع الإدخال
+
+= Oturumları yönet
+en Manage sessions
+fr Gérer les sessions
+ru Управление сессиями
+de Sessions verwalten
+ar إدارة الجلسات
+
+= Isınma modu (çözümler kaydedilmez)
+en Warm-up mode (solves aren't saved)
+fr Mode échauffement (résolutions non enregistrées)
+ru Режим разминки (сборки не сохраняются)
+de Aufwärmmodus (Solves werden nicht gespeichert)
+ar وضع الإحماء (لا تُحفظ الحلول)
+
+= Günlük hedefi ayarlardan değiştir
+en Change the daily goal in settings
+fr Modifier l'objectif quotidien dans les réglages
+ru Изменить дневную цель в настройках
+de Tagesziel in den Einstellungen ändern
+ar غيّر الهدف اليومي من الإعدادات
+
+= Önceki karıştırma
+en Previous scramble
+fr Mélange précédent
+ru Предыдущий скрамбл
+de Vorheriger Scramble
+ar الخلط السابق
+
+= Sonraki karıştırma
+en Next scramble
+fr Mélange suivant
+ru Следующий скрамбл
+de Nächster Scramble
+ar الخلط التالي
+
+= Karıştırmayı düzenle
+en Edit scramble
+fr Modifier le mélange
+ru Изменить скрамбл
+de Scramble bearbeiten
+ar عدّل الخلط
+
+= Karıştırmayı kilitle
+en Lock scramble
+fr Verrouiller le mélange
+ru Закрепить скрамбл
+de Scramble sperren
+ar اقفل الخلط
+
+= Karıştırmayı kopyala
+en Copy scramble
+fr Copier le mélange
+ru Скопировать скрамбл
+de Scramble kopieren
+ar انسخ الخلط
+
+= Son çözüme +2 (2)
+en +2 on last solve (2)
+fr +2 sur la dernière résolution (2)
+ru +2 к последней сборке (2)
+de +2 auf letzten Solve (2)
+ar ‎+2 لآخر حل (2)
+
+= Son çözüme DNF (3)
+en DNF on last solve (3)
+fr DNF sur la dernière résolution (3)
+ru DNF к последней сборке (3)
+de DNF auf letzten Solve (3)
+ar DNF لآخر حل (3)
+
+= Son çözümü sil (Alt+Z)
+en Delete last solve (Alt+Z)
+fr Supprimer la dernière résolution (Alt+Z)
+ru Удалить последнюю сборку (Alt+Z)
+de Letzten Solve löschen (Alt+Z)
+ar احذف آخر حل (Alt+Z)

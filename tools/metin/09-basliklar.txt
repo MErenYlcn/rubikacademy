@@ -1,0 +1,640 @@
+# Sayfa başlıkları (<title>) ve açıklamaları (meta description)
+# "Rubik Academy - {0}" kalıbı başlığın sağ tarafını aşağıdaki karşılıklarla çevirir.
+
+= Rubik Academy - {0}
+en Rubik Academy - {0}
+fr Rubik Academy - {0}
+ru Rubik Academy - {0}
+de Rubik Academy - {0}
+ar Rubik Academy - {0}
+
+= Rubik Academy · Eğitim İçerikleri · Learning Content
+en Rubik Academy · Learning Content
+fr Rubik Academy · Contenus d'apprentissage
+ru Rubik Academy · Учебные материалы
+de Rubik Academy · Lerninhalte
+ar Rubik Academy · المحتوى التعليمي
+
+= FTO Algoritmaları — L3T (1, 2, 3-Look) | Rubik Academy
+en FTO Algorithms — L3T (1, 2, 3-Look) | Rubik Academy
+fr Algorithmes FTO — L3T (1, 2, 3-Look) | Rubik Academy
+ru Алгоритмы FTO — L3T (1, 2, 3-Look) | Rubik Academy
+de FTO-Algorithmen — L3T (1, 2, 3-Look) | Rubik Academy
+ar خوارزميات FTO — L3T (1، 2، 3-Look) | Rubik Academy
+
+= 3BLD Algoritmaları (Göz Bağlı, Old Pochmann)
+en 3BLD Algorithms (Blindfolded, Old Pochmann)
+fr Algorithmes 3BLD (à l'aveugle, Old Pochmann)
+ru Алгоритмы 3BLD (вслепую, Old Pochmann)
+de 3BLD-Algorithmen (Blind, Old Pochmann)
+ar خوارزميات 3BLD (معصوب العينين، Old Pochmann)
+
+= 3x3 Rubik Küp Nasıl Çözülür? (Başlangıç Rehberi)
+en How to Solve a 3x3 Rubik's Cube (Beginner Guide)
+fr Comment résoudre un Rubik's cube 3x3 (guide débutant)
+ru Как собрать кубик Рубика 3x3 (руководство для начинающих)
+de Wie löst man einen 3x3-Zauberwürfel? (Anfängerguide)
+ar كيف تحلّ مكعب روبيك 3x3؟ (دليل المبتدئين)
+
+= 4x4 Algoritmaları
+en 4x4 Algorithms
+fr Algorithmes 4x4
+ru Алгоритмы 4x4
+de 4x4-Algorithmen
+ar خوارزميات 4x4
+
+= 4x4 Algoritmaları (OLL ve PLL Parity)
+en 4x4 Algorithms (OLL and PLL Parity)
+fr Algorithmes 4x4 (parité OLL et PLL)
+ru Алгоритмы 4x4 (чётность OLL и PLL)
+de 4x4-Algorithmen (OLL- und PLL-Parität)
+ar خوارزميات 4x4 (تكافؤ OLL وPLL)
+
+= 5x5 Algoritmaları (Kenar Parity)
+en 5x5 Algorithms (Edge Parity)
+fr Algorithmes 5x5 (parité des arêtes)
+ru Алгоритмы 5x5 (чётность рёбер)
+de 5x5-Algorithmen (Kantenparität)
+ar خوارزميات 5x5 (تكافؤ الحواف)
+
+= Algoritmalar
+en Algorithms
+fr Algorithmes
+ru Алгоритмы
+de Algorithmen
+ar الخوارزميات
+
+= Bencisco Metodu
+en Bencisco Method
+fr Méthode Bencisco
+ru Метод Bencisco
+de Bencisco-Methode
+ar طريقة Bencisco
+
+= CLL Algoritmaları
+en CLL Algorithms
+fr Algorithmes CLL
+ru Алгоритмы CLL
+de CLL-Algorithmen
+ar خوارزميات CLL
+
+= COLL Algoritmaları (42 Case)
+en COLL Algorithms (42 Cases)
+fr Algorithmes COLL (42 cas)
+ru Алгоритмы COLL (42 кейса)
+de COLL-Algorithmen (42 Cases)
+ar خوارزميات COLL (42 حالة)
+
+= EG-1 Algoritmaları (42 Case)
+en EG-1 Algorithms (42 Cases)
+fr Algorithmes EG-1 (42 cas)
+ru Алгоритмы EG-1 (42 кейса)
+de EG-1-Algorithmen (42 Cases)
+ar خوارزميات EG-1 (42 حالة)
+
+= EG-2 Algoritmaları (42 Case)
+en EG-2 Algorithms (42 Cases)
+fr Algorithmes EG-2 (42 cas)
+ru Алгоритмы EG-2 (42 кейса)
+de EG-2-Algorithmen (42 Cases)
+ar خوارزميات EG-2 (42 حالة)
+
+= Geri Bildirim
+en Feedback
+fr Avis
+ru Обратная связь
+de Feedback
+ar الملاحظات
+
+= Giriş
+en Log in
+fr Connexion
+ru Вход
+de Anmelden
+ar تسجيل الدخول
+
+= Hesap ve Veri Silme
+en Account and Data Deletion
+fr Suppression du compte et des données
+ru Удаление аккаунта и данных
+de Konto- und Datenlöschung
+ar حذف الحساب والبيانات
+
+= Kamera Timer
+en Camera Timer
+fr Chrono caméra
+ru Камерный таймер
+de Kamera-Timer
+ar مؤقّت الكاميرا
+
+= Keyhole Yöntemi (Anahtar Deliği)
+en Keyhole Method
+fr Méthode Keyhole
+ru Метод Keyhole («замочная скважина»)
+de Keyhole-Methode (Schlüsselloch)
+ar طريقة Keyhole (ثقب المفتاح)
+
+= Kullanım Koşulları
+en Terms of Use
+fr Conditions d'utilisation
+ru Условия использования
+de Nutzungsbedingungen
+ar شروط الاستخدام
+
+= Megaminx 2-Look OLL ve PLL
+en Megaminx 2-Look OLL and PLL
+fr Megaminx 2-Look OLL et PLL
+ru Megaminx 2-Look OLL и PLL
+de Megaminx 2-Look OLL und PLL
+ar Megaminx 2-Look OLL وPLL
+
+= Notasyon ve Rotasyonlar
+en Notation and Rotations
+fr Notation et rotations
+ru Нотация и повороты
+de Notation und Rotationen
+ar الترميز والتدويرات
+
+= OLL Algoritmaları (57 Case)
+en OLL Algorithms (57 Cases)
+fr Algorithmes OLL (57 cas)
+ru Алгоритмы OLL (57 кейсов)
+de OLL-Algorithmen (57 Cases)
+ar خوارزميات OLL (57 حالة)
+
+= Ortega OLL Algoritmaları
+en Ortega OLL Algorithms
+fr Algorithmes Ortega OLL
+ru Алгоритмы Ortega OLL
+de Ortega-OLL-Algorithmen
+ar خوارزميات Ortega OLL
+
+= Ortega PBL Algoritmaları
+en Ortega PBL Algorithms
+fr Algorithmes Ortega PBL
+ru Алгоритмы Ortega PBL
+de Ortega-PBL-Algorithmen
+ar خوارزميات Ortega PBL
+
+= PLL Algoritmaları (21 Case)
+en PLL Algorithms (21 Cases)
+fr Algorithmes PLL (21 cas)
+ru Алгоритмы PLL (21 кейс)
+de PLL-Algorithmen (21 Cases)
+ar خوارزميات PLL (21 حالة)
+
+= Pyraminx Algoritmaları (L3E, L4E)
+en Pyraminx Algorithms (L3E, L4E)
+fr Algorithmes Pyraminx (L3E, L4E)
+ru Алгоритмы Pyraminx (L3E, L4E)
+de Pyraminx-Algorithmen (L3E, L4E)
+ar خوارزميات Pyraminx ‏(L3E وL4E)
+
+= Roux Algoritmaları (CMLL, EO, LSE)
+en Roux Algorithms (CMLL, EO, LSE)
+fr Algorithmes Roux (CMLL, EO, LSE)
+ru Алгоритмы Roux (CMLL, EO, LSE)
+de Roux-Algorithmen (CMLL, EO, LSE)
+ar خوارزميات Roux ‏(CMLL وEO وLSE)
+
+= Sezgisel F2L (İlk İki Katman)
+en Intuitive F2L (First Two Layers)
+fr F2L intuitif (deux premières couches)
+ru Интуитивный F2L (первые два слоя)
+de Intuitives F2L (erste zwei Ebenen)
+ar F2L بالحدس (أول طبقتين)
+
+= Skewb Algoritmaları (Sarah Beginner, Intermediate, Advanced)
+en Skewb Algorithms (Sarah Beginner, Intermediate, Advanced)
+fr Algorithmes Skewb (Sarah Beginner, Intermediate, Advanced)
+ru Алгоритмы Skewb (Sarah Beginner, Intermediate, Advanced)
+de Skewb-Algorithmen (Sarah Beginner, Intermediate, Advanced)
+ar خوارزميات Skewb ‏(Sarah Beginner وIntermediate وAdvanced)
+
+= Square-1 Algoritmaları (Cubeshape, CO, EO, CP, EP)
+en Square-1 Algorithms (Cubeshape, CO, EO, CP, EP)
+fr Algorithmes Square-1 (Cubeshape, CO, EO, CP, EP)
+ru Алгоритмы Square-1 (Cubeshape, CO, EO, CP, EP)
+de Square-1-Algorithmen (Cubeshape, CO, EO, CP, EP)
+ar خوارزميات Square-1 ‏(Cubeshape وCO وEO وCP وEP)
+
+= Sıkça Sorulan Sorular (SSS)
+en Frequently Asked Questions (FAQ)
+fr Questions fréquentes (FAQ)
+ru Частые вопросы (FAQ)
+de Häufige Fragen (FAQ)
+ar الأسئلة الشائعة
+
+= TCLL Algoritmaları (TCLL+ ve TCLL−)
+en TCLL Algorithms (TCLL+ and TCLL−)
+fr Algorithmes TCLL (TCLL+ et TCLL−)
+ru Алгоритмы TCLL (TCLL+ и TCLL−)
+de TCLL-Algorithmen (TCLL+ und TCLL−)
+ar خوارزميات TCLL ‏(TCLL+ وTCLL−)
+
+= TCLL+ Algoritmaları (TCLL+ ve TCLL−)
+en TCLL+ Algorithms (TCLL+ and TCLL−)
+fr Algorithmes TCLL+ (TCLL+ et TCLL−)
+ru Алгоритмы TCLL+ (TCLL+ и TCLL−)
+de TCLL+-Algorithmen (TCLL+ und TCLL−)
+ar خوارزميات TCLL+ ‏(TCLL+ وTCLL−)
+
+= Tek El Algoritmaları (OH OLL, PLL, CMLL)
+en One-Handed Algorithms (OH OLL, PLL, CMLL)
+fr Algorithmes à une main (OH OLL, PLL, CMLL)
+ru Алгоритмы одной рукой (OH OLL, PLL, CMLL)
+de Einhand-Algorithmen (OH OLL, PLL, CMLL)
+ar خوارزميات اليد الواحدة (OH OLL وPLL وCMLL)
+
+= Timer
+en Timer
+fr Chrono
+ru Таймер
+de Timer
+ar المؤقّت
+
+= Videolar
+en Videos
+fr Vidéos
+ru Видео
+de Videos
+ar الفيديوهات
+
+= Winter Variation (WV) Algoritmaları (27 Case)
+en Winter Variation (WV) Algorithms (27 Cases)
+fr Algorithmes Winter Variation (WV) (27 cas)
+ru Алгоритмы Winter Variation (WV) (27 кейсов)
+de Winter-Variation-Algorithmen (WV) (27 Cases)
+ar خوارزميات Winter Variation ‏(WV) (27 حالة)
+
+= Yazdırılabilir Algoritma Kağıtları (OLL, PLL, CLL)
+en Printable Algorithm Sheets (OLL, PLL, CLL)
+fr Fiches d'algorithmes imprimables (OLL, PLL, CLL)
+ru Листы алгоритмов для печати (OLL, PLL, CLL)
+de Druckbare Algorithmus-Blätter (OLL, PLL, CLL)
+ar أوراق خوارزميات قابلة للطباعة (OLL وPLL وCLL)
+
+= ZBLL Algoritmaları (472 Case)
+en ZBLL Algorithms (472 Cases)
+fr Algorithmes ZBLL (472 cas)
+ru Алгоритмы ZBLL (472 кейса)
+de ZBLL-Algorithmen (472 Cases)
+ar خوارزميات ZBLL (472 حالة)
+
+= Öğrenme Yolu (Yol Haritası)
+en Learning Path (Roadmap)
+fr Parcours d'apprentissage (feuille de route)
+ru Путь обучения (дорожная карта)
+de Lernpfad
+ar مسار التعلّم (خريطة التعلّم)
+
+= İleri F2L Algoritmaları
+en Advanced F2L Algorithms
+fr Algorithmes F2L avancés
+ru Алгоритмы продвинутого F2L
+de Fortgeschrittene F2L-Algorithmen
+ar خوارزميات F2L المتقدّم
+
+# --- Açıklamalar (meta description) ---
+= 2-Look OLL: üst yüzü iki adımda sarı yap; önce sarı artı (3 durum), sonra köşeler (7 durum). 10 algoritma, diyagramlı, 3x3 simülasyonunda doğrulanmış.
+en 2-Look OLL: make the top face yellow in two steps; first the yellow cross (3 cases), then the corners (7 cases). 10 algorithms with diagrams, verified in a 3x3 simulation.
+fr 2-Look OLL : rends la face du dessus jaune en deux étapes ; d'abord la croix jaune (3 cas), puis les coins (7 cas). 10 algorithmes avec diagrammes, vérifiés en simulation 3x3.
+ru 2-Look OLL: сделай верх жёлтым за два шага — сначала жёлтый крест (3 случая), затем углы (7 случаев). 10 алгоритмов со схемами, проверены в симуляции 3x3.
+de 2-Look OLL: Mache die obere Seite in zwei Schritten gelb; zuerst das gelbe Kreuz (3 Fälle), dann die Ecken (7 Fälle). 10 Algorithmen mit Diagrammen, in einer 3x3-Simulation geprüft.
+ar 2-Look OLL: اجعل الوجه العلوي أصفر في خطوتين؛ أولًا الصليب الأصفر (3 حالات) ثم الزوايا (7 حالات). 10 خوارزميات بمخططات، مُتحقَّق منها بمحاكاة 3x3.
+
+= 2-Look PLL: son katmanı iki adımda yerleştir; önce köşeler (2 durum), sonra kenarlar (4 durum). 6 algoritma, diyagramlı, 3x3 simülasyonunda doğrulanmış.
+en 2-Look PLL: permute the last layer in two steps; first the corners (2 cases), then the edges (4 cases). 6 algorithms with diagrams, verified in a 3x3 simulation.
+fr 2-Look PLL : place la dernière couche en deux étapes ; d'abord les coins (2 cas), puis les arêtes (4 cas). 6 algorithmes avec diagrammes, vérifiés en simulation 3x3.
+ru 2-Look PLL: расставь последний слой за два шага — сначала углы (2 случая), затем рёбра (4 случая). 6 алгоритмов со схемами, проверены в симуляции 3x3.
+de 2-Look PLL: Permutiere die letzte Ebene in zwei Schritten; zuerst die Ecken (2 Fälle), dann die Kanten (4 Fälle). 6 Algorithmen mit Diagrammen, in einer 3x3-Simulation geprüft.
+ar 2-Look PLL: رتّب الطبقة الأخيرة في خطوتين؛ أولًا الزوايا (حالتان) ثم الحواف (4 حالات). 6 خوارزميات بمخططات، مُتحقَّق منها بمحاكاة 3x3.
+
+= 2x2 TCLL+ ve TCLL−: alt katmanda tek köşe burgulu iken küpü tek algoritmayla bitiren 86 case; diyagramlı ve simülasyonla doğrulanmış.
+en 2x2 TCLL+ and TCLL−: 86 cases that finish the cube in one algorithm when a single bottom corner is twisted; with diagrams, verified by simulation.
+fr 2x2 TCLL+ et TCLL− : 86 cas qui terminent le cube en un algorithme quand un seul coin du bas est tourné ; avec diagrammes, vérifiés par simulation.
+ru 2x2 TCLL+ и TCLL−: 86 кейсов, собирающих кубик одним алгоритмом при одном повёрнутом нижнем угле; со схемами, проверены симуляцией.
+de 2x2 TCLL+ und TCLL−: 86 Cases, die den Würfel mit einem Algorithmus lösen, wenn eine untere Ecke verdreht ist; mit Diagrammen, per Simulation geprüft.
+ar 2x2 TCLL+ وTCLL−: 86 حالة تُنهي المكعب بخوارزمية واحدة عندما تكون زاوية سفلية واحدة ملتوية؛ بمخططات ومُتحقَّق منها بالمحاكاة.
+
+= 3x3 Rubik küp çözücü: renkleri elle gir ya da kamerayla tara, çözümü adım adım 3B oynatıcıda izle.
+en 3x3 Rubik's cube solver: enter the colors by hand or scan them with the camera, and watch the solution step by step in a 3D player.
+fr Solveur de Rubik's cube 3x3 : saisis les couleurs à la main ou scanne-les avec la caméra, puis suis la solution étape par étape dans un lecteur 3D.
+ru Решатель кубика Рубика 3x3: введи цвета вручную или отсканируй камерой и смотри решение по шагам в 3D-плеере.
+de 3x3-Zauberwürfel-Löser: Farben von Hand eingeben oder mit der Kamera scannen und die Lösung Schritt für Schritt im 3D-Player ansehen.
+ar حلّال مكعب روبيك 3x3: أدخل الألوان يدويًا أو امسحها بالكاميرا، وشاهد الحل خطوة بخطوة في مشغّل ثلاثي الأبعاد.
+
+= 3x3 Rubik küpü hiç bilmeyenler için adım adım nasıl çözülür: notasyon, 7 adım ve sadece 6 algoritma, her adım için diyagramlar.
+en How to solve the 3x3 Rubik's cube step by step, for complete beginners: notation, 7 steps and only 6 algorithms, with diagrams for every step.
+fr Comment résoudre le Rubik's cube 3x3 étape par étape, pour grands débutants : notation, 7 étapes et seulement 6 algorithmes, avec diagrammes.
+ru Как собрать кубик Рубика 3x3 с нуля по шагам: нотация, 7 шагов и всего 6 алгоритмов, схемы для каждого шага.
+de Wie man den 3x3-Zauberwürfel Schritt für Schritt löst, für absolute Anfänger: Notation, 7 Schritte und nur 6 Algorithmen, mit Diagrammen.
+ar كيف تحلّ مكعب روبيك 3x3 خطوة بخطوة للمبتدئين تمامًا: الترميز و7 خطوات و6 خوارزميات فقط، بمخططات لكل خطوة.
+
+= 4x4 OLL ve PLL parity algoritmaları: diyagramlı, simülasyonla doğrulanmış.
+en 4x4 OLL and PLL parity algorithms: with diagrams, verified by simulation.
+fr Algorithmes de parité OLL et PLL du 4x4 : avec diagrammes, vérifiés par simulation.
+ru Алгоритмы чётности OLL и PLL для 4x4: со схемами, проверены симуляцией.
+de 4x4-OLL- und PLL-Paritätsalgorithmen: mit Diagrammen, per Simulation geprüft.
+ar خوارزميات تكافؤ OLL وPLL لمكعب 4x4: بمخططات ومُتحقَّق منها بالمحاكاة.
+
+= 5x5 kenar parity algoritması: diyagramlı, simülasyonla doğrulanmış.
+en 5x5 edge parity algorithm: with diagrams, verified by simulation.
+fr Algorithme de parité des arêtes du 5x5 : avec diagrammes, vérifié par simulation.
+ru Алгоритм чётности рёбер для 5x5: со схемами, проверен симуляцией.
+de 5x5-Kantenparitätsalgorithmus: mit Diagrammen, per Simulation geprüft.
+ar خوارزمية تكافؤ الحواف لمكعب 5x5: بمخططات ومُتحقَّق منها بالمحاكاة.
+
+= Bencisco Metodu ile FTO'yu adım adım çöz. Video anlatımlı eğitim.
+en Solve the FTO step by step with the Bencisco Method. A video tutorial.
+fr Résous le FTO étape par étape avec la méthode Bencisco. Tutoriel vidéo.
+ru Собери FTO шаг за шагом методом Bencisco. Видеоурок.
+de Löse den FTO Schritt für Schritt mit der Bencisco-Methode. Video-Anleitung.
+ar حلّ FTO خطوة بخطوة بطريقة Bencisco. درس بالفيديو.
+
+= Bluetooth akıllı küple CFOP çözüm analizi: cross, F2L, OLL ve PLL süreleri, hamle sayısı ve TPS.
+en CFOP solve analysis with a Bluetooth smart cube: cross, F2L, OLL and PLL times, move count and TPS.
+fr Analyse de résolution CFOP avec un cube connecté Bluetooth : temps de cross, F2L, OLL et PLL, nombre de mouvements et TPS.
+ru Анализ сборки CFOP со смарт-кубом Bluetooth: время cross, F2L, OLL и PLL, число ходов и TPS.
+de CFOP-Lösungsanalyse mit Bluetooth-Smartcube: Zeiten für Cross, F2L, OLL und PLL, Zuganzahl und TPS.
+ar تحليل حلّ CFOP بمكعب ذكي بالبلوتوث: أزمنة cross وF2L وOLL وPLL وعدد الحركات وTPS.
+
+= Evden katılınan canlı küp yarışması: 8-16 kişilik 3x3 / 2x2 yarışması, Ao5 turları, final ve paylaşılabilir sonuçlar.
+en A live cube competition you join from home: 8–16 players, 3x3 / 2x2, Ao5 rounds, a final and shareable results.
+fr Une compétition de cube en direct depuis chez toi : 8 à 16 joueurs, 3x3 / 2x2, manches Ao5, finale et résultats partageables.
+ru Онлайн-соревнование по кубику из дома: 8–16 участников, 3x3 / 2x2, раунды Ao5, финал и результаты, которыми можно поделиться.
+de Ein Live-Würfelwettbewerb von zu Hause: 8–16 Teilnehmer, 3x3 / 2x2, Ao5-Runden, Finale und teilbare Ergebnisse.
+ar مسابقة مكعب مباشرة من المنزل: 8–16 مشاركًا، 3x3 / 2x2، جولات Ao5، ونهائي ونتائج قابلة للمشاركة.
+
+= FTO (Face-Turning Octahedron) Bencisco L3T algoritmaları: 3-Look (PF, TL, LT), 2-Look (PF, TCP) ve 1-Look L3T (179 case), diyagramlarla.
+en FTO (Face-Turning Octahedron) Bencisco L3T algorithms: 3-Look (PF, TL, LT), 2-Look (PF, TCP) and 1-Look L3T (179 cases), with diagrams.
+fr Algorithmes FTO (Face-Turning Octahedron) Bencisco L3T : 3-Look (PF, TL, LT), 2-Look (PF, TCP) et 1-Look L3T (179 cas), avec diagrammes.
+ru Алгоритмы FTO (Face-Turning Octahedron) Bencisco L3T: 3-Look (PF, TL, LT), 2-Look (PF, TCP) и 1-Look L3T (179 кейсов), со схемами.
+de FTO-Algorithmen (Face-Turning Octahedron) Bencisco L3T: 3-Look (PF, TL, LT), 2-Look (PF, TCP) und 1-Look L3T (179 Cases), mit Diagrammen.
+ar خوارزميات FTO ‏(Face-Turning Octahedron) Bencisco L3T: ‏3-Look ‏(PF وTL وLT) و2-Look ‏(PF وTCP) و1-Look L3T ‏(179 حالة) بمخططات.
+
+= FTO'nun temel hareket notasyonunu ve küp rotasyonlarını öğren. Yakında yayında.
+en Learn the FTO's basic move notation and rotations. Coming soon.
+fr Apprends la notation de base et les rotations du FTO. Bientôt disponible.
+ru Изучи базовую нотацию ходов и повороты FTO. Скоро.
+de Lerne die grundlegende Zugnotation und Rotationen des FTO. Bald verfügbar.
+ar تعلّم ترميز الحركات الأساسية والتدويرات في FTO. قريبًا.
+
+= Göz bağlı 3x3 çözüm (Old Pochmann): adım adım rehber, Speffz harf şeması, harf testi ve her harf için kurulum hamleleri.
+en Blindfolded 3x3 solving (Old Pochmann): a step-by-step guide, the Speffz letter scheme, a letter quiz and setup moves for every letter.
+fr Résolution 3x3 à l'aveugle (Old Pochmann) : guide pas à pas, schéma de lettres Speffz, test de lettres et mouvements de préparation pour chaque lettre.
+ru Сборка 3x3 вслепую (Old Pochmann): пошаговое руководство, буквенная схема Speffz, тест по буквам и сетап-ходы для каждой буквы.
+de Blindlösen am 3x3 (Old Pochmann): Schritt-für-Schritt-Anleitung, Speffz-Buchstabenschema, Buchstabentest und Setup-Züge für jeden Buchstaben.
+ar حلّ 3x3 معصوب العينين (Old Pochmann): دليل خطوة بخطوة، ومخطط حروف Speffz، واختبار الحروف، وحركات التحضير لكل حرف.
+
+= Keyhole (anahtar deliği) yöntemi: başlangıç ile F2L arasındaki köprü. Bir köşe yuvasını boş bırakıp orta katman kenarlarını algoritmasız yerleştir. Rehber ve video.
+en The Keyhole method: the bridge between beginner and F2L. Leave one corner slot empty and insert the middle-layer edges without algorithms. Guide and video.
+fr La méthode Keyhole : le pont entre débutant et F2L. Laisse un emplacement de coin vide et place les arêtes du milieu sans algorithme. Guide et vidéo.
+ru Метод Keyhole: мост между методом для начинающих и F2L. Оставь угловой слот пустым и ставь рёбра среднего слоя без алгоритмов. Руководство и видео.
+de Die Keyhole-Methode: die Brücke zwischen Anfängermethode und F2L. Lass einen Eckslot frei und setze die Mittelkanten ohne Algorithmen ein. Anleitung und Video.
+ar طريقة Keyhole: الجسر بين طريقة المبتدئين وF2L. اترك خانة زاوية فارغة وأدخل حواف الطبقة الوسطى بلا خوارزميات. دليل وفيديو.
+
+= Megaminx 2-Look OLL (kenar ve köşe yönlendirme) ve 2-Look PLL (köşe ve kenar dizme), tam OLL (178) ve tam PLL (151): diyagramlar, simülasyonla doğrulanmış algoritmalar.
+en Megaminx 2-Look OLL (edge and corner orientation) and 2-Look PLL (corner and edge permutation), full OLL (178) and full PLL (151): diagrams and simulation-verified algorithms.
+fr Megaminx 2-Look OLL (orientation des arêtes et coins) et 2-Look PLL (permutation des coins et arêtes), OLL complet (178) et PLL complet (151) : diagrammes et algorithmes vérifiés par simulation.
+ru Megaminx 2-Look OLL (ориентация рёбер и углов) и 2-Look PLL (перестановка углов и рёбер), полный OLL (178) и полный PLL (151): схемы и алгоритмы, проверенные симуляцией.
+de Megaminx 2-Look OLL (Kanten- und Eckenorientierung) und 2-Look PLL (Ecken- und Kantenpermutation), volles OLL (178) und volles PLL (151): Diagramme und per Simulation geprüfte Algorithmen.
+ar Megaminx 2-Look OLL (توجيه الحواف والزوايا) و2-Look PLL (ترتيب الزوايا والحواف)، وOLL الكامل (178) وPLL الكامل (151): مخططات وخوارزميات مُتحقَّق منها بالمحاكاة.
+
+= OLL, PLL ve CLL algoritmalarının tek sayfalık A4 çıktısı. Yazdır ya da PDF olarak kaydet.
+en One-page A4 printouts of OLL, PLL and CLL algorithms. Print or save as PDF.
+fr Fiches A4 d'une page des algorithmes OLL, PLL et CLL. Imprime-les ou enregistre-les en PDF.
+ru Листы A4 с алгоритмами OLL, PLL и CLL на одной странице. Распечатай или сохрани в PDF.
+de Einseitige A4-Ausdrucke der OLL-, PLL- und CLL-Algorithmen. Drucken oder als PDF speichern.
+ar مطبوعات A4 من صفحة واحدة لخوارزميات OLL وPLL وCLL. اطبعها أو احفظها PDF.
+
+= Pyraminx Beginner (L3E) ve L4E algoritmaları: diyagramlı, simülasyonla doğrulanmış.
+en Pyraminx Beginner (L3E) and L4E algorithms: with diagrams, verified by simulation.
+fr Algorithmes Pyraminx Beginner (L3E) et L4E : avec diagrammes, vérifiés par simulation.
+ru Алгоритмы Pyraminx Beginner (L3E) и L4E: со схемами, проверены симуляцией.
+de Pyraminx-Beginner- (L3E) und L4E-Algorithmen: mit Diagrammen, per Simulation geprüft.
+ar خوارزميات Pyraminx Beginner ‏(L3E) وL4E: بمخططات ومُتحقَّق منها بالمحاكاة.
+
+= Roux yöntemi algoritmaları: CMLL (42 case) ve EO; diyagramlı, 3x3 simülasyonunda doğrulanmış.
+en Roux method algorithms: CMLL (42 cases) and EO; with diagrams, verified in a 3x3 simulation.
+fr Algorithmes de la méthode Roux : CMLL (42 cas) et EO ; avec diagrammes, vérifiés en simulation 3x3.
+ru Алгоритмы метода Roux: CMLL (42 кейса) и EO; со схемами, проверены в симуляции 3x3.
+de Algorithmen der Roux-Methode: CMLL (42 Cases) und EO; mit Diagrammen, in einer 3x3-Simulation geprüft.
+ar خوارزميات طريقة Roux: ‏CMLL ‏(42 حالة) وEO؛ بمخططات ومُتحقَّق منها بمحاكاة 3x3.
+
+= Rubik Academy - 21 PLL algoritmasını, her biri kendi diyagramı ve alternatifleriyle öğren.
+en Rubik Academy - learn all 21 PLL algorithms, each with its own diagram and alternatives.
+fr Rubik Academy - apprends les 21 algorithmes PLL, chacun avec son diagramme et ses alternatives.
+ru Rubik Academy - изучи 21 алгоритм PLL, каждый со своей схемой и альтернативами.
+de Rubik Academy - lerne alle 21 PLL-Algorithmen, jeden mit eigenem Diagramm und Alternativen.
+ar Rubik Academy - تعلّم خوارزميات PLL الـ21، لكل منها مخطط وبدائل.
+
+= Rubik Academy - 2x2 CLL yöntemi algoritmalarını diyagramlarıyla öğren.
+en Rubik Academy - learn the 2x2 CLL method algorithms with diagrams.
+fr Rubik Academy - apprends les algorithmes de la méthode CLL du 2x2 avec diagrammes.
+ru Rubik Academy - изучи алгоритмы метода CLL для 2x2 со схемами.
+de Rubik Academy - lerne die Algorithmen der 2x2-CLL-Methode mit Diagrammen.
+ar Rubik Academy - تعلّم خوارزميات طريقة CLL لمكعب 2x2 بالمخططات.
+
+= Rubik Academy - 2x2 EG-1 yönteminin 42 case'ini üst ve alt katman diyagramları ve alternatif algoritmalarıyla öğren.
+en Rubik Academy - learn the 42 cases of the 2x2 EG-1 method with top and bottom layer diagrams and alternative algorithms.
+fr Rubik Academy - apprends les 42 cas de la méthode EG-1 du 2x2 avec diagrammes des couches haute et basse et algorithmes alternatifs.
+ru Rubik Academy - изучи 42 кейса метода EG-1 для 2x2 со схемами верхнего и нижнего слоёв и альтернативными алгоритмами.
+de Rubik Academy - lerne die 42 Cases der 2x2-EG-1-Methode mit Diagrammen der oberen und unteren Ebene und Alternativalgorithmen.
+ar Rubik Academy - تعلّم حالات طريقة EG-1 لمكعب 2x2 الـ42 بمخططات الطبقتين العليا والسفلى وخوارزميات بديلة.
+
+= Rubik Academy - 2x2 EG-2 yönteminin 42 case'ini üst ve alt katman diyagramları ve alternatif algoritmalarıyla öğren.
+en Rubik Academy - learn the 42 cases of the 2x2 EG-2 method with top and bottom layer diagrams and alternative algorithms.
+fr Rubik Academy - apprends les 42 cas de la méthode EG-2 du 2x2 avec diagrammes des couches haute et basse et algorithmes alternatifs.
+ru Rubik Academy - изучи 42 кейса метода EG-2 для 2x2 со схемами верхнего и нижнего слоёв и альтернативными алгоритмами.
+de Rubik Academy - lerne die 42 Cases der 2x2-EG-2-Methode mit Diagrammen der oberen und unteren Ebene und Alternativalgorithmen.
+ar Rubik Academy - تعلّم حالات طريقة EG-2 لمكعب 2x2 الـ42 بمخططات الطبقتين العليا والسفلى وخوارزميات بديلة.
+
+= Rubik Academy - 2x2 Ortega yöntemi OLL algoritmalarını diyagramlarıyla öğren.
+en Rubik Academy - learn the 2x2 Ortega method OLL algorithms with diagrams.
+fr Rubik Academy - apprends les algorithmes OLL de la méthode Ortega du 2x2 avec diagrammes.
+ru Rubik Academy - изучи алгоритмы OLL метода Ortega для 2x2 со схемами.
+de Rubik Academy - lerne die OLL-Algorithmen der 2x2-Ortega-Methode mit Diagrammen.
+ar Rubik Academy - تعلّم خوارزميات OLL لطريقة Ortega لمكعب 2x2 بالمخططات.
+
+= Rubik Academy - 2x2 Ortega yöntemi PBL algoritmalarını diyagramlarıyla öğren.
+en Rubik Academy - learn the 2x2 Ortega method PBL algorithms with diagrams.
+fr Rubik Academy - apprends les algorithmes PBL de la méthode Ortega du 2x2 avec diagrammes.
+ru Rubik Academy - изучи алгоритмы PBL метода Ortega для 2x2 со схемами.
+de Rubik Academy - lerne die PBL-Algorithmen der 2x2-Ortega-Methode mit Diagrammen.
+ar Rubik Academy - تعلّم خوارزميات PBL لطريقة Ortega لمكعب 2x2 بالمخططات.
+
+= Rubik Academy - 2x2, 3x3, 4x4 ve daha birçok Rubik küp video eğitimini adım adım keşfet.
+en Rubik Academy - explore step-by-step video tutorials for 2x2, 3x3, 4x4 and many more Rubik's cubes.
+fr Rubik Academy - découvre des tutoriels vidéo pas à pas pour 2x2, 3x3, 4x4 et bien d'autres cubes.
+ru Rubik Academy - пошаговые видеоуроки по 2x2, 3x3, 4x4 и многим другим кубикам.
+de Rubik Academy - entdecke Schritt-für-Schritt-Videoanleitungen für 2x2, 3x3, 4x4 und viele weitere Würfel.
+ar Rubik Academy - اكتشف دروس فيديو خطوة بخطوة لمكعبات 2x2 و3x3 و4x4 وغيرها.
+
+= Rubik Academy - 3x3 için 27 Winter Variation (WV) algoritmasını, her biri kendi diyagramı ve alternatifleriyle öğren.
+en Rubik Academy - learn the 27 Winter Variation (WV) algorithms for 3x3, each with its own diagram and alternatives.
+fr Rubik Academy - apprends les 27 algorithmes Winter Variation (WV) du 3x3, chacun avec son diagramme et ses alternatives.
+ru Rubik Academy - изучи 27 алгоритмов Winter Variation (WV) для 3x3, каждый со схемой и альтернативами.
+de Rubik Academy - lerne die 27 Winter-Variation-Algorithmen (WV) für 3x3, jeden mit Diagramm und Alternativen.
+ar Rubik Academy - تعلّم خوارزميات Winter Variation ‏(WV) الـ27 لمكعب 3x3، لكل منها مخطط وبدائل.
+
+= Rubik Academy - 3x3 için 42 COLL algoritmasını, her biri kendi diyagramı ve alternatifleriyle öğren.
+en Rubik Academy - learn the 42 COLL algorithms for 3x3, each with its own diagram and alternatives.
+fr Rubik Academy - apprends les 42 algorithmes COLL du 3x3, chacun avec son diagramme et ses alternatives.
+ru Rubik Academy - изучи 42 алгоритма COLL для 3x3, каждый со схемой и альтернативами.
+de Rubik Academy - lerne die 42 COLL-Algorithmen für 3x3, jeden mit Diagramm und Alternativen.
+ar Rubik Academy - تعلّم خوارزميات COLL الـ42 لمكعب 3x3، لكل منها مخطط وبدائل.
+
+= Rubik Academy - 3x3 için 472 ZBLL algoritmasının tamamı: T, U, L, H, Pi, S ve AS grupları, diyagramlar, alternatifler ve antrenör.
+en Rubik Academy - all 472 ZBLL algorithms for 3x3: T, U, L, H, Pi, S and AS groups, diagrams, alternatives and a trainer.
+fr Rubik Academy - les 472 algorithmes ZBLL du 3x3 : groupes T, U, L, H, Pi, S et AS, diagrammes, alternatives et entraîneur.
+ru Rubik Academy - все 472 алгоритма ZBLL для 3x3: группы T, U, L, H, Pi, S и AS, схемы, альтернативы и тренажёр.
+de Rubik Academy - alle 472 ZBLL-Algorithmen für 3x3: Gruppen T, U, L, H, Pi, S und AS, Diagramme, Alternativen und Trainer.
+ar Rubik Academy - كل خوارزميات ZBLL الـ472 لمكعب 3x3: مجموعات T وU وL وH وPi وS وAS، ومخططات وبدائل ومدرّب.
+
+= Rubik Academy - 3x3, 2x2 ve daha fazlası için OLL, PLL, COLL, WV, Ortega, CLL ve EG algoritmalarını, her biri kendi diyagramıyla adım adım öğren.
+en Rubik Academy - learn OLL, PLL, COLL, WV, Ortega, CLL and EG algorithms for 3x3, 2x2 and more, step by step, each with its own diagram.
+fr Rubik Academy - apprends pas à pas les algorithmes OLL, PLL, COLL, WV, Ortega, CLL et EG pour 3x3, 2x2 et plus, chacun avec son diagramme.
+ru Rubik Academy - изучай по шагам алгоритмы OLL, PLL, COLL, WV, Ortega, CLL и EG для 3x3, 2x2 и других, каждый со своей схемой.
+de Rubik Academy - lerne Schritt für Schritt OLL-, PLL-, COLL-, WV-, Ortega-, CLL- und EG-Algorithmen für 3x3, 2x2 und mehr, jeden mit eigenem Diagramm.
+ar Rubik Academy - تعلّم خطوة بخطوة خوارزميات OLL وPLL وCOLL وWV وOrtega وCLL وEG لمكعبات 3x3 و2x2 وغيرها، لكل منها مخطط.
+
+= Rubik Academy - 57 OLL algoritmasını, her biri kendi diyagramı ve alternatifleriyle öğren.
+en Rubik Academy - learn all 57 OLL algorithms, each with its own diagram and alternatives.
+fr Rubik Academy - apprends les 57 algorithmes OLL, chacun avec son diagramme et ses alternatives.
+ru Rubik Academy - изучи 57 алгоритмов OLL, каждый со своей схемой и альтернативами.
+de Rubik Academy - lerne alle 57 OLL-Algorithmen, jeden mit eigenem Diagramm und Alternativen.
+ar Rubik Academy - تعلّم خوارزميات OLL الـ57، لكل منها مخطط وبدائل.
+
+= Rubik Academy - Rubik küp öğren, algoritmaları keşfet ve hızını geliştir.
+en Rubik Academy - learn the Rubik's cube, explore algorithms and get faster.
+fr Rubik Academy - apprends le Rubik's cube, découvre les algorithmes et gagne en vitesse.
+ru Rubik Academy - учись собирать кубик Рубика, изучай алгоритмы и становись быстрее.
+de Rubik Academy - lerne den Zauberwürfel, entdecke Algorithmen und werde schneller.
+ar Rubik Academy - تعلّم مكعب روبيك واكتشف الخوارزميات وطوّر سرعتك.
+
+= Rubik Academy - Videolar, Algoritmalar ve Zktimer'a buradan ulaş.
+en Rubik Academy - find videos, algorithms and timers here.
+fr Rubik Academy - vidéos, algorithmes et chronos, c'est ici.
+ru Rubik Academy - видео, алгоритмы и таймеры — здесь.
+de Rubik Academy - Videos, Algorithmen und Timer findest du hier.
+ar Rubik Academy - تجد هنا الفيديوهات والخوارزميات والمؤقّتات.
+
+= Rubik Academy algoritma antrenörü: OLL, PLL, COLL, WV, CLL ve Ortega case'lerini karıştırma ve süreyle çalış, zorlandığın case'ler daha sık gelsin.
+en Rubik Academy algorithm trainer: practice OLL, PLL, COLL, WV, CLL and Ortega cases with scrambles and a timer; the cases you struggle with come up more often.
+fr Entraîneur d'algorithmes Rubik Academy : travaille les cas OLL, PLL, COLL, WV, CLL et Ortega avec mélanges et chrono ; les cas difficiles reviennent plus souvent.
+ru Тренажёр алгоритмов Rubik Academy: тренируй кейсы OLL, PLL, COLL, WV, CLL и Ortega со скрамблами и таймером; трудные кейсы выпадают чаще.
+de Rubik-Academy-Algorithmus-Trainer: übe OLL-, PLL-, COLL-, WV-, CLL- und Ortega-Cases mit Scrambles und Timer; schwierige Cases kommen öfter.
+ar مدرّب خوارزميات Rubik Academy: تدرّب على حالات OLL وPLL وCOLL وWV وCLL وOrtega بالخلط والمؤقّت؛ وتتكرّر الحالات الصعبة عليك أكثر.
+
+= Rubik Academy gizlilik politikası: hangi veriler, neden, nerede saklanır, kimlerle paylaşılır ve nasıl silinir.
+en Rubik Academy privacy policy: what data is stored, why and where, who it is shared with and how it is deleted.
+fr Politique de confidentialité de Rubik Academy : quelles données, pourquoi, où elles sont conservées, avec qui elles sont partagées et comment les supprimer.
+ru Политика конфиденциальности Rubik Academy: какие данные, зачем и где хранятся, с кем ими делятся и как их удалить.
+de Datenschutzerklärung von Rubik Academy: welche Daten warum und wo gespeichert werden, mit wem sie geteilt und wie sie gelöscht werden.
+ar سياسة خصوصية Rubik Academy: ما البيانات، ولماذا وأين تُحفظ، ومع من تُشارك، وكيف تُحذف.
+
+= Rubik Academy hakkında sıkça sorulan sorular: algoritma antrenörü, akıllı küp bağlama, ve uygulama olarak yükleme.
+en Frequently asked questions about Rubik Academy: the algorithm trainer, connecting a smart cube and installing it as an app.
+fr Questions fréquentes sur Rubik Academy : entraîneur d'algorithmes, connexion d'un cube connecté et installation comme application.
+ru Частые вопросы о Rubik Academy: тренажёр алгоритмов, подключение смарт-куба и установка как приложения.
+de Häufige Fragen zu Rubik Academy: Algorithmus-Trainer, Smartcube verbinden und als App installieren.
+ar أسئلة شائعة عن Rubik Academy: مدرّب الخوارزميات، وربط المكعب الذكي، والتثبيت كتطبيق.
+
+= Rubik Academy hesabını ve verilerini silme: uygulamadan, siteden ya da e-postayla; neler silinir, neler kalır.
+en Deleting your Rubik Academy account and data: from the app, the site or by email; what is deleted and what remains.
+fr Supprimer ton compte et tes données Rubik Academy : depuis l'application, le site ou par e-mail ; ce qui est supprimé et ce qui reste.
+ru Удаление аккаунта и данных Rubik Academy: в приложении, на сайте или по почте; что удаляется и что остаётся.
+de Rubik-Academy-Konto und Daten löschen: in der App, auf der Seite oder per E-Mail; was gelöscht wird und was bleibt.
+ar حذف حسابك وبياناتك في Rubik Academy: من التطبيق أو الموقع أو بالبريد؛ ما الذي يُحذف وما الذي يبقى.
+
+= Rubik Academy için hata bildir, öneri yap ya da ne düşündüğünü söyle. Her mesajı okuyoruz.
+en Report a bug, make a suggestion or tell us what you think about Rubik Academy. We read every message.
+fr Signale un bug, fais une suggestion ou dis-nous ce que tu penses de Rubik Academy. Nous lisons chaque message.
+ru Сообщи об ошибке, предложи идею или расскажи, что думаешь о Rubik Academy. Мы читаем каждое сообщение.
+de Melde einen Fehler, mach einen Vorschlag oder sag uns, was du über Rubik Academy denkst. Wir lesen jede Nachricht.
+ar أبلغ عن خطأ أو قدّم اقتراحًا أو أخبرنا برأيك في Rubik Academy. نقرأ كل رسالة.
+
+= Rubik Academy kullanım koşulları: hesap, içerik kuralları, yarışma kuralları, şikayet ve yaptırımlar.
+en Rubik Academy terms of use: accounts, content rules, competition rules, reports and sanctions.
+fr Conditions d'utilisation de Rubik Academy : compte, règles de contenu, règles de compétition, signalements et sanctions.
+ru Условия использования Rubik Academy: аккаунт, правила контента, правила соревнований, жалобы и санкции.
+de Nutzungsbedingungen von Rubik Academy: Konto, Inhaltsregeln, Wettbewerbsregeln, Meldungen und Sanktionen.
+ar شروط استخدام Rubik Academy: الحساب وقواعد المحتوى وقواعد المسابقات والبلاغات والعقوبات.
+
+= Rubik Academy çekilişleri: üye ol, katıl, küp kazan. Kazanan çekiliş günü canlı ve rastgele seçilir.
+en Rubik Academy giveaways: sign up, enter and win a cube. The winner is picked live and at random on the draw day.
+fr Tirages au sort Rubik Academy : inscris-toi, participe et gagne un cube. Le gagnant est tiré au sort en direct le jour du tirage.
+ru Розыгрыши Rubik Academy: зарегистрируйся, участвуй и выиграй кубик. Победитель выбирается случайно в прямом эфире в день розыгрыша.
+de Rubik-Academy-Gewinnspiele: registrieren, mitmachen und einen Würfel gewinnen. Der Gewinner wird am Ziehungstag live und zufällig ausgelost.
+ar سحوبات Rubik Academy: سجّل وشارك واربح مكعبًا. يُختار الفائز عشوائيًا وعلى الهواء يوم السحب.
+
+= Rubik Academy'nin oluşmasına katkı veren herkese, topluluğa ve kullandığımız açık kaynak projelere teşekkürler.
+en Thanks to everyone who helped build Rubik Academy, to the community and to the open-source projects we use.
+fr Merci à toutes celles et ceux qui ont contribué à Rubik Academy, à la communauté et aux projets open source que nous utilisons.
+ru Спасибо всем, кто помог создать Rubik Academy, сообществу и open-source-проектам, которые мы используем.
+de Danke an alle, die zu Rubik Academy beigetragen haben, an die Community und an die Open-Source-Projekte, die wir nutzen.
+ar شكرًا لكل من ساهم في بناء Rubik Academy، وللمجتمع، ولمشاريع المصدر المفتوح التي نستخدمها.
+
+= Rubik küpte adım adım öğrenme yolu: başlangıçtan OLL, PLL, COLL ve 2x2, Pyraminx, Skewb setlerine. İlerlemen otomatik takip edilir.
+en A step-by-step learning path for the Rubik's cube: from beginner to OLL, PLL, COLL and the 2x2, Pyraminx and Skewb sets. Your progress is tracked automatically.
+fr Un parcours d'apprentissage pas à pas pour le Rubik's cube : du débutant à OLL, PLL, COLL et aux sets 2x2, Pyraminx et Skewb. Ta progression est suivie automatiquement.
+ru Пошаговый путь обучения кубику Рубика: от начального уровня до OLL, PLL, COLL и наборов 2x2, Pyraminx, Skewb. Прогресс отслеживается автоматически.
+de Ein Schritt-für-Schritt-Lernpfad für den Zauberwürfel: vom Anfänger bis zu OLL, PLL, COLL und den 2x2-, Pyraminx- und Skewb-Sets. Dein Fortschritt wird automatisch verfolgt.
+ar مسار تعلّم خطوة بخطوة لمكعب روبيك: من البداية إلى OLL وPLL وCOLL ومجموعات 2x2 وPyraminx وSkewb. يُتابَع تقدّمك تلقائيًا.
+
+= Rubik küpü sıfırdan öğren: başlangıç yönteminden CFOP'a 15 ders. Açıklamalar, 3B örnekler ve antrenörle pratik.
+en Learn the Rubik's cube from scratch: 15 lessons from the beginner method to CFOP. Explanations, 3D examples and practice with the trainer.
+fr Apprends le Rubik's cube de zéro : 15 leçons de la méthode débutant au CFOP. Explications, exemples 3D et pratique avec l'entraîneur.
+ru Изучи кубик Рубика с нуля: 15 уроков от метода для начинающих до CFOP. Объяснения, 3D-примеры и практика с тренажёром.
+de Lerne den Zauberwürfel von Grund auf: 15 Lektionen von der Anfängermethode bis CFOP. Erklärungen, 3D-Beispiele und Übung mit dem Trainer.
+ar تعلّم مكعب روبيك من الصفر: 15 درسًا من طريقة المبتدئين إلى CFOP. شروحات وأمثلة ثلاثية الأبعاد وتمرين مع المدرّب.
+
+= Sezgisel F2L: ilk iki katmanı 4 temel vaka ve aynalarıyla çöz: köşe-kenar çifti kurma ve yerleştirme, diyagramlarıyla.
+en Intuitive F2L: solve the first two layers with 4 basic cases and their mirrors: building and inserting corner-edge pairs, with diagrams.
+fr F2L intuitif : résous les deux premières couches avec 4 cas de base et leurs miroirs : former et insérer les paires coin-arête, avec diagrammes.
+ru Интуитивный F2L: собери первые два слоя с помощью 4 базовых случаев и их зеркал — сборка и установка пар угол-ребро, со схемами.
+de Intuitives F2L: Löse die ersten zwei Ebenen mit 4 Grundfällen und ihren Spiegelungen: Ecke-Kante-Paare bilden und einsetzen, mit Diagrammen.
+ar F2L بالحدس: حلّ أول طبقتين بأربع حالات أساسية وانعكاساتها: بناء أزواج الزاوية-الحافة وإدخالها، بالمخططات.
+
+= Skewb Sarah's Beginner, Intermediate ve Advanced algoritmaları: diyagramlı, simülasyonla doğrulanmış.
+en Skewb Sarah's Beginner, Intermediate and Advanced algorithms: with diagrams, verified by simulation.
+fr Algorithmes Skewb Sarah's Beginner, Intermediate et Advanced : avec diagrammes, vérifiés par simulation.
+ru Алгоритмы Skewb Sarah's Beginner, Intermediate и Advanced: со схемами, проверены симуляцией.
+de Skewb-Algorithmen Sarah's Beginner, Intermediate und Advanced: mit Diagrammen, per Simulation geprüft.
+ar خوارزميات Skewb ‏Sarah's Beginner وIntermediate وAdvanced: بمخططات ومُتحقَّق منها بالمحاكاة.
+
+= Square-1 için tüm adımlar: 169 cubeshape durumu, köşe/kenar yönlendirme (CO, EO), köşe ve kenar dizme (CP, EP), parite ve orta katman. Simülasyonla bulunup doğrulanmış algoritmalar.
+en Every step for the Square-1: 169 cubeshape cases, corner/edge orientation (CO, EO), corner and edge permutation (CP, EP), parity and the middle layer. Algorithms found and verified by simulation.
+fr Toutes les étapes du Square-1 : 169 cas de cubeshape, orientation des coins/arêtes (CO, EO), permutation des coins et arêtes (CP, EP), parité et couche du milieu. Algorithmes trouvés et vérifiés par simulation.
+ru Все шаги для Square-1: 169 случаев cubeshape, ориентация углов/рёбер (CO, EO), перестановка углов и рёбер (CP, EP), чётность и средний слой. Алгоритмы найдены и проверены симуляцией.
+de Alle Schritte für den Square-1: 169 Cubeshape-Fälle, Ecken-/Kantenorientierung (CO, EO), Ecken- und Kantenpermutation (CP, EP), Parität und Mittelschicht. Per Simulation gefundene und geprüfte Algorithmen.
+ar كل خطوات Square-1: ‏169 حالة cubeshape، وتوجيه الزوايا/الحواف (CO وEO)، وترتيب الزوايا والحواف (CP وEP)، والتكافؤ والطبقة الوسطى. خوارزميات وُجدت وتُحقّق منها بالمحاكاة.
+
+= Tarayıcıda çevrilebilen sanal 3D Rubik küpü: klavye, buton ve dokunmatik kontrol, karıştırma ve otomatik süre.
+en A virtual 3D Rubik's cube you can turn in your browser: keyboard, button and touch controls, scrambling and automatic timing.
+fr Un Rubik's cube virtuel 3D à tourner dans le navigateur : contrôle au clavier, par boutons et tactile, mélange et chrono automatique.
+ru Виртуальный 3D-кубик Рубика в браузере: управление клавиатурой, кнопками и касанием, скрамбл и автоматический таймер.
+de Ein virtueller 3D-Zauberwürfel zum Drehen im Browser: Tastatur-, Knopf- und Touch-Steuerung, Scramble und automatische Zeitmessung.
+ar مكعب روبيك افتراضي ثلاثي الأبعاد يُدار في المتصفح: تحكّم بلوحة المفاتيح والأزرار واللمس، وخلط ووقت تلقائي.
+
+= Tek elle (OH) 3x3 için OLL, PLL ve CMLL: R, U, F, D ve r ile rahat, simülasyonla doğrulanmış algoritmalar.
+en OLL, PLL and CMLL for one-handed (OH) 3x3: comfortable algorithms with R, U, F, D and r, verified by simulation.
+fr OLL, PLL et CMLL pour le 3x3 à une main (OH) : algorithmes confortables en R, U, F, D et r, vérifiés par simulation.
+ru OLL, PLL и CMLL для сборки 3x3 одной рукой (OH): удобные алгоритмы на R, U, F, D и r, проверены симуляцией.
+de OLL, PLL und CMLL für Einhand-3x3 (OH): angenehme Algorithmen mit R, U, F, D und r, per Simulation geprüft.
+ar OLL وPLL وCMLL لحلّ 3x3 بيد واحدة (OH): خوارزميات مريحة بـ R وU وF وD وr، مُتحقَّق منها بالمحاكاة.
+
+= ZKT Timer - Türkiye'nin en kapsamlı küp zamanlayıcısı. Sürelerini kaydet, istatistiklerini takip et ve arkadaşlarınla online küp çöz.
+en ZKT Timer - a complete cube timer from Türkiye. Save your times, track your stats and solve online with friends.
+fr ZKT Timer - un chrono de cube complet venu de Turquie. Enregistre tes temps, suis tes statistiques et résous en ligne avec tes amis.
+ru ZKT Timer - полноценный таймер для кубика из Турции. Сохраняй время, следи за статистикой и собирай онлайн с друзьями.
+de ZKT Timer - ein umfassender Würfel-Timer aus der Türkei. Speichere deine Zeiten, verfolge deine Statistiken und löse online mit Freunden.
+ar ZKT Timer - مؤقّت مكعب شامل من تركيا. احفظ أوقاتك وتابع إحصاءاتك وحلّ مع أصدقائك عبر الإنترنت.
+
+= İleri F2L: slotta sıkışmış parçalar ve arka slotlar için 33 vaka; diyagramlı, 3x3 simülasyonunda doğrulanmış.
+en Advanced F2L: 33 cases for pieces stuck in slots and back slots; with diagrams, verified in a 3x3 simulation.
+fr F2L avancé : 33 cas pour pièces coincées dans un emplacement et emplacements arrière ; avec diagrammes, vérifiés en simulation 3x3.
+ru Продвинутый F2L: 33 случая для деталей, застрявших в слотах, и задних слотов; со схемами, проверены в симуляции 3x3.
+de Fortgeschrittenes F2L: 33 Fälle für Teile, die in Slots stecken, und hintere Slots; mit Diagrammen, in einer 3x3-Simulation geprüft.
+ar F2L المتقدّم: 33 حالة للقطع العالقة في الخانات وللخانات الخلفية؛ بمخططات ومُتحقَّق منها بمحاكاة 3x3.

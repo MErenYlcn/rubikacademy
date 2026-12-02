@@ -1,0 +1,876 @@
+# Çözüm analizi (akilli-kup.html) ve ev yarışması (ev-yarismasi.html) — sabit metinler
+
+= Bluetooth akıllı küpünü bağla: her çözümünü
+en Connect your Bluetooth smart cube: break down every solve
+fr Connecte ton cube Bluetooth : analyse chaque résolution
+ru Подключи Bluetooth смарт-куб: разбирай каждую сборку
+de Verbinde deinen Bluetooth-Smartcube: analysiere jeden Solve
+ar اربط مكعبك الذكي بالبلوتوث: حلّل كل حلّ
+
+= Cross, F2L, OLL ve PLL
+en into Cross, F2L, OLL and PLL
+fr en Cross, F2L, OLL et PLL
+ru на Cross, F2L, OLL и PLL
+de in Cross, F2L, OLL und PLL
+ar إلى Cross وF2L وOLL وPLL
+
+= olarak aşama aşama analiz et. Her aşamanın süresi, hamle sayısı ve hızı (TPS) çıkar.
+en step by step. You get each step's time, move count and speed (TPS).
+fr étape par étape. Tu obtiens le temps, le nombre de mouvements et la vitesse (TPS) de chaque étape.
+ru по этапам. Для каждого этапа — время, число ходов и скорость (TPS).
+de Schritt für Schritt. Für jeden Schritt siehst du Zeit, Zuganzahl und Tempo (TPS).
+ar خطوة بخطوة. تحصل على زمن كل مرحلة وعدد حركاتها وسرعتها (TPS).
+
+= Akıllı küp
+en Smart cube
+fr Cube connecté
+ru Смарт-куб
+de Smartcube
+ar المكعب الذكي
+
+= Bağlı değil
+en Not connected
+fr Non connecté
+ru Не подключён
+de Nicht verbunden
+ar غير متصل
+
+= Bağlı
+en Connected
+fr Connecté
+ru Подключён
+de Verbunden
+ar متصل
+
+= Küpü bağla
+en Connect cube
+fr Connecter le cube
+ru Подключить куб
+de Würfel verbinden
+ar اربط المكعب
+
+= Bağlantıyı kes
+en Disconnect
+fr Déconnecter
+ru Отключить
+de Trennen
+ar قطع الاتصال
+
+= Bu tarayıcı Bluetooth desteklemiyor. Akıllı küp için
+en This browser doesn't support Bluetooth. For a smart cube, use
+fr Ce navigateur ne prend pas en charge le Bluetooth. Pour un cube connecté, utilise
+ru Этот браузер не поддерживает Bluetooth. Для смарт-куба используй
+de Dieser Browser unterstützt kein Bluetooth. Für einen Smartcube nutze
+ar هذا المتصفح لا يدعم البلوتوث. للمكعب الذكي استخدم
+
+= kullan (Android, Windows, Mac).
+en (Android, Windows, Mac).
+fr (Android, Windows, Mac).
+ru (Android, Windows, Mac).
+de (Android, Windows, Mac).
+ar (Android وWindows وMac).
+
+= Çözüm analizi
+en Solve analysis
+fr Analyse de résolution
+ru Анализ сборки
+de Lösungsanalyse
+ar تحليل الحل
+
+= Ev yarışması
+en Home competition
+fr Compétition à domicile
+ru Домашнее соревнование
+de Heimwettbewerb
+ar مسابقة منزلية
+
+= 8-16 kişilik
+en An 8–16 player
+fr Une compétition
+ru Соревнование на 8–16 человек
+de Ein Wettbewerb
+ar مسابقة من 8 إلى 16 شخصًا
+
+= 3x3 ya da 2x2
+en 3x3 or 2x2
+fr 3x3 ou 2x2
+ru по 3x3 или 2x2
+de 3x3 oder 2x2
+ar 3x3 أو 2x2
+
+= yarışması. Her tur 5 çözüm (
+en competition. Each round is 5 solves (
+fr pour 8 à 16 personnes. Chaque manche compte 5 résolutions (
+ru . Каждый раунд — 5 сборок (
+de für 8–16 Personen. Jede Runde hat 5 Solves (
+ar . كل جولة 5 حلول (
+
+= ); tur bitince sıralama çıkar, sonra yeni tur ya da final. Herkes kendi timer'ıyla çözer ve süresini
+en ); after each round the ranking appears, then a new round or the final. Everyone solves with their own timer and
+fr ) ; à la fin de la manche le classement s'affiche, puis nouvelle manche ou finale. Chacun résout avec son propre chrono et
+ru ); после раунда появляется рейтинг, затем новый раунд или финал. Каждый собирает со своим таймером и
+de ); nach der Runde erscheint die Rangliste, dann eine neue Runde oder das Finale. Alle lösen mit ihrem eigenen Timer und
+ar )؛ بعد الجولة يظهر الترتيب، ثم جولة جديدة أو النهائي. يحلّ كل شخص بمؤقّته الخاص و
+
+= ), final istenirse 12 çözüm (
+en ), the final can be 12 solves (
+fr ), la finale peut compter 12 résolutions (
+ru ), финал по желанию — 12 сборок (
+de ), das Finale auf Wunsch 12 Solves (
+ar )، والنهائي عند الرغبة 12 حلًا (
+
+= elle yazar
+en types in their time
+fr saisit son temps à la main
+ru вводит время вручную
+de trägt die Zeit von Hand ein
+ar يكتب وقته يدويًا
+
+= (+2 ve DNF seçilebilir).
+en (+2 and DNF available).
+fr (+2 et DNF possibles).
+ru (можно выбрать +2 и DNF).
+de (+2 und DNF wählbar).
+ar (يمكن اختيار ‎+2 وDNF).
+
+= Şu an canlı
+en Live now
+fr En direct
+ru Сейчас в эфире
+de Jetzt live
+ar مباشر الآن
+
+= Yarışma oluştur
+en Create competition
+fr Créer une compétition
+ru Создать соревнование
+de Wettbewerb erstellen
+ar أنشئ مسابقة
+
+= Yalnızca
+en Only people with the
+fr Seules les personnes ayant le rôle
+ru Создавать соревнования могут только люди с ролью
+de Nur Personen mit der Rolle
+ar يمكن فقط لمن لديهم دور
+
+= organizatör
+en organizer
+fr organisateur
+ru организатор
+de Organisator
+ar المنظّم
+
+= rolündeki kişiler yarışma kurabilir.
+en role can create a competition.
+fr peuvent créer une compétition.
+ru .
+de können einen Wettbewerb erstellen.
+ar إنشاء مسابقة.
+
+= Yarışma adı
+en Competition name
+fr Nom de la compétition
+ru Название соревнования
+de Name des Wettbewerbs
+ar اسم المسابقة
+
+= Küp
+en Cube
+fr Cube
+ru Кубик
+de Würfel
+ar المكعب
+
+= Rubik küp
+en Rubik's cube
+fr Rubik's cube
+ru Кубик Рубика
+de Zauberwürfel
+ar مكعب روبيك
+
+= Pocket küp
+en Pocket cube
+fr Pocket cube
+ru Карманный кубик
+de Pocket Cube
+ar مكعب الجيب
+
+= Kişi sayısı:
+en Number of players:
+fr Nombre de joueurs :
+ru Число участников:
+de Anzahl Teilnehmer:
+ar عدد الأشخاص:
+
+= Yarışmaya katıl
+en Join a competition
+fr Rejoindre une compétition
+ru Присоединиться к соревнованию
+de Wettbewerb beitreten
+ar انضم إلى مسابقة
+
+= Organizatörün paylaştığı 5 haneli kodu yaz.
+en Enter the 5-digit code shared by the organizer.
+fr Saisis le code à 5 chiffres partagé par l'organisateur.
+ru Введи 5-значный код от организатора.
+de Gib den 5-stelligen Code des Organisators ein.
+ar أدخل الرمز المكوّن من 5 أرقام الذي شاركه المنظّم.
+
+= Katıl
+en Join
+fr Rejoindre
+ru Войти
+de Beitreten
+ar انضم
+
+= Yarışmaya katılmak için giriş yapman gerekiyor.
+en You need to log in to join a competition.
+fr Tu dois te connecter pour rejoindre une compétition.
+ru Чтобы участвовать, нужно войти в аккаунт.
+de Du musst dich anmelden, um teilzunehmen.
+ar يجب تسجيل الدخول للانضمام إلى مسابقة.
+
+= EV YARIŞMASI ·
+en HOME COMPETITION ·
+fr COMPÉTITION À DOMICILE ·
+ru ДОМАШНЕЕ СОРЕВНОВАНИЕ ·
+de HEIMWETTBEWERB ·
+ar مسابقة منزلية ·
+
+= EV YARIŞMASI · {0}
+en HOME COMPETITION · {0}
+fr COMPÉTITION À DOMICILE · {0}
+ru ДОМАШНЕЕ СОРЕВНОВАНИЕ · {0}
+de HEIMWETTBEWERB · {0}
+ar مسابقة منزلية · {0}
+
+= {0} kişi izliyor
+en {0} watching
+fr {0} spectateurs
+ru смотрят: {0}
+de {0} schauen zu
+ar {0} يشاهدون
+
+= Davet bağlantısı
+en Invite link
+fr Lien d'invitation
+ru Ссылка-приглашение
+de Einladungslink
+ar رابط الدعوة
+
+= Çık
+en Leave
+fr Quitter
+ru Выйти
+de Verlassen
+ar خروج
+
+= İzleyici modu
+en Viewer mode
+fr Mode spectateur
+ru Режим зрителя
+de Zuschauermodus
+ar وضع المشاهد
+
+= · yarışmayı canlı izliyorsun. Katılmak için kodla gir.
+en · you are watching the competition live. Enter with the code to join.
+fr · tu regardes la compétition en direct. Entre le code pour participer.
+ru · ты смотришь соревнование в прямом эфире. Чтобы участвовать, войди по коду.
+de · du schaust den Wettbewerb live. Zum Mitmachen mit dem Code beitreten.
+ar · تشاهد المسابقة مباشرة. للمشاركة ادخل بالرمز.
+
+= Oda sahibi:
+en Room owner:
+fr Hôte de la salle :
+ru Владелец комнаты:
+de Raumbesitzer:
+ar صاحب الغرفة:
+
+= Turu başlat
+en Start round
+fr Lancer la manche
+ru Начать раунд
+de Runde starten
+ar ابدأ الجولة
+
+= Turu şimdi bitir
+en End round now
+fr Terminer la manche
+ru Завершить раунд сейчас
+de Runde jetzt beenden
+ar أنهِ الجولة الآن
+
+= Sonuçlar
+en Results
+fr Résultats
+ru Результаты
+de Ergebnisse
+ar النتائج
+
+= Başlamak için akıllı küpünü bağla.
+en Connect your smart cube to start.
+fr Connecte ton cube connecté pour commencer.
+ru Подключи смарт-куб, чтобы начать.
+de Verbinde deinen Smartcube, um zu starten.
+ar اربط مكعبك الذكي لتبدأ.
+
+= Basılı tut
+en Hold
+fr Maintiens appuyé
+ru Удерживай
+de Halten
+ar اضغط مطوّلًا
+
+= , bırakınca süre başlar
+en , the timer starts when you release
+fr , le chrono démarre au relâchement
+ru , время пойдёт, когда отпустишь
+de , beim Loslassen startet die Zeit
+ar ، ويبدأ الوقت عند الإفلات
+
+= (ya da boşluk tuşu · durdurmak için dokun / bir tuşa bas)
+en (or the space bar · tap / press a key to stop)
+fr (ou la barre d'espace · touche l'écran / appuie sur une touche pour arrêter)
+ru (или пробел · чтобы остановить, коснись экрана / нажми клавишу)
+de (oder Leertaste · zum Stoppen tippen / eine Taste drücken)
+ar (أو مفتاح المسافة · للإيقاف المس الشاشة / اضغط أي مفتاح)
+
+= Kaydet
+en Save
+fr Enregistrer
+ru Сохранить
+de Speichern
+ar حفظ
+
+= +2 ile kaydet
+en Save with +2
+fr Enregistrer avec +2
+ru Сохранить с +2
+de Mit +2 speichern
+ar حفظ مع ‎+2
+
+= Son çözüm
+en Last solve
+fr Dernière résolution
+ru Последняя сборка
+de Letzter Solve
+ar آخر حل
+
+= Yeni karıştırma
+en New scramble
+fr Nouveau mélange
+ru Новый скрамбл
+de Neuer Scramble
+ar خلط جديد
+
+= Küpüm çözülmüş
+en My cube is solved
+fr Mon cube est résolu
+ru Мой куб собран
+de Mein Würfel ist gelöst
+ar مكعبي محلول
+
+= Geçmiş
+en History
+fr Historique
+ru История
+de Verlauf
+ar السجل
+
+= Henüz analiz edilmiş çözüm yok. Akıllı küpünü bağla ve bir çözüm yap.
+en No analyzed solves yet. Connect your smart cube and do a solve.
+fr Aucune résolution analysée pour l'instant. Connecte ton cube et fais une résolution.
+ru Пока нет проанализированных сборок. Подключи смарт-куб и собери кубик.
+de Noch keine analysierten Solves. Verbinde deinen Smartcube und löse einmal.
+ar لا توجد حلول محلّلة بعد. اربط مكعبك الذكي وقم بحلّ.
+
+= Nasıl çalışır?
+en How does it work?
+fr Comment ça marche ?
+ru Как это работает?
+de Wie funktioniert es?
+ar كيف يعمل؟
+
+= Küp her hamleni bildirir; site küpün durumunu takip eder. Karıştırmayı
+en The cube reports every move; the site tracks the cube's state. Apply the scramble holding
+fr Le cube transmet chaque mouvement ; le site suit son état. Applique le mélange en tenant
+ru Кубик передаёт каждый ход; сайт отслеживает его состояние. Выполняй скрамбл, держа
+de Der Würfel meldet jeden Zug; die Seite verfolgt seinen Zustand. Führe den Scramble aus mit
+ar يبلّغ المكعب عن كل حركة؛ ويتابع الموقع حالته. طبّق الخلط ممسكًا
+
+= beyaz üstte, yeşil önde
+en white on top, green in front
+fr blanc en haut, vert devant
+ru белым вверх, зелёным к себе
+de Weiß oben, Grün vorne
+ar الأبيض في الأعلى والأخضر في الأمام
+
+= tutarak uygula; yanlış hamle yaparsan geri alman gereken hamleler gösterilir. Karıştırma bitince
+en ; if you make a wrong move, the moves to undo it are shown. When the scramble is done,
+fr ; si tu te trompes, les mouvements pour corriger s'affichent. Une fois le mélange fini,
+ru ; при ошибке покажутся ходы для отмены. После скрамбла
+de ; bei einem falschen Zug werden die Züge zum Rückgängigmachen gezeigt. Nach dem Scramble
+ar ؛ إن أخطأت في حركة تظهر الحركات التي يجب التراجع بها. عند انتهاء الخلط
+
+= ilk hamlende süre başlar
+en the timer starts with your first move
+fr le chrono démarre au premier mouvement
+ru время пойдёт с первого хода
+de startet die Zeit mit deinem ersten Zug
+ar يبدأ الوقت مع حركتك الأولى
+
+= , küp çözülünce durur. Çözüm sırasında cross'un, her F2L çiftinin, OLL'nin ve PLL'nin bittiği an otomatik algılanır; her aşamanın süresi, hamle sayısı ve hızı (TPS) çıkarılır. Cross hangi renkte olursa olsun çalışır.
+en and stops when the cube is solved. During the solve, the moment the cross, each F2L pair, OLL and PLL are finished is detected automatically; each step's time, move count and speed (TPS) are calculated. It works whatever color your cross is.
+fr et s'arrête quand le cube est résolu. Pendant la résolution, la fin de la croix, de chaque paire F2L, de l'OLL et de la PLL est détectée automatiquement ; le temps, le nombre de mouvements et la vitesse (TPS) de chaque étape sont calculés. Ça marche quelle que soit la couleur de la croix.
+ru и остановится, когда кубик собран. Во время сборки автоматически определяется момент окончания креста, каждой пары F2L, OLL и PLL; для каждого этапа считаются время, ходы и скорость (TPS). Работает с крестом любого цвета.
+de und stoppt, wenn der Würfel gelöst ist. Während des Solves wird das Ende von Cross, jedem F2L-Paar, OLL und PLL automatisch erkannt; für jeden Schritt werden Zeit, Zuganzahl und Tempo (TPS) berechnet. Funktioniert mit jeder Cross-Farbe.
+ar ويتوقّف عند حلّ المكعب. أثناء الحل يُكتشف تلقائيًا لحظة انتهاء الصليب وكل زوج F2L وOLL وPLL؛ ويُحسب زمن كل مرحلة وعدد حركاتها وسرعتها (TPS). يعمل أيًا كان لون الصليب.
+
+= Küpün MAC adresi
+en The cube's MAC address
+fr Adresse MAC du cube
+ru MAC-адрес кубика
+de MAC-Adresse des Würfels
+ar عنوان MAC للمكعب
+
+= Bu küp bağlantı için MAC adresini istiyor. Küpün kutusunda / uygulamasında yazar (ör.
+en This cube needs its MAC address to connect. It is written on the cube's box / in its app (e.g.
+fr Ce cube demande son adresse MAC pour se connecter. Elle figure sur la boîte / dans l'application du cube (ex.
+ru Для подключения этому кубику нужен MAC-адрес. Он указан на коробке / в приложении кубика (напр.
+de Dieser Würfel braucht zum Verbinden seine MAC-Adresse. Sie steht auf der Verpackung / in der App des Würfels (z. B.
+ar يحتاج هذا المكعب عنوان MAC للاتصال. تجده على علبة المكعب / في تطبيقه (مثل
+
+= ). Bir kez yazman yeter.
+en ). You only need to enter it once.
+fr ). Il suffit de la saisir une fois.
+ru ). Ввести нужно только один раз.
+de ). Du musst sie nur einmal eingeben.
+ar ). يكفي إدخاله مرة واحدة.
+
+= Vazgeç
+en Cancel
+fr Annuler
+ru Отмена
+de Abbrechen
+ar إلغاء
+
+= Bağlan
+en Connect
+fr Connecter
+ru Подключить
+de Verbinden
+ar اتصال
+
+= Yarışma adı (ör. Cumartesi ev yarışması)
+en Competition name (e.g. Saturday home competition)
+fr Nom de la compétition (ex. Compétition du samedi)
+ru Название (напр. Субботнее домашнее соревнование)
+de Wettbewerbsname (z. B. Samstags-Heimwettbewerb)
+ar اسم المسابقة (مثل: مسابقة السبت المنزلية)
+
+= ör. 12.34 ya da 1:05.20
+en e.g. 12.34 or 1:05.20
+fr ex. 12.34 ou 1:05.20
+ru напр. 12.34 или 1:05.20
+de z. B. 12.34 oder 1:05.20
+ar مثل 12.34 أو 1:05.20
+
+= Küp durumunu bildiremiyorsa: küpü çözülmüş hale getirip bas
+en If the cube cannot report its state: solve the cube, then press
+fr Si le cube ne peut pas transmettre son état : résous-le puis appuie
+ru Если кубик не передаёт состояние: собери его и нажми
+de Wenn der Würfel seinen Zustand nicht melden kann: löse ihn und drücke dann
+ar إن لم يستطع المكعب الإبلاغ عن حالته: حلّه ثم اضغط
+
+= Kapat
+en Close
+fr Fermer
+ru Закрыть
+de Schließen
+ar إغلاق
+
+= CANLI YAYIN YARIŞMASI
+en LIVE STREAM COMPETITION
+fr COMPÉTITION EN DIRECT
+ru СОРЕВНОВАНИЕ В ПРЯМОМ ЭФИРЕ
+de LIVESTREAM-WETTBEWERB
+ar مسابقة بث مباشر
+
+= Ev
+en Home
+fr Compétition
+ru Домашнее
+de Heim­
+ar مسابقة
+
+= Yarışması
+en Competition
+fr à domicile
+ru соревнование
+de wettbewerb
+ar منزلية
+
+= , herkesin evinden katılabildiği canlı küp yarışmasıdır. Organizatör bir yarışma açar ve kodu paylaşır; izleyiciler kodla katılır, aynı karıştırmaları evde kendi küpleriyle çözer ve sürelerini yazar. Her tur 5 çözümdür (
+en is a live cube competition anyone can join from home. The organizer opens a competition and shares the code; viewers join with the code, solve the same scrambles at home on their own cubes and enter their times. Each round is 5 solves (
+fr est une compétition de cube en direct à laquelle chacun participe depuis chez soi. L'organisateur ouvre une compétition et partage le code ; les spectateurs rejoignent avec le code, résolvent les mêmes mélanges chez eux avec leur cube et saisissent leurs temps. Chaque manche compte 5 résolutions (
+ru — это онлайн-соревнование по кубику, в котором можно участвовать из дома. Организатор создаёт соревнование и делится кодом; зрители входят по коду, собирают те же скрамблы дома на своих кубиках и вводят время. Каждый раунд — 5 сборок (
+de ist ein Live-Würfelwettbewerb, an dem alle von zu Hause teilnehmen können. Der Organisator eröffnet einen Wettbewerb und teilt den Code; Zuschauer treten mit dem Code bei, lösen dieselben Scrambles zu Hause mit ihren eigenen Würfeln und tragen ihre Zeiten ein. Jede Runde hat 5 Solves (
+ar هي مسابقة مكعب مباشرة يمكن للجميع المشاركة فيها من منازلهم. يفتح المنظّم مسابقة ويشارك الرمز؛ ينضم المشاهدون بالرمز ويحلّون الخلطات نفسها في المنزل بمكعباتهم ويكتبون أوقاتهم. كل جولة 5 حلول (
+
+= ); tur bitince sıralama ekrana gelir ve paylaşılabilir, ardından yeni tur ya da final başlar.
+en ); after each round the ranking appears on screen and can be shared, then a new round or the final begins.
+fr ) ; à la fin de la manche, le classement s'affiche et peut être partagé, puis une nouvelle manche ou la finale commence.
+ru ); после раунда на экране появляется рейтинг, которым можно поделиться, затем начинается новый раунд или финал.
+de ); nach der Runde erscheint die Rangliste und kann geteilt werden, dann beginnt eine neue Runde oder das Finale.
+ar )؛ بعد الجولة يظهر الترتيب على الشاشة ويمكن مشاركته، ثم تبدأ جولة جديدة أو النهائي.
+
+= Organizatörün paylaştığı
+en Enter the
+fr Saisis le code à
+ru Введи
+de Gib den
+ar أدخل الرمز المكوّن من
+
+= 5 haneli kodu
+en 5-digit code
+fr 5 chiffres
+ru 5-значный код
+de 5-stelligen Code
+ar 5 أرقام
+
+= yaz ya da aşağıdaki açık yarışmalardan birine katıl.
+en shared by the organizer, or join one of the open competitions below.
+fr partagé par l'organisateur, ou rejoins une des compétitions ouvertes ci-dessous.
+ru от организатора или присоединись к одному из открытых соревнований ниже.
+de des Organisators ein oder tritt einem der offenen Wettbewerbe unten bei.
+ar الذي شاركه المنظّم، أو انضم إلى إحدى المسابقات المفتوحة أدناه.
+
+= Yarışmaya katılmak için
+en To join a competition,
+fr Pour rejoindre une compétition,
+ru Чтобы участвовать,
+de Um teilzunehmen,
+ar للانضمام إلى مسابقة
+
+= Ev yarışması şu an
+en Home competition is currently
+fr La compétition à domicile est actuellement
+ru Домашнее соревнование сейчас
+de Der Heimwettbewerb ist gerade
+ar المسابقة المنزلية حاليًا
+
+= test aşamasında
+en in testing
+fr en test
+ru на стадии тестирования
+de in der Testphase
+ar في مرحلة الاختبار
+
+= . Rolün varsa
+en . If you have a role,
+fr . Si tu as un rôle,
+ru . Если у тебя есть роль,
+de . Wenn du eine Rolle hast,
+ar . إن كان لديك دور
+
+= Katılmaya açık
+en Open to join
+fr Ouvertes aux inscriptions
+ru Открыты для участия
+de Offen zum Mitmachen
+ar مفتوحة للانضمام
+
+= Nasıl katılırım?
+en How do I join?
+fr Comment participer ?
+ru Как участвовать?
+de Wie mache ich mit?
+ar كيف أنضم؟
+
+= , yayındaki
+en , enter the
+fr , saisis le
+ru , введи
+de , gib den
+ar ، وأدخل
+
+= 5 haneli kodu yaz.
+en 5-digit code from the stream.
+fr code à 5 chiffres du live.
+ru 5-значный код из трансляции.
+de 5-stelligen Code aus dem Stream ein.
+ar الرمز المكوّن من 5 أرقام الظاهر في البث.
+
+= Karıştırmayı
+en Apply the scramble with
+fr Applique le mélange
+ru Выполни скрамбл,
+de Führe den Scramble aus mit
+ar طبّق الخلط
+
+= uygula ve kendi timer'ınla çöz.
+en and solve with your own timer.
+fr et résous avec ton propre chrono.
+ru и собери со своим таймером.
+de und löse mit deinem eigenen Timer.
+ar وحلّ بمؤقّتك الخاص.
+
+= Süreni
+en Type your time
+fr Saisis ton temps
+ru Введи время
+de Gib deine Zeit
+ar اكتب وقتك
+
+= noktasız
+en without the dot
+fr sans le point
+ru без точки
+de ohne Punkt
+ar دون نقطة
+
+= yaz (1943 = 19.43) ve
+en (1943 = 19.43) and press
+fr (1943 = 19.43) et appuie sur
+ru (1943 = 19.43) и нажми
+de ein (1943 = 19.43) und drücke
+ar (1943 = 19.43) واضغط
+
+= 'ye bas. 5 çözüm sonunda sıralama çıkar.
+en . The ranking appears after 5 solves.
+fr . Le classement s'affiche après 5 résolutions.
+ru . После 5 сборок появится рейтинг.
+de . Nach 5 Solves erscheint die Rangliste.
+ar . يظهر الترتيب بعد 5 حلول.
+
+= Rekorlar
+en Records
+fr Records
+ru Рекорды
+de Rekorde
+ar الأرقام القياسية
+
+= Rekorlar yüklenemedi.
+en Couldn't load records.
+fr Impossible de charger les records.
+ru Не удалось загрузить рекорды.
+de Rekorde konnten nicht geladen werden.
+ar تعذّر تحميل الأرقام القياسية.
+
+= Tekrar dene
+en Try again
+fr Réessayer
+ru Повторить
+de Erneut versuchen
+ar حاول مجددًا
+
+= Onaylanan ev yarışması turlarından gelir: en iyi tekil ve tur ortalamaları. Turlar bitince rekorların kendiliğinden eklenir.
+en Comes from approved home competition rounds: best singles and round averages. Your records are added automatically when rounds finish.
+fr Issus des manches de compétition validées : meilleurs singles et moyennes de manche. Tes records s'ajoutent automatiquement à la fin des manches.
+ru Берётся из подтверждённых раундов домашних соревнований: лучшие single и средние раундов. Рекорды добавляются автоматически после раундов.
+de Stammt aus bestätigten Heimwettbewerbsrunden: beste Singles und Rundendurchschnitte. Deine Rekorde werden nach den Runden automatisch eingetragen.
+ar مأخوذة من جولات المسابقات المنزلية المعتمدة: أفضل حل مفرد ومتوسطات الجولات. تُضاف أرقامك القياسية تلقائيًا بعد انتهاء الجولات.
+
+= Yarışmayı yalnızca
+en Only people with the
+fr Seules les personnes ayant le rôle
+ru Создавать соревнования могут только
+de Nur Personen mit der Rolle
+ar يمكن فقط لمن لديهم دور
+
+= ve
+en and
+fr et
+ru и
+de und
+ar و
+
+= geliştirici
+en developer
+fr développeur
+ru разработчик
+de Entwickler
+ar المطوّر
+
+= rolündekiler kurabilir; katılmak herkese açık.
+en role can create a competition; anyone can join.
+fr peuvent créer une compétition ; tout le monde peut participer.
+ru ; участвовать могут все.
+de können Wettbewerbe erstellen; mitmachen kann jeder.
+ar إنشاء مسابقة؛ والمشاركة متاحة للجميع.
+
+= Yayın modu
+en Stream mode
+fr Mode diffusion
+ru Режим трансляции
+de Stream-Modus
+ar وضع البث
+
+= Süre giriş yöntemi
+en Timing method
+fr Méthode de saisie du temps
+ru Способ ввода времени
+de Zeiteingabemethode
+ar طريقة إدخال الوقت
+
+= Kendi timer'ınla çöz, süreyi yaz
+en Solve with your own timer, type the time
+fr Résous avec ton chrono, saisis le temps
+ru Собери со своим таймером, введи время
+de Mit eigenem Timer lösen, Zeit eintippen
+ar حلّ بمؤقّتك واكتب الوقت
+
+= Mıknatıs timer
+en Magnet timer
+fr Chrono magnétique
+ru Магнитный таймер
+de Magnet-Timer
+ar المؤقّت المغناطيسي
+
+= Küpü telefona koy, kaldırınca başlar
+en Put the cube on the phone, starts when you lift it
+fr Pose le cube sur le téléphone, démarre quand tu le soulèves
+ru Положи кубик на телефон, время пойдёт, когда поднимешь
+de Würfel aufs Handy legen, startet beim Anheben
+ar ضع المكعب على الهاتف، يبدأ عند رفعه
+
+= Kablolu timer
+en Wired timer
+fr Chrono filaire
+ru Проводной таймер
+de Kabel-Timer
+ar مؤقّت سلكي
+
+= Veri çıkışı olan her timer (SpeedStacks, MoYu, YJ…): ses kablosuyla, süre otomatik
+en Any timer with a data port (SpeedStacks, MoYu, YJ…): via audio cable, automatic time
+fr Tout chrono avec sortie de données (SpeedStacks, MoYu, YJ…) : par câble audio, temps automatique
+ru Любой таймер с выходом данных (SpeedStacks, MoYu, YJ…): через аудиокабель, время автоматически
+de Jeder Timer mit Datenausgang (SpeedStacks, MoYu, YJ…): per Audiokabel, Zeit automatisch
+ar أي مؤقّت بمخرج بيانات (SpeedStacks وMoYu وYJ…): عبر كابل الصوت، والوقت تلقائي
+
+= Akıllı timer (Bluetooth)
+en Smart timer (Bluetooth)
+fr Chrono connecté (Bluetooth)
+ru Смарт-таймер (Bluetooth)
+de Smart-Timer (Bluetooth)
+ar مؤقّت ذكي (بلوتوث)
+
+= GAN Smart Timer, GAN Halo: süre otomatik
+en GAN Smart Timer, GAN Halo: automatic time
+fr GAN Smart Timer, GAN Halo : temps automatique
+ru GAN Smart Timer, GAN Halo: время автоматически
+de GAN Smart Timer, GAN Halo: Zeit automatisch
+ar GAN Smart Timer وGAN Halo: الوقت تلقائي
+
+= Küpü telefonun üstüne koy
+en Put the cube on the phone
+fr Pose le cube sur le téléphone
+ru Положи кубик на телефон
+de Leg den Würfel aufs Handy
+ar ضع المكعب فوق الهاتف
+
+= Telefonu düz bir masaya koy, mıknatıslı küpünü ekranın üstüne bırak.
+en Put the phone on a flat table and place your magnetic cube on the screen.
+fr Pose le téléphone sur une table plane et place ton cube magnétique sur l'écran.
+ru Положи телефон на ровный стол, а магнитный кубик — на экран.
+de Leg das Handy auf einen flachen Tisch und setz deinen Magnetwürfel auf den Bildschirm.
+ar ضع الهاتف على طاولة مستوية وضع مكعبك المغناطيسي فوق الشاشة.
+
+= Yeşil
+en Once it turns
+fr Quand il devient
+ru Когда станет
+de Wenn es
+ar عندما يصبح
+
+= olunca küpü kaldır, süre başlar; çözünce küpü telefonun durduğu masaya bırak, hafif tıkı algılayıp durur (masaya vurunca barda "tık" görünüyorsa algılıyordur; görünmüyorsa aşağıdan
+en green, lift the cube and the timer starts; when you finish, put the cube down on the table where the phone is, it detects the light tap and stops (if "tap" shows in the bar when you knock on the table, it is detecting; if not, set
+fr vert, soulève le cube : le chrono démarre ; une fois résolu, pose le cube sur la table où se trouve le téléphone, il détecte le petit choc et s'arrête (si « tap » s'affiche dans la barre quand tu tapes sur la table, la détection fonctionne ; sinon, règle
+ru зелёным, подними кубик — время пойдёт; собрав, поставь кубик на стол рядом с телефоном — лёгкий стук остановит время (если при стуке по столу в полоске видно «тук», всё работает; если нет, поставь ниже
+de grün wird, heb den Würfel an und die Zeit startet; nach dem Lösen stell ihn auf den Tisch, auf dem das Handy liegt – das leichte Klopfen stoppt die Zeit (erscheint beim Klopfen auf den Tisch „Tipp“ im Balken, wird es erkannt; sonst stelle unten
+ar أخضر ارفع المكعب فيبدأ الوقت؛ وبعد الحل ضع المكعب على الطاولة التي عليها الهاتف فيلتقط النقرة الخفيفة ويتوقّف (إذا ظهر «نقرة» في الشريط عند الطرق على الطاولة فهو يلتقطها؛ وإلا فاجعل من الأسفل
+
+= Durdurma
+en Stop sensitivity
+fr Sensibilité d'arrêt
+ru Чувствительность остановки
+de Stopp-Empfindlichkeit
+ar حساسية الإيقاف
+
+= 'yı "Çok hassas" yap). Ayrıca küpü
+en to "Very sensitive"). You can also stop it by putting the cube
+fr sur « Très sensible »). Tu peux aussi arrêter en reposant le cube
+ru на «Очень чувствительно»). Ещё можно остановить, положив кубик
+de auf „Sehr empfindlich“). Du kannst auch stoppen, indem du den Würfel
+ar «حساسة جدًا»). ويمكنك أيضًا الإيقاف بإعادة المكعب
+
+= telefonun üstüne geri koyarak
+en back on the phone
+fr sur le téléphone
+ru обратно на телефон
+de wieder aufs Handy legst
+ar فوق الهاتف
+
+= ya da ekrana dokunarak da durdurabilirsin.
+en or by tapping the screen.
+fr ou en touchant l'écran.
+ru или коснувшись экрана.
+de oder auf den Bildschirm tippst.
+ar أو بلمس الشاشة.
+
+= Mıknatıs ayarı
+en Magnet setup
+fr Réglage de l'aimant
+ru Настройка магнита
+de Magnet-Einrichtung
+ar ضبط المغناطيس
+
+= Mıknatıs timer her küp için kısa bir ayar istiyor. Bu ayar her telefonda yalnızca bir kez yapılır. Bu telefonda henüz ayar yapılmadı.
+en The magnet timer needs a short setup for each cube. It is done only once per phone. This phone has not been set up yet.
+fr Le chrono magnétique demande un court réglage par cube. Il ne se fait qu'une fois par téléphone. Ce téléphone n'est pas encore réglé.
+ru Магнитному таймеру нужна короткая настройка для каждого кубика. Она делается один раз на телефоне. На этом телефоне настройки ещё нет.
+de Der Magnet-Timer braucht für jeden Würfel eine kurze Einrichtung. Sie wird pro Handy nur einmal gemacht. Dieses Handy ist noch nicht eingerichtet.
+ar يحتاج المؤقّت المغناطيسي ضبطًا قصيرًا لكل مكعب. يُجرى مرة واحدة فقط لكل هاتف. لم يُضبط هذا الهاتف بعد.
+
+= Yarışmayı bitir
+en End competition
+fr Terminer la compétition
+ru Завершить соревнование
+de Wettbewerb beenden
+ar أنهِ المسابقة
+
+= Odayı kapat
+en Close room
+fr Fermer la salle
+ru Закрыть комнату
+de Raum schließen
+ar أغلق الغرفة
+
+= Yazmak için
+en To write,
+fr Pour écrire,
+ru Чтобы писать,
+de Zum Schreiben
+ar للكتابة
+
+= Tür
+en Type
+fr Type
+ru Тип
+de Typ
+ar النوع
+
+= Odayı yenile
+en Refresh room
+fr Actualiser la salle
+ru Обновить комнату
+de Raum aktualisieren
+ar حدّث الغرفة
+
+= Kendi süren büyük, altta diğerlerinin süreleri: ekran paylaşımı / yayın için
+en Your time large, others' times below: for screen sharing / streaming
+fr Ton temps en grand, ceux des autres en dessous : pour le partage d'écran / la diffusion
+ru Твоё время крупно, внизу — время остальных: для показа экрана / трансляции
+de Deine Zeit groß, darunter die der anderen: für Bildschirmfreigabe / Streams
+ar وقتك بخط كبير وأوقات الآخرين في الأسفل: لمشاركة الشاشة / البث

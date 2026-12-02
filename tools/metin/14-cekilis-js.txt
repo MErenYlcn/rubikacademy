@@ -1,0 +1,1143 @@
+# Çekiliş (js/cekilis.js) — katılımcının gördüğü metinler
+# (Yönetici araçları — ban, cihaz kontrolü, görsel inceleme, çekiliş oluşturma — site sahibine özeldir, çevrilmedi.)
+
+= şimdi
+en now
+fr maintenant
+ru сейчас
+de jetzt
+ar الآن
+
+= {0#} gün {1#} sa
+en {0}d {1}h
+fr {0} j {1} h
+ru {0} д {1} ч
+de {0} T. {1} Std.
+ar {0} يوم {1} س
+
+= {0#} sa {1#} dk
+en {0}h {1}m
+fr {0} h {1} min
+ru {0} ч {1} мин
+de {0} Std. {1} Min.
+ar {0} س {1} د
+
+= {0#} dk {1#} sn
+en {0}m {1}s
+fr {0} min {1} s
+ru {0} мин {1} с
+de {0} Min. {1} Sek.
+ar {0} د {1} ث
+
+= {0#} sn
+en {0}s
+fr {0} s
+ru {0} с
+de {0} Sek.
+ar {0} ث
+
+= Kayıtlar açık · kapanmasına {0}
+en Entries open · closes in {0}
+fr Inscriptions ouvertes · fermeture dans {0}
+ru Запись открыта · закроется через {0}
+de Teilnahme offen · schließt in {0}
+ar التسجيل مفتوح · يُغلق بعد {0}
+
+= Kayıtlar kapandı · çekilişe {0}
+en Entries closed · draw in {0}
+fr Inscriptions closes · tirage dans {0}
+ru Запись закрыта · розыгрыш через {0}
+de Teilnahme geschlossen · Ziehung in {0}
+ar التسجيل مغلق · السحب بعد {0}
+
+= Kazanan: {0} · onay bekleniyor
+en Winner: {0} · awaiting confirmation
+fr Gagnant : {0} · confirmation en attente
+ru Победитель: {0} · ждём подтверждения
+de Gewinner: {0} · Bestätigung ausstehend
+ar الفائز: {0} · بانتظار التأكيد
+
+= Onay süresi doldu · yeni kişiyi yetkili çekecek
+en Confirmation time ran out · an organizer will draw someone new
+fr Délai de confirmation dépassé · un organisateur tirera quelqu'un d'autre
+ru Время подтверждения истекло · организатор выберет нового победителя
+de Bestätigungszeit abgelaufen · ein Organisator zieht neu
+ar انتهت مهلة التأكيد · سيسحب المنظّم شخصًا جديدًا
+
+= 🏆 Kazanan: {0}
+en 🏆 Winner: {0}
+fr 🏆 Gagnant : {0}
+ru 🏆 Победитель: {0}
+de 🏆 Gewinner: {0}
+ar 🏆 الفائز: {0}
+
+= Katılımcı olmadı
+en No participants
+fr Aucun participant
+ru Участников не было
+de Keine Teilnehmer
+ar لم يشارك أحد
+
+= Kayıtların kapanmasına
+en Entries close in
+fr Fermeture des inscriptions dans
+ru До закрытия записи
+de Teilnahmeschluss in
+ar يُغلق التسجيل بعد
+
+= Saat
+en Hours
+fr Heures
+ru Часы
+de Stunden
+ar ساعات
+
+= Dakika
+en Minutes
+fr Minutes
+ru Минуты
+de Minuten
+ar دقائق
+
+= Saniye
+en Seconds
+fr Secondes
+ru Секунды
+de Sekunden
+ar ثوانٍ
+
+= ✓ Bağlantı kopyalandı
+en ✓ Link copied
+fr ✓ Lien copié
+ru ✓ Ссылка скопирована
+de ✓ Link kopiert
+ar ✓ نُسخ الرابط
+
+= Site şu an çok yoğun, çekilişler birazdan yüklenecek. Lütfen biraz sonra sayfayı yenile.
+en The site is very busy right now; giveaways will load shortly. Please refresh the page in a bit.
+fr Le site est très sollicité ; les tirages vont se charger. Actualise la page dans un instant.
+ru Сайт сейчас перегружен, розыгрыши скоро загрузятся. Обнови страницу чуть позже.
+de Die Seite ist gerade stark ausgelastet; die Gewinnspiele laden gleich. Bitte lade die Seite gleich neu.
+ar الموقع مزدحم جدًا الآن؛ ستُحمَّل السحوبات قريبًا. حدّث الصفحة بعد قليل.
+
+= Çekilişler yüklenemedi ({0}). Sayfayı yenile.
+en Couldn't load giveaways ({0}). Refresh the page.
+fr Impossible de charger les tirages ({0}). Actualise la page.
+ru Не удалось загрузить розыгрыши ({0}). Обнови страницу.
+de Gewinnspiele konnten nicht geladen werden ({0}). Lade die Seite neu.
+ar تعذّر تحميل السحوبات ({0}). حدّث الصفحة.
+
+= bağlantı
+en connection
+fr connexion
+ru соединение
+de Verbindung
+ar الاتصال
+
+= Detaylar
+en Details
+fr Détails
+ru Подробнее
+de Details
+ar التفاصيل
+
+= Şu an açık çekiliş yok
+en No open giveaways right now
+fr Aucun tirage ouvert pour le moment
+ru Сейчас нет открытых розыгрышей
+de Gerade keine offenen Gewinnspiele
+ar لا توجد سحوبات مفتوحة حاليًا
+
+= Yeni çekilişler burada ve bildirimlerde duyurulur. Takipte kal!
+en New giveaways are announced here and in notifications. Stay tuned!
+fr Les nouveaux tirages sont annoncés ici et dans les notifications. Reste à l'écoute !
+ru О новых розыгрышах сообщаем здесь и в уведомлениях. Следи за новостями!
+de Neue Gewinnspiele werden hier und per Benachrichtigung angekündigt. Bleib dran!
+ar تُعلن السحوبات الجديدة هنا وفي الإشعارات. ابقَ متابعًا!
+
+= Çekiliş bulunamadı.
+en Giveaway not found.
+fr Tirage introuvable.
+ru Розыгрыш не найден.
+de Gewinnspiel nicht gefunden.
+ar لم يُعثر على السحب.
+
+= Tüm çekilişler
+en All giveaways
+fr Tous les tirages
+ru Все розыгрыши
+de Alle Gewinnspiele
+ar كل السحوبات
+
+= ← Tüm çekilişler
+en ← All giveaways
+fr ← Tous les tirages
+ru ← Все розыгрыши
+de ← Alle Gewinnspiele
+ar ← كل السحوبات
+
+= ✅ Ödülü onayladı
+en ✅ Confirmed the prize
+fr ✅ A confirmé le lot
+ru ✅ Приз подтверждён
+de ✅ Preis bestätigt
+ar ✅ أكّد الجائزة
+
+= ⏳ Onay bekleniyor ({0})
+en ⏳ Awaiting confirmation ({0})
+fr ⏳ Confirmation en attente ({0})
+ru ⏳ Ждём подтверждения ({0})
+de ⏳ Bestätigung ausstehend ({0})
+ar ⏳ بانتظار التأكيد ({0})
+
+= ⌛ Onay süresi doldu
+en ⌛ Confirmation time ran out
+fr ⌛ Délai de confirmation dépassé
+ru ⌛ Время подтверждения истекло
+de ⌛ Bestätigungszeit abgelaufen
+ar ⌛ انتهت مهلة التأكيد
+
+= ℹ️ Bu çekiliş henüz sonuçlanmadı. Çekiliş yapılınca kazanan burada görünür.
+en ℹ️ This giveaway hasn't been drawn yet. The winner will appear here after the draw.
+fr ℹ️ Ce tirage n'a pas encore eu lieu. Le gagnant apparaîtra ici après le tirage.
+ru ℹ️ Розыгрыш ещё не проведён. После него здесь появится победитель.
+de ℹ️ Dieses Gewinnspiel wurde noch nicht gezogen. Der Gewinner erscheint nach der Ziehung hier.
+ar ℹ️ لم يُجرَ هذا السحب بعد. سيظهر الفائز هنا بعد السحب.
+
+= Çekilebilecek katılımcı kalmadı.
+en There are no participants left to draw.
+fr Il ne reste aucun participant à tirer.
+ru Не осталось участников для розыгрыша.
+de Es sind keine Teilnehmer mehr zum Ziehen übrig.
+ar لم يبقَ مشاركون للسحب.
+
+= ✅ Çekilişe katıldın. Çekiliş günü sayfada ol: kazanırsan 2 dakika içinde onaylaman gerekiyor.
+en ✅ You've entered the giveaway. Be on the page on draw day: if you win, you must confirm within 2 minutes.
+fr ✅ Tu participes au tirage. Sois sur la page le jour du tirage : si tu gagnes, tu dois confirmer dans les 2 minutes.
+ru ✅ Ты участвуешь в розыгрыше. В день розыгрыша будь на странице: если выиграешь, подтверди в течение 2 минут.
+de ✅ Du nimmst am Gewinnspiel teil. Sei am Ziehungstag auf der Seite: Wenn du gewinnst, musst du innerhalb von 2 Minuten bestätigen.
+ar ✅ اشتركت في السحب. كن في الصفحة يوم السحب: إن فزت يجب أن تؤكّد خلال دقيقتين.
+
+= ⭐ Bonus: WhatsApp topluluğu görseli ekle; bir topluluk 2×, iki topluluk 3× şans. {0}
+en ⭐ Bonus: add a WhatsApp community screenshot; one community = 2×, two communities = 3× chance. {0}
+fr ⭐ Bonus : ajoute une capture d'une communauté WhatsApp ; une communauté = 2×, deux = 3× de chances. {0}
+ru ⭐ Бонус: добавь скриншот сообщества WhatsApp; одно сообщество — шанс 2×, два — 3×. {0}
+de ⭐ Bonus: Füge einen Screenshot einer WhatsApp-Community hinzu; eine Community = 2×, zwei = 3× Chance. {0}
+ar ⭐ مكافأة: أضف صورة مجتمع واتساب؛ مجتمع واحد = فرصة 2×، ومجتمعان = 3×. {0}
+
+= ⭐ Bonus: WhatsApp topluluğu görseli ekle; çarkta adın 2 kez yazılır. {0}
+en ⭐ Bonus: add a WhatsApp community screenshot; your name goes on the wheel twice. {0}
+fr ⭐ Bonus : ajoute une capture d'une communauté WhatsApp ; ton nom apparaît 2 fois sur la roue. {0}
+ru ⭐ Бонус: добавь скриншот сообщества WhatsApp — твоё имя будет на колесе дважды. {0}
+de ⭐ Bonus: Füge einen Screenshot einer WhatsApp-Community hinzu; dein Name steht zweimal auf dem Rad. {0}
+ar ⭐ مكافأة: أضف صورة مجتمع واتساب؛ يُكتب اسمك على العجلة مرتين. {0}
+
+= ⭐ Bonus: WhatsApp topluluğu görseli ekle;
+en ⭐ Bonus: add a WhatsApp community screenshot;
+fr ⭐ Bonus : ajoute une capture d'une communauté WhatsApp ;
+ru ⭐ Бонус: добавь скриншот сообщества WhatsApp;
+de ⭐ Bonus: Füge einen Screenshot einer WhatsApp-Community hinzu;
+ar ⭐ مكافأة: أضف صورة مجتمع واتساب؛
+
+= bir topluluk 2×, iki topluluk 3× şans. {0}
+en one community = 2×, two communities = 3× chance. {0}
+fr une communauté = 2×, deux = 3× de chances. {0}
+ru одно сообщество — шанс 2×, два — 3×. {0}
+de eine Community = 2×, zwei = 3× Chance. {0}
+ar مجتمع واحد = فرصة 2×، ومجتمعان = 3×. {0}
+
+= çarkta adın 2 kez yazılır. {0}
+en your name goes on the wheel twice. {0}
+fr ton nom apparaît 2 fois sur la roue. {0}
+ru твоё имя будет на колесе дважды. {0}
+de dein Name steht zweimal auf dem Rad. {0}
+ar يُكتب اسمك على العجلة مرتين. {0}
+
+= Görsellerimi düzenle
+en Edit my screenshots
+fr Modifier mes captures
+ru Изменить мои скриншоты
+de Meine Screenshots bearbeiten
+ar عدّل صوري
+
+= ye dokun.
+en .
+fr .
+ru .
+de .
+ar .
+
+= 📸 Görsellerimi düzenle
+en 📸 Edit my screenshots
+fr 📸 Modifier mes captures
+ru 📸 Изменить мои скриншоты
+de 📸 Meine Screenshots bearbeiten
+ar 📸 عدّل صوري
+
+= Katılımı geri al
+en Withdraw entry
+fr Annuler ma participation
+ru Отменить участие
+de Teilnahme zurückziehen
+ar اسحب مشاركتي
+
+= ✅ Katıldın. Çekiliş şimdi yapılıyor… — sayfada kal!
+en ✅ You're in. The draw is happening now… — stay on the page!
+fr ✅ Tu participes. Le tirage a lieu maintenant… — reste sur la page !
+ru ✅ Ты участвуешь. Розыгрыш идёт прямо сейчас… — не уходи со страницы!
+de ✅ Du bist dabei. Die Ziehung läuft gerade… — bleib auf der Seite!
+ar ✅ أنت مشترك. السحب يجري الآن… — ابقَ في الصفحة!
+
+= ✅ Katıldın. Çekiliş {0}'de — sayfada kal!
+en ✅ You're in. The draw is on {0} — stay on the page!
+fr ✅ Tu participes. Le tirage a lieu le {0} — reste sur la page !
+ru ✅ Ты участвуешь. Розыгрыш {0} — будь на странице!
+de ✅ Du bist dabei. Die Ziehung ist am {0} — bleib auf der Seite!
+ar ✅ أنت مشترك. السحب في {0} — ابقَ في الصفحة!
+
+= ✅ Katıldın. Çekiliş {0}'da — sayfada kal!
+en ✅ You're in. The draw is on {0} — stay on the page!
+fr ✅ Tu participes. Le tirage a lieu le {0} — reste sur la page !
+ru ✅ Ты участвуешь. Розыгрыш {0} — будь на странице!
+de ✅ Du bist dabei. Die Ziehung ist am {0} — bleib auf der Seite!
+ar ✅ أنت مشترك. السحب في {0} — ابقَ في الصفحة!
+
+= Kayıtlar kapandı.
+en Entries are closed.
+fr Les inscriptions sont closes.
+ru Запись закрыта.
+de Die Teilnahme ist geschlossen.
+ar أُغلق التسجيل.
+
+= 🎉 Kazandın! Onaylamak için dokun
+en 🎉 You won! Tap to confirm
+fr 🎉 Tu as gagné ! Touche pour confirmer
+ru 🎉 Ты выиграл! Нажми, чтобы подтвердить
+de 🎉 Du hast gewonnen! Tippe zum Bestätigen
+ar 🎉 فزت! اضغط للتأكيد
+
+= Kazananın onayı bekleniyor ({0}).
+en Waiting for the winner to confirm ({0}).
+fr En attente de la confirmation du gagnant ({0}).
+ru Ждём подтверждения победителя ({0}).
+de Warte auf die Bestätigung des Gewinners ({0}).
+ar بانتظار تأكيد الفائز ({0}).
+
+= 📦 Teslimat bilgilerim
+en 📦 My delivery details
+fr 📦 Mes informations de livraison
+ru 📦 Мои данные доставки
+de 📦 Meine Lieferdaten
+ar 📦 بيانات التوصيل
+
+= 📝 Bilgilerim
+en 📝 My details
+fr 📝 Mes informations
+ru 📝 Мои данные
+de 📝 Meine Angaben
+ar 📝 بياناتي
+
+= ✅ Onayladın. Çekilişi düzenleyen kişi ödülün için seninle iletişime geçecek.
+en ✅ You confirmed. The giveaway organizer will contact you about your prize.
+fr ✅ Tu as confirmé. L'organisateur du tirage te contactera pour ton lot.
+ru ✅ Ты подтвердил. Организатор розыгрыша свяжется с тобой насчёт приза.
+de ✅ Du hast bestätigt. Der Veranstalter meldet sich wegen deines Preises bei dir.
+ar ✅ أكّدت. سيتواصل معك منظّم السحب بشأن جائزتك.
+
+= ↗ Çekilişi paylaş
+en ↗ Share giveaway
+fr ↗ Partager le tirage
+ru ↗ Поделиться розыгрышем
+de ↗ Gewinnspiel teilen
+ar ↗ شارك السحب
+
+= 👥 Katılımcılar
+en 👥 Participants
+fr 👥 Participants
+ru 👥 Участники
+de 👥 Teilnehmer
+ar 👥 المشاركون
+
+= Kurallar: Yalnız site üyeleri katılabilir, herkesin tek hakkı vardır. {0}
+en Rules: Only site members can enter, one entry per person. {0}
+fr Règles : seuls les membres du site peuvent participer, une participation par personne. {0}
+ru Правила: участвовать могут только зарегистрированные, у каждого одна попытка. {0}
+de Regeln: Nur Mitglieder dürfen teilnehmen, jede Person einmal. {0}
+ar القواعد: يشارك أعضاء الموقع فقط، ولكل شخص فرصة واحدة. {0}
+
+= Bu bir deneme çekilişidir; ödül verilmez. {0}
+en This is a test giveaway; no prize is awarded. {0}
+fr Ceci est un tirage d'essai ; aucun lot n'est remis. {0}
+ru Это тестовый розыгрыш; приз не вручается. {0}
+de Dies ist ein Test-Gewinnspiel; es gibt keinen Preis. {0}
+ar هذا سحب تجريبي؛ لا تُمنح جائزة. {0}
+
+= Mini çekilişte kayıtlar çekilişten 10 dakika önce kapanır. {0}
+en In a mini giveaway, entries close 10 minutes before the draw. {0}
+fr Pour un mini-tirage, les inscriptions ferment 10 minutes avant. {0}
+ru В мини-розыгрыше запись закрывается за 10 минут до розыгрыша. {0}
+de Bei einem Mini-Gewinnspiel schließt die Teilnahme 10 Minuten vor der Ziehung. {0}
+ar في السحب المصغّر يُغلق التسجيل قبل السحب بعشر دقائق. {0}
+
+= Kayıtlar çekiliş anına kadar açıktır. {0}
+en Entries are open until the moment of the draw. {0}
+fr Les inscriptions restent ouvertes jusqu'au tirage. {0}
+ru Запись открыта до самого розыгрыша. {0}
+de Die Teilnahme ist bis zur Ziehung offen. {0}
+ar التسجيل مفتوح حتى لحظة السحب. {0}
+
+= Kazanan rastgele seçilir ve 2 dakika içinde onaylamazsa yeni bir kişi çekilir. Teslimat bilgileri yalnız çekilişi düzenleyenlerle paylaşılır.
+en The winner is picked at random; if they don't confirm within 2 minutes, someone new is drawn. Delivery details are shared only with the giveaway organizers.
+fr Le gagnant est tiré au hasard ; s'il ne confirme pas dans les 2 minutes, une autre personne est tirée. Les informations de livraison ne sont partagées qu'avec les organisateurs.
+ru Победитель выбирается случайно; если он не подтвердит за 2 минуты, выбирается новый. Данные доставки получают только организаторы.
+de Der Gewinner wird zufällig gezogen; bestätigt er nicht innerhalb von 2 Minuten, wird neu gezogen. Lieferdaten erhalten nur die Veranstalter.
+ar يُختار الفائز عشوائيًا؛ وإن لم يؤكّد خلال دقيقتين يُسحب شخص جديد. لا تُشارك بيانات التوصيل إلا مع منظّمي السحب.
+
+= Yüklenen görsel
+en Uploaded image
+fr Image importée
+ru Загруженное изображение
+de Hochgeladenes Bild
+ar الصورة المرفوعة
+
+= 📸 Değiştir
+en 📸 Change
+fr 📸 Changer
+ru 📸 Заменить
+de 📸 Ändern
+ar 📸 غيّر
+
+= 📸 Görüntü yükle
+en 📸 Upload screenshot
+fr 📸 Importer une capture
+ru 📸 Загрузить скриншот
+de 📸 Screenshot hochladen
+ar 📸 ارفع صورة
+
+= Katılma şartları
+en Entry requirements
+fr Conditions de participation
+ru Условия участия
+de Teilnahmebedingungen
+ar شروط المشاركة
+
+= 💡 Ekran görüntülerinde
+en 💡 Your screenshots must show
+fr 💡 Les captures doivent montrer
+ru 💡 На скриншотах должно быть видно
+de 💡 Auf den Screenshots muss
+ar 💡 يجب أن تظهر في الصور عبارة
+
+= Abone olundu
+en Subscribed
+fr Abonné
+ru Вы подписаны
+de Abonniert
+ar مشترك
+
+= yazısı görünmeli; yalnız düzenleyenler görür.
+en ; only the organizers see them.
+fr  ; seuls les organisateurs les voient.
+ru ; их видят только организаторы.
+de sichtbar sein; nur die Veranstalter sehen sie.
+ar ؛ ولا يراها إلا المنظّمون.
+
+= Bilgisayarda görseli kutuya
+en On a computer,
+fr Sur ordinateur,
+ru На компьютере
+de Am Computer kannst du das Bild in die Box
+ar على الحاسوب
+
+= sürükle
+en drag
+fr fais glisser
+ru перетащи
+de ziehen
+ar اسحب
+
+= ya da kutuya tıklayıp
+en the image into the box, or click the box and paste with
+fr l'image dans la case, ou clique dans la case et colle avec
+ru изображение в поле или кликни по полю и вставь через
+de oder in die Box klicken und mit
+ar الصورة إلى المربع، أو انقر على المربع والصق بـ
+
+= ile yapıştır.
+en .
+fr .
+ru .
+de einfügen.
+ar .
+
+= Rubik Academy hesabın açık olsun
+en Have a Rubik Academy account
+fr Avoir un compte Rubik Academy
+ru Иметь аккаунт Rubik Academy
+de Ein Rubik-Academy-Konto haben
+ar أن يكون لديك حساب في Rubik Academy
+
+= {0} olarak giriş yaptın
+en You're logged in as {0}
+fr Tu es connecté en tant que {0}
+ru Ты вошёл как {0}
+de Du bist als {0} angemeldet
+ar سجّلت الدخول باسم {0}
+
+= Giriş yap / Üye ol
+en Log in / Sign up
+fr Se connecter / S'inscrire
+ru Войти / Регистрация
+de Anmelden / Registrieren
+ar تسجيل الدخول / إنشاء حساب
+
+= {0} kanalına abone ol
+en Subscribe to the {0} channel
+fr Abonne-toi à la chaîne {0}
+ru Подпишись на канал {0}
+de Abonniere den Kanal {0}
+ar اشترك في قناة {0}
+
+= ▶ Kanala git
+en ▶ Go to channel
+fr ▶ Voir la chaîne
+ru ▶ Перейти на канал
+de ▶ Zum Kanal
+ar ▶ اذهب إلى القناة
+
+= Bonus: {0} WhatsApp topluluğu
+en Bonus: {0} WhatsApp community
+fr Bonus : communauté WhatsApp {0}
+ru Бонус: сообщество WhatsApp {0}
+de Bonus: WhatsApp-Community {0}
+ar مكافأة: مجتمع واتساب {0}
+
+= isteğe bağlı · biri 2×, ikisi 3× şans
+en optional · one = 2×, both = 3× chance
+fr facultatif · une = 2×, deux = 3× de chances
+ru необязательно · одно — 2×, два — 3×
+de optional · eine = 2×, beide = 3× Chance
+ar اختياري · واحد = 2×، واثنان = 3×
+
+= isteğe bağlı · çarkta 2×
+en optional · 2× on the wheel
+fr facultatif · 2× sur la roue
+ru необязательно · 2× на колесе
+de optional · 2× auf dem Rad
+ar اختياري · 2× على العجلة
+
+= 💬 Topluluğa git
+en 💬 Go to community
+fr 💬 Rejoindre la communauté
+ru 💬 Перейти в сообщество
+de 💬 Zur Community
+ar 💬 اذهب إلى المجتمع
+
+= 💾 Değişiklikleri kaydet
+en 💾 Save changes
+fr 💾 Enregistrer les modifications
+ru 💾 Сохранить изменения
+de 💾 Änderungen speichern
+ar 💾 احفظ التغييرات
+
+= 🎟 Çekilişe katıl
+en 🎟 Enter the giveaway
+fr 🎟 Participer au tirage
+ru 🎟 Участвовать в розыгрыше
+de 🎟 Am Gewinnspiel teilnehmen
+ar 🎟 اشترك في السحب
+
+= Abonelik görselleri olmadan kaydedilemez.
+en Can't save without the subscription screenshots.
+fr Impossible d'enregistrer sans les captures d'abonnement.
+ru Нельзя сохранить без скриншотов подписки.
+de Ohne Abo-Screenshots kann nicht gespeichert werden.
+ar لا يمكن الحفظ دون صور الاشتراك.
+
+= Şartların hepsi tamamlanınca katılabilirsin.
+en You can enter once all requirements are met.
+fr Tu pourras participer une fois toutes les conditions remplies.
+ru Участвовать можно, когда выполнены все условия.
+de Du kannst teilnehmen, sobald alle Bedingungen erfüllt sind.
+ar يمكنك الاشتراك عند استيفاء كل الشروط.
+
+= Görsel hazırlanıyor…
+en Preparing image…
+fr Préparation de l'image…
+ru Готовим изображение…
+de Bild wird vorbereitet…
+ar جارٍ تحضير الصورة…
+
+= Görsel hazır ✓ — kaydetmeyi unutma
+en Image ready ✓ — don't forget to save
+fr Image prête ✓ — n'oublie pas d'enregistrer
+ru Изображение готово ✓ — не забудь сохранить
+de Bild bereit ✓ — Speichern nicht vergessen
+ar الصورة جاهزة ✓ — لا تنسَ الحفظ
+
+= Görsel hazır ✓
+en Image ready ✓
+fr Image prête ✓
+ru Изображение готово ✓
+de Bild bereit ✓
+ar الصورة جاهزة ✓
+
+= Görsel okunamadı, başka bir görsel dene.
+en Couldn't read the image, try another one.
+fr Impossible de lire l'image, essaie-en une autre.
+ru Не удалось прочитать изображение, попробуй другое.
+de Bild konnte nicht gelesen werden, versuche ein anderes.
+ar تعذّرت قراءة الصورة، جرّب صورة أخرى.
+
+= Telefonun
+en Open your phone's
+fr Ouvre l'application
+ru Открой на телефоне приложение
+de Öffne die
+ar افتح تطبيق
+
+= uygulamasını aç
+en app
+fr de ton téléphone
+ru
+de -App deines Handys
+ar في هاتفك
+
+= Uygulamalar → Rubik Academy
+en Apps → Rubik Academy
+fr Applications → Rubik Academy
+ru Приложения → Rubik Academy
+de Apps → Rubik Academy
+ar التطبيقات ← Rubik Academy
+
+= → aç
+en → turn on
+fr → activer
+ru → включить
+de → aktivieren
+ar ← شغّل
+
+= Buraya geri dön
+en Come back here
+fr Reviens ici
+ru Вернись сюда
+de Komm hierher zurück
+ar عد إلى هنا
+
+= Adres çubuğunun solundaki
+en Tap the
+fr Touche l'icône
+ru Нажми на значок
+de Tippe links in der Adressleiste auf das
+ar اضغط رمز
+
+= simgesine dokun
+en icon on the left of the address bar
+fr à gauche de la barre d'adresse
+ru слева от адресной строки
+de -Symbol
+ar على يسار شريط العنوان
+
+= İzinler
+en Permissions
+fr Autorisations
+ru Разрешения
+de Berechtigungen
+ar الأذونات
+
+= Site ayarları
+en Site settings
+fr Paramètres du site
+ru Настройки сайта
+de Website-Einstellungen
+ar إعدادات الموقع
+
+= na gir
+en
+fr
+ru
+de öffnen
+ar
+
+= Aşağıdaki
+en Tap
+fr Touche
+ru Нажми
+de Tippe unten auf
+ar اضغط
+
+= Sayfayı yenile
+en Reload page
+fr Actualiser la page
+ru Обновить страницу
+de Seite neu laden
+ar أعد تحميل الصفحة
+
+= ye dokun
+en below
+fr ci-dessous
+ru ниже
+de
+ar في الأسفل
+
+= Tarayıcı izin penceresini göstermedi; bildirimler daha önce engellenmiş. Şöyle açabilirsin:
+en The browser didn't show the permission window; notifications were blocked before. Here's how to turn them on:
+fr Le navigateur n'a pas affiché la demande ; les notifications ont été bloquées. Voici comment les activer :
+ru Браузер не показал окно разрешения — уведомления ранее заблокированы. Вот как их включить:
+de Der Browser hat kein Berechtigungsfenster gezeigt; Benachrichtigungen wurden zuvor blockiert. So aktivierst du sie:
+ar لم يعرض المتصفح نافذة الإذن؛ فقد حُظرت الإشعارات سابقًا. إليك طريقة تفعيلها:
+
+= 🔄 Sayfayı yenile
+en 🔄 Reload page
+fr 🔄 Actualiser la page
+ru 🔄 Обновить страницу
+de 🔄 Seite neu laden
+ar 🔄 أعد تحميل الصفحة
+
+= Önce abonelik ekran görüntülerini yükle.
+en Upload the subscription screenshots first.
+fr Importe d'abord les captures d'abonnement.
+ru Сначала загрузи скриншоты подписки.
+de Lade zuerst die Abo-Screenshots hoch.
+ar ارفع صور الاشتراك أولًا.
+
+= Görseller çok büyük; birini yeniden yükle.
+en The images are too large; re-upload one of them.
+fr Les images sont trop lourdes ; importe-en une à nouveau.
+ru Изображения слишком большие; загрузи одно заново.
+de Die Bilder sind zu groß; lade eines neu hoch.
+ar الصور كبيرة جدًا؛ أعد رفع إحداها.
+
+= Katıldın, bol şans! 🍀
+en You're in, good luck! 🍀
+fr Tu participes, bonne chance ! 🍀
+ru Ты участвуешь, удачи! 🍀
+de Du bist dabei, viel Glück! 🍀
+ar اشتركت، حظًا موفقًا! 🍀
+
+= Katılınamadı, tekrar dene.
+en Couldn't enter, try again.
+fr Participation impossible, réessaie.
+ru Не удалось записаться, попробуй снова.
+de Teilnahme fehlgeschlagen, versuche es erneut.
+ar تعذّر الاشتراك، حاول مجددًا.
+
+= ⛔ Çekilişlere katılımın kalıcı olarak engellendi.
+en ⛔ You've been permanently blocked from giveaways.
+fr ⛔ Ta participation aux tirages a été définitivement bloquée.
+ru ⛔ Тебе навсегда закрыто участие в розыгрышах.
+de ⛔ Du bist dauerhaft von Gewinnspielen ausgeschlossen.
+ar ⛔ مُنعت من المشاركة في السحوبات نهائيًا.
+
+= Katılınamadı: kayıtlar kapanmış olabilir.
+en Couldn't enter: entries may have closed.
+fr Participation impossible : les inscriptions sont peut-être closes.
+ru Не удалось записаться: возможно, запись закрыта.
+de Teilnahme fehlgeschlagen: Die Teilnahme ist vielleicht geschlossen.
+ar تعذّر الاشتراك: ربما أُغلق التسجيل.
+
+= Görsellerin yükleniyor…
+en Loading your images…
+fr Chargement de tes images…
+ru Загружаем твои изображения…
+de Deine Bilder werden geladen…
+ar جارٍ تحميل صورك…
+
+= Görseller getirilemedi.
+en Couldn't fetch the images.
+fr Impossible de récupérer les images.
+ru Не удалось получить изображения.
+de Bilder konnten nicht abgerufen werden.
+ar تعذّر جلب الصور.
+
+= Görsellerin güncellendi ✓
+en Your images were updated ✓
+fr Tes images ont été mises à jour ✓
+ru Изображения обновлены ✓
+de Deine Bilder wurden aktualisiert ✓
+ar حُدّثت صورك ✓
+
+= Kaydedilemedi: kayıtlar kapanmış olabilir.
+en Couldn't save: entries may have closed.
+fr Enregistrement impossible : les inscriptions sont peut-être closes.
+ru Не удалось сохранить: возможно, запись закрыта.
+de Speichern fehlgeschlagen: Die Teilnahme ist vielleicht geschlossen.
+ar تعذّر الحفظ: ربما أُغلق التسجيل.
+
+= Çekiliş katılımın geri alınsın mı?
+en Withdraw your giveaway entry?
+fr Annuler ta participation au tirage ?
+ru Отменить участие в розыгрыше?
+de Deine Teilnahme zurückziehen?
+ar هل تسحب مشاركتك في السحب؟
+
+= Tebrikler, kazandın!
+en Congratulations, you won!
+fr Félicitations, tu as gagné !
+ru Поздравляем, ты выиграл!
+de Glückwunsch, du hast gewonnen!
+ar تهانينا، فزت!
+
+= “{0}” çekilişinin ödülü
+en The prize of the “{0}” giveaway,
+fr Le lot du tirage « {0} »,
+ru Приз розыгрыша «{0}» —
+de Der Preis des Gewinnspiels „{0}“,
+ar جائزة سحب “{0}”،
+
+= senin. Ödülü almak için onayla:
+en is yours. Confirm to claim it:
+fr est à toi. Confirme pour le recevoir :
+ru твой. Подтверди, чтобы получить:
+de gehört dir. Bestätige, um ihn zu erhalten:
+ar لك. أكّد لاستلامها:
+
+= ✅ Onaylıyorum
+en ✅ I confirm
+fr ✅ Je confirme
+ru ✅ Подтверждаю
+de ✅ Ich bestätige
+ar ✅ أؤكّد
+
+= Onay süresi doldu. Üzgünüz, yeni bir kişi çekilecek.
+en Confirmation time ran out. Sorry, someone new will be drawn.
+fr Délai de confirmation dépassé. Désolés, une autre personne sera tirée.
+ru Время подтверждения истекло. Жаль, будет выбран новый победитель.
+de Die Bestätigungszeit ist abgelaufen. Leider wird neu gezogen.
+ar انتهت مهلة التأكيد. نأسف، سيُسحب شخص جديد.
+
+= Onaylandı!
+en Confirmed!
+fr Confirmé !
+ru Подтверждено!
+de Bestätigt!
+ar تم التأكيد!
+
+= Bu çekilişte senden ek bilgi istenmiyor. Çekilişi düzenleyen kişi ödülün için seninle iletişime geçecek.
+en No extra details are needed for this giveaway. The organizer will contact you about your prize.
+fr Aucune information supplémentaire n'est demandée pour ce tirage. L'organisateur te contactera pour ton lot.
+ru Дополнительные данные для этого розыгрыша не нужны. Организатор свяжется с тобой насчёт приза.
+de Für dieses Gewinnspiel brauchen wir keine weiteren Angaben. Der Veranstalter meldet sich wegen deines Preises.
+ar لا نحتاج بيانات إضافية في هذا السحب. سيتواصل معك المنظّم بشأن جائزتك.
+
+= Onaylanamadı (süre dolmuş olabilir). Tekrar dene.
+en Couldn't confirm (time may have run out). Try again.
+fr Confirmation impossible (le délai est peut-être dépassé). Réessaie.
+ru Не удалось подтвердить (время могло истечь). Попробуй снова.
+de Bestätigung fehlgeschlagen (Zeit evtl. abgelaufen). Versuche es erneut.
+ar تعذّر التأكيد (ربما انتهت المهلة). حاول مجددًا.
+
+= 📦 Teslimat bilgileri
+en 📦 Delivery details
+fr 📦 Informations de livraison
+ru 📦 Данные доставки
+de 📦 Lieferdaten
+ar 📦 بيانات التوصيل
+
+= 📝 Bilgilerin
+en 📝 Your details
+fr 📝 Tes informations
+ru 📝 Твои данные
+de 📝 Deine Angaben
+ar 📝 بياناتك
+
+= Ödülünü gönderebilmemiz için bilgilerini yaz.
+en Enter your details so we can send your prize.
+fr Saisis tes informations pour que nous puissions t'envoyer ton lot.
+ru Укажи свои данные, чтобы мы отправили приз.
+de Gib deine Daten ein, damit wir dir den Preis schicken können.
+ar اكتب بياناتك لنرسل لك جائزتك.
+
+= Ödülün için çekilişi düzenleyen kişinin istediği bilgileri yaz.
+en Enter the details the organizer asked for regarding your prize.
+fr Saisis les informations demandées par l'organisateur pour ton lot.
+ru Укажи данные, которые запросил организатор для приза.
+de Gib die vom Veranstalter erbetenen Angaben für deinen Preis ein.
+ar اكتب البيانات التي طلبها المنظّم لجائزتك.
+
+= Bu bilgileri yalnız çekilişi düzenleyenler görür.
+en Only the giveaway organizers see this information.
+fr Seuls les organisateurs du tirage voient ces informations.
+ru Эти данные видят только организаторы розыгрыша.
+de Nur die Veranstalter sehen diese Angaben.
+ar لا يرى هذه البيانات إلا منظّمو السحب.
+
+= Ad soyad
+en Full name
+fr Nom complet
+ru Имя и фамилия
+de Vor- und Nachname
+ar الاسم الكامل
+
+= Ad Soyad
+en First Last
+fr Prénom Nom
+ru Имя Фамилия
+de Vorname Nachname
+ar الاسم والكنية
+
+= Telefon
+en Phone
+fr Téléphone
+ru Телефон
+de Telefon
+ar الهاتف
+
+= E-posta
+en Email
+fr E-mail
+ru Эл. почта
+de E-Mail
+ar البريد الإلكتروني
+
+= İl
+en Province / State
+fr Région
+ru Регион
+de Bundesland / Provinz
+ar المحافظة
+
+= İlçe
+en District / City
+fr Ville
+ru Город / район
+de Stadt / Bezirk
+ar المدينة / المنطقة
+
+= Açık adres *
+en Full address *
+fr Adresse complète *
+ru Полный адрес *
+de Vollständige Adresse *
+ar العنوان الكامل *
+
+= Mahalle, sokak, bina no, daire
+en Street, building number, apartment
+fr Rue, numéro, bâtiment, appartement
+ru Улица, дом, квартира
+de Straße, Hausnummer, Wohnung
+ar الحي، الشارع، رقم المبنى، الشقة
+
+= Posta kodu
+en Postal code
+fr Code postal
+ru Индекс
+de Postleitzahl
+ar الرمز البريدي
+
+= Not
+en Note
+fr Note
+ru Примечание
+de Notiz
+ar ملاحظة
+
+= İsteğe bağlı
+en Optional
+fr Facultatif
+ru Необязательно
+de Optional
+ar اختياري
+
+= Lütfen yıldızlı alanları doğru doldur.
+en Please fill in the starred fields correctly.
+fr Merci de bien remplir les champs marqués d'une étoile.
+ru Заполни, пожалуйста, поля со звёздочкой.
+de Bitte fülle die Pflichtfelder (*) korrekt aus.
+ar يُرجى ملء الحقول المميّزة بنجمة بشكل صحيح.
+
+= Bilgilerin iletildi
+en Your details were sent
+fr Tes informations ont été envoyées
+ru Данные отправлены
+de Deine Angaben wurden gesendet
+ar أُرسلت بياناتك
+
+= Teşekkürler! Çekilişi düzenleyen kişi ödülün için seninle iletişime geçecek.
+en Thanks! The giveaway organizer will contact you about your prize.
+fr Merci ! L'organisateur te contactera pour ton lot.
+ru Спасибо! Организатор свяжется с тобой насчёт приза.
+de Danke! Der Veranstalter meldet sich wegen deines Preises bei dir.
+ar شكرًا! سيتواصل معك منظّم السحب بشأن جائزتك.
+
+= Gönderilemedi, tekrar dene.
+en Couldn't send, try again.
+fr Envoi impossible, réessaie.
+ru Не удалось отправить, попробуй снова.
+de Senden fehlgeschlagen, versuche es erneut.
+ar تعذّر الإرسال، حاول مجددًا.
+
+= Tamam
+en OK
+fr OK
+ru ОК
+de OK
+ar حسنًا
+
+= az önce
+en just now
+fr à l'instant
+ru только что
+de gerade eben
+ar قبل لحظات
+
+= {0#} gün önce
+en {0} days ago
+fr il y a {0} jours
+ru {0} дн. назад
+de vor {0} Tagen
+ar قبل {0} يوم
+
+= {0#} saat önce
+en {0} hours ago
+fr il y a {0} heures
+ru {0} ч назад
+de vor {0} Stunden
+ar قبل {0} ساعة
+
+= {0#} dakika önce
+en {0} minutes ago
+fr il y a {0} minutes
+ru {0} мин назад
+de vor {0} Minuten
+ar قبل {0} دقيقة
+
+= ⚡ Mini çekiliş
+en ⚡ Mini giveaway
+fr ⚡ Mini-tirage
+ru ⚡ Мини-розыгрыш
+de ⚡ Mini-Gewinnspiel
+ar ⚡ سحب مصغّر
+
+= 🎲 Rastgele seçim
+en 🎲 Random pick
+fr 🎲 Tirage aléatoire
+ru 🎲 Случайный выбор
+de 🎲 Zufallsauswahl
+ar 🎲 اختيار عشوائي
+
+= 🎡 Çekiliş
+en 🎡 Giveaway
+fr 🎡 Tirage
+ru 🎡 Розыгрыш
+de 🎡 Gewinnspiel
+ar 🎡 السحب
+
+= 🕒 Bu çark {0} çevrildi · tekrar gösteriliyor
+en 🕒 This wheel was spun {0} · replaying
+fr 🕒 Cette roue a tourné {0} · rediffusion
+ru 🕒 Колесо крутили {0} · показываем повтор
+de 🕒 Dieses Rad wurde {0} gedreht · Wiederholung
+ar 🕒 دارت هذه العجلة {0} · تُعرض مجددًا
+
+= Kazanan ödülünü onayladı ✓
+en The winner confirmed the prize ✓
+fr Le gagnant a confirmé son lot ✓
+ru Победитель подтвердил приз ✓
+de Der Gewinner hat den Preis bestätigt ✓
+ar أكّد الفائز جائزته ✓
+
+= Onaylamak için birazdan pencere açılacak
+en A window will open shortly for you to confirm
+fr Une fenêtre va s'ouvrir pour confirmer
+ru Скоро откроется окно для подтверждения
+de Gleich öffnet sich ein Fenster zum Bestätigen
+ar ستُفتح نافذة قريبًا للتأكيد
+
+= Onaylaması bekleniyor
+en Waiting for confirmation
+fr En attente de confirmation
+ru Ждём подтверждения
+de Warte auf Bestätigung
+ar بانتظار التأكيد
+
+= Kazanan süresinde onaylamadı; yetkili yeni kişiyi çekecek
+en The winner didn't confirm in time; an organizer will draw someone new
+fr Le gagnant n'a pas confirmé à temps ; un organisateur tirera quelqu'un d'autre
+ru Победитель не подтвердил вовремя; организатор выберет нового
+de Der Gewinner hat nicht rechtzeitig bestätigt; ein Organisator zieht neu
+ar لم يؤكّد الفائز في الوقت المحدّد؛ سيسحب المنظّم شخصًا جديدًا
+
+= 2 dakika içinde onaylaması bekleniyor
+en Must confirm within 2 minutes
+fr Doit confirmer dans les 2 minutes
+ru Должен подтвердить в течение 2 минут
+de Muss innerhalb von 2 Minuten bestätigen
+ar يجب التأكيد خلال دقيقتين
+
+= Çekiliş sayfasını aç
+en Open giveaway page
+fr Ouvrir la page du tirage
+ru Открыть страницу розыгрыша
+de Gewinnspielseite öffnen
+ar افتح صفحة السحب
+
+= Çarkta {0#} kez
+en {0}× on the wheel
+fr {0} fois sur la roue
+ru {0} раз(а) на колесе
+de {0}× auf dem Rad
+ar {0} مرات على العجلة
+
+= Henüz katılan yok. İlk sen katıl!
+en No one has entered yet. Be the first!
+fr Personne n'a encore participé. Sois le premier !
+ru Пока никто не участвует. Будь первым!
+de Noch niemand dabei. Sei der Erste!
+ar لم يشترك أحد بعد. كن الأول!
+
+= Site şu an çok yoğun; katılımcı listesi birazdan görünecek. Katılımlar kaydediliyor.
+en The site is very busy; the participant list will appear shortly. Entries are being saved.
+fr Le site est très sollicité ; la liste des participants va apparaître. Les participations sont bien enregistrées.
+ru Сайт перегружен; список участников скоро появится. Заявки сохраняются.
+de Die Seite ist stark ausgelastet; die Teilnehmerliste erscheint gleich. Teilnahmen werden gespeichert.
+ar الموقع مزدحم؛ ستظهر قائمة المشاركين قريبًا. تُحفظ المشاركات.
+
+= Yüklenemedi.
+en Couldn't load.
+fr Chargement impossible.
+ru Не удалось загрузить.
+de Laden fehlgeschlagen.
+ar تعذّر التحميل.
+
+= kayıt kapanışına
+en until entries close
+fr avant la clôture des inscriptions
+ru до закрытия записи
+de bis Teilnahmeschluss
+ar حتى إغلاق التسجيل
+
+= çekilişe
+en until the draw
+fr avant le tirage
+ru до розыгрыша
+de bis zur Ziehung
+ar حتى السحب
+
+= WhatsApp topluluğu
+en WhatsApp community
+fr Communauté WhatsApp
+ru Сообщество WhatsApp
+de WhatsApp-Community
+ar مجتمع واتساب
+
+= Deneme
+en Test
+fr Essai
+ru Тест
+de Test
+ar تجريبي
+
+= ⭐ Bonus: WhatsApp topluluğu görseli ekle; bir topluluk 2×, iki topluluk 3× şans.
+en ⭐ Bonus: add a WhatsApp community screenshot; one community = 2×, two communities = 3× chance. Tap
+fr ⭐ Bonus : ajoute une capture d'une communauté WhatsApp ; une communauté = 2×, deux = 3× de chances. Touche
+ru ⭐ Бонус: добавь скриншот сообщества WhatsApp; одно сообщество — шанс 2×, два — 3×. Нажми
+de ⭐ Bonus: Füge einen Screenshot einer WhatsApp-Community hinzu; eine Community = 2×, zwei = 3× Chance. Tippe auf
+ar ⭐ مكافأة: أضف صورة مجتمع واتساب؛ مجتمع واحد = فرصة 2×، ومجتمعان = 3×. اضغط
+
+= ⭐ Bonus: WhatsApp topluluğu görseli ekle; çarkta adın 2 kez yazılır.
+en ⭐ Bonus: add a WhatsApp community screenshot; your name goes on the wheel twice. Tap
+fr ⭐ Bonus : ajoute une capture d'une communauté WhatsApp ; ton nom apparaît 2 fois sur la roue. Touche
+ru ⭐ Бонус: добавь скриншот сообщества WhatsApp — твоё имя будет на колесе дважды. Нажми
+de ⭐ Bonus: Füge einen Screenshot einer WhatsApp-Community hinzu; dein Name steht zweimal auf dem Rad. Tippe auf
+ar ⭐ مكافأة: أضف صورة مجتمع واتساب؛ يُكتب اسمك على العجلة مرتين. اضغط

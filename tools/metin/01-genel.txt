@@ -1,0 +1,641 @@
+# Ortak arayüz, ayarlar, içerikler, geri bildirim
+
+= Geri Dön
+en Go back
+fr Retour
+ru Назад
+de Zurück
+ar رجوع
+
+= Görünüm
+en Appearance
+fr Apparence
+ru Оформление
+de Darstellung
+ar المظهر
+
+= Yılbaşı
+en New Year
+fr Nouvel An
+ru Новый год
+de Neujahr
+ar رأس السنة
+
+= Renk körlüğü dostu
+en Color-blind friendly
+fr Adapté aux daltoniens
+ru Для дальтоников
+de Farbenblind-freundlich
+ar مناسب لعمى الألوان
+
+= Kapalı
+en Off
+fr Désactivé
+ru Выкл.
+de Aus
+ar إيقاف
+
+= Açık
+en On
+fr Activé
+ru Вкл.
+de An
+ar تشغيل
+
+= Eski seçenekler (deneme)
+en Legacy options (beta)
+fr Anciennes options (essai)
+ru Старые параметры (тест)
+de Alte Optionen (Test)
+ar خيارات قديمة (تجريبية)
+
+= Antrenör
+en Trainer
+fr Entraîneur
+ru Тренажёр
+de Trainer
+ar المدرّب
+
+= Tutuş
+en Grip
+fr Prise en main
+ru Хват
+de Haltung
+ar طريقة الإمساك
+
+= Karıştırmayı uygularken üstteki renk (yeşil önde)
+en Top color while applying the scramble (green in front)
+fr Couleur du haut pendant le mélange (vert devant)
+ru Верхний цвет при выполнении скрамбла (зелёный спереди)
+de Obere Farbe beim Verdrehen (Grün vorne)
+ar اللون العلوي أثناء تطبيق الخلط (الأخضر في الأمام)
+
+= Sarı üst
+en Yellow top
+fr Jaune en haut
+ru Жёлтый сверху
+de Gelb oben
+ar الأصفر في الأعلى
+
+= Çözümden sonra algoritmayı göster
+en Show the algorithm after solving
+fr Afficher l'algorithme après la résolution
+ru Показывать алгоритм после сборки
+de Algorithmus nach dem Lösen anzeigen
+ar عرض الخوارزمية بعد الحل
+
+= Süreyi elle gir
+en Enter time manually
+fr Saisir le temps à la main
+ru Вводить время вручную
+de Zeit manuell eingeben
+ar إدخال الوقت يدويًا
+
+= Kendi timer'ınla ölçtüğün süreyi yazarsın
+en You type in the time from your own timer
+fr Tu saisis le temps mesuré avec ton propre chrono
+ru Ты вводишь время со своего таймера
+de Du gibst die Zeit von deinem eigenen Timer ein
+ar تكتب الوقت الذي قسته بمؤقّتك الخاص
+
+= Renk körlüğü dostu renkler yukarıdaki Görünüm bölümünde.
+en Color-blind friendly colors are in the Appearance section above.
+fr Les couleurs adaptées aux daltoniens se trouvent dans la section Apparence ci-dessus.
+ru Цвета для дальтоников — в разделе «Оформление» выше.
+de Farbenblind-freundliche Farben findest du oben im Bereich Darstellung.
+ar ألوان عمى الألوان موجودة في قسم المظهر أعلاه.
+
+= Giriş yap / Kayıt ol
+en Log in / Sign up
+fr Se connecter / S'inscrire
+ru Войти / Регистрация
+de Anmelden / Registrieren
+ar تسجيل الدخول / إنشاء حساب
+
+= Giriş yaparsan ilerlemen tüm cihazlarında görünür ve paylaşılabilir profilin olur.
+en Log in to see your progress on all your devices and get a shareable profile.
+fr Connecte-toi pour retrouver ta progression sur tous tes appareils et avoir un profil partageable.
+ru Войди, чтобы видеть прогресс на всех устройствах и получить профиль, которым можно поделиться.
+de Melde dich an, dann siehst du deinen Fortschritt auf allen Geräten und bekommst ein teilbares Profil.
+ar سجّل الدخول لترى تقدّمك على كل أجهزتك ويكون لك ملف شخصي قابل للمشاركة.
+
+= Güvenlik
+en Security
+fr Sécurité
+ru Безопасность
+de Sicherheit
+ar الأمان
+
+= Yükleniyor…
+en Loading…
+fr Chargement…
+ru Загрузка…
+de Wird geladen…
+ar جارٍ التحميل…
+
+= Tüm cihazlardan çık
+en Log out of all devices
+fr Se déconnecter de tous les appareils
+ru Выйти на всех устройствах
+de Auf allen Geräten abmelden
+ar تسجيل الخروج من كل الأجهزة
+
+= Kısayollar
+en Shortcuts
+fr Raccourcis
+ru Горячие клавиши
+de Tastenkürzel
+ar الاختصارات
+
+= Yardım (SSS)
+en Help (FAQ)
+fr Aide (FAQ)
+ru Помощь (FAQ)
+de Hilfe (FAQ)
+ar المساعدة (الأسئلة الشائعة)
+
+= Uygulama olarak yükle
+en Install as an app
+fr Installer comme application
+ru Установить как приложение
+de Als App installieren
+ar التثبيت كتطبيق
+
+= Tüm verilerimi sil
+en Delete all my data
+fr Supprimer toutes mes données
+ru Удалить все мои данные
+de Alle meine Daten löschen
+ar حذف كل بياناتي
+
+= Hakkında
+en About
+fr À propos
+ru О сайте
+de Über
+ar حول
+
+= Rubik Academy · Sürüm
+en Rubik Academy · Version
+fr Rubik Academy · Version
+ru Rubik Academy · Версия
+de Rubik Academy · Version
+ar Rubik Academy · الإصدار
+
+= Rubik Academy · Sürüm {0}
+en Rubik Academy · Version {0}
+fr Rubik Academy · Version {0}
+ru Rubik Academy · Версия {0}
+de Rubik Academy · Version {0}
+ar Rubik Academy · الإصدار {0}
+
+= Türkiye'nin kapsamlı küp öğrenme platformu.
+en A complete platform for learning the cube.
+fr Une plateforme complète pour apprendre le cube.
+ru Полноценная платформа для изучения кубика.
+de Eine umfassende Plattform zum Lernen des Würfels.
+ar منصة شاملة لتعلّم المكعب.
+
+= L3T algoritmalarına git
+en Go to L3T algorithms
+fr Voir les algorithmes L3T
+ru К алгоритмам L3T
+de Zu den L3T-Algorithmen
+ar اذهب إلى خوارزميات L3T
+
+= Dili değiştir
+en Change language
+fr Changer de langue
+ru Сменить язык
+de Sprache wechseln
+ar تغيير اللغة
+
+= Dili değiştir / Switch language
+en Change language
+fr Changer de langue
+ru Сменить язык
+de Sprache wechseln
+ar تغيير اللغة
+
+= Dili değiştir / Switch language / Сменить язык
+en Change language
+fr Changer de langue
+ru Сменить язык
+de Sprache wechseln
+ar تغيير اللغة
+
+= Dili değiştir / Switch language / Sprache wechseln / Сменить язык / تغيير اللغة
+en Change language
+fr Changer de langue
+ru Сменить язык
+de Sprache wechseln
+ar تغيير اللغة
+
+= Diğer işlemler
+en More actions
+fr Autres actions
+ru Другие действия
+de Weitere Aktionen
+ar إجراءات أخرى
+
+= Bencisco Metodu video kapağı
+en Bencisco Method video cover
+fr Miniature vidéo de la méthode Bencisco
+ru Обложка видео о методе Bencisco
+de Videovorschau zur Bencisco-Methode
+ar غلاف فيديو طريقة Bencisco
+
+# --- Geri bildirim ---
+= GERİ BİLDİRİM
+en FEEDBACK
+fr AVIS
+ru ОБРАТНАЯ СВЯЗЬ
+de FEEDBACK
+ar الملاحظات
+
+= önemli.
+en matters.
+fr compte.
+ru важно.
+de zählt.
+ar مهم.
+
+= Bir hata mı buldun, aklına bir özellik mi geldi, yoksa sadece bir şey mi söylemek istiyorsun? Her mesajı tek tek okuyoruz.
+en Found a bug, thought of a feature, or just want to say something? We read every single message.
+fr Tu as trouvé un bug, tu as une idée de fonctionnalité ou tu veux juste nous dire quelque chose ? Nous lisons chaque message.
+ru Нашёл ошибку, придумал функцию или просто хочешь что-то сказать? Мы читаем каждое сообщение.
+de Einen Fehler gefunden, eine Idee für eine Funktion oder einfach etwas zu sagen? Wir lesen jede einzelne Nachricht.
+ar وجدت خطأً، أو خطرت لك ميزة، أو تريد فقط أن تقول شيئًا؟ نقرأ كل رسالة بعناية.
+
+= Ne hakkında?
+en What is it about?
+fr À quel sujet ?
+ru О чём сообщение?
+de Worum geht es?
+ar عن ماذا؟
+
+= birden fazla seçebilirsin
+en you can pick more than one
+fr tu peux en choisir plusieurs
+ru можно выбрать несколько
+de Mehrfachauswahl möglich
+ar يمكنك اختيار أكثر من واحد
+
+= Hata
+en Bug
+fr Bug
+ru Ошибка
+de Fehler
+ar خطأ
+
+= Öneri
+en Suggestion
+fr Suggestion
+ru Предложение
+de Vorschlag
+ar اقتراح
+
+= Beğendim
+en I like it
+fr J'aime
+ru Нравится
+de Gefällt mir
+ar أعجبني
+
+= Diğer
+en Other
+fr Autre
+ru Другое
+de Sonstiges
+ar أخرى
+
+= Rubik Academy'yi nasıl buldun?
+en What do you think of Rubik Academy?
+fr Que penses-tu de Rubik Academy ?
+ru Как тебе Rubik Academy?
+de Wie findest du Rubik Academy?
+ar ما رأيك في Rubik Academy؟
+
+= isteğe bağlı
+en optional
+fr facultatif
+ru необязательно
+de optional
+ar اختياري
+
+= Anlat bakalım
+en Tell us
+fr Raconte-nous
+ru Расскажи нам
+de Erzähl uns davon
+ar أخبرنا
+
+= Sana dönüş yapalım mı?
+en Should we get back to you?
+fr Veux-tu une réponse ?
+ru Ответить тебе?
+de Sollen wir dir antworten?
+ar هل تريد أن نرد عليك؟
+
+= Cihaz bilgisini ekle
+en Include device info
+fr Ajouter les infos de l'appareil
+ru Добавить данные устройства
+de Geräteinfo anhängen
+ar إرفاق معلومات الجهاز
+
+= (hatayı bulmamıza yardım eder):
+en (helps us find the bug):
+fr (nous aide à trouver le bug) :
+ru (поможет найти ошибку):
+de (hilft uns, den Fehler zu finden):
+ar (يساعدنا في إيجاد الخطأ):
+
+= Tarayıcı · {0}
+en Browser · {0}
+fr Navigateur · {0}
+ru Браузер · {0}
+de Browser · {0}
+ar المتصفح · {0}
+
+= Gönder
+en Send
+fr Envoyer
+ru Отправить
+de Senden
+ar إرسال
+
+= Acil bir durum ya da hesabınla ilgili bir istek için:
+en For something urgent or a request about your account:
+fr Pour une urgence ou une demande concernant ton compte :
+ru По срочным вопросам или запросам об аккаунте:
+de Für Dringendes oder Anfragen zu deinem Konto:
+ar لأمر عاجل أو طلب يخص حسابك:
+
+= Geri bildirim türü
+en Feedback type
+fr Type d'avis
+ru Тип отзыва
+de Art des Feedbacks
+ar نوع الملاحظة
+
+= Hiç beğenmedim
+en I didn't like it at all
+fr Je n'ai pas aimé du tout
+ru Совсем не понравилось
+de Gar nicht gut
+ar لم يعجبني إطلاقًا
+
+= Pek beğenmedim
+en I didn't like it much
+fr Pas vraiment aimé
+ru Не очень понравилось
+de Nicht so gut
+ar لم يعجبني كثيرًا
+
+= Fena değil
+en Not bad
+fr Pas mal
+ru Неплохо
+de Nicht schlecht
+ar ليس سيئًا
+
+= Bayıldım
+en I love it
+fr J'adore
+ru Обожаю
+de Ich liebe es
+ar أحببته
+
+= Önce yukarıdan en az bir konu seç…
+en First pick at least one topic above…
+fr Choisis d'abord au moins un sujet ci-dessus…
+ru Сначала выбери хотя бы одну тему выше…
+de Wähle zuerst oben mindestens ein Thema…
+ar اختر أولًا موضوعًا واحدًا على الأقل في الأعلى…
+
+# --- İçerikler sayfası ---
+= BURADAN BAŞLA
+en START HERE
+fr COMMENCE ICI
+ru НАЧНИ ЗДЕСЬ
+de HIER STARTEN
+ar ابدأ من هنا
+
+= Öğren
+en Learn
+fr Apprendre
+ru Учиться
+de Lernen
+ar تعلّم
+
+= Dersler, 3x3 başlangıç rehberi ve yol haritası tek yerde. İlerlemen hesabına kaydedilir.
+en Lessons, the 3x3 beginner guide and the roadmap in one place. Your progress is saved to your account.
+fr Leçons, guide débutant 3x3 et feuille de route au même endroit. Ta progression est enregistrée sur ton compte.
+ru Уроки, руководство для начинающих 3x3 и дорожная карта в одном месте. Прогресс сохраняется в аккаунте.
+de Lektionen, 3x3-Anfängerguide und Lernpfad an einem Ort. Dein Fortschritt wird in deinem Konto gespeichert.
+ar الدروس ودليل المبتدئين لمكعب 3x3 وخريطة التعلّم في مكان واحد. يُحفظ تقدّمك في حسابك.
+
+= 3×3 · ORTA SEVİYE
+en 3×3 · INTERMEDIATE
+fr 3×3 · INTERMÉDIAIRE
+ru 3×3 · СРЕДНИЙ УРОВЕНЬ
+de 3×3 · FORTGESCHRITTEN
+ar 3×3 · مستوى متوسط
+
+= Keyhole Yöntemi
+en Keyhole Method
+fr Méthode Keyhole
+ru Метод Keyhole
+de Keyhole-Methode
+ar طريقة Keyhole
+
+= Bir köşe yuvasını boş bırak, orta katmanı algoritmasız çöz. Başlangıç ile F2L arasındaki köprü — rehber + video.
+en Leave one corner slot empty and solve the middle layer without algorithms. The bridge between beginner and F2L — guide + video.
+fr Laisse un emplacement de coin vide et résous la couche du milieu sans algorithme. Le pont entre débutant et F2L — guide + vidéo.
+ru Оставь один угловой слот пустым и собери средний слой без алгоритмов. Мост между методом для начинающих и F2L — руководство + видео.
+de Lass einen Eckslot frei und löse die mittlere Ebene ohne Algorithmen. Die Brücke zwischen Anfängermethode und F2L — Anleitung + Video.
+ar اترك خانة زاوية فارغة وحلّ الطبقة الوسطى بلا خوارزميات. الجسر بين طريقة المبتدئين وF2L — دليل + فيديو.
+
+= Çözüm Analizi
+en Solve Analysis
+fr Analyse de résolution
+ru Анализ сборки
+de Lösungsanalyse
+ar تحليل الحل
+
+= Bluetooth akıllı küple çözümünü Cross, F2L, OLL ve PLL olarak analiz et.
+en Analyze your solve as Cross, F2L, OLL and PLL with a Bluetooth smart cube.
+fr Analyse ta résolution en Cross, F2L, OLL et PLL avec un cube connecté Bluetooth.
+ru Анализируй сборку по этапам Cross, F2L, OLL и PLL с Bluetooth смарт-кубом.
+de Analysiere deine Lösung als Cross, F2L, OLL und PLL mit einem Bluetooth-Smartcube.
+ar حلّل حلّك إلى Cross وF2L وOLL وPLL باستخدام مكعب ذكي بالبلوتوث.
+
+= GELİŞTİRİCİ
+en DEVELOPER
+fr DÉVELOPPEUR
+ru РАЗРАБОТЧИК
+de ENTWICKLER
+ar المطوّر
+
+= İnceleme, oturumlar, ao5/ao12/ao100, grafik ve karıştırma görseliyle küp zamanlayıcısı.
+en A cube timer with inspection, sessions, ao5/ao12/ao100, a chart and scramble preview.
+fr Un chrono de cube avec inspection, sessions, ao5/ao12/ao100, graphique et aperçu du mélange.
+ru Таймер для кубика с инспекцией, сессиями, ao5/ao12/ao100, графиком и превью скрамбла.
+de Ein Würfel-Timer mit Inspektion, Sessions, ao5/ao12/ao100, Diagramm und Scramble-Vorschau.
+ar مؤقّت للمكعب مع وقت الفحص والجلسات وao5/ao12/ao100 ورسم بياني وصورة للخلط.
+
+= Kamera ellerini takip eder; eller sabitken turuncu/yeşil yanar, kalkınca süre başlar.
+en The camera tracks your hands; it turns orange/green while they are still and the timer starts when you lift them.
+fr La caméra suit tes mains ; elle passe à l'orange/vert quand elles sont immobiles et le chrono démarre quand tu les lèves.
+ru Камера следит за руками: пока они неподвижны, горит оранжевый/зелёный, а когда поднимаешь — время пошло.
+de Die Kamera verfolgt deine Hände; ruhen sie, leuchtet es orange/grün, beim Anheben startet die Zeit.
+ar تتابع الكاميرا يديك؛ يضيء البرتقالي/الأخضر عندما تثبتان، ويبدأ الوقت حين ترفعهما.
+
+= YARIŞMA
+en COMPETITION
+fr COMPÉTITION
+ru СОРЕВНОВАНИЕ
+de WETTBEWERB
+ar مسابقة
+
+= Ev Yarışması
+en Home Competition
+fr Compétition à domicile
+ru Домашнее соревнование
+de Heimwettbewerb
+ar مسابقة منزلية
+
+= Evden canlı küp yarışması: kodla katıl, 5 çözüm yaz, sıralamayı paylaş. Rekor tablosu da burada.
+en A live cube competition from home: join with a code, enter 5 solves, share the ranking. The records table is here too.
+fr Une compétition de cube en direct depuis chez toi : rejoins avec un code, saisis 5 résolutions, partage le classement. Le tableau des records est ici aussi.
+ru Онлайн-соревнование по кубику из дома: входи по коду, вводи 5 сборок, делись рейтингом. Таблица рекордов тоже здесь.
+de Ein Live-Würfelwettbewerb von zu Hause: mit Code beitreten, 5 Solves eintragen, Rangliste teilen. Die Rekordtabelle gibt es hier auch.
+ar مسابقة مكعب مباشرة من المنزل: انضم برمز، أدخل 5 حلول، وشارك الترتيب. جدول الأرقام القياسية هنا أيضًا.
+
+= ÇEKİLİŞ
+en GIVEAWAY
+fr TIRAGE AU SORT
+ru РОЗЫГРЫШ
+de GEWINNSPIEL
+ar سحب
+
+= Çekiliş
+en Giveaway
+fr Tirage au sort
+ru Розыгрыш
+de Gewinnspiel
+ar السحب
+
+= Üye ol, çekilişe katıl, küp kazan! Kazanan çekiliş günü canlı ve rastgele seçilir.
+en Sign up, enter the giveaway, win a cube! The winner is picked live and at random on the draw day.
+fr Inscris-toi, participe au tirage et gagne un cube ! Le gagnant est tiré au sort en direct le jour du tirage.
+ru Зарегистрируйся, участвуй в розыгрыше и выиграй кубик! Победитель выбирается случайно в прямом эфире в день розыгрыша.
+de Registriere dich, mach beim Gewinnspiel mit und gewinne einen Würfel! Der Gewinner wird am Ziehungstag live und zufällig ausgelost.
+ar سجّل، شارك في السحب واربح مكعبًا! يُختار الفائز عشوائيًا وعلى الهواء يوم السحب.
+
+= Algoritma Antrenörü
+en Algorithm Trainer
+fr Entraîneur d'algorithmes
+ru Тренажёр алгоритмов
+de Algorithmus-Trainer
+ar مدرّب الخوارزميات
+
+= Küp Çözücü
+en Cube Solver
+fr Solveur de cube
+ru Решатель кубика
+de Würfel-Löser
+ar حلّال المكعب
+
+= Sanal 3D Küp
+en Virtual 3D Cube
+fr Cube virtuel 3D
+ru Виртуальный 3D-кубик
+de Virtueller 3D-Würfel
+ar مكعب افتراضي ثلاثي الأبعاد
+
+= Çözüm
+en Solve
+fr Résolution
+ru Сборка
+de Lösung
+ar الحل
+
+= Analizi
+en Analysis
+fr · analyse
+ru · анализ
+de · Analyse
+ar · التحليل
+
+= Antrenörler
+en Trainers
+fr Entraîneurs
+ru Тренажёры
+de Trainer
+ar المدرّبون
+
+= Küpler
+en Cubes
+fr Cubes
+ru Кубики
+de Würfel
+ar المكعبات
+
+= Gizlilik politikası
+en Privacy policy
+fr Politique de confidentialité
+ru Политика конфиденциальности
+de Datenschutzerklärung
+ar سياسة الخصوصية
+
+= Kullanım koşulları
+en Terms of use
+fr Conditions d'utilisation
+ru Условия использования
+de Nutzungsbedingungen
+ar شروط الاستخدام
+
+= İletişim
+en Contact
+fr Contact
+ru Контакты
+de Kontakt
+ar تواصل معنا
+
+= Giriş yap
+en Log in
+fr Se connecter
+ru Войти
+de Anmelden
+ar تسجيل الدخول
+
+= giriş yap
+en log in
+fr connecte-toi
+ru войди
+de melde dich an
+ar سجّل الدخول
+
+= Yol haritası
+en Roadmap
+fr Feuille de route
+ru Дорожная карта
+de Lernpfad
+ar خريطة التعلّم
+
+= Başlangıç rehberi
+en Beginner guide
+fr Guide débutant
+ru Руководство для начинающих
+de Anfängerguide
+ar دليل المبتدئين
+
+= İleri F2L
+en Advanced F2L
+fr F2L avancé
+ru Продвинутый F2L
+de Fortgeschrittenes F2L
+ar F2L المتقدّم
+

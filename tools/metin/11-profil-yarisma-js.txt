@@ -1,0 +1,1712 @@
+# Profil, paylaşım görselleri ve sertifika (canvas), şikayet, timer'lar, ayarlar ve geri bildirim betikleri
+
+# --- Profil ---
+= Varsayılan
+en Default
+fr Par défaut
+ru По умолчанию
+de Standard
+ar الافتراضي
+
+= Kırmızı
+en Red
+fr Rouge
+ru Красный
+de Rot
+ar أحمر
+
+= Turuncu
+en Orange
+fr Orange
+ru Оранжевый
+de Orange
+ar برتقالي
+
+= Sarı
+en Yellow
+fr Jaune
+ru Жёлтый
+de Gelb
+ar أصفر
+
+= Mavi
+en Blue
+fr Bleu
+ru Синий
+de Blau
+ar أزرق
+
+= Mor
+en Purple
+fr Violet
+ru Фиолетовый
+de Lila
+ar بنفسجي
+
+= Pembe
+en Pink
+fr Rose
+ru Розовый
+de Rosa
+ar وردي
+
+= ⭐ Favori küp: {0}
+en ⭐ Favorite cube: {0}
+fr ⭐ Cube préféré : {0}
+ru ⭐ Любимый кубик: {0}
+de ⭐ Lieblingswürfel: {0}
+ar ⭐ المكعب المفضّل: {0}
+
+= Geliştirici
+en Developer
+fr Développeur
+ru Разработчик
+de Entwickler
+ar مطوّر
+
+= 🏠 Organizatör
+en 🏠 Organizer
+fr 🏠 Organisateur
+ru 🏠 Организатор
+de 🏠 Organisator
+ar 🏠 منظّم
+
+= Üye
+en Member
+fr Membre
+ru Участник
+de Mitglied
+ar عضو
+
+= Bilinen case
+en Known cases
+fr Cas connus
+ru Знаю кейсов
+de Bekannte Cases
+ar حالات أعرفها
+
+= Öğrenilen
+en Learning
+fr En cours
+ru Учу
+de Am Lernen
+ar قيد التعلّم
+
+= Trainer çözüm
+en Trainer solves
+fr Résolutions entraîneur
+ru Сборок в тренажёре
+de Trainer-Solves
+ar حلول المدرّب
+
+= Günlük en iyi
+en Daily best
+fr Meilleur du jour
+ru Лучшее за день
+de Tagesbestzeit
+ar أفضل يومي
+
+= Günlük gün
+en Daily days
+fr Jours de mélange du jour
+ru Дней со скрамблом дня
+de Tages-Scramble-Tage
+ar أيام الخلط اليومي
+
+= Henüz ev yarışmasına katılmadı.
+en Hasn't joined a home competition yet.
+fr N'a pas encore participé à une compétition à domicile.
+ru Ещё не участвовал в домашних соревнованиях.
+de Hat noch an keinem Heimwettbewerb teilgenommen.
+ar لم يشارك في مسابقة منزلية بعد.
+
+= Oda
+en Rooms
+fr Salles
+ru Комнаты
+de Räume
+ar الغرف
+
+= Tur
+en Rounds
+fr Manches
+ru Раунды
+de Runden
+ar الجولات
+
+= 🏆 Şampiyonluk
+en 🏆 Wins
+fr 🏆 Victoires
+ru 🏆 Победы
+de 🏆 Siege
+ar 🏆 البطولات
+
+= 📤 Rekorlarımı paylaş
+en 📤 Share my records
+fr 📤 Partager mes records
+ru 📤 Поделиться рекордами
+de 📤 Meine Rekorde teilen
+ar 📤 شارك أرقامي القياسية
+
+= Sertifikalarım
+en My certificates
+fr Mes certificats
+ru Мои сертификаты
+de Meine Zertifikate
+ar شهاداتي
+
+= Sertifikalar
+en Certificates
+fr Certificats
+ru Сертификаты
+de Zertifikate
+ar الشهادات
+
+= {0} finali · {1}. · Ao{2} {3}
+en {0} final · #{1} · Ao{2} {3}
+fr Finale {0} · {1}e · Ao{2} {3}
+ru Финал {0} · {1}-е · Ao{2} {3}
+de {0}-Finale · Platz {1} · Ao{2} {3}
+ar نهائي {0} · المركز {1} · Ao{2} {3}
+
+= İndir
+en Download
+fr Télécharger
+ru Скачать
+de Herunterladen
+ar تنزيل
+
+= Bir ev yarışmasının finalinde ilk 3'e girince sertifikan burada çıkar.
+en When you finish in the top 3 of a home competition final, your certificate appears here.
+fr Quand tu termines dans le top 3 d'une finale de compétition à domicile, ton certificat apparaît ici.
+ru Когда войдёшь в тройку лучших в финале домашнего соревнования, здесь появится сертификат.
+de Wenn du im Finale eines Heimwettbewerbs unter die ersten 3 kommst, erscheint hier dein Zertifikat.
+ar عندما تحلّ ضمن أول 3 في نهائي مسابقة منزلية تظهر شهادتك هنا.
+
+= Henüz final derecesi yok.
+en No final placings yet.
+fr Pas encore de classement en finale.
+ru Пока нет мест в финалах.
+de Noch keine Finalplatzierung.
+ar لا توجد مراكز في النهائيات بعد.
+
+= Yarışma geçmişi
+en Competition history
+fr Historique des compétitions
+ru История соревнований
+de Wettbewerbsverlauf
+ar سجل المسابقات
+
+= 🏆 Şampiyon
+en 🏆 Champion
+fr 🏆 Champion
+ru 🏆 Чемпион
+de 🏆 Champion
+ar 🏆 البطل
+
+= Final {0}.
+en Final #{0}
+fr Finale : {0}e
+ru Финал: {0}-е
+de Finale: Platz {0}
+ar النهائي: المركز {0}
+
+= Final {0}. / {1}
+en Final #{0} / {1}
+fr Finale : {0}e / {1}
+ru Финал: {0}-е / {1}
+de Finale: Platz {0} / {1}
+ar النهائي: المركز {0} / {1}
+
+= Final
+en Final
+fr Finale
+ru Финал
+de Finale
+ar النهائي
+
+= ▼ {0} hızlandın
+en ▼ {0} faster
+fr ▼ {0} plus rapide
+ru ▼ быстрее на {0}
+de ▼ {0} schneller
+ar ▼ أسرع بـ {0}
+
+= ▲ {0} yavaşladın
+en ▲ {0} slower
+fr ▲ {0} plus lent
+ru ▲ медленнее на {0}
+de ▲ {0} langsamer
+ar ▲ أبطأ بـ {0}
+
+= ≈ aynı
+en ≈ same
+fr ≈ identique
+ru ≈ так же
+de ≈ gleich
+ar ≈ كما هو
+
+= {0} tur ortalaması
+en {0} round average
+fr Moyenne de manche {0}
+ru Среднее раунда {0}
+de {0}-Rundendurchschnitt
+ar متوسط جولات {0}
+
+= {0} tur ortalamalarının zamanla değişimi
+en {0} round averages over time
+fr Évolution des moyennes de manche {0}
+ru Изменение средних раундов {0} со временем
+de {0}-Rundendurchschnitte im Zeitverlauf
+ar تغيّر متوسطات جولات {0} مع الوقت
+
+= Gelişim
+en Progress
+fr Progression
+ru Прогресс
+de Entwicklung
+ar التطوّر
+
+= (aşağı = daha hızlı)
+en (lower = faster)
+fr (plus bas = plus rapide)
+ru (ниже = быстрее)
+de (tiefer = schneller)
+ar (أدنى = أسرع)
+
+= Henüz günlük çözüm yok.
+en No daily solves yet.
+fr Pas encore de résolution du jour.
+ru Пока нет ежедневных сборок.
+de Noch keine Tages-Solves.
+ar لا توجد حلول يومية بعد.
+
+= Henüz işaretlenmiş case yok.
+en No marked cases yet.
+fr Aucun cas marqué pour l'instant.
+ru Пока нет отмеченных кейсов.
+de Noch keine markierten Cases.
+ar لا توجد حالات معلَّمة بعد.
+
+= Profil bulunamadı
+en Profile not found
+fr Profil introuvable
+ru Профиль не найден
+de Profil nicht gefunden
+ar لم يُعثر على الملف
+
+= Bu profil herkese açık değil ya da hiç giriş yapılmamış.
+en This profile isn't public, or the user has never logged in.
+fr Ce profil n'est pas public, ou l'utilisateur ne s'est jamais connecté.
+ru Этот профиль не публичный или пользователь ни разу не входил.
+de Dieses Profil ist nicht öffentlich oder der Nutzer hat sich nie angemeldet.
+ar هذا الملف غير عام أو لم يسجّل صاحبه الدخول قط.
+
+= 📅 {0}'den beri üye
+en 📅 Member since {0}
+fr 📅 Membre depuis {0}
+ru 📅 Участник с {0}
+de 📅 Mitglied seit {0}
+ar 📅 عضو منذ {0}
+
+= 📅 {0}'dan beri üye
+en 📅 Member since {0}
+fr 📅 Membre depuis {0}
+ru 📅 Участник с {0}
+de 📅 Mitglied seit {0}
+ar 📅 عضو منذ {0}
+
+= 🔗 Paylaşım linkini kopyala
+en 🔗 Copy share link
+fr 🔗 Copier le lien de partage
+ru 🔗 Скопировать ссылку
+de 🔗 Teilen-Link kopieren
+ar 🔗 انسخ رابط المشاركة
+
+= ← Kendi panona dön
+en ← Back to your dashboard
+fr ← Retour à ton tableau de bord
+ru ← Назад в свой кабинет
+de ← Zurück zu deinem Dashboard
+ar ← العودة إلى لوحتك
+
+= İstatistik
+en Stats
+fr Statistiques
+ru Статистика
+de Statistik
+ar الإحصاءات
+
+= Yarışmalar
+en Competitions
+fr Compétitions
+ru Соревнования
+de Wettbewerbe
+ar المسابقات
+
+= İlerleme
+en Progress
+fr Progression
+ru Прогресс
+de Fortschritt
+ar التقدّم
+
+= ⚑ Bu profili şikayet et
+en ⚑ Report this profile
+fr ⚑ Signaler ce profil
+ru ⚑ Пожаловаться на профиль
+de ⚑ Dieses Profil melden
+ar ⚑ أبلغ عن هذا الملف
+
+= Hazırlanıyor…
+en Preparing…
+fr Préparation…
+ru Готовим…
+de Wird vorbereitet…
+ar جارٍ التحضير…
+
+= ⏳ Hazırlanıyor…
+en ⏳ Preparing…
+fr ⏳ Préparation…
+ru ⏳ Готовим…
+de ⏳ Wird vorbereitet…
+ar ⏳ جارٍ التحضير…
+
+= Link kopyalandı ✓
+en Link copied ✓
+fr Lien copié ✓
+ru Ссылка скопирована ✓
+de Link kopiert ✓
+ar نُسخ الرابط ✓
+
+= 🔗 Profilimi paylaş
+en 🔗 Share my profile
+fr 🔗 Partager mon profil
+ru 🔗 Поделиться профилем
+de 🔗 Mein Profil teilen
+ar 🔗 شارك ملفي
+
+= 👁 Herkese açık halini gör
+en 👁 See public view
+fr 👁 Voir la version publique
+ru 👁 Публичный вид
+de 👁 Öffentliche Ansicht
+ar 👁 اعرض النسخة العامة
+
+= ✎ Düzenle
+en ✎ Edit
+fr ✎ Modifier
+ru ✎ Изменить
+de ✎ Bearbeiten
+ar ✎ تعديل
+
+= Çıkış yap
+en Log out
+fr Se déconnecter
+ru Выйти
+de Abmelden
+ar تسجيل الخروج
+
+= 🛠 Yönetim paneli
+en 🛠 Admin panel
+fr 🛠 Panneau d'administration
+ru 🛠 Панель администратора
+de 🛠 Admin-Bereich
+ar 🛠 لوحة الإدارة
+
+= Profil fotoğrafı
+en Profile photo
+fr Photo de profil
+ru Фото профиля
+de Profilbild
+ar صورة الملف
+
+= 📷 Yükle
+en 📷 Upload
+fr 📷 Importer
+ru 📷 Загрузить
+de 📷 Hochladen
+ar 📷 رفع
+
+= Kaldır
+en Remove
+fr Retirer
+ru Удалить
+de Entfernen
+ar إزالة
+
+= Görünen ad
+en Display name
+fr Nom affiché
+ru Отображаемое имя
+de Anzeigename
+ar الاسم الظاهر
+
+= Favori küp
+en Favorite cube
+fr Cube préféré
+ru Любимый кубик
+de Lieblingswürfel
+ar المكعب المفضّل
+
+= İşleniyor…
+en Processing…
+fr Traitement…
+ru Обработка…
+de Wird verarbeitet…
+ar جارٍ المعالجة…
+
+= Görsel işlenemedi.
+en Couldn't process the image.
+fr Impossible de traiter l'image.
+ru Не удалось обработать изображение.
+de Bild konnte nicht verarbeitet werden.
+ar تعذّرت معالجة الصورة.
+
+= Hazır — Kaydet'e bas.
+en Ready — press Save.
+fr Prêt — appuie sur Enregistrer.
+ru Готово — нажми «Сохранить».
+de Fertig — drücke Speichern.
+ar جاهز — اضغط حفظ.
+
+= Fotoğraf kaldırıldı — Kaydet'e bas.
+en Photo removed — press Save.
+fr Photo retirée — appuie sur Enregistrer.
+ru Фото удалено — нажми «Сохранить».
+de Foto entfernt — drücke Speichern.
+ar أُزيلت الصورة — اضغط حفظ.
+
+= Hesabın ve buluttaki verilerin kalıcı olarak silinsin mi?
+en Permanently delete your account and cloud data?
+fr Supprimer définitivement ton compte et tes données cloud ?
+ru Удалить аккаунт и данные в облаке навсегда?
+de Konto und Cloud-Daten dauerhaft löschen?
+ar هل يُحذف حسابك وبياناتك السحابية نهائيًا؟
+
+= İletişim:
+en Contact:
+fr Contact :
+ru Контакты:
+de Kontakt:
+ar التواصل:
+
+= 👤 Giriş yap / Kayıt ol
+en 👤 Log in / Sign up
+fr 👤 Se connecter / S'inscrire
+ru 👤 Войти / Регистрация
+de 👤 Anmelden / Registrieren
+ar 👤 تسجيل الدخول / إنشاء حساب
+
+= Hesap sistemi şu an kullanılamıyor.
+en The account system is currently unavailable.
+fr Le système de compte est indisponible pour le moment.
+ru Система аккаунтов сейчас недоступна.
+de Das Kontosystem ist derzeit nicht verfügbar.
+ar نظام الحسابات غير متاح حاليًا.
+
+= Hesap sistemi kullanılamıyor.
+en The account system is unavailable.
+fr Le système de compte est indisponible.
+ru Система аккаунтов недоступна.
+de Das Kontosystem ist nicht verfügbar.
+ar نظام الحسابات غير متاح.
+
+# --- Paylaşım görselleri ve sertifika (canvas) ---
+= EV YARIŞMASI
+en HOME COMPETITION
+fr COMPÉTITION À DOMICILE
+ru ДОМАШНЕЕ СОРЕВНОВАНИЕ
+de HEIMWETTBEWERB
+ar مسابقة منزلية
+
+= FİNAL · {0} · Ao{1} · {2} yarışmacı
+en FINAL · {0} · Ao{1} · {2} competitors
+fr FINALE · {0} · Ao{1} · {2} participants
+ru ФИНАЛ · {0} · Ao{1} · участников: {2}
+de FINALE · {0} · Ao{1} · {2} Teilnehmer
+ar النهائي · {0} · Ao{1} · {2} متسابقين
+
+= Tur {0} · {1} · Ao{2} · {3} yarışmacı
+en Round {0} · {1} · Ao{2} · {3} competitors
+fr Manche {0} · {1} · Ao{2} · {3} participants
+ru Раунд {0} · {1} · Ao{2} · участников: {3}
+de Runde {0} · {1} · Ao{2} · {3} Teilnehmer
+ar الجولة {0} · {1} · Ao{2} · {3} متسابقين
+
+= BAŞARI SERTİFİKASI
+en CERTIFICATE OF ACHIEVEMENT
+fr CERTIFICAT DE RÉUSSITE
+ru СЕРТИФИКАТ О ДОСТИЖЕНИИ
+de LEISTUNGSZERTIFIKAT
+ar شهادة إنجاز
+
+= EV YARIŞMASI · {0} FİNALİ
+en HOME COMPETITION · {0} FINAL
+fr COMPÉTITION À DOMICILE · FINALE {0}
+ru ДОМАШНЕЕ СОРЕВНОВАНИЕ · ФИНАЛ {0}
+de HEIMWETTBEWERB · {0}-FINALE
+ar مسابقة منزلية · نهائي {0}
+
+= Bu sertifika
+en This certificate is awarded to
+fr Ce certificat est décerné à
+ru Этот сертификат вручается
+de Dieses Zertifikat erhält
+ar تُمنح هذه الشهادة إلى
+
+= Yarışmacı
+en Competitor
+fr Participant
+ru Участник
+de Teilnehmer
+ar متسابق
+
+= “{0}” yarışmasının
+en for finishing the final round of “{0}”
+fr pour avoir terminé la finale de « {0} »
+ru за то, что в финале соревнования «{0}»
+de für den Abschluss der Finalrunde von „{0}“
+ar لإنهائه الجولة النهائية من مسابقة “{0}”
+
+= final turunu {0} olarak tamamlayan
+en in {0} place,
+fr à la {0} place,
+ru занял(а) {0} место,
+de auf Platz {0},
+ar في المركز {0}،
+
+= birincisi
+en first
+fr première
+ru первое
+de 1
+ar الأول
+
+= ikincisi
+en second
+fr deuxième
+ru второе
+de 2
+ar الثاني
+
+= üçüncüsü
+en third
+fr troisième
+ru третье
+de 3
+ar الثالث
+
+= yarışmacıya başarısından dolayı verilmiştir.
+en in recognition of their achievement.
+fr en reconnaissance de sa réussite.
+ru в знак признания его успеха.
+de in Anerkennung dieser Leistung.
+ar تقديرًا لإنجازه.
+
+= TARİH
+en DATE
+fr DATE
+ru ДАТА
+de DATUM
+ar التاريخ
+
+= SONUÇ
+en RESULT
+fr RÉSULTAT
+ru РЕЗУЛЬТАТ
+de ERGEBNIS
+ar النتيجة
+
+= BİRİNCİ
+en FIRST
+fr PREMIER
+ru ПЕРВОЕ МЕСТО
+de ERSTER
+ar الأول
+
+= İKİNCİ
+en SECOND
+fr DEUXIÈME
+ru ВТОРОЕ МЕСТО
+de ZWEITER
+ar الثاني
+
+= ÜÇÜNCÜ
+en THIRD
+fr TROISIÈME
+ru ТРЕТЬЕ МЕСТО
+de DRITTER
+ar الثالث
+
+= En iyi {0}
+en Best {0}
+fr Meilleur {0}
+ru Лучшее {0}
+de Beste {0}
+ar الأفضل {0}
+
+= REKORLARIM
+en MY RECORDS
+fr MES RECORDS
+ru МОИ РЕКОРДЫ
+de MEINE REKORDE
+ar أرقامي القياسية
+
+= Ev yarışması kişisel rekorları
+en Home competition personal records
+fr Records personnels en compétition à domicile
+ru Личные рекорды домашних соревнований
+de Persönliche Rekorde im Heimwettbewerb
+ar الأرقام الشخصية في المسابقات المنزلية
+
+= Tekil
+en Single
+fr Single
+ru Single
+de Single
+ar مفرد
+
+= Sen de yarış: rubikacademy.fun
+en Compete too: rubikacademy.fun
+fr Participe aussi : rubikacademy.fun
+ru Соревнуйся и ты: rubikacademy.fun
+de Mach auch mit: rubikacademy.fun
+ar تنافس أنت أيضًا: rubikacademy.fun
+
+= Dünya rekoru seviyesinde süre ({0})
+en World-record-level time ({0})
+fr Temps au niveau du record du monde ({0})
+ru Время уровня мирового рекорда ({0})
+de Zeit auf Weltrekord-Niveau ({0})
+ar وقت بمستوى الرقم القياسي العالمي ({0})
+
+= Kişinin diğer sürelerinin yarısından hızlı (ortanca {0})
+en Faster than half of this person's other times (median {0})
+fr Plus rapide que la moitié des autres temps de la personne (médiane {0})
+ru Быстрее половины других результатов этого человека (медиана {0})
+de Schneller als die Hälfte der übrigen Zeiten dieser Person (Median {0})
+ar أسرع من نصف أوقات الشخص الأخرى (الوسيط {0})
+
+# --- Rekorlar ve ev yarışması kutusu ---
+= Bu kategoride henüz rekor yok.
+en No records in this category yet.
+fr Aucun record dans cette catégorie pour l'instant.
+ru В этой категории пока нет рекордов.
+de In dieser Kategorie gibt es noch keine Rekorde.
+ar لا توجد أرقام قياسية في هذه الفئة بعد.
+
+= İlk rekoru sen kır: yukarıdan bir yarışmaya katıl.
+en Set the first record: join a competition above.
+fr Établis le premier record : rejoins une compétition ci-dessus.
+ru Установи первый рекорд: присоединись к соревнованию выше.
+de Stell den ersten Rekord auf: tritt oben einem Wettbewerb bei.
+ar حطّم أول رقم قياسي: انضم إلى مسابقة في الأعلى.
+
+= Sen
+en You
+fr Toi
+ru Ты
+de Du
+ar أنت
+
+= Tümünü gör ({0})
+en See all ({0})
+fr Tout voir ({0})
+ru Показать все ({0})
+de Alle anzeigen ({0})
+ar عرض الكل ({0})
+
+= Henüz yok
+en None yet
+fr Pas encore
+ru Пока нет
+de Noch keine
+ar لا يوجد بعد
+
+= 🏆 {0} şampiyonluk
+en 🏆 {0} wins
+fr 🏆 {0} victoires
+ru 🏆 побед: {0}
+de 🏆 {0} Siege
+ar 🏆 {0} بطولات
+
+= {0} tur
+en {0} rounds
+fr {0} manches
+ru раундов: {0}
+de {0} Runden
+ar {0} جولات
+
+= {0} · hazırlık
+en {0} · preparing
+fr {0} · préparation
+ru {0} · подготовка
+de {0} · Vorbereitung
+ar {0} · تحضير
+
+= {0} · final
+en {0} · final
+fr {0} · finale
+ru {0} · финал
+de {0} · Finale
+ar {0} · النهائي
+
+= {0} · tur {1}
+en {0} · round {1}
+fr {0} · manche {1}
+ru {0} · раунд {1}
+de {0} · Runde {1}
+ar {0} · الجولة {1}
+
+= 🥇 Rekorlar · {0}
+en 🥇 Records · {0}
+fr 🥇 Records · {0}
+ru 🥇 Рекорды · {0}
+de 🥇 Rekorde · {0}
+ar 🥇 الأرقام القياسية · {0}
+
+= 🏆 Son şampiyonlar
+en 🏆 Latest champions
+fr 🏆 Derniers champions
+ru 🏆 Последние чемпионы
+de 🏆 Neueste Champions
+ar 🏆 آخر الأبطال
+
+= İlk şampiyon sen ol!
+en Be the first champion!
+fr Sois le premier champion !
+ru Стань первым чемпионом!
+de Sei der erste Champion!
+ar كن أول بطل!
+
+= 🏠 Ev Yarışması & Rekorlar
+en 🏠 Home Competition & Records
+fr 🏠 Compétition à domicile & records
+ru 🏠 Домашние соревнования и рекорды
+de 🏠 Heimwettbewerb & Rekorde
+ar 🏠 المسابقة المنزلية والأرقام القياسية
+
+= Kapat (24 saat)
+en Close (24 hours)
+fr Fermer (24 heures)
+ru Закрыть (на 24 часа)
+de Schließen (24 Stunden)
+ar إغلاق (24 ساعة)
+
+= 24 saat gizle
+en Hide for 24 hours
+fr Masquer 24 heures
+ru Скрыть на 24 часа
+de 24 Stunden ausblenden
+ar إخفاء لمدة 24 ساعة
+
+# --- Şikayet ---
+= Hakaret, taciz ya da zorbalık
+en Insults, harassment or bullying
+fr Insultes, harcèlement ou intimidation
+ru Оскорбления, домогательства или травля
+de Beleidigung, Belästigung oder Mobbing
+ar إهانة أو تحرّش أو تنمّر
+
+= Uygunsuz içerik (cinsel, şiddet, nefret)
+en Inappropriate content (sexual, violence, hate)
+fr Contenu inapproprié (sexuel, violence, haine)
+ru Неуместный контент (сексуальный, насилие, ненависть)
+de Unangemessene Inhalte (sexuell, Gewalt, Hass)
+ar محتوى غير لائق (جنسي، عنف، كراهية)
+
+= Spam ya da reklam
+en Spam or advertising
+fr Spam ou publicité
+ru Спам или реклама
+de Spam oder Werbung
+ar رسائل مزعجة أو إعلان
+
+= Hile ya da sahte süre
+en Cheating or a fake time
+fr Triche ou faux temps
+ru Обман или поддельное время
+de Betrug oder gefälschte Zeit
+ar غش أو وقت مزيّف
+
+= Başkasını taklit ediyor
+en Impersonating someone
+fr Usurpe l'identité de quelqu'un
+ru Выдаёт себя за другого
+de Gibt sich als jemand anderes aus
+ar ينتحل شخصية غيره
+
+= Kullanıcıyı şikayet et
+en Report user
+fr Signaler l'utilisateur
+ru Пожаловаться на пользователя
+de Nutzer melden
+ar أبلغ عن المستخدم
+
+= Mesajı şikayet et
+en Report message
+fr Signaler le message
+ru Пожаловаться на сообщение
+de Nachricht melden
+ar أبلغ عن الرسالة
+
+= Şikayetin yalnız site yöneticisine gider; şikayet edilen kişi kimin bildirdiğini görmez. Yönetici inceleyip içeriği kaldırabilir ya da hesabı askıya alabilir.
+en Your report goes only to the site administrator; the reported person won't see who reported them. The administrator may review it and remove the content or suspend the account.
+fr Ton signalement ne va qu'à l'administrateur ; la personne signalée ne verra pas qui l'a signalée. L'administrateur peut examiner et retirer le contenu ou suspendre le compte.
+ru Жалоба уходит только администратору; человек не увидит, кто пожаловался. Администратор может проверить и удалить контент или заблокировать аккаунт.
+de Deine Meldung geht nur an den Administrator; die gemeldete Person sieht nicht, wer gemeldet hat. Der Administrator kann prüfen und Inhalte entfernen oder das Konto sperren.
+ar يصل بلاغك إلى مدير الموقع فقط؛ ولن يعرف الشخص المُبلَّغ عنه من أبلغ. قد يراجعه المدير ويزيل المحتوى أو يعلّق الحساب.
+
+= Bu kişiyi engelle (mesajlarını görmem)
+en Block this person (I won't see their messages)
+fr Bloquer cette personne (je ne verrai plus ses messages)
+ru Заблокировать (не видеть его сообщения)
+de Diese Person blockieren (ihre Nachrichten nicht sehen)
+ar احظر هذا الشخص (لن أرى رسائله)
+
+= Şikayet et
+en Report
+fr Signaler
+ru Пожаловаться
+de Melden
+ar إبلاغ
+
+= Teşekkürler, şikayetin yöneticiye iletildi ✓
+en Thanks, your report was sent to the administrator ✓
+fr Merci, ton signalement a été transmis à l'administrateur ✓
+ru Спасибо, жалоба отправлена администратору ✓
+de Danke, deine Meldung wurde an den Administrator gesendet ✓
+ar شكرًا، أُرسل بلاغك إلى المدير ✓
+
+= Açıklama (isteğe bağlı)
+en Details (optional)
+fr Précisions (facultatif)
+ru Подробности (необязательно)
+de Details (optional)
+ar تفاصيل (اختياري)
+
+# --- Kablolu / akıllı timer, mıknatıs ---
+= Kablolu timer bağlı
+en Wired timer connected
+fr Chrono filaire connecté
+ru Проводной таймер подключён
+de Kabel-Timer verbunden
+ar المؤقّت السلكي متصل
+
+= Bu tarayıcı ses girişini desteklemiyor.
+en This browser doesn't support audio input.
+fr Ce navigateur ne prend pas en charge l'entrée audio.
+ru Этот браузер не поддерживает аудиовход.
+de Dieser Browser unterstützt keinen Audioeingang.
+ar هذا المتصفح لا يدعم إدخال الصوت.
+
+= Dinleniyor… timer'ı kabloyla bağla ve aç
+en Listening… connect the timer with the cable and turn it on
+fr Écoute… branche le chrono avec le câble et allume-le
+ru Слушаю… подключи таймер кабелем и включи его
+de Hört zu… verbinde den Timer per Kabel und schalte ihn ein
+ar جارٍ الاستماع… اربط المؤقّت بالكابل وشغّله
+
+= Timer sinyali yok: kablo takılı ve timer açık mı?
+en No timer signal: is the cable plugged in and the timer on?
+fr Pas de signal du chrono : le câble est-il branché et le chrono allumé ?
+ru Нет сигнала таймера: кабель подключён и таймер включён?
+de Kein Timer-Signal: Ist das Kabel eingesteckt und der Timer an?
+ar لا توجد إشارة من المؤقّت: هل الكابل موصول والمؤقّت يعمل؟
+
+= Ses girişi açılamadı.
+en Couldn't open audio input.
+fr Impossible d'ouvrir l'entrée audio.
+ru Не удалось открыть аудиовход.
+de Audioeingang konnte nicht geöffnet werden.
+ar تعذّر فتح إدخال الصوت.
+
+= Akıllı timer bağlantısı koptu.
+en Smart timer connection lost.
+fr Connexion au chrono connecté perdue.
+ru Связь со смарт-таймером потеряна.
+de Verbindung zum Smart-Timer verloren.
+ar انقطع الاتصال بالمؤقّت الذكي.
+
+= Akıllı timer bağlı: {0}
+en Smart timer connected: {0}
+fr Chrono connecté : {0}
+ru Смарт-таймер подключён: {0}
+de Smart-Timer verbunden: {0}
+ar المؤقّت الذكي متصل: {0}
+
+= Uygulaman eski sürüm: Bluetooth için Rubik Academy uygulamasını Play Store'dan güncelle.
+en Your app is out of date: update the Rubik Academy app from the Play Store for Bluetooth.
+fr Ton application n'est pas à jour : mets à jour Rubik Academy depuis le Play Store pour le Bluetooth.
+ru Приложение устарело: обнови Rubik Academy в Play Store для Bluetooth.
+de Deine App ist veraltet: Aktualisiere die Rubik-Academy-App im Play Store für Bluetooth.
+ar تطبيقك قديم: حدّث تطبيق Rubik Academy من Play Store لاستخدام البلوتوث.
+
+= Bu tarayıcı Bluetooth desteklemiyor (Android/masaüstü Chrome kullan; iPhone'da Bluefy).
+en This browser doesn't support Bluetooth (use Chrome on Android/desktop; Bluefy on iPhone).
+fr Ce navigateur ne prend pas en charge le Bluetooth (utilise Chrome sur Android/ordinateur ; Bluefy sur iPhone).
+ru Этот браузер не поддерживает Bluetooth (используй Chrome на Android/ПК; на iPhone — Bluefy).
+de Dieser Browser unterstützt kein Bluetooth (nutze Chrome auf Android/Desktop; Bluefy auf dem iPhone).
+ar هذا المتصفح لا يدعم البلوتوث (استخدم Chrome على أندرويد/الحاسوب؛ وBluefy على iPhone).
+
+= Timer seçilmedi.
+en No timer selected.
+fr Aucun chrono sélectionné.
+ru Таймер не выбран.
+de Kein Timer ausgewählt.
+ar لم يُختر مؤقّت.
+
+= Akıllı timer'a bağlanılamadı.
+en Couldn't connect to the smart timer.
+fr Impossible de se connecter au chrono connecté.
+ru Не удалось подключиться к смарт-таймеру.
+de Verbindung zum Smart-Timer fehlgeschlagen.
+ar تعذّر الاتصال بالمؤقّت الذكي.
+
+= Bağlantı kesildi.
+en Disconnected.
+fr Déconnecté.
+ru Соединение разорвано.
+de Verbindung getrennt.
+ar انقطع الاتصال.
+
+= Küpüm
+en My cube
+fr Mon cube
+ru Мой кубик
+de Mein Würfel
+ar مكعبي
+
+# --- Çözüm tekrarı, çözücü, paketler ---
+= Oynatıcı yüklenemedi.
+en The player couldn't be loaded.
+fr Impossible de charger le lecteur.
+ru Не удалось загрузить плеер.
+de Der Player konnte nicht geladen werden.
+ar تعذّر تحميل المشغّل.
+
+= Bağlantı kopyalandı ✓
+en Link copied ✓
+fr Lien copié ✓
+ru Ссылка скопирована ✓
+de Link kopiert ✓
+ar نُسخ الرابط ✓
+
+= Çözümüm · {0}
+en My solve · {0}
+fr Ma résolution · {0}
+ru Моя сборка · {0}
+de Mein Solve · {0}
+ar حلّي · {0}
+
+= Bağlantı:
+en Link:
+fr Lien :
+ru Ссылка:
+de Link:
+ar الرابط:
+
+= ▶ Çözüm tekrarı
+en ▶ Solve replay
+fr ▶ Replay de la résolution
+ru ▶ Повтор сборки
+de ▶ Solve-Wiederholung
+ar ▶ إعادة الحل
+
+= 🔗 Paylaş
+en 🔗 Share
+fr 🔗 Partager
+ru 🔗 Поделиться
+de 🔗 Teilen
+ar 🔗 مشاركة
+
+= Tamam! Renkleri kontrol et, sonra Çöz'e bas.
+en Done! Check the colors, then press Solve.
+fr C'est fait ! Vérifie les couleurs, puis appuie sur Résoudre.
+ru Готово! Проверь цвета и нажми «Решить».
+de Fertig! Prüfe die Farben und drücke dann Lösen.
+ar تم! تحقّق من الألوان ثم اضغط حلّ.
+
+= Kamera açılamadı.
+en Couldn't open the camera.
+fr Impossible d'ouvrir la caméra.
+ru Не удалось открыть камеру.
+de Kamera konnte nicht geöffnet werden.
+ar تعذّر فتح الكاميرا.
+
+= 🎁 Özel paketlerim
+en 🎁 My special packs
+fr 🎁 Mes packs spéciaux
+ru 🎁 Мои особые наборы
+de 🎁 Meine Spezialpakete
+ar 🎁 حزمي الخاصة
+
+= Sana özel atanmış temalar ve algoritmalar.
+en Themes and algorithms assigned just to you.
+fr Thèmes et algorithmes attribués rien que pour toi.
+ru Темы и алгоритмы, назначенные лично тебе.
+de Designs und Algorithmen, die nur dir zugewiesen wurden.
+ar سمات وخوارزميات خُصّصت لك.
+
+= ✓ Kullanılıyor
+en ✓ In use
+fr ✓ Utilisé
+ru ✓ Используется
+de ✓ Aktiv
+ar ✓ قيد الاستخدام
+
+= Aç
+en Open
+fr Ouvrir
+ru Открыть
+de Öffnen
+ar افتح
+
+= Boş paket.
+en Empty pack.
+fr Pack vide.
+ru Пустой набор.
+de Leeres Paket.
+ar حزمة فارغة.
+
+# --- Ayarlar sayfası betikleri ---
+= Giriş:
+en Signed in as:
+fr Connecté en tant que :
+ru Вход выполнен:
+de Angemeldet als:
+ar مسجّل الدخول باسم:
+
+= Hesabın Firebase'den, tüm ilerlemen, günlük sonuçların ve sıralama girdilerin KALICI olarak silinsin mi? Bu geri alınamaz.
+en PERMANENTLY delete your account from Firebase, along with all your progress, daily results and ranking entries? This cannot be undone.
+fr Supprimer DÉFINITIVEMENT ton compte de Firebase, avec toute ta progression, tes résultats du jour et tes entrées de classement ? C'est irréversible.
+ru НАВСЕГДА удалить аккаунт из Firebase вместе со всем прогрессом, ежедневными результатами и записями в рейтингах? Это нельзя отменить.
+de Dein Konto samt Fortschritt, Tagesergebnissen und Ranglisteneinträgen DAUERHAFT aus Firebase löschen? Das kann nicht rückgängig gemacht werden.
+ar هل يُحذف حسابك من Firebase نهائيًا مع كل تقدّمك ونتائجك اليومية وإدخالاتك في الترتيب؟ لا يمكن التراجع عن ذلك.
+
+= Siliniyor…
+en Deleting…
+fr Suppression…
+ru Удаление…
+de Wird gelöscht…
+ar جارٍ الحذف…
+
+= Hesap silindi.
+en Account deleted.
+fr Compte supprimé.
+ru Аккаунт удалён.
+de Konto gelöscht.
+ar حُذف الحساب.
+
+= Güvenlik için yeniden giriş gerekli; giriş penceresini onaylayıp tekrar dene.
+en For security you need to log in again; confirm the login window and try again.
+fr Pour des raisons de sécurité, reconnecte-toi ; valide la fenêtre de connexion et réessaie.
+ru Для безопасности нужно войти заново; подтверди окно входа и попробуй снова.
+de Aus Sicherheitsgründen musst du dich erneut anmelden; bestätige das Anmeldefenster und versuche es erneut.
+ar لأسباب أمنية يلزم تسجيل الدخول مجددًا؛ أكّد نافذة الدخول وحاول مرة أخرى.
+
+= Silinemedi. Tekrar giriş yapıp dene.
+en Couldn't delete. Log in again and try.
+fr Suppression impossible. Reconnecte-toi et réessaie.
+ru Не удалось удалить. Войди снова и попробуй.
+de Löschen fehlgeschlagen. Melde dich erneut an und versuche es.
+ar تعذّر الحذف. سجّل الدخول مجددًا وحاول.
+
+= E-postanı doğrula
+en Verify your email
+fr Vérifie ton e-mail
+ru Подтверди почту
+de E-Mail bestätigen
+ar أكّد بريدك الإلكتروني
+
+= ✓ E-posta doğrulanmış.
+en ✓ Email verified.
+fr ✓ E-mail vérifié.
+ru ✓ Почта подтверждена.
+de ✓ E-Mail bestätigt.
+ar ✓ تم تأكيد البريد.
+
+= Şifre değiştir
+en Change password
+fr Changer le mot de passe
+ru Сменить пароль
+de Passwort ändern
+ar تغيير كلمة المرور
+
+= Google ile giriş yaptığın için şifre Google tarafında yönetilir.
+en Since you signed in with Google, your password is managed by Google.
+fr Comme tu t'es connecté avec Google, ton mot de passe est géré par Google.
+ru Ты вошёл через Google, поэтому пароль управляется в Google.
+de Da du dich mit Google angemeldet hast, wird dein Passwort von Google verwaltet.
+ar بما أنك سجّلت الدخول بـ Google فكلمة المرور تُدار لدى Google.
+
+= Gönderiliyor…
+en Sending…
+fr Envoi…
+ru Отправка…
+de Wird gesendet…
+ar جارٍ الإرسال…
+
+= Doğrulama e-postası gönderildi ✓
+en Verification email sent ✓
+fr E-mail de vérification envoyé ✓
+ru Письмо для подтверждения отправлено ✓
+de Bestätigungs-E-Mail gesendet ✓
+ar أُرسلت رسالة التأكيد ✓
+
+= Gönderilemedi.
+en Couldn't send.
+fr Envoi impossible.
+ru Не удалось отправить.
+de Senden fehlgeschlagen.
+ar تعذّر الإرسال.
+
+= Yeni şifre (en az 6 karakter):
+en New password (at least 6 characters):
+fr Nouveau mot de passe (6 caractères min.) :
+ru Новый пароль (не менее 6 символов):
+de Neues Passwort (mind. 6 Zeichen):
+ar كلمة المرور الجديدة (6 أحرف على الأقل):
+
+= Şifre en az 6 karakter olmalı.
+en The password must be at least 6 characters.
+fr Le mot de passe doit contenir au moins 6 caractères.
+ru Пароль должен быть не короче 6 символов.
+de Das Passwort muss mindestens 6 Zeichen haben.
+ar يجب ألا تقل كلمة المرور عن 6 أحرف.
+
+= Değiştiriliyor…
+en Changing…
+fr Modification…
+ru Меняем…
+de Wird geändert…
+ar جارٍ التغيير…
+
+= Şifre değiştirildi ✓
+en Password changed ✓
+fr Mot de passe modifié ✓
+ru Пароль изменён ✓
+de Passwort geändert ✓
+ar تغيّرت كلمة المرور ✓
+
+= Güvenlik için mevcut şifreni gir:
+en For security, enter your current password:
+fr Pour des raisons de sécurité, saisis ton mot de passe actuel :
+ru Для безопасности введи текущий пароль:
+de Gib aus Sicherheitsgründen dein aktuelles Passwort ein:
+ar لأسباب أمنية أدخل كلمة مرورك الحالية:
+
+= Değiştirilemedi (mevcut şifre yanlış olabilir).
+en Couldn't change it (the current password may be wrong).
+fr Modification impossible (le mot de passe actuel est peut-être incorrect).
+ru Не удалось изменить (возможно, текущий пароль неверный).
+de Ändern fehlgeschlagen (das aktuelle Passwort ist evtl. falsch).
+ar تعذّر التغيير (قد تكون كلمة المرور الحالية خاطئة).
+
+= Değiştirilemedi.
+en Couldn't change it.
+fr Modification impossible.
+ru Не удалось изменить.
+de Ändern fehlgeschlagen.
+ar تعذّر التغيير.
+
+= Kayıtlı oturum yok.
+en No saved sessions.
+fr Aucune session enregistrée.
+ru Нет сохранённых сессий.
+de Keine gespeicherten Sitzungen.
+ar لا توجد جلسات محفوظة.
+
+= Tüm cihazlardaki oturumlar kapatılsın mı? (Bu cihaz dahil, tekrar giriş yapman gerekir.)
+en Log out of all devices? (Including this one; you'll need to log in again.)
+fr Fermer les sessions sur tous les appareils ? (Celui-ci compris, tu devras te reconnecter.)
+ru Выйти на всех устройствах? (Включая это — нужно будет войти снова.)
+de Auf allen Geräten abmelden? (Auch auf diesem; du musst dich erneut anmelden.)
+ar هل تُغلق الجلسات على كل الأجهزة؟ (بما فيها هذا الجهاز، وستحتاج لتسجيل الدخول مجددًا.)
+
+= Kapatılıyor…
+en Logging out…
+fr Fermeture…
+ru Выходим…
+de Wird abgemeldet…
+ar جارٍ الإغلاق…
+
+= Yapılamadı.
+en Couldn't do it.
+fr Impossible.
+ru Не получилось.
+de Fehlgeschlagen.
+ar تعذّر ذلك.
+
+= Tüm işaretlerin, antrenör istatistiklerin ve günlük sonuçların bu cihazdan VE buluttan (tüm cihazlarından) kalıcı olarak silinsin mi?
+en Permanently delete all your marks, trainer stats and daily results from this device AND the cloud (all your devices)?
+fr Supprimer définitivement toutes tes marques, statistiques d'entraînement et résultats du jour de cet appareil ET du cloud (tous tes appareils) ?
+ru Навсегда удалить все отметки, статистику тренажёра и ежедневные результаты с этого устройства И из облака (со всех устройств)?
+de Alle Markierungen, Trainer-Statistiken und Tagesergebnisse von diesem Gerät UND aus der Cloud (allen Geräten) dauerhaft löschen?
+ar هل تُحذف كل علاماتك وإحصاءات المدرّب ونتائجك اليومية من هذا الجهاز ومن السحابة (كل أجهزتك) نهائيًا؟
+
+= Bu cihazdaki tüm işaretler, antrenör istatistikleri ve günlük sonuçlar silinsin mi?
+en Delete all marks, trainer stats and daily results on this device?
+fr Supprimer toutes les marques, statistiques d'entraînement et résultats du jour de cet appareil ?
+ru Удалить все отметки, статистику тренажёра и ежедневные результаты на этом устройстве?
+de Alle Markierungen, Trainer-Statistiken und Tagesergebnisse auf diesem Gerät löschen?
+ar هل تُحذف كل العلامات وإحصاءات المدرّب والنتائج اليومية على هذا الجهاز؟
+
+= Tüm veriler silindi.
+en All data deleted.
+fr Toutes les données ont été supprimées.
+ru Все данные удалены.
+de Alle Daten gelöscht.
+ar حُذفت كل البيانات.
+
+= Silinemedi. İnternet bağlantını kontrol edip tekrar dene.
+en Couldn't delete. Check your internet connection and try again.
+fr Suppression impossible. Vérifie ta connexion internet et réessaie.
+ru Не удалось удалить. Проверь интернет и попробуй снова.
+de Löschen fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.
+ar تعذّر الحذف. تحقّق من اتصالك بالإنترنت وحاول مجددًا.
+
+= ✓ Açık
+en ✓ On
+fr ✓ Activé
+ru ✓ Вкл.
+de ✓ An
+ar ✓ مفعّل
+
+= engelli
+en blocked
+fr bloqué
+ru заблокировано
+de blockiert
+ar محظور
+
+= Hatırlatma için bildirim izni gerekiyor (tarayıcı ayarlarından izin ver).
+en Reminders need notification permission (allow it in your browser settings).
+fr Les rappels nécessitent l'autorisation des notifications (autorise-les dans les réglages du navigateur).
+ru Для напоминаний нужно разрешение на уведомления (разреши в настройках браузера).
+de Erinnerungen brauchen die Benachrichtigungsberechtigung (in den Browsereinstellungen erlauben).
+ar التذكيرات تحتاج إذن الإشعارات (اسمح بها من إعدادات المتصفح).
+
+= Hatırlatıcı açıldı ✓
+en Reminder on ✓
+fr Rappel activé ✓
+ru Напоминание включено ✓
+de Erinnerung aktiviert ✓
+ar فُعّل التذكير ✓
+
+= Hatırlatıcı kapatıldı.
+en Reminder off.
+fr Rappel désactivé.
+ru Напоминание выключено.
+de Erinnerung deaktiviert.
+ar أُوقف التذكير.
+
+= Beyaz üst
+en White top
+fr Blanc en haut
+ru Белый сверху
+de Weiß oben
+ar الأبيض في الأعلى
+
+# --- Geri bildirim betiği ---
+= Ne oldu? Hangi sayfadaydın, neye dokundun, ne bekliyordun ve ne oldu? Ne kadar ayrıntı, o kadar hızlı çözüm 🙏
+en What happened? Which page were you on, what did you tap, what did you expect and what happened? The more detail, the faster the fix 🙏
+fr Que s'est-il passé ? Sur quelle page étais-tu, qu'as-tu touché, qu'attendais-tu et que s'est-il passé ? Plus de détails = correction plus rapide 🙏
+ru Что случилось? На какой странице ты был, что нажал, чего ожидал и что произошло? Чем подробнее, тем быстрее исправим 🙏
+de Was ist passiert? Auf welcher Seite warst du, worauf hast du getippt, was hast du erwartet und was ist passiert? Je mehr Details, desto schneller die Lösung 🙏
+ar ماذا حدث؟ في أي صفحة كنت، وعلى ماذا ضغطت، وماذا توقّعت، وماذا حدث؟ كلما زادت التفاصيل أسرع الإصلاح 🙏
+
+= Hangi özelliği görmek istersin? Sana nasıl yardımcı olurdu?
+en Which feature would you like to see? How would it help you?
+fr Quelle fonctionnalité aimerais-tu voir ? En quoi t'aiderait-elle ?
+ru Какую функцию ты хотел бы увидеть? Чем она тебе поможет?
+de Welche Funktion wünschst du dir? Wie würde sie dir helfen?
+ar ما الميزة التي تودّ رؤيتها؟ وكيف ستفيدك؟
+
+= Neyi değiştirelim? Hangi sayfa, hangi kısım?
+en What should we change? Which page, which part?
+fr Que devrions-nous changer ? Quelle page, quelle partie ?
+ru Что изменить? Какая страница, какая часть?
+de Was sollen wir ändern? Welche Seite, welcher Teil?
+ar ماذا نغيّر؟ أي صفحة، وأي جزء؟
+
+= En çok neyi sevdin? Bunu duymak bizi çok mutlu eder 💜
+en What did you love most? Hearing it makes us very happy 💜
+fr Qu'as-tu le plus aimé ? Ça nous fait très plaisir de l'entendre 💜
+ru Что понравилось больше всего? Нам очень приятно это слышать 💜
+de Was hat dir am besten gefallen? Das zu hören freut uns sehr 💜
+ar ما الذي أحببته أكثر؟ سماع ذلك يسعدنا كثيرًا 💜
+
+= Aklındaki her şeyi yazabilirsin.
+en Write anything on your mind.
+fr Écris tout ce qui te passe par la tête.
+ru Напиши всё, что думаешь.
+de Schreib alles, was dir einfällt.
+ar اكتب كل ما يخطر ببالك.
+
+= Üzgünüz, düzeltmek için anlat 😔
+en We're sorry, tell us so we can fix it 😔
+fr Désolés, explique-nous pour qu'on corrige 😔
+ru Нам жаль, расскажи, чтобы мы исправили 😔
+de Das tut uns leid, erzähl uns, damit wir es verbessern 😔
+ar نأسف، أخبرنا لنصلح ذلك 😔
+
+= Daha iyisini yapabiliriz
+en We can do better
+fr Nous pouvons faire mieux
+ru Мы можем лучше
+de Das können wir besser
+ar يمكننا أن نفعل أفضل
+
+= Fena değil, daha da iyi olacak
+en Not bad, it will get even better
+fr Pas mal, ça va s'améliorer
+ru Неплохо, будет ещё лучше
+de Nicht schlecht, es wird noch besser
+ar ليس سيئًا، وسيصبح أفضل
+
+= Sevindik! 🙌
+en Glad to hear it! 🙌
+fr Ça nous fait plaisir ! 🙌
+ru Мы рады! 🙌
+de Das freut uns! 🙌
+ar يسعدنا ذلك! 🙌
+
+= Harika, çok teşekkürler! 💜
+en Awesome, thank you so much! 💜
+fr Génial, merci beaucoup ! 💜
+ru Здорово, большое спасибо! 💜
+de Super, vielen Dank! 💜
+ar رائع، شكرًا جزيلًا! 💜
+
+= Android uygulaması {0}
+en Android app {0}
+fr Application Android {0}
+ru Android-приложение {0}
+de Android-App {0}
+ar تطبيق أندرويد {0}
+
+= Ana ekran uygulaması
+en Home screen app
+fr Application d'écran d'accueil
+ru Приложение на главном экране
+de Home-Bildschirm-App
+ar تطبيق الشاشة الرئيسية
+
+= Seçtiğin her konu için birkaç cümle yazabilirsin. Örneğin:
+en You can write a few sentences for each topic you picked. For example:
+fr Tu peux écrire quelques phrases pour chaque sujet choisi. Par exemple :
+ru Можешь написать пару предложений по каждой выбранной теме. Например:
+de Du kannst zu jedem gewählten Thema ein paar Sätze schreiben. Zum Beispiel:
+ar يمكنك كتابة بضع جمل لكل موضوع اخترته. مثلًا:
+
+= • {0}: …
+en • {0}: …
+fr • {0} : …
+ru • {0}: …
+de • {0}: …
+ar • {0}: …
+
+= Beğendiğim
+en What I liked
+fr Ce que j'ai aimé
+ru Что понравилось
+de Was mir gefällt
+ar ما أعجبني
+
+= Biraz önce gönderdin; birkaç saniye bekleyip tekrar dene.
+en You just sent one; wait a few seconds and try again.
+fr Tu viens d'envoyer un message ; attends quelques secondes et réessaie.
+ru Ты только что отправил; подожди несколько секунд и попробуй снова.
+de Du hast gerade gesendet; warte ein paar Sekunden und versuche es erneut.
+ar أرسلت للتو؛ انتظر بضع ثوانٍ وحاول مجددًا.
+
+= E-posta adresi geçerli görünmüyor (boş da bırakabilirsin).
+en The email address doesn't look valid (you can leave it empty).
+fr L'adresse e-mail ne semble pas valide (tu peux la laisser vide).
+ru Адрес почты выглядит неверным (можно оставить пустым).
+de Die E-Mail-Adresse scheint ungültig (du kannst sie leer lassen).
+ar يبدو أن البريد الإلكتروني غير صالح (يمكنك تركه فارغًا).
+
+= Şu an gönderilemiyor. E-postayla yazabilirsin.
+en Can't send right now. You can write to us by email.
+fr Envoi impossible pour le moment. Tu peux nous écrire par e-mail.
+ru Сейчас отправить нельзя. Можешь написать нам на почту.
+de Senden ist gerade nicht möglich. Du kannst uns per E-Mail schreiben.
+ar لا يمكن الإرسال الآن. يمكنك مراسلتنا بالبريد.
+
+= İnternet bağlantın yok gibi görünüyor. Bağlanınca tekrar dene.
+en You seem to be offline. Try again once you're connected.
+fr Tu sembles hors ligne. Réessaie une fois connecté.
+ru Похоже, нет интернета. Попробуй снова, когда подключишься.
+de Du scheinst offline zu sein. Versuche es erneut, sobald du verbunden bist.
+ar يبدو أنك غير متصل بالإنترنت. حاول مجددًا بعد الاتصال.
+
+= Gönderilemedi ({0}). Tekrar dene ya da e-postayla yaz.
+en Couldn't send ({0}). Try again or write by email.
+fr Envoi impossible ({0}). Réessaie ou écris-nous par e-mail.
+ru Не удалось отправить ({0}). Попробуй снова или напиши на почту.
+de Senden fehlgeschlagen ({0}). Versuche es erneut oder schreib per E-Mail.
+ar تعذّر الإرسال ({0}). حاول مجددًا أو راسلنا بالبريد.
+
+= Yazdığın her konuya tek tek bakacağız.
+en We'll look at every topic you wrote about.
+fr Nous examinerons chaque sujet dont tu as parlé.
+ru Мы рассмотрим каждую тему, о которой ты написал.
+de Wir schauen uns jedes Thema einzeln an.
+ar سننظر في كل موضوع كتبت عنه.
+
+= Hatayı inceleyip en kısa sürede düzelteceğiz.
+en We'll look into the bug and fix it as soon as possible.
+fr Nous allons examiner le bug et le corriger au plus vite.
+ru Мы изучим ошибку и исправим её как можно скорее.
+de Wir sehen uns den Fehler an und beheben ihn so schnell wie möglich.
+ar سنفحص الخطأ ونصلحه في أقرب وقت.
+
+= Önerini listemize ekledik.
+en We've added your suggestion to our list.
+fr Nous avons ajouté ta suggestion à notre liste.
+ru Мы добавили твоё предложение в список.
+de Wir haben deinen Vorschlag auf unsere Liste gesetzt.
+ar أضفنا اقتراحك إلى قائمتنا.
+
+= Görünümle ilgili notunu aldık.
+en We've noted your feedback on the design.
+fr Nous avons pris note de ta remarque sur l'apparence.
+ru Мы учли твоё замечание по оформлению.
+de Wir haben deinen Hinweis zur Darstellung notiert.
+ar سجّلنا ملاحظتك حول المظهر.
+
+= Bu bizi gerçekten çok mutlu etti!
+en That really made our day!
+fr Ça nous a vraiment fait très plaisir !
+ru Это нас очень порадовало!
+de Das hat uns wirklich sehr gefreut!
+ar أسعدنا هذا كثيرًا!
+
+= Mesajını aldık.
+en We got your message.
+fr Nous avons reçu ton message.
+ru Мы получили твоё сообщение.
+de Wir haben deine Nachricht erhalten.
+ar تلقّينا رسالتك.
+
+= {0} Geri bildirimin Rubik Academy'yi daha iyi yapıyor.
+en {0} Your feedback makes Rubik Academy better.
+fr {0} Tes retours rendent Rubik Academy meilleure.
+ru {0} Твой отзыв делает Rubik Academy лучше.
+de {0} Dein Feedback macht Rubik Academy besser.
+ar {0} ملاحظاتك تجعل Rubik Academy أفضل.
+
+= Ana sayfaya dön
+en Back to home
+fr Retour à l'accueil
+ru На главную
+de Zur Startseite
+ar العودة إلى الرئيسية
+
+= Bir tane daha yaz
+en Write another
+fr En écrire un autre
+ru Написать ещё
+de Noch eins schreiben
+ar اكتب واحدة أخرى
+
+# --- Giriş sayfası ---
+= Google girişi tamamlanmadı. Açılan Google sekmesini kapatıp tekrar dene; olmazsa e-posta ve şifrenle gir (şifren yoksa "Şifremi unuttum").
+en Google sign-in didn't complete. Close the Google tab that opened and try again; otherwise sign in with your email and password (if you have no password, use "Forgot password").
+fr La connexion Google n'a pas abouti. Ferme l'onglet Google ouvert et réessaie ; sinon connecte-toi avec ton e-mail et mot de passe (sans mot de passe, utilise « Mot de passe oublié »).
+ru Вход через Google не завершён. Закрой открывшуюся вкладку Google и попробуй снова; иначе войди по почте и паролю (если пароля нет — «Забыли пароль»).
+de Die Google-Anmeldung wurde nicht abgeschlossen. Schließe den geöffneten Google-Tab und versuche es erneut; sonst melde dich mit E-Mail und Passwort an (ohne Passwort: „Passwort vergessen“).
+ar لم يكتمل تسجيل الدخول بـ Google. أغلق تبويب Google المفتوح وحاول مجددًا؛ وإلا فادخل ببريدك وكلمة المرور (إن لم تكن لديك كلمة مرور فاستخدم «نسيت كلمة المرور»).
+
+= Giriş yanıt vermedi. İnternet bağlantını kontrol edip tekrar dene.
+en Sign-in didn't respond. Check your internet connection and try again.
+fr La connexion ne répond pas. Vérifie ta connexion internet et réessaie.
+ru Вход не отвечает. Проверь интернет и попробуй снова.
+de Die Anmeldung reagiert nicht. Prüfe deine Internetverbindung und versuche es erneut.
+ar لم يستجب تسجيل الدخول. تحقّق من اتصالك وحاول مجددًا.
+
+# --- Videolar, FTO, yazdır ---
+= {0} videoları
+en {0} videos
+fr Vidéos {0}
+ru Видео по {0}
+de {0}-Videos
+ar فيديوهات {0}
+
+= Ortega ve CLL ile hızlı 2×2 çözümü.
+en Fast 2×2 solving with Ortega and CLL.
+fr Résoudre vite le 2×2 avec Ortega et CLL.
+ru Быстрая сборка 2×2 методами Ortega и CLL.
+de Schnelles 2×2-Lösen mit Ortega und CLL.
+ar حلّ 2×2 بسرعة بطريقتي Ortega وCLL.
+
+= Merkezler, kenar eşleme ve parity.
+en Centers, edge pairing and parity.
+fr Centres, appariement des arêtes et parité.
+ru Центры, спаривание рёбер и чётность.
+de Mitten, Kantenpaarung und Parität.
+ar المراكز ومطابقة الحواف والتكافؤ.
+
+= Büyük küplerde reduction yöntemi.
+en The reduction method on big cubes.
+fr La méthode de réduction sur les grands cubes.
+ru Метод редукции на больших кубах.
+de Die Reduktionsmethode für große Würfel.
+ar طريقة الاختزال في المكعبات الكبيرة.
+
+= 6×6 için merkez ve kenar düzeni.
+en Center and edge order for the 6×6.
+fr Ordre des centres et arêtes pour le 6×6.
+ru Порядок центров и рёбер для 6×6.
+de Reihenfolge von Mitten und Kanten beim 6×6.
+ar ترتيب المراكز والحواف في 6×6.
+
+= 7×7'de uzun çözümleri düzenli yürüt.
+en Keep long 7×7 solves organized.
+fr Garde tes longues résolutions de 7×7 bien organisées.
+ru Держи длинные сборки 7×7 в порядке.
+de Lange 7×7-Solves geordnet durchziehen.
+ar نظّم حلولك الطويلة في 7×7.
+
+= 3×3'ü tek elle çözmek için parmak hareketleri.
+en Finger tricks for solving the 3×3 one-handed.
+fr Les doigtés pour résoudre le 3×3 à une main.
+ru Техника пальцев для сборки 3×3 одной рукой.
+de Fingertricks fürs Einhand-Lösen des 3×3.
+ar حركات الأصابع لحلّ 3×3 بيد واحدة.
+
+= Uçlar, merkezler ve L4E.
+en Tips, centers and L4E.
+fr Pointes, centres et L4E.
+ru Вершины, центры и L4E.
+de Spitzen, Mitten und L4E.
+ar الأطراف والمراكز وL4E.
+
+= Skewb için basit ve hızlı yöntemler.
+en Simple and fast methods for the Skewb.
+fr Méthodes simples et rapides pour le Skewb.
+ru Простые и быстрые методы для Skewb.
+de Einfache und schnelle Methoden für den Skewb.
+ar طرق بسيطة وسريعة لـ Skewb.
+
+= Şekil, parity ve Square-1 çözümü.
+en Shape, parity and solving the Square-1.
+fr Forme, parité et résolution du Square-1.
+ru Форма, чётность и сборка Square-1.
+de Form, Parität und das Lösen des Square-1.
+ar الشكل والتكافؤ وحلّ Square-1.
+
+= 12 yüzlü bulmacayı katman katman çöz.
+en Solve the 12-faced puzzle layer by layer.
+fr Résous le puzzle à 12 faces couche par couche.
+ru Собирай 12-гранную головоломку послойно.
+de Löse das 12-seitige Puzzle Ebene für Ebene.
+ar حلّ اللغز ذا الاثني عشر وجهًا طبقة طبقة.
+
+= Rubik's Clock için 7-simul ve teknikler.
+en 7-simul and techniques for Rubik's Clock.
+fr 7-simul et techniques pour la Rubik's Clock.
+ru 7-simul и приёмы для Rubik's Clock.
+de 7-simul und Techniken für die Rubik's Clock.
+ar 7-simul وتقنيات Rubik's Clock.
+
+= Face-Turning Octahedron'a giriş.
+en An introduction to the Face-Turning Octahedron.
+fr Introduction au Face-Turning Octahedron.
+ru Введение в Face-Turning Octahedron.
+de Einführung in den Face-Turning Octahedron.
+ar مقدمة إلى Face-Turning Octahedron.
+
+= 2 adım: PF ile çiftleri oluştur, TCP ile geri kalanı tek algoritmada bitir. 28 algoritma.
+en 2 steps: build pairs with PF, finish the rest in one algorithm with TCP. 28 algorithms.
+fr 2 étapes : forme les paires avec PF, termine le reste en un algorithme avec TCP. 28 algorithmes.
+ru 2 шага: PF — собрать пары, TCP — закончить остальное одним алгоритмом. 28 алгоритмов.
+de 2 Schritte: mit PF Paare bilden, mit TCP den Rest in einem Algorithmus lösen. 28 Algorithmen.
+ar خطوتان: كوّن الأزواج بـ PF، وأنهِ الباقي بخوارزمية واحدة بـ TCP. 28 خوارزمية.
+
+= Son katmanı tek algoritmayla çöz. 12 set, her biri çift (Even) ve tek (Odd) parite gruplarına ayrılır. 179 algoritma.
+en Solve the last layer in one algorithm. 12 sets, each split into even and odd parity groups. 179 algorithms.
+fr Résous la dernière couche en un algorithme. 12 sets, chacun divisé en groupes de parité paire (Even) et impaire (Odd). 179 algorithmes.
+ru Собери последний слой одним алгоритмом. 12 наборов, каждый делится на группы чётной (Even) и нечётной (Odd) чётности. 179 алгоритмов.
+de Löse die letzte Ebene mit einem Algorithmus. 12 Sets, jeweils in gerade (Even) und ungerade (Odd) Paritätsgruppen geteilt. 179 Algorithmen.
+ar حلّ الطبقة الأخيرة بخوارزمية واحدة. 12 مجموعة، كل منها مقسّمة إلى مجموعتي تكافؤ زوجي (Even) وفردي (Odd). 179 خوارزمية.
+
+= İleri F2L · Sıkışmış parçalar
+en Advanced F2L · Stuck pieces
+fr F2L avancé · Pièces coincées
+ru Продвинутый F2L · Застрявшие детали
+de Fortgeschrittenes F2L · Feststeckende Teile
+ar F2L المتقدّم · القطع العالقة
+
+= İleri F2L · Arka slotlar
+en Advanced F2L · Back slots
+fr F2L avancé · Emplacements arrière
+ru Продвинутый F2L · Задние слоты
+de Fortgeschrittenes F2L · Hintere Slots
+ar F2L المتقدّم · الخانات الخلفية
+
+= Arka slotlar
+en Back slots
+fr Emplacements arrière
+ru Задние слоты
+de Hintere Slots
+ar الخانات الخلفية
+
+= PDF oluşturulamadı. Tekrar dene.
+en Couldn't create the PDF. Try again.
+fr Impossible de créer le PDF. Réessaie.
+ru Не удалось создать PDF. Попробуй снова.
+de PDF konnte nicht erstellt werden. Versuche es erneut.
+ar تعذّر إنشاء ملف PDF. حاول مجددًا.
+
+= ✅ PDF hazır: aç / paylaş
+en ✅ PDF ready: open / share
+fr ✅ PDF prêt : ouvrir / partager
+ru ✅ PDF готов: открыть / поделиться
+de ✅ PDF fertig: öffnen / teilen
+ar ✅ ملف PDF جاهز: افتح / شارك
+
+= Yazdır / PDF
+en Print / PDF
+fr Imprimer / PDF
+ru Печать / PDF
+de Drucken / PDF
+ar طباعة / PDF
+
+= Yazdır
+en Print
+fr Imprimer
+ru Печать
+de Drucken
+ar طباعة
+
+= Küp çözücü
+en Cube solver
+fr Solveur de cube
+ru Решатель кубика
+de Würfel-Löser
+ar حلّال المكعب
+
+= Set adını yaz.
+en Enter the set name.
+fr Saisis le nom du set.
+ru Введи название набора.
+de Gib den Namen des Sets ein.
+ar اكتب اسم المجموعة.
+
+= Site şu an çok yoğun, biraz sonra tekrar dene.
+en The site is very busy right now, try again shortly.
+fr Le site est très sollicité, réessaie dans un instant.
+ru Сайт сейчас перегружен, попробуй чуть позже.
+de Die Seite ist gerade stark ausgelastet, versuche es gleich noch einmal.
+ar الموقع مزدحم جدًا الآن، حاول بعد قليل.
+
+= Teşekkürler! İsteğin bize ulaştı.
+en Thanks! We got your request.
+fr Merci ! Ta demande nous est parvenue.
+ru Спасибо! Твой запрос получен.
+de Danke! Deine Anfrage ist angekommen.
+ar شكرًا! وصلنا طلبك.
