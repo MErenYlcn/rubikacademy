@@ -132,12 +132,14 @@
                 '<span class="' + (cur.bot ? "odd" : "even") + '">Alt: köşe ' + P.cbot.count + " + kenar " + P.ebot.count + " → <b>" + (cur.bot ? "olmayan" : "olası") + " PLL</b></span></div>";
             html += "<p>" + (cur.answer ? "Katmanlar farklı → <b>parite var</b>: CP'yi pariteli algoritmayla yap." : "Katmanlar aynı → <b>parite yok</b>: normal CP algoritması.") + "</p>";
         }
-        html += '<p><a href="/icerikler/csp?scr=' + encodeURIComponent(cur.scr) + '" target="_blank" rel="noopener">Bu karıştırmayı ayrıntılı incele →</a></p>';
+        html += '<p><a href="/icerikler/' + cur.mode + '?scr=' + encodeURIComponent(cur.scr) + '" target="_blank" rel="noopener">Bu karıştırmayı ayrıntılı incele →</a></p>';
         $("ptRevealBody").innerHTML = html;
         $("ptReveal").hidden = false;
     }
 
-    function start() {
+    function start(m) {
+        if (m === "csp" || m === "cpp") { mode = m; cur = null; }
+        var t = $("ptTitle"); if (t) t.textContent = mode === "csp" ? "CSP İzi" : "CPP İzi";
         paintModes(); paintStats();
         $("ptCube").innerHTML = '<div class="pt-wait">Yükleniyor…</div>';
         ensureData().then(next).catch(function () { $("ptFeedback").textContent = "Square-1 verisi yüklenemedi."; });

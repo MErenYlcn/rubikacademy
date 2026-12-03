@@ -103,13 +103,13 @@
     function render() {
         var rs = readState();
         $("scrErr").textContent = rs.error || "";
-        $("posT").textContent = posT * 30 + "°";
-        $("posB").textContent = posB * 30 + "°";
+        if ($("posT")) { $("posT").textContent = posT * 30 + "°"; $("posB").textContent = posB * 30 + "°"; }
         if (rs.error) return;
         var st = rs.state;
         lastState = st;
         try { history.replaceState(null, "", rs.empty ? location.pathname : "?scr=" + encodeURIComponent($("scr").value.trim())); } catch (e) {}
 
+        if (!$("traceBox")) { renderCpp(st); return; }
         var tr = CSP.trace(st, posT, posB);
         $("traceTitle").textContent = "CSP İzi: " + tr.odds;
         $("tracePill").className = "pill " + (tr.odd ? "odd" : "even");
@@ -127,7 +127,7 @@
         }).join("");
 
         renderSite(st, tr);
-        renderCpp(st);
+        if ($("cppOut")) renderCpp(st);
         $("bfsOut").innerHTML = "Hesaplanıyor…";
         clearTimeout(bfsTimer);
         bfsTimer = setTimeout(function () { renderBfs(st); }, 30);
@@ -274,5 +274,5 @@
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (d) { shapeSet = d.sets.filter(function (s) { return s.id === "shape"; })[0];
             phaseSets = {}; d.sets.forEach(function (s) { phaseSets[s.id] = s; }); render(); })
-        .catch(function () { $("siteOut").textContent = "Cubeshape listesi yüklenemedi."; });
+        .catch(function () { var o = $("siteOut") || $("cppOut"); if (o) o.textContent = "Square-1 algoritma listesi yüklenemedi."; });
 })();

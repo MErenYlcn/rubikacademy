@@ -767,7 +767,7 @@ body.th-in .setup-top { grid-template-columns: 1fr !important; }
 
 @media (max-width: 900px) { .hub { grid-template-columns: 1fr; gap: 12px; } .hub-card ul { display: none; } .hub-card { padding: 18px; } }
 #trSets[hidden] { display: none; }
-#toolParity[hidden] { display: none; }
+#toolParity[hidden], #ptModes[hidden] { display: none; }
 .pt-cube { width: 100%; max-width: 380px; aspect-ratio: 2 / 1; display: grid; place-items: center; }
 .pt-cube svg { width: 100%; height: 100%; }
 .pt-wait { color: var(--text-soft); font-weight: 700; }
@@ -955,7 +955,7 @@ body.th-in .setup-top { grid-template-columns: 1fr !important; }
 </div>
 
 <div id="toolParity" hidden>
-<div class="rc-modes" id="ptModes" role="group">
+<div class="rc-modes" id="ptModes" role="group" hidden>
     <button type="button" class="rc-mode" data-mode="csp" aria-pressed="false">CSP izi</button>
     <button type="button" class="rc-mode" data-mode="cpp" aria-pressed="false">CPP (CP adımı)</button>
 </div>
@@ -979,8 +979,7 @@ body.th-in .setup-top { grid-template-columns: 1fr !important; }
             <div class="rc-tile"><b id="ptBest">0</b><span>En uzun seri</span></div>
             <div class="rc-tile"><b id="ptCount">0</b><span>Toplam deneme</span></div>
         </div>
-        <p class="pt-tip"><b>CSP:</b> 6 sayımdan kaçı tek? Tek sayıda ise iz TEK.<br><b>CPP:</b> Üst ve alt katman ayrı ayrı olası/olmayan PLL; ikisi aynıysa parite yok.</p>
-        <p class="pt-tip"><a href="/icerikler/csp">CSP · CPP İzleyici'de kendi karıştırmanı incele →</a></p>
+        <p class="pt-tip" id="ptTip"></p>
         <button type="button" class="rc-reset" id="ptReset">İstatistikleri sıfırla</button>
     </aside>
 </div>
@@ -1180,8 +1179,8 @@ body.th-in .setup-top { grid-template-columns: 1fr !important; }
 <script src="/js/cross-solver.js?v=20270141"></script>
 <script src="/icerikler/algoritmalar/antrenor-bt.js?v=20270141"></script>
 <script src="/js/recog-trainer.js?v=20270141"></script>
-<script src="/js/csp.js?v=20270141"></script>
-<script src="/js/parity-trainer.js?v=20270141"></script>
+<script src="/js/csp.js?v=20261203c"></script>
+<script src="/js/parity-trainer.js?v=20261203c"></script>
 
 <script>
 /* ============================================================
@@ -2113,7 +2112,7 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape" && do
 
 /* ---------------- ARAÇ SEKMELERİ: Algoritma / Tanıma ---------------- */
 var TOOL_KEY = "trainer-tool-v1", TOOLS = { alg: "toolAlg", recog: "toolRecog", parity: "toolParity" };
-var tool = "alg";
+var tool = "alg", pmode = "csp";
 function selectTool(t) {
     if (!TOOLS[t]) t = "alg";
     if (t !== "alg" && busy()) return;
@@ -2122,7 +2121,12 @@ function selectTool(t) {
     Object.keys(TOOLS).forEach(function (k) { document.getElementById(TOOLS[k]).hidden = k !== t; });
     paintTools();
     if (t === "recog") RecogTrainer.start();
-    if (t === "parity" && window.ParityTrainer) ParityTrainer.start();
+    if (t === "parity" && window.ParityTrainer) {
+        ParityTrainer.start(pmode);
+        document.getElementById("ptTip").innerHTML = pmode === "csp"
+            ? '<b>CSP:</b> 6 sayımdan kaçı tek? Tek sayıda ise iz TEK.<br><a href="/icerikler/csp">CSP İzleyici\'de kendi karıştırmanı incele →</a>'
+            : '<b>CPP:</b> Üst ve alt katman ayrı ayrı olası/olmayan PLL; ikisi aynıysa parite yok.<br><a href="/icerikler/cpp">CPP İzleyici\'de kendi karıştırmanı incele →</a>';
+    }
 }
 // Tek mod seçici: Küple · Kart (algoritma antrenörü) · Tanıma
 function paintTools() {
@@ -2171,11 +2175,10 @@ function algUrl(id) { var u = ALG_URL[id]; return !u ? "" : u.charAt(0) === "/" 
 function btOk(s) { return !s.noBT && (s.cube === "3x3" || s.cube === "2x2"); }
 function homeSets(pz) { return puzzleSets(pz).filter(function (s) { return dev !== "bt" || btOk(s); }); }
 
-function ptStatText() {
-    try { var a = JSON.parse(localStorage.getItem("parity-trainer-v1")) || {}, n = 0, ok = 0;
-        ["csp", "cpp"].forEach(function (m) { if (a[m]) { n += a[m].n; ok += a[m].ok; } });
-        return n ? "%" + Math.round(ok / n * 100) + " · " + n + " deneme" : "CSP · CPP";
-    } catch (e) { return "CSP · CPP"; }
+function ptStatText(m) {
+    try { var a = (JSON.parse(localStorage.getItem("parity-trainer-v1")) || {})[m];
+        return a && a.n ? "%" + Math.round(a.ok / a.n * 100) + " · " + a.n + " deneme" : "Yeni";
+    } catch (e) { return "Yeni"; }
 }
 function renderHub() {
     var known = 0, sets = 0;
@@ -2208,15 +2211,17 @@ function renderHome() {
     if (homePz === "sq1") {
         var pdia = "";
         try { pdia = sq1Svg(CSP.apply(CSP.solved(), CSP.parse("(1,0) / (-1,-4) / (3,0) / (1,4) / (-3,0) /")).state.join(""), 40, { horizontal: true }); } catch (e) {}
-        html += '<div class="sc2"><button type="button" class="sc2-main" data-tool="parity"><span class="sc2-dia" dir="ltr">' + pdia + '</span>' +
-            '<b>CSP · CPP İzi</b><small>Parite izleme antrenmanı</small><span class="sc2-meta">' + ptStatText() + "</span></button>" +
-            '<div class="sc2-acts"><button type="button" class="go" data-tool="parity">Başla</button><a href="/icerikler/csp" title="Kendi karıştırmanı incele">Araç</a></div></div>';
+        [["csp", "CSP İzi", "Cubeshape'te parite: çift mi tek mi?"], ["cpp", "CPP İzi", "CP adımında parite var mı?"]].forEach(function (p) {
+            html += '<div class="sc2"><button type="button" class="sc2-main" data-ptool="' + p[0] + '"><span class="sc2-dia" dir="ltr">' + pdia + '</span>' +
+                "<b>" + p[1] + "</b><small>" + p[2] + '</small><span class="sc2-meta">' + ptStatText(p[0]) + "</span></button>" +
+                '<div class="sc2-acts"><button type="button" class="go" data-ptool="' + p[0] + '">Başla</button><a href="/icerikler/' + p[0] + '" title="Kendi karıştırmanı incele">Araç</a></div></div>';
+        });
     }
     document.getElementById("setCards").innerHTML = html;
 }
 
 function viewUrl(v) {
-    return v === "train" && current ? "?set=" + encodeURIComponent(current.id) : v === "recog" ? "?tool=recog" : v === "parity" ? "?tool=parity" : v === "sets" ? "?view=sets" : location.pathname.replace(/\.html$/, "");
+    return v === "train" && current ? "?set=" + encodeURIComponent(current.id) : v === "recog" ? "?tool=recog" : v === "csp" || v === "cpp" ? "?tool=" + v : v === "sets" ? "?view=sets" : location.pathname.replace(/\.html$/, "");
 }
 function setView(v, push) {
     if (v !== view && busy()) return;
@@ -2237,10 +2242,11 @@ function setView(v, push) {
             document.getElementById("thBarSub").textContent = "Algoritma Çalış";
             document.getElementById("thBarTitle").textContent = "Setler";
         }
-    } else if (v === "parity") {
+    } else if (v === "csp" || v === "cpp") {
+        pmode = v;
         selectTool("parity");
         document.getElementById("thBarSub").textContent = "Square-1";
-        document.getElementById("thBarTitle").textContent = "CSP · CPP İzi";
+        document.getElementById("thBarTitle").textContent = v === "csp" ? "CSP İzi" : "CPP İzi";
     } else if (v === "recog") {
         selectTool("recog");
         document.getElementById("thBarSub").textContent = "Hızlı Tanıma";
@@ -2287,7 +2293,8 @@ document.getElementById("trHome").addEventListener("click", function (e) {
 document.getElementById("trSets").addEventListener("click", function (e) {
     var t = e.target.closest(".pz-tile");
     if (t) { homePz = t.getAttribute("data-pz"); save(HOMEPZ_KEY, { pz: homePz }); renderHome(); return; }
-    if (e.target.closest("[data-tool=parity]")) { setView("parity", true); return; }
+    var pt = e.target.closest("[data-ptool]");
+    if (pt) { setView(pt.getAttribute("data-ptool"), true); return; }
     var sb = e.target.closest("button[data-set]");
     if (sb) openSet(sb.getAttribute("data-set"));
 });
@@ -2337,7 +2344,7 @@ function applyUrl() {
     var want = qs && SETS.filter(function (s) { return (s.id === qs || s.id === "roux-" + qs || s.multi === qs) && (DATA[s.id] || []).length; })[0];
     if (want) { if (!current || current.id !== want.id) selectSet(want.id); setView("train"); }
     else if (qt === "recog") setView("recog");
-    else if (qt === "parity") setView("parity");
+    else if (qt === "csp" || qt === "cpp" || qt === "parity") setView(qt === "cpp" ? "cpp" : "csp");
     else if (q.get("view") === "sets") setView("sets");
     else setView("home");
 }
@@ -2346,7 +2353,7 @@ document.getElementById("toolAlg").hidden = true;
 // Doğrudan bir sete / tanımaya / set listesine gelindiyse ana ekran bir an görünüp kaymasın
 (function () {
     var q = new URLSearchParams(location.search);
-    if (q.get("set") || q.get("view") || q.get("tool") === "recog" || q.get("tool") === "parity") {
+    if (q.get("set") || q.get("view") || /^(recog|parity|csp|cpp)$/.test(q.get("tool") || "")) {
         document.getElementById("trHome").hidden = true;
         document.body.classList.add("th-in");
     }
@@ -2369,7 +2376,7 @@ loadAll().then(function () {
 });
 // tanıma ekranı veri yüklenmesini beklemesin
 if (new URLSearchParams(location.search).get("tool") === "recog") setView("recog");
-if (new URLSearchParams(location.search).get("tool") === "parity") setView("parity");
+(function () { var t = new URLSearchParams(location.search).get("tool"); if (t === "csp" || t === "cpp" || t === "parity") setView(t === "cpp" ? "cpp" : "csp"); })();
 </script>
 
 </body>

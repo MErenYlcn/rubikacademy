@@ -20,7 +20,10 @@
     /* "(1,-1) / (0,-3) / ..." -> [{a,b} | "/"]. "1,-1/0,3" ve "/ (3,0)" biçimleri de kabul edilir. */
     function parse(str) {
         var out = [], re = /\(?\s*(-?\d+)\s*,\s*(-?\d+)\s*\)?|\/|(\S)/g, m;
-        str = String(str || "").replace(/[−–]/g, "-");
+        /* kopyala-yapıştırdan gelen ` ' " [ ] { } ; . | gibi süsleri ve sıfır genişlikli boşlukları yok say */
+        str = String(str || "").replace(/[−–—‒﹣－]/g, "-").replace(/[／⁄∕]/g, "/").replace(/[，、]/g, ",")
+            .replace(/[（]/g, "(").replace(/[）]/g, ")")
+            .replace(/[`´'‘’"“”\[\]{};.|\u00a0\u200b-\u200d\ufeff]/g, " ");
         while ((m = re.exec(str))) {
             if (m[3] !== undefined) throw { bad: m[3], at: m.index };
             if (m[0] === "/") out.push("/");
