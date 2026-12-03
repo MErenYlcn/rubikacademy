@@ -1161,11 +1161,15 @@
     }
     function draw(redo) {
         var g = S.g; if (!g || S.busy) return; S.busy = true; S.drawing = true;
-        var fail = function () { alert("Veritabanı şu an çok yoğun (kota sınırı), çekiliş yapılamadı. Hiçbir şey değişmedi; birkaç saniye sonra tekrar dene."); };
+        // kota sınırında yeniden denemeler 1 dakikayı bulabilir: yöneticiye beklediğini göster
+        modal('<div id="gwDrawWait" style="text-align:center"><div class="gw-confetti">⏳</div><h3>Çekiliş yapılıyor…</h3><p>Veritabanı şu an yoğun; otomatik olarak tekrar deneniyor. Bu 1 dakikayı bulabilir. <b>Sayfayı kapatma, tekrar basma.</b></p><p class="gw-note" id="gwDrawTry"></p></div>');
+        var waitT0 = Date.now(), waitT = setInterval(function () { var e = $("gwDrawTry"); if (!e) return clearInterval(waitT); e.textContent = Math.round((Date.now() - waitT0) / 1000) + " sn"; }, 1000);
+        var unwait = function () { clearInterval(waitT); if ($("gwDrawWait")) closeModal(); };
+        var fail = function () { unwait(); alert("Veritabanı şu an çok yoğun (kota sınırı), çekiliş yapılamadı. Hiçbir şey değişmedi; birkaç saniye sonra tekrar dene."); };
         listEntries(g.id).then(function (l) {
             S.entries = l;
             // katılan yokken çekiliş yapılmaz: hiçbir şey yazmadan uyar
-            if (!l.length) { alert("Henüz katılan yok, çekiliş yapılamaz."); return; }
+            if (!l.length) { unwait(); alert("Henüz katılan yok, çekiliş yapılamaz."); return; }
             // x: onaylamayan / iptal edilen kazananlar ("uid|isim,uid|isim"), tekrar çekilmezler
             var skip = String(g.x || "").split(",").filter(Boolean);
             if (redo && g.w) skip.push(g.w + "|" + String(g.wName || "").replace(/[,|]/g, " ").slice(0, 24));
@@ -1186,7 +1190,7 @@
                 pool = pool.filter(function (x) { return !(S.bans || {})[x.uid]; });
                 // WhatsApp topluluğu bonusu: onaylı her topluluk +1 (biri 2×, ikisi 3×); site sahibinin ×2'si de +1 (en çok 3×)
                 pool = pool.reduce(function (a, x) { for (var k = weightOf(x, rv); k > 0; k--) a.push(x); return a; }, []);
-                if (!pool.length && !redo) { alert(g.yt ? "Onaylanmış katılımcı yok. Önce görselleri incele ve onayla." : "Çekilebilecek katılımcı yok."); return "stop"; }
+                if (!pool.length && !redo) { unwait(); alert(g.yt ? "Onaylanmış katılımcı yok. Önce görselleri incele ve onayla." : "Çekilebilecek katılımcı yok."); return "stop"; }
                 return pick();
             }).then(function (w) {
                 if (w === "stop") return;
@@ -1209,7 +1213,7 @@
                     if (o.st === "drawn") patch("/users/" + o.w + "/notifications/" + newId(), { text: "🎉 Tebrikler! “" + g.title + "” çekilişini kazandın! 2 dakika içinde onaylamak için çekiliş sayfasını aç: rubikacademy.fun/icerikler/cekilis?id=" + g.id, ts: Date.now(), pushed: false }).catch(function () {});
                 });
             });
-        }).then(function () { S.busy = false; S.drawing = false; return fetchOne(g.id); }, function () { S.busy = false; S.drawing = false; fail(); }).then(function () { renderOne(); schedule(); });
+        }).then(function () { S.busy = false; S.drawing = false; unwait(); return fetchOne(g.id); }, function () { S.busy = false; S.drawing = false; fail(); }).then(function () { unwait(); renderOne(); schedule(); });
     }
     var ROLE = {};
     function roleOf(uid) {
