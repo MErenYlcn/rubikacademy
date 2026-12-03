@@ -1034,18 +1034,23 @@
         var g = S.g, box = $("gwMgrOne"); if (!box) return;
         // eski 24 saat kuralıyla açılmış çark/rastgele çekilişlerini yöneticide kendiliğinden yeniden aç
         // katılan yokken yanlışlıkla çekilip "boş" kalan çekilişi de yeniden aç
-        if (g.drawAt > Date.now() && !S.fixing && ((g.st === "open" && !g.test && modeOf(g) !== "mini" && g.closeAt < g.drawAt) || g.st === "empty")) {
+        // (yalnız tam 24 saat önce kapanan eski kayıtlar: yöneticinin "Katılımı şimdi kapat"ı geri açılmaz)
+        if (g.drawAt > Date.now() && !S.fixing && ((g.st === "open" && !g.test && modeOf(g) !== "mini" && g.closeAt === g.drawAt - 86400000) || g.st === "empty")) {
             S.fixing = 1;
             patch("/giveaways/" + g.id, g.st === "empty" ? { st: "open", closeAt: modeOf(g) === "mini" && !g.test ? g.drawAt - 10 * 60000 : g.drawAt } : { closeAt: g.drawAt }).then(function (r) { S.fixing = 0; if (r.ok) return fetchOne(g.id).then(renderOne); }, function () { S.fixing = 0; });
         }
         var top, p = phase(g), now = Date.now(), canDraw = p === "closed" || p === "drawing" || (g.test && p === "open"), reDraw = p === "drawn" || p === "expired" || p === "claimed" || p === "empty";
+        // kayıtları erken kapat / yeniden aç: closeAt şimdiye çekilir (kurallar da closeAt'e bakar, yeni katılım hemen reddedilir)
+        var natClose = g.test ? g.drawAt : g.drawAt - (CLOSE[modeOf(g)] || 0);
+        var early = g.st === "open" && g.closeAt < natClose && now < g.drawAt, canToggle = g.st === "open" && now < g.drawAt && (p === "open" || early);
         var sl = function (ms) { var m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return d ? d + " gün" : h ? h + " sa" : (m % 60) + " dk"; }, left = sl;
         var when = p === "open" ? [left(g.closeAt - now), g.closeAt < g.drawAt ? "kayıt kapanışına" : "çekilişe"] : p === "closed" ? [left(g.drawAt - now), "çekilişe"] : p === "drawn" ? [left(g.claimBy - now), "onay süresi"] : ["—", p === "claimed" ? "onaylandı" : "bitti"];
         box.innerHTML = '<div class="gwm-head"><div class="gwm-ic">🛡</div><div><h3>Yönetim</h3><small>Bu bölümü yalnız yetkililer görür</small></div></div>' +
             '<div class="gwm-stats"><div><b>' + S.count + '</b><span>katılımcı</span></div><div><b id="gwmOk">…</b><span>onaylı</span></div><div><b' + (p === "drawn" ? ' data-left="' + g.claimBy + '"' : p === "open" ? ' data-left="' + g.closeAt + '"' : p === "closed" ? ' data-left="' + g.drawAt + '"' : '') + '>' + esc(when[0]) + '</b><span>' + when[1] + '</span></div></div>' +
             (top = p === "drawing" || p === "expired", canDraw && !top || reDraw && !top ? '<div class="gwm-main">' + (canDraw && !top ? '<button type="button" class="btn primary gw-big" id="gwDraw">' + MODE_LBL[modeOf(g)].split(" ")[0] + ' Şimdi çek</button>' : '') +
                 (reDraw && !top ? '<button type="button" class="btn gw-big' + (p === "expired" ? ' primary' : '') + '" id="gwRedraw">' + (p === "expired" ? '🔁 Sıradaki kişiyi çek' : '🔁 Yeniden çek') + '</button>' : '') + '</div>' : '') +
-            '<div class="gwm-acts"><button type="button" class="gwm-a' + (g.pin ? ' on' : '') + '" id="gwPin"><i>📌</i><span>' + (g.pin ? 'Sabitlendi<small>Kaldırmak için dokun</small>' : 'En üste sabitle<small>Listede ilk sırada görünür</small>') + '</span></button>' +
+            '<div class="gwm-acts">' + (canToggle ? '<button type="button" class="gwm-a gwm-close' + (early ? ' on' : '') + '" id="gwClose"><i>' + (early ? '🔓' : '🔒') + '</i><span>' + (early ? 'Katılımı yeniden aç<small>Kayıtları erken kapattın; çekiliş saatine kadar yeniden açılır</small>' : 'Katılımı şimdi kapat<small>Yeni kimse katılamaz; çekiliş saatini beklemeden çekebilirsin</small>') + '</span></button>' : '') +
+            '<button type="button" class="gwm-a' + (g.pin ? ' on' : '') + '" id="gwPin"><i>📌</i><span>' + (g.pin ? 'Sabitlendi<small>Kaldırmak için dokun</small>' : 'En üste sabitle<small>Listede ilk sırada görünür</small>') + '</span></button>' +
             '<button type="button" class="gwm-a" id="gwEditGw"><i>✏️</i><span>Düzenle<small>Başlık, ödül, tarih, şartlar</small></span></button>' +
             '<button type="button" class="gwm-a" id="gwLink"><i>🔗</i><span>Bağlantıyı kopyala<small>Paylaşmak için</small></span></button>' +
             '<button type="button" class="gwm-a del" id="gwDel"><i>🗑</i><span>Çekilişi sil<small>Geri alınamaz</small></span></button></div>' +
@@ -1062,6 +1067,15 @@
             patch("/giveaways/" + g.id, { pin: g.pin ? 0 : Date.now() }).then(function (r) { if (!r.ok) throw 0; return fetchOne(g.id).then(renderOne); }).catch(function () { b.disabled = false; alert("Sabitlenemedi."); });
         };
         $("gwEditGw").onclick = editGw;
+        if ($("gwClose")) $("gwClose").onclick = function () {
+            var b = this, reopen = early;
+            if (reopen && natClose <= Date.now()) { alert("Normal kapanış saati geçmiş; yeniden açılamaz."); return; }
+            askBox(reopen ? "🔓 Katılım yeniden açılsın mı?" : "🔒 Katılım şimdi kapatılsın mı?", '<p>' + (reopen ? "Kayıtlar normal kapanış saatine kadar yeniden açılır." : "Bundan sonra kimse katılamaz. Katılmış olanlar çekilişte kalır; istersen hemen <b>Şimdi çek</b>e basabilirsin.") + '</p>', reopen ? "Yeniden aç" : "Katılımı kapat", !reopen).then(function (ok) {
+                if (!ok) return; b.disabled = true;
+                patch("/giveaways/" + g.id, { closeAt: reopen ? natClose : Date.now() }).then(function (r) { if (!r.ok) throw 0; return fetchOne(g.id).then(function () { renderOne(); schedule(); }); })
+                    .catch(function () { b.disabled = false; alert(reopen ? "Yeniden açılamadı, tekrar dene." : "Kapatılamadı, tekrar dene."); });
+            });
+        };
         $("gwLink").onclick = function () {
             var u = "https://rubikacademy.fun/icerikler/cekilis?id=" + encodeURIComponent(g.id), b = this;
             var ok = function () { var sp = b.lastElementChild; sp.innerHTML = 'Kopyalandı<small>' + esc(u.replace("https://", "")) + '</small>'; b.classList.add("on"); setTimeout(function () { b.classList.remove("on"); sp.innerHTML = 'Bağlantıyı kopyala<small>Paylaşmak için</small>'; }, 2500); };
