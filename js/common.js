@@ -273,7 +273,7 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
     // sayfanın <head>'i app.css'i erken yüklediyse (ilk açılışta site görünümü yanıp sönmesin) tekrar ekleme
     if (!document.querySelector('link[href^="/styles/app.css"]')) { var ln = document.createElement("link"); ln.rel = "stylesheet"; ln.href = "/styles/app.css"; (document.head || d).appendChild(ln); }
     var path = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
-    var noBar = /\/(sanal-kup|giris)$|\/algoritmalar\/yazdir|\/kup-arena\//.test(path);
+    var noBar = /\/(sanal-kup|giris)$|\/algoritmalar\/yazdir|\/kup-arena\//.test(path) || d.classList.contains("ra-embed");
     if (noBar) d.classList.add("ra-app-nobar");
     // Android uygulaması (RAAppNative) sistem çubuklarının boşluğunu zaten kendisi bırakıyor (MainActivity);
     // WebView env(safe-area-inset-*) değerini yine de verdiği için boşluk iki kat oluyordu → uygulamada 0
@@ -664,6 +664,7 @@ function raApplySkin(k) {
 // → Firestore feedback koleksiyonu (herkes ekler, yalnız admin okur)
 var RA_RATE_NAMES = { halloween: "Halloween", yilbasi: "Yılbaşı" };
 function raRateTheme() {
+    if (document.documentElement.classList.contains("ra-embed")) return; // antrenör içinde gömülü sayfa: pencere açılmaz
     if (raMourn()) return; // 10 Kasım'da pencere açılmaz (ertesi gün sorulur)
     var k; try { k = localStorage.getItem("ra-rate-pending"); } catch (e) { return; }
     if (!k || /\/(admin|yazdir|giris|kup-arena\/baglan)/.test(location.pathname)) return;
@@ -719,6 +720,7 @@ var RA_SEASON_UI = {
         deco: function (css) { return '<svg class="ra-hw-bat" style="' + css + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>'; } }
 };
 function raSeasonOffer() {
+    if (document.documentElement.classList.contains("ra-embed")) return;
     if (raMourn()) return;
     var se = raSeasonNow(); if (!se) return;
     var U = RA_SEASON_UI[se.k]; if (!U) return;
@@ -1037,7 +1039,7 @@ if ("serviceWorker" in navigator) {
             (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || document.querySelector(".gw-modal.open, .acc-modal.open"));
     }
     function note() {
-        if (!document.body || document.getElementById("raUpd")) return;
+        if (!document.body || document.getElementById("raUpd") || document.documentElement.classList.contains("ra-embed")) return;
         var el = document.createElement("div"); el.id = "raUpd"; el.className = "ra-upd ra-noico"; el.setAttribute("role", "status");
         el.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:1200;display:flex;align-items:center;gap:8px;" +
             "max-width:calc(100% - 24px);padding:8px 8px 8px 14px;border-radius:14px;background:#17171f;color:#fff;font:700 13.5px Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)";
@@ -1357,4 +1359,25 @@ if ("serviceWorker" in navigator) {
     }
     function later() { setTimeout(check, 1500); }
     if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+})();
+
+/* =========================================================
+   GÖMÜLÜ MOD (?embed=1, antrenör sayfasındaki çerçevede açılan algoritma listeleri / CSP·CPP)
+   - Üst menü, alt sekme çubuğu, geri bağlantısı ve alt bilgi gizlenir (ana sayfada zaten var)
+   - Başka bir sayfaya giden bağlantılar çerçevede değil ana pencerede açılır
+========================================================= */
+(function () {
+    var d = document.documentElement;
+    if (!d.classList.contains("ra-embed")) return;
+    var st = document.createElement("style");
+    st.textContent = "html.ra-embed header.navbar,html.ra-embed footer,html.ra-embed .nav-bar,html.ra-embed section.bottom,html.ra-embed #raTabbar,html.ra-embed .bg-glow{display:none!important}" +
+        "html.ra-embed .page{min-height:0!important;padding-top:14px!important;padding-bottom:40px!important}html.ra-embed body{padding-bottom:0!important}";
+    (document.head || d).appendChild(st);
+    document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest && e.target.closest("a[href]");
+        if (!a || a.target) return;
+        var h = a.getAttribute("href") || "";
+        if (!h || h.charAt(0) === "#" || /^(javascript|mailto|tel):/i.test(h)) return;
+        a.target = "_top";
+    }, true);
 })();

@@ -107,7 +107,8 @@
         if (rs.error) return;
         var st = rs.state;
         lastState = st;
-        try { history.replaceState(null, "", rs.empty ? location.pathname : "?scr=" + encodeURIComponent($("scr").value.trim())); } catch (e) {}
+        var emb = /[?&]embed=1/.test(location.search) ? "embed=1" : "";
+        try { history.replaceState(null, "", rs.empty ? location.pathname + (emb ? "?" + emb : "") : "?" + (emb ? emb + "&" : "") + "scr=" + encodeURIComponent($("scr").value.trim())); } catch (e) {}
 
         if (!$("traceBox")) { renderCpp(st); return; }
         var tr = CSP.trace(st, posT, posB);
