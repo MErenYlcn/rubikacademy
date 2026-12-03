@@ -21,7 +21,7 @@
         ebot: { title: "Alt renkli kenarların sırası", how: "Çözülmüş sıraya göre ters duran çiftleri say" }
     };
 
-    var posT = 0, posB = 0, colors = PRESETS[0], shapeSet = null, timer = null, bfsTimer = null, lastState = null;
+    var posT = 0, posB = 0, colors = PRESETS[0], shapeSet = null, phaseSets = null, timer = null, bfsTimer = null, lastState = null;
     try {
         var savedC = localStorage.getItem("csp-colors");
         PRESETS.forEach(function (p) { if (p.id === savedC) colors = p; });
@@ -42,7 +42,8 @@
         var a = (deg - 15) * Math.PI / 180, s = bottom ? -1 : 1;
         return [cx - Math.sin(a) * r, cy + s * Math.cos(a) * r];
     }
-    function diagram(st, pieces, size) {
+    function diagram(st, pieces, size, mt, mb) {
+        if (mt === undefined) { mt = posT; mb = posB; }
         var keep = null;
         if (pieces) {
             keep = {};
@@ -55,7 +56,7 @@
         for (var i = 0; i < 24; i++) pat += keep && !keep[i] ? st[i][0] + "XX" : st[i];
         var svg = recolor(sq1Svg(pat, size, { horizontal: true })), extra = [];
         // sayma noktası işaretleri
-        [[50, false, 15 + 30 * posT], [150, true, 15 - 30 * posB]].forEach(function (m) {
+        [[50, false, 15 + 30 * mt], [150, true, 15 - 30 * mb]].forEach(function (m) {
             var e = P(m[0], 50, m[1], m[2], 47);
             extra.push('<line x1="' + m[0] + '" y1="50" x2="' + e[0].toFixed(2) + '" y2="' + e[1].toFixed(2) + '" stroke="#a855f7" stroke-width="2.6" stroke-linecap="round"/>' +
                 '<circle cx="' + e[0].toFixed(2) + '" cy="' + e[1].toFixed(2) + '" r="3.2" fill="#a855f7" stroke="#fff" stroke-width="1"/>');
@@ -126,6 +127,7 @@
         }).join("");
 
         renderSite(st, tr);
+        renderCpp(st);
         $("bfsOut").innerHTML = "Hesaplanıyor…";
         clearTimeout(bfsTimer);
         bfsTimer = setTimeout(function () { renderBfs(st); }, 30);
@@ -157,6 +159,48 @@
                 '<div class="algline" dir="ltr">' + esc(CSP.format(alt.full)) + "</div>";
             else html += '<p class="muted">Bu algoritmanın hiçbir hizası pariteyi önlemiyor: aşağıdaki paritesiz çözümü kullan ya da sonda parite algoritmasını yap.</p>';
         }
+        out.innerHTML = html;
+    }
+
+
+    /* ---------- CPP: sitedeki cubeshape + CO + EO ile CP adımına gel, orada pariteyi izle ---------- */
+    function stepLine(label, r) {
+        if (r.skip) return '<div class="step"><b>' + label + ":</b> zaten tamam (atla)</div>";
+        return '<div class="step"><b>' + label + ":</b> " + esc(r.name) + '<div class="algline" dir="ltr">' + esc(CSP.format(r.full) || "—") + "</div></div>";
+    }
+    function renderCpp(st) {
+        var out = $("cppOut");
+        if (!phaseSets) { out.textContent = "Algoritma listesi yükleniyor…"; return; }
+        var html = "", cur = st;
+        if (!CSP.isCube(cur)) {
+            var m = CSP.matchSiteAlgs(cur, phaseSets.shape);
+            if (!m.length) { out.textContent = "Bu şekil sitedeki cubeshape listesinde bulunamadı."; return; }
+            html += stepLine("Cubeshape", { name: m[0].name, full: m[0].full });
+            cur = CSP.apply(cur, m[0].full).state;
+        } else html += stepLine("Cubeshape", { skip: true });
+        var labels = { co: "CO (köşe yönü)", eo: "EO (kenar yönü)" };
+        for (var i = 0; i < 2; i++) {
+            var id = ["co", "eo"][i], r = CSP.solvePhase(cur, phaseSets[id], id);
+            if (!r) { out.innerHTML = html + '<p class="muted">' + labels[id] + " için eşleşen algoritma bulunamadı.</p>"; return; }
+            html += stepLine(labels[id], r);
+            cur = r.state;
+        }
+        var al = CSP.align(cur), tr = CSP.trace(al, 0, 0), cp = CSP.solvePhase(cur, phaseSets.cp, "cp");
+        html += '<div class="result-head" style="margin-top:14px"><h2>CPP İzi: ' + tr.odds + "</h2>" + pill(tr.odd) + "</div>";
+        html += '<p class="muted">CP adımına geldiğin durum (katmanlar çözülmüş hizaya çevrilmiş, okuma mor çizgiden başlar):</p>';
+        html += '<div class="parts">' + tr.parts.filter(function (x) { return !/mix$/.test(x.key); }).map(function (x) {
+            var info = PART_INFO[x.key], part = x.part;
+            return '<div class="part"><h3>' + esc(info.title) + pill(part.odd) + "</h3>" +
+                '<div class="dia" dir="ltr">' + diagram(al, part.pieces, 100, 0, 0) + "</div>" +
+                '<div class="chips" dir="ltr">' + chips(part.pieces, "side") + "</div>" +
+                '<div class="ref">Çözülmüş sıra: ' + REF[x.key].split("").map(function (c) { return '<span class="chip" style="background:' + SIDE[c] + '"></span>'; }).join("") + "</div>" +
+                '<div class="how">' + esc(info.how) + ": <b>" + part.count + "</b></div></div>";
+        }).join("") + "</div>";
+        if (cp) html += '<p class="muted" style="margin-top:12px">CP durumu: <b>' + (cp.skip ? "köşeler zaten dizili" : esc(cp.name)) + "</b></p>";
+        html += tr.odd
+            ? '<div class="verdict">' + verdict(1) + ' CP\'yi <b>tek (pariteli) CP algoritmasıyla</b> yap; böylece parite köşeleri dizerken yok olur.</div>' +
+              '<p class="muted">Sitedeki CP algoritmaları pariteyi değiştirmez: onları kullanırsan EP adımında <a href="/icerikler/algoritmalar/square1#ep">parite algoritması</a> gerekir.</p>'
+            : '<div class="verdict">' + verdict(0) + " Normal (çift) CP algoritmasını kullan.</div>";
         out.innerHTML = html;
     }
 
@@ -203,6 +247,7 @@
 
     fetch("/icerikler/algoritmalar/square1.json?v=20261203a")
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (d) { shapeSet = d.sets.filter(function (s) { return s.id === "shape"; })[0]; render(); })
+        .then(function (d) { shapeSet = d.sets.filter(function (s) { return s.id === "shape"; })[0];
+            phaseSets = {}; d.sets.forEach(function (s) { phaseSets[s.id] = s; }); render(); })
         .catch(function () { $("siteOut").textContent = "Cubeshape listesi yüklenemedi."; });
 })();

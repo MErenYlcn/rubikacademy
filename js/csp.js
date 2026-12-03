@@ -197,6 +197,43 @@
         return res;
     }
 
+
+    /* ---------- CPP: cubeshape -> CO -> EO (sitedeki algoritmalarla), sonra CP adımında parite ---------- */
+    var PHASE_KEY = {
+        co: function (x) { return x[0] === "e" ? "e" : x.slice(0, 2); },
+        eo: function (x) { return x[0] === "e" ? x.slice(0, 2) : x[0]; },
+        cp: function (x) { return x[0] === "e" ? "e" : x; }
+    };
+    function phaseKey(st, id) { return st.map(PHASE_KEY[id]).join("|"); }
+    function phaseDone(st, id) {
+        var goal = phaseKey(solved(), id);
+        for (var u = 0; u < 12; u++) for (var d = 0; d < 12; d++) if (phaseKey(turn(st, u, d), id) === goal) return true;
+        return false;
+    }
+    /* set: square1.json içindeki co / eo / cp seti. Döner: {state, name, alg, full} | {skip} | null */
+    function solvePhase(st, set, id) {
+        if (phaseDone(st, id)) return { state: st, skip: true, full: [] };
+        for (var g = 0; g < set.groups.length; g++) {
+            var cases = set.groups[g].cases;
+            for (var c = 0; c < cases.length; c++) {
+                var cs = cases[c], want = id === "cp" ? null : phaseKey(slots(cs.p), id), moves = parse(cs.alg);
+                for (var u = 0; u < 12; u++) for (var d = 0; d < 12; d++) {
+                    var t = turn(st, u, d);
+                    if (want && phaseKey(t, id) !== want) continue;
+                    var r = apply(t, moves);
+                    if (!r.error && isCube(r.state) && phaseDone(r.state, id))
+                        return { state: r.state, name: cs.name, alg: cs.alg, full: prepend(u, d, moves) };
+                }
+            }
+        }
+        return null;
+    }
+    /* Küp şeklindeki durumu çözülmüş hizaya getir (CPP izi bu hizada, sayma noktası 0'dan okunur) */
+    function align(st) {
+        var rt = rotations(kinds(st, 0), SQ_TOP), rb = rotations(kinds(st, 12), SQ_BOT);
+        return rt.length && rb.length ? turn(st, rt[0], rb[0]) : null;
+    }
+
     function randomScramble(n) {
         var st = solved(), moves = [];
         n = n || 12;
@@ -216,7 +253,7 @@
     var api = {
         SOLVED: SOLVED, slots: slots, solved: solved, parse: parse, apply: apply, turn: turn, slice: slice,
         canSlice: canSlice, trace: trace, isCube: isCube, cubeParity: cubeParity, shortestCubeshape: shortestCubeshape,
-        matchSiteAlgs: matchSiteAlgs, format: format, randomScramble: randomScramble, kinds: kinds, signed: signed
+        matchSiteAlgs: matchSiteAlgs, solvePhase: solvePhase, align: align, prepend: prepend, format: format, randomScramble: randomScramble, kinds: kinds, signed: signed
     };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     else root.CSP = api;

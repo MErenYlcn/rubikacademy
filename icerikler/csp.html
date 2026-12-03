@@ -16,7 +16,7 @@
   })();
 </script>
 
-<title>Rubik Academy - Square-1 CSP İzleyici (Cubeshape Parity)</title>
+<title>Rubik Academy - Square-1 CSP ve CPP İzleyici (Parite)</title>
 <link rel="icon" href="/icons/favicon-48.png" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -24,7 +24,7 @@
 
 <link rel="canonical" href="https://rubikacademy.fun/icerikler/csp">
 <meta name="description" content="Square-1 CSP izleyici: karıştırmayı gir, cubeshape sonunda parite çıkıp çıkmayacağını (çift/tek) gör, paritesiz cubeshape çözümünü bul.">
-<meta property="og:title" content="Rubik Academy - Square-1 CSP İzleyici (Cubeshape Parity)">
+<meta property="og:title" content="Rubik Academy - Square-1 CSP ve CPP İzleyici (Parite)">
 <meta property="og:description" content="Square-1 CSP izleyici: karıştırmayı gir, cubeshape sonunda parite çıkıp çıkmayacağını (çift/tek) gör, paritesiz cubeshape çözümünü bul.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rubikacademy.fun/icerikler/csp">
@@ -97,6 +97,10 @@ html.dark-mode .pill.odd { background: #3b1414; color: #f87171; }
 .algline { font: 700 14px/1.6 "JetBrains Mono", monospace; color: var(--primary-dark, var(--primary)); overflow-wrap: anywhere; margin: 4px 0 8px; }
 .verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0; font-size: 14.5px; color: var(--text); font-weight: 700; }
 .muted { color: var(--text-soft); font-size: 13.5px; }
+#cppOut .parts { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 560px) { #cppOut .parts { grid-template-columns: 1fr; } }
+.step { margin: 4px 0; font-size: 14px; color: var(--text-soft); }
+.step b { color: var(--text); }
 .howto ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
 details.howto > summary { cursor: pointer; font-size: 18px; font-weight: 850; color: var(--text); }
 </style>
@@ -145,8 +149,8 @@ details.howto > summary { cursor: pointer; font-size: 18px; font-weight: 850; co
 
 <section class="intro reveal">
     <div class="badge"><i></i><span>SQUARE-1 · CSP</span></div>
-    <h1><span>CSP</span> <span>İzleyici</span></h1>
-    <p>Square-1 karıştırmasını yaz; araç <b>CSP izini</b> (çift/tek) çıkarsın, sitedeki cubeshape algoritmasıyla sonunda <b>parite gelip gelmeyeceğini</b> söylesin ve gerekirse <b>paritesiz</b> bir cubeshape çözümü bulsun.</p>
+    <h1><span>CSP · CPP</span> <span>İzleyici</span></h1>
+    <p>Square-1 karıştırmasını yaz; araç <b>CSP izini</b> (çift/tek) çıkarsın, sitedeki cubeshape algoritmasıyla sonunda <b>parite gelip gelmeyeceğini</b> söylesin ve gerekirse <b>paritesiz</b> bir cubeshape çözümü bulsun. <b>CPP</b> bölümü de aynı pariteyi CP (köşe dizme) adımında yakalaman için izi çıkarır.</p>
 </section>
 
 <div class="csp-grid">
@@ -192,6 +196,12 @@ details.howto > summary { cursor: pointer; font-size: 18px; font-weight: 850; co
         <div id="siteOut" class="muted"></div>
     </section>
 
+    <section class="box" id="cppBox">
+        <h2>CPP · Köşe dizerken parite</h2>
+        <p class="muted" style="margin-bottom:10px">CSP pariteyi cubeshape yaparken yok eder; <b>CPP</b> ise CP (köşe dizme) adımında yok eder. Araç karıştırmayı sitedeki cubeshape, CO ve EO algoritmalarıyla CP adımına getirir ve orada izi çıkarır.</p>
+        <div id="cppOut" class="muted"></div>
+    </section>
+
     <section class="box" id="bfsBox">
         <h2>En kısa cubeshape çözümleri</h2>
         <div id="bfsOut" class="muted"></div>
@@ -200,13 +210,14 @@ details.howto > summary { cursor: pointer; font-size: 18px; font-weight: 850; co
 </div>
 
 <details class="box howto">
-    <summary>CSP nedir, iz nasıl çıkarılır?</summary>
+    <summary>CSP ve CPP nedir, iz nasıl çıkarılır?</summary>
     <p style="margin-top:10px"><b>CSP (CubeShape Parity)</b>: Square-1'de parite, küp şekline (cubeshape) gelmeden önce bellidir. Aynı şekil için iki farklı cubeshape yolu vardır; biri pariteyi düzeltir, biri bozar. İnceleme süresinde izi çıkarıp doğru yolu seçersen çözümün sonunda parite algoritmasına gerek kalmaz.</p>
     <ol>
         <li>Üst katmanı sayma noktasından başlayıp saat yönünde, sonra alt katmanı kendi sayma noktasından başlayıp oku.</li>
         <li><b>Üst/Alt dağılımı:</b> Köşeleri (ve ayrıca kenarları) sırayla geç; her üst renkli parçanın <i>önünde</i> kaç alt renkli parça olduğunu topla.</li>
         <li><b>Sıra:</b> Üst renkli köşelerin (ve diğer üç grubun) okuma sırasını çözülmüş sırayla karşılaştır; kaç çiftin ters sırada olduğunu say. Köşeyi, okuma yönünde önce gelen yan rengiyle tanı.</li>
         <li>Altı sayının kaçının <b>tek</b> olduğunu say: bu sayı CSP izidir. İz çift ise <span class="pill even" style="font-size:12px;padding:1px 8px">ÇİFT</span>, tek ise <span class="pill odd" style="font-size:12px;padding:1px 8px">TEK</span>.</li>
+        <li><b>CPP:</b> CO ve EO bittikten sonra, CP'ye başlamadan izi çıkar. Burada üst/alt dağılımı hep 0'dır; sadece dört sıra sayımı kalır. İz tek ise pariteli CP algoritmasını, çift ise normal CP algoritmasını kullan.</li>
         <li>Aynı şekil ve aynı sayma noktası için iz değişince sonuç da değişir: bir şekilde “çift → algoritma A, tek → algoritma B” öğrenirsen o şekilde bir daha parite yaşamazsın. Aşağıdaki kutular bunu karıştırmana göre senin yerine hesaplar.</li>
     </ol>
 </details>
