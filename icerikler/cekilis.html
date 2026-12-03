@@ -355,6 +355,18 @@
 .gw-req li.gw-rq > .gw-proofp { flex: none; width: 44px; height: 62px; max-height: none !important; object-fit: cover; object-position: top; border-radius: 8px; margin-left: auto; }
 .gw-pchint { margin: 0 0 8px !important; font-size: 12px !important; }
 @media (hover: none) { .gw-pchint { display: block !important; } .gw-pch2 { display: none; } }
+/* 🖼️ aynı görsel */
+.gw-twst { margin: 6px 0 0; font-size: 12.5px; }
+.gw-twims { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 4px 0 8px; }
+.gw-twims figure { margin: 0; padding: 5px; border-radius: 12px; background: var(--surface); border: 2px solid rgba(220,38,38,.45); }
+.gw-twims img { width: 100%; max-height: 220px; object-fit: contain; border-radius: 8px; background: #fff; display: block; cursor: zoom-in; }
+.gw-twims figcaption { font: 600 11.5px Inter, sans-serif; color: var(--text-soft); margin-top: 4px; line-height: 1.3; }
+.gw-twims figcaption b { display: block; color: var(--text); font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gw-twims.zoom { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } .gw-twims.zoom img { max-height: 70vh; cursor: zoom-out; }
+.gw-dup.tw { border-color: rgba(220,38,38,.4); }
+.gw-rvtw { margin: 8px 0; padding: 8px 10px; border-radius: 14px; background: rgba(220,38,38,.08); border: 1px solid rgba(220,38,38,.35); text-align: left; font-size: 13px; }
+.gw-rvtw .gw-twims { grid-template-columns: repeat(auto-fill, minmax(90px, 140px)); }
+.gw-rvtw .gw-twims img { max-height: 160px; }
 /* tam ekran çekiliş sahnesi (canlı yayın) */
 .gw-modal.gw-full { background: radial-gradient(80% 70% at 50% 40%, rgba(22,34,92,.94), rgba(3,5,14,.99)); backdrop-filter: blur(6px); padding: 0; }
 .gw-modal.gw-full .gw-mbox { width: 100%; max-width: none; height: 100%; max-height: none; border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 0; overflow: hidden; color: #fff; animation: none; }
@@ -718,6 +730,6 @@ html.gw-embed body > *:not(#gwModal) { visibility: hidden !important; }
 <script src="/js/common.js?v=20270141"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
 <script src="/js/account.js?v=20270141"></script>
-<script src="/js/cekilis.js?v=20261126a"></script>
+<script src="/js/cekilis.js?v=20261203a"></script>
 </body>
 </html>

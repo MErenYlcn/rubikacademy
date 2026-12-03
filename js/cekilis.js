@@ -590,7 +590,7 @@
         });
     }
     // 📱 Aynı kişi kontrolü: her kişinin bilgileri, onay / ret ve çıkarma seçimi tek pencerede
-    function dupBox(g, dupG, maybe) {
+    function dupBox(g, dupG, maybe, twOnly) {
         var pick = {};
         var stOf = function (u) { var v = revOf(u); return v === "ok" ? '<span class="gw-dpst ok">✅ Onaylı</span>' : v === "no" ? '<span class="gw-dpst no">❌ Uygun değil</span>' : '<span class="gw-dpst">⏳ Bekliyor</span>'; };
         var card = function (y, tag, out, why) {
@@ -612,9 +612,27 @@
         };
         var all = [];
         dupG.forEach(function (a) { all = all.concat(a); }); maybe.forEach(function (a) { all = all.concat(a); });
+        // 🖼️ aynı görsel grupları: görseller yan yana, altında kişiler (önce kaydeden en üstte)
+        var on = {}; (S.entries || []).forEach(function (y) { on[y.uid] = y; });
+        var pts = function (u) { return +(((S.chk || {})[u] || {}).pts) || 0; };
+        var tgs = !twOnly ? [] : (S.twinG || []).map(function (grp) {
+            var its = grp.filter(function (it) { return on[it.uid]; }), us = [];
+            its.forEach(function (it) { if (us.indexOf(it.uid) < 0) us.push(it.uid); });
+            us.sort(function (a, b) { return pts(a) - pts(b); });
+            var ex = us.some(function (u) { return (S.twin[u] || []).some(function (t) { return t.ex && us.indexOf(t.o) >= 0; }); });
+            return { its: its, us: us, ex: ex };
+        }).filter(function (t) { return t.its.length > 1; });
+        tgs.forEach(function (t) { t.us.forEach(function (u) { if (all.indexOf(on[u]) < 0) all.push(on[u]); }); });
+        var twWhy = function (t, u) { return (t.ex ? "Dosya birebir aynı" : "Aynı ekran görüntüsü (yeniden kaydedilmiş kopya)") + (pts(u) ? " · görsel kaydı " + dtY(pts(u)) : ""); };
         var okTxt = function () { var n = Object.keys(pick).length; return n ? "🗑 " + n + " hesabı çıkar" : "Çıkarılacak hesap seçilmedi"; };
-        var p = askBox("📱 Aynı kişi kontrolü",
-            '<p class="gw-note">Her kişinin bilgilerine bak; uygunsa <b>✓ Onayla</b>, aynı kişiyse <b>Çıkar</b>\'ı işaretle. Gruptaki kişilerde <span class="gw-samek">ortak çıkan</span> bilgiler turuncu görünür.</p>' +
+        var p = askBox(twOnly ? "🖼️ Aynı görsel kontrolü" : "📱 Aynı kişi kontrolü",
+            (twOnly ? '<p class="gw-note">Bu kişilerin yüklediği görsel <b>birebir aynı</b> (aynı ekran görüntüsü; saat, pil, bildirimler, profil resmi dahil her şey aynı). Aynı kanala abone olan farklı kişilerin ekranları benzer olsa da saat gibi küçük farklar olduğundan burada çıkmaz. ' +
+                'Görselleri büyütüp kontrol et; uygun değilse <b>✗ Uygun değil</b> ya da <b>Çıkar</b>. Kimse kendiliğinden çıkarılmaz.</p>' +
+                (tgs.length ? '<div class="gw-dups">' + tgs.map(function (t) {
+                    return '<div class="gw-dup tw"><div class="gw-twims">' + t.its.map(function (it) { return '<figure><img src="' + it.src + '" alt="" loading="lazy" title="Büyütmek için dokun"><figcaption><b>' + esc(on[it.uid].name || "Cuber") + '</b>' + esc(twSlot(g, it.s)) + '</figcaption></figure>'; }).join("") + '</div>' +
+                        t.us.map(function (u, k) { return card(on[u], t.us.length < 2 ? "Aynı görsel iki yerde" : k ? "Sonra kaydeden" : "Önce kaydeden", false, twWhy(t, u)); }).join("") + '</div>';
+                }).join("") + '</div>' : '<p class="gw-note">Aynı görsel bulunmadı ✓</p>') : '') +
+            (twOnly ? '' : '<p class="gw-note">Her kişinin bilgilerine bak; uygunsa <b>✓ Onayla</b>, aynı kişiyse <b>Çıkar</b>\'ı işaretle. Gruptaki kişilerde <span class="gw-samek">ortak çıkan</span> bilgiler turuncu görünür.</p>') +
             (dupG.length ? '<div class="gw-dups"><h5>📱 Kesin: aynı cihazdan katılmış</h5><p class="gw-note" style="margin:0">Her cihazdan ilk katılan kalır, diğerleri çıkarılmak üzere işaretli. İstersen değiştir.</p>' +
                 dupG.map(function (a) { return '<div class="gw-dup">' + card(a[0], "✓ İlk katılan", false) + a.slice(1).map(function (y) { return card(y, "✕ Aynı cihaz", true); }).join("") + '</div>'; }).join("") + '</div>' : '') +
             (maybe.length ? '<div class="gw-dups"><h5>🧩 Kontrol et (kesin değil)</h5><p class="gw-note" style="margin:0">Farklı tarayıcıdan, uygulamadan ya da verileri silip yeniden katılmış olabilir.</p>' +
@@ -627,8 +645,9 @@
         var sync = function () { okB.textContent = okTxt(); okB.disabled = !Object.keys(pick).length; };
         var paintRv = function (u) { Array.prototype.forEach.call(m.querySelectorAll('[data-dv][data-u="' + u + '"]'), function (b) { b.classList.toggle("on", revOf(u) === b.getAttribute("data-dv")); }); };
         sync(); markSame(m);
+        Array.prototype.forEach.call(m.querySelectorAll(".gw-twims img"), function (im) { im.onclick = function () { im.closest(".gw-twims").classList.toggle("zoom"); }; });
         Array.prototype.forEach.call(m.querySelectorAll("[data-mb]"), function (cb) {
-            cb.onchange = function () { var u = cb.getAttribute("data-mb"); if (cb.checked) pick[u] = 1; else delete pick[u]; var c = cb.closest(".gw-dp"); if (c) c.classList.toggle("x", cb.checked); sync(); };
+            cb.onchange = function () { var u = cb.getAttribute("data-mb"); if (cb.checked) pick[u] = 1; else delete pick[u]; Array.prototype.forEach.call(m.querySelectorAll('[data-mb="' + u + '"]'), function (o) { o.checked = cb.checked; var c = o.closest(".gw-dp"); if (c) c.classList.toggle("x", cb.checked); }); sync(); };
         });
         Array.prototype.forEach.call(m.querySelectorAll("[data-dv]"), function (b) {
             b.onclick = function () {
@@ -1288,6 +1307,193 @@
         return prs.length ? '<img src="' + prs[0] + '" alt="" loading="lazy" decoding="async">' + (prs.length > 1 ? '<i>' + prs.length + '</i>' : '') : proofLoading(uid) ? '<span class="gw-pld" aria-label="Yükleniyor"></span>' : '📷';
     }
     function proofLoading(uid) { var c = (S.chk || {})[uid]; return !!(c && c.pl === 0); }
+    // ---------- 🖼️ Aynı görsel kontrolü ----------
+    // Herkes aynı kanala abone olduğu için ekran görüntüleri birbirine çok benzer; bu yüzden "benzer" değil
+    // "birebir aynı görsel" aranır (birinin görselini başkasının yüklemesi, aynı görseli iki kanala koyma):
+    //  1) dosya aynen aynıysa kesin
+    //  2) değilse ön eleme: en-boy oranı (ekran şekli) + 25×50 genel ızgara + üst şerit (saat, pil, bildirim
+    //     simgeleri, profil resmi) küçük karelerle; yalnız bunlardan geçen çiftler
+    //  3) piksel piksel, küçültmeden (küçük olanın kendi çözünürlüğünde, 3×3 yumuşatılmış) karşılaştırılır.
+    //     Saat 1 dakika farklıysa (16:06 ↔ 18:56 gibi çok benzeyen rakamlar dahil), pil %1 farklıysa, profil resmi
+    //     ya da bildirim simgesi farklıysa en az bir pikselde büyük parlaklık farkı çıkar (denemede normal saat/pil
+    //     ≥ 111; soluk gri yazıda 8↔9 bile 52) → aynı sayılmaz. Yalnız rengi değişen (profil resmi) için renk farkı.
+    //     Yeniden kaydedilmiş / WhatsApp'tan geçmiş / küçültülmüş kopyada yalnız sıkıştırma gürültüsü kalır (≤ 41).
+    //     Sınır 45 (renk 90): şüphede "farklı" der; çok bozulmuş bir kopya kaçabilir ama farklı ekran "aynı" çıkmaz.
+    //     Küçültünce ince çizgiler silikleştiği için küçültme yapılmaz.
+    // Kimse kendiliğinden çıkarılmaz: yalnız işaret konur, yönetici görselleri yan yana görüp karar verir.
+    var TWF = new Map(), TWP = new Map(), twTok = 0, twSig = "";
+    function twDraw(im, W, H) {
+        var c = document.createElement("canvas"); c.width = W; c.height = H;
+        var x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+        x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.drawImage(im, 0, 0, W, H);
+        return x.getImageData(0, 0, W, H).data;
+    }
+    // kutu ortalaması: (x0,y0,w,h) bölgesini cols×rows kareye böl; ch=1 gri, ch=3 renkli
+    function twBox(d, W, x0, y0, w, h, cols, rows, ch) {
+        var o = new Float32Array(cols * rows * ch);
+        for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+            var xa = x0 + Math.floor(c * w / cols), xb = Math.max(xa + 1, x0 + Math.floor((c + 1) * w / cols)), ya = y0 + Math.floor(r * h / rows), yb = Math.max(ya + 1, y0 + Math.floor((r + 1) * h / rows));
+            var s0 = 0, s1 = 0, s2 = 0, n = (xb - xa) * (yb - ya);
+            for (var y = ya; y < yb; y++) for (var x = xa; x < xb; x++) { var k = (y * W + x) * 4; s0 += d[k]; s1 += d[k + 1]; s2 += d[k + 2]; }
+            var q = (r * cols + c) * ch;
+            if (ch === 1) o[q] = (0.299 * s0 + 0.587 * s1 + 0.114 * s2) / n; else { o[q] = s0 / n; o[q + 1] = s1 / n; o[q + 2] = s2 / n; }
+        }
+        return o;
+    }
+    // 3×3 yumuşatma, yalnız ilk "rows" satır: sıkıştırma gürültüsü azalır, yazı/simge farkı kalır. ch: 3 renkli, 1 gri
+    function twBlur(d, W, H, rows, ch) {
+        var b = new Uint8ClampedArray(W * rows * ch);
+        for (var y = 0; y < rows; y++) for (var x = 0; x < W; x++) {
+            var r = 0, g = 0, bl = 0, n = 0;
+            for (var yy = Math.max(0, y - 1); yy <= Math.min(H - 1, y + 1); yy++) for (var xx = Math.max(0, x - 1); xx <= Math.min(W - 1, x + 1); xx++) { var q = (yy * W + xx) * 4; r += d[q]; g += d[q + 1]; bl += d[q + 2]; n++; }
+            var o = (y * W + x) * ch;
+            if (ch === 1) b[o] = (0.299 * r + 0.587 * g + 0.114 * bl) / n; else { b[o] = r / n; b[o + 1] = g / n; b[o + 2] = bl / n; }
+        }
+        return b;
+    }
+    // kopya ölçütü: hiçbir pikselde parlaklık farkı 45'e, renk kanalı farkı 90'a ulaşmaz (ch: 1 gri, 3 renkli)
+    function twDiff(pa, pb, ch) {
+        if (!pa || !pb || pa.length !== pb.length) return false;
+        if (ch === 1) { for (var i = 0; i < pa.length; i++) if (Math.abs(pa[i] - pb[i]) >= 45) return false; return true; }
+        for (var j = 0; j < pa.length; j += 3) {
+            var r = pa[j] - pb[j], g = pa[j + 1] - pb[j + 1], b = pa[j + 2] - pb[j + 2];
+            if (Math.abs(0.299 * r + 0.587 * g + 0.114 * b) >= 45 || Math.abs(r) >= 90 || Math.abs(g) >= 90 || Math.abs(b) >= 90) return false;
+        }
+        return true;
+    }
+    function twImg(src) { return new Promise(function (res) { var im = new Image(); im.onload = function () { res(im.naturalWidth && im.naturalHeight ? im : null); }; im.onerror = function () { res(null); }; im.src = src; }); }
+    // görselin izi (önbellekli): oran, genel ızgara, üst şerit
+    function twFp(src) {
+        if (TWF.has(src)) return Promise.resolve(TWF.get(src));
+        return twImg(src).then(function (im) {
+            var f = null;
+            try {
+                if (im) {
+                    var w = im.naturalWidth, h = im.naturalHeight, W = 240, H = Math.max(40, Math.min(1100, Math.round(W * h / w))), d = twDraw(im, W, H), sh = Math.max(9, Math.round(H * 0.12));
+                    f = { w: w, h: h, r: w / h, g: twBox(d, W, 0, 0, W, H, 25, 50, 1), t: twBox(d, W, 0, 0, W, sh, 80, Math.max(3, Math.round(sh / 3)), 3) };
+                    // üst şerit kendi çözünürlüğünde, gri (bellek az): saat / pil farkı burada hızlıca elenir
+                    f.p = twBlur(twDraw(im, w, h), w, h, Math.max(8, Math.round(h * 0.12)), 1);
+                }
+            } catch (e) { f = null; }
+            TWF.set(src, f); return f;
+        });
+    }
+    // ön eleme: aynı ekran şekli, genel görünüm ve üst şerit neredeyse aynı mı
+    function twNear(a, b) {
+        if (Math.abs(a.r - b.r) > 0.012 * Math.max(a.r, b.r) || a.t.length !== b.t.length) return false;
+        var s = 0, lim = 4 * a.g.length, i;
+        for (i = 0; i < a.g.length; i++) { s += Math.abs(a.g[i] - b.g[i]); if (s > lim) return false; }
+        for (i = 0; i < a.t.length; i++) if (Math.abs(a.t[i] - b.t[i]) > 70) return false;
+        // genişlikleri aynıysa (aynı model telefon) üst şeridi küçültmeden karşılaştır (tam karşılaştırmayla aynı ölçüt)
+        return a.w !== b.w || a.p.length !== b.p.length || twDiff(a.p, b.p, 1);
+    }
+    // piksel düzeyi (renkli, 3×3 yumuşatılmış); son 8 görsel bellekte tutulur
+    function twPix(src, W, H) {
+        var k = W + "x" + H + "|" + src;
+        if (TWP.has(k)) { var v = TWP.get(k); TWP.delete(k); TWP.set(k, v); return Promise.resolve(v); }
+        return twImg(src).then(function (im) {
+            var b = null;
+            try {
+                if (im) {
+                    b = twBlur(twDraw(im, W, H), W, H, H, 3);
+                }
+            } catch (e) { b = null; }
+            TWP.set(k, b); if (TWP.size > 8) TWP.delete(TWP.keys().next().value);
+            return b;
+        });
+    }
+    // iki görsel birebir aynı mı (kopya), tüm görsel piksel piksel
+    function twSame(a, b) {
+        var fa = TWF.get(a), fb = TWF.get(b); if (!fa || !fb) return Promise.resolve(false);
+        var W = Math.min(fa.w, fb.w), H = fa.w === fb.w && fa.h === fb.h ? fa.h : Math.round(W * (1 / fa.r + 1 / fb.r) / 2);
+        return twPix(a, W, H).then(function (pa) { return twPix(b, W, H).then(function (pb) {
+            return twDiff(pa, pb, 3);
+        }); });
+    }
+    function twSlot(g, s) { var c = chans(g), w = waList(g); return s < 2 ? "📺 " + ((c[s] || {}).name || "Kanal " + (s + 1)) : "⭐ " + ((w[s - 2] || {}).name || "WhatsApp"); }
+    function twStat(t) { S.twSt = t; var e = $("gwTwSt"); if (e) { e.textContent = t; e.hidden = !t; } }
+    // tüm katılımcıların görsellerini tara; sonuç: S.twin[uid] = [{ s, o, os, ex }], S.twinG = gruplar
+    function twScan(g) {
+        if (!S.mgr || !g || !(g.yt || g.wa) || !S.chk || S.chkFor !== g.id) return;
+        var items = [], keys = [], wait = 0;
+        (S.entries || []).forEach(function (x) {
+            var c = S.chk[x.uid]; if (!c || x.m) return; if (c.pl === 0) wait = 1;
+            (c.proofs || []).forEach(function (src, s) { if (src && /^data:image\//.test(src)) { items.push({ uid: x.uid, s: s, src: src }); keys.push(x.uid + s + ":" + src.length); } });
+        });
+        if (wait) { twStat("🖼️ Görseller yükleniyor, sonra karşılaştırılacak…"); return; }
+        var sig = g.id + "|" + items.length + "|" + h5(keys.join(","));
+        if (sig === twSig) return; twSig = sig;
+        var tok = ++twTok, i = 0, t0 = 0;
+        // 1) izler (görsel başına bir kez, sonra önbellekten)
+        (function fps() {
+            if (tok !== twTok) return;
+            if (i >= items.length) return near();
+            var it = items[i++];
+            twFp(it.src).then(function (f) { it.f = f; if (i % 8 === 0 || i === items.length) twStat("🖼️ Görseller karşılaştırılıyor… " + i + "/" + items.length); setTimeout(fps, 0); });
+        })();
+        // 2) çiftler: birebir aynı dosya → kesin; değilse ön eleme (sayfayı kilitlememek için parça parça)
+        var found = [], cand = [], a = 0;
+        function near() {
+            if (tok !== twTok) return;
+            t0 = Date.now();
+            for (; a < items.length; a++) {
+                if (Date.now() - t0 > 30) { twStat("🖼️ Görseller karşılaştırılıyor… " + Math.round(100 * a / items.length) + "%"); setTimeout(near, 0); return; }
+                for (var b = a + 1; b < items.length; b++) {
+                    var p = items[a], q = items[b]; if (p.uid === q.uid && p.s === q.s) continue;
+                    if (p.src === q.src) found.push([p, q, 1]); else if (p.f && q.f && twNear(p.f, q.f)) cand.push([p, q]);
+                }
+            }
+            pix(0);
+        }
+        // 3) ön elemeden geçenler piksel piksel
+        function pix(k) {
+            if (tok !== twTok) return;
+            if (k >= cand.length) return done();
+            if (k % 5 === 0) twStat("🖼️ Benzer görseller inceleniyor… " + k + "/" + cand.length);
+            twSame(cand[k][0].src, cand[k][1].src).then(function (y) { if (y) found.push([cand[k][0], cand[k][1], 0]); setTimeout(function () { pix(k + 1); }, 0); });
+        }
+        function done() {
+            var tw = {}, par = {}, key = function (it) { return it.uid + "#" + it.s; };
+            var find = function (u) { while (par[u] && par[u] !== u) u = par[u]; return u; };
+            found.forEach(function (f) {
+                var p = f[0], q = f[1];
+                (tw[p.uid] = tw[p.uid] || []).push({ s: p.s, o: q.uid, os: q.s, ex: f[2] });
+                (tw[q.uid] = tw[q.uid] || []).push({ s: q.s, o: p.uid, os: p.s, ex: f[2] });
+                par[key(p)] = par[key(p)] || key(p); par[key(q)] = par[key(q)] || key(q); par[find(key(q))] = find(key(p));
+            });
+            var gr = {}; items.forEach(function (it) { if (par[key(it)]) (gr[find(key(it))] = gr[find(key(it))] || []).push(it); });
+            S.twin = tw; S.twinG = Object.keys(gr).map(function (k) { return gr[k]; });
+            S.twinFor = g.id;
+            // eski görsellerin izlerini bellekten at
+            var live = {}; items.forEach(function (it) { live[it.src] = 1; }); TWF.forEach(function (v, k) { if (!live[k]) TWF.delete(k); });
+            twStat(found.length ? "" : "🖼️ Görseller karşılaştırıldı: aynı görsel yok ✓");
+            if (S.g && S.g.id === g.id) paintCheck();
+        }
+    }
+    // bir kişinin "aynı görsel" eşleşmeleri (çıkarılmış kişiler hariç)
+    function twinsOf(uid, all) {
+        if (!S.twin || !S.g || S.twinFor !== S.g.id) return [];
+        var on = {}; (all || S.entries || []).forEach(function (y) { on[y.uid] = y; });
+        return (S.twin[uid] || []).filter(function (t) { return on[t.o]; });
+    }
+    // inceleme penceresinde: eşleşen görseller küçük olarak (kimin, hangi görseli)
+    function twRevHtml(x, all) {
+        var tw = twinsOf(x.uid, all); if (!tw.length) return "";
+        var on = {}; (all || []).forEach(function (y) { on[y.uid] = y; });
+        return '<div class="gw-rvtw"><b>🖼️ Bu kişinin görselinin birebir aynısı başka yerde de yüklenmiş:</b><div class="gw-twims">' + tw.map(function (t) {
+            var src = (((S.chk || {})[t.o] || {}).proofs || [])[t.os];
+            return '<figure>' + (src ? '<img src="' + src + '" alt="">' : '') + '<figcaption><b>' + esc(t.o === x.uid ? "Kendi görseli" : (on[t.o] || {}).name || "?") + '</b>' + esc(twSlot(S.g, t.os)) + ' = bunun ' + esc(twSlot(S.g, t.s).replace(/^\S+ /, "")) + ' görseli' + (t.ex ? ' (dosya aynı)' : '') + '</figcaption></figure>';
+        }).join("") + '</div></div>';
+    }
+    function twFlags(x, all) {
+        var by = {}, on = {}; (all || []).forEach(function (y) { on[y.uid] = y; });
+        twinsOf(x.uid, all).forEach(function (t) { (by[t.s] = by[t.s] || []).push(t); });
+        return Object.keys(by).map(function (s) {
+            var ts = by[s], self = ts.filter(function (t) { return t.o === x.uid; }), oth = ts.filter(function (t) { return t.o !== x.uid; });
+            var parts = oth.map(function (t) { return (on[t.o] || {}).name || "?"; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+            return ["bad", "🖼️ " + twSlot(S.g, +s).replace(/^\S+ /, "") + " görseli aynı: " + (parts.length ? parts.join(", ") : "") + (self.length ? (parts.length ? " · " : "") + "kendi " + self.map(function (t) { return twSlot(S.g, t.os).replace(/^\S+ /, ""); }).join(", ") + " görseliyle" : "")];
+        });
+    }
     function flagsOf(x, all) {
         var c = (S.chk || {})[x.uid] || {}, u = c.u, f = [];
         if (x.m) return [["star", isM(x.uid) ? "✋ Elle eklendi (hesapsız)" : "✋ Elle eklendi"]].concat(x.x2 ? [["star", "×2 şans"]] : []);
@@ -1296,6 +1502,7 @@
         var bn = banOf(x); if (bn) f.push(["bad", bn.self ? "⛔ Kalıcı banlı: çekilmez" : bn.dev ? "⛔ Banlı kişinin cihazından (" + (bn.b.name || "?") + ")" : "⛔ Banlı kişiyle aynı cihaz izi (" + (bn.b.name || "?") + ")"]);
         if (S.g && S.g.yt && S.chk && c.pl !== 0) chans(S.g).forEach(function (ch, i) { if (!(c.proofs || [])[i]) f.push(["bad", "📸 " + ch.name + " görseli yok"]); });
         if (devOf(x)) { var n = all.filter(function (y) { return devOf(y) === devOf(x); }).length; if (n > 1) f.push(["bad", "📱 Aynı cihaz ×" + n]); }
+        twFlags(x, all).forEach(function (t) { f.push(t); });
         (S.maybe || []).forEach(function (grp) { if (grp.some(function (y) { return y.uid === x.uid; })) f.push(["warn", "🧩 Muhtemelen aynı kişi: " + grp.filter(function (y) { return y.uid !== x.uid; }).map(function (y) { return y.name; }).join(", ")]); });
         var nm = String(x.name || "").toLocaleLowerCase("tr").trim(), sn = all.filter(function (y) { return String(y.name || "").toLocaleLowerCase("tr").trim() === nm; }).length;
         if (sn > 1) f.push(["warn", "👯 Aynı isim ×" + sn]);
@@ -1332,6 +1539,7 @@
         rows.forEach(function (r) { n[r.v || "wait"]++; if (r.f.some(function (t) { return t[0] !== "new"; })) n.sus++; if (bonusUp(r.x)) { n.wa++; if ([0, 1].some(function (i) { return hasBk(r.x, i) && !revB(r.x.uid, BK[i]); })) n.wawait++; } });
         var groups = {}; l.forEach(function (x) { if (devOf(x)) (groups[devOf(x)] = groups[devOf(x)] || []).push(x); });
         var maybe = S.maybe, maybeN = maybe.reduce(function (n, a) { return n + a.length - 1; }, 0);
+        var twN = l.filter(function (x) { return twinsOf(x.uid, l).length; }).length;
         var extra = [], dupG = []; Object.keys(groups).forEach(function (d) { var a = groups[d].slice().sort(function (p, q) { return (p.ts || 0) - (q.ts || 0); }); extra = extra.concat(a.slice(1));
             if (a.length > 1) dupG.push(a); });
         var list = rows.filter(function (r) { return tab === "all" || (tab === "sus" ? r.f.some(function (t) { return t[0] !== "new"; }) : tab === "wa" ? bonusUp(r.x) > 0 : (r.v || "wait") === tab); })
@@ -1345,8 +1553,10 @@
                 (g.wa ? '<button type="button" class="btn gw-big gw-rvgo gw-rvwa" id="gwRevWa">💬 WhatsApp görselleri<small>' + (n.wa ? (n.wawait ? n.wawait + ' bekleyen · ' : 'hepsi incelendi ✓ · ') + n.wa + ' kişi' : 'henüz yükleyen yok') + '</small></button>' : '') + '</div>' : '') +
             '<div class="gw-tabs">' + TABS.map(function (t) { return '<button type="button" data-tab="' + t[0] + '"' + (tab === t[0] ? ' class="on"' : '') + '>' + t[1] + ' <b>' + n[t[0]] + '</b></button>'; }).join("") + '</div>' +
             '<div class="gw-mrow">' + (extra.length || maybeN ? '<button type="button" class="btn sm gw-del" id="gwDupOut">📱 Aynı kişi kontrolü (' + (extra.length + maybeN) + ')</button>' : '') +
+            (twN ? '<button type="button" class="btn sm gw-del" id="gwTwOut">🖼️ Aynı görsel (' + twN + ' kişi)</button>' : '') +
             '<button type="button" class="btn sm" id="gwBans">⛔ Banlılar (' + Object.keys(S.bans || {}).length + ')</button>' +
             '<button type="button" class="btn sm" id="gwReChk">↻ Yenile</button></div>' +
+            ((g.yt || g.wa) && n.all ? '<p class="gw-note gw-twst" id="gwTwSt"' + (S.twSt ? '' : ' hidden') + '>' + esc(S.twSt || "") + '</p>' : '') +
             '<div class="gw-find"><input type="search" id="gwFind" placeholder="🔍 Katılımcı ara (ad)…" autocomplete="off" value="' + esc(S.q || "") + '"><span class="gw-findn"></span></div>' +
             '<div class="gw-plist">' + (list.map(function (r) {
                 var x = r.x, prs = (((S.chk || {})[x.uid] || {}).proofs || []).filter(Boolean), vb = revB(x.uid) || revB(x.uid, "b2"), any = r.v || vb, wt = weightOf(x);
@@ -1400,6 +1610,8 @@
         if ($("gwRevWa")) $("gwRevWa").onclick = function () { review(null, "wa"); };
         $("gwReChk").onclick = function () { this.disabled = true; this.textContent = "Yenileniyor…"; checkPeople(true); };
         if ($("gwDupOut")) $("gwDupOut").onclick = function () { dupBox(g, dupG, maybe); };
+        if ($("gwTwOut")) $("gwTwOut").onclick = function () { dupBox(g, [], [], true); };
+        setTimeout(function () { twScan(g); }, 0);
         if ($("gwBans")) $("gwBans").onclick = function () { bansBox(); };
         Array.prototype.forEach.call(box.querySelectorAll("[data-ban]"), function (b) { b.onclick = function () { banUser(l.filter(function (y) { return y.uid === b.getAttribute("data-ban"); })[0]); }; });
         Array.prototype.forEach.call(box.querySelectorAll("[data-out]"), function (b) {
@@ -1452,6 +1664,7 @@
                 '<h3 class="gw-rvname">' + esc(x.name) + '</h3>' +
                 (v || vb || vb2 ? '<p>' + (v === "ok" ? '<span class="gw-rvst ok">✅ Kanallar onaylı</span>' : v === "no" ? '<span class="gw-rvst no">❌ Uygun değil</span>' : '') + [vb, vb2].map(function (z, k) { return !z || !hasBk(x, k) ? '' : '<span class="gw-rvst ' + z + '">⭐ ' + esc(waList(S.g)[k].name) + (z === "ok" ? ' onaylı' : ' geçersiz') + '</span>'; }).join("") + '</p>' : '') +
                 (f.length ? '<div class="gw-flags" style="justify-content:center">' + f.map(function (t) { return '<span class="' + t[0] + '">' + esc(t[1]) + '</span>'; }).join("") + '</div>' : '') +
+                twRevHtml(x, l) +
                 '<div class="gw-rvstep"><div class="gw-rvdots">' + dots + '</div><b>Adım ' + (st + 1) + ' / ' + items.length + ': ' + esc(cur.cap) + '</b><small>' + (cur.kind === "wa" ? "Görselde topluluk adı ve üyelik görünmeli." : "Görselde kanal adı ve <b>Abone olundu</b> yazısı görünmeli.") + '</small></div>' +
                 '<div class="gw-rvimgs">' + items.map(function (it, n) { return '<figure class="' + (it.kind === "wa" ? "gw-rvb " : "") + (n === st ? "cur" : n < st ? "done" : "dim") + '"><figcaption>' + (n < st ? "✓ " : "") + esc(it.cap) + '</figcaption>' + (it.img ? '<img src="' + it.img + '" alt="" title="Büyütmek için dokun">' : ldg ? '<div class="gw-rvnone ld"><span class="gw-pld"></span>Görsel yükleniyor…</div>' : '<div class="gw-rvnone">Görsel yok</div>') + '</figure>'; }).join("") + '</div>' +
                 '<div class="gw-rvact"><button type="button" class="btn gw-rvno" id="gwRvNo"><kbd>1</kbd> ✗ ' + (cur.kind === "wa" ? "Bonus geçersiz" : "Uygun değil") + '</button><button type="button" class="btn" id="gwRvSkip">Atla</button><button type="button" class="btn gw-rvok" id="gwRvOk"><kbd>2</kbd> ✓ Onayla' + (st < items.length - 1 ? ' → sonraki görsel' : '') + '</button></div>' +
