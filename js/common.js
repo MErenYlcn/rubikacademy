@@ -496,7 +496,9 @@ var CVD_FAMILY = {
     "#f6c719": "Y", "#ffd21f": "Y", "#fdd835": "Y", "#ffe600": "Y",
     "#179e4f": "G", "#12a04a": "G", "#16a34a": "G", "#16b364": "G", "#2ecc71": "G",
     "#1e6fe6": "B", "#1e6fe0": "B", "#2c6fe6": "B", "#1d5bff": "B", "#4f7dff": "B",
-    "#eef2f3": "W"
+    "#eef2f3": "W",
+    /* Square-1 çizimleri (sq1Svg.js, CSP/CPP izleyici) */
+    "#e5262d": "R", "#1fa34a": "G", "#2563eb": "B", "#f8c81c": "Y"
 };
 /* pro / deu: tek türe göre seçildi (Machado 2009 benzetimi, beyaz ve gri dahil en zor ayrılan
    iki renk arasındaki OKLab farkı: protanopi 4,1 → 15,6, döteranopi 5,5 → 17,9).
@@ -509,6 +511,20 @@ var CVD_PALETTES = {
 };
 var NORMAL_SWATCH = { W: "#eef2f3", Y: "#f6c719", R: "#d12d28", O: "#ff7a1a", G: "#179e4f", B: "#2c6fe6" };
 function cvdTheme() { try { return localStorage.getItem("cvd-theme") || ""; } catch (e) { return ""; } }
+
+/* Tek bir küp rengini seçili palete çevir (inline style ile boyanan renkler için; tutuş eşlemesi uygulanmaz) */
+function raCvdColor(hex) {
+    var pal = CVD_PALETTES[cvdTheme()], fam = hex && CVD_FAMILY[String(hex).toLowerCase()];
+    return (pal && fam && pal[fam]) || hex;
+}
+/* Ayar başka sekmede/çerçevede (ör. antrenör içindeki CSP/CPP iframe'i) değişince bu sayfayı da güncelle */
+window.addEventListener("storage", function (e) {
+    if (e.key !== "cvd-theme") return;
+    var t = e.newValue || "";
+    document.documentElement.setAttribute("data-cvd", t);
+    if (document.body) { cvdRecolor(document.body); if (t) cvdWatch(); }
+    try { document.dispatchEvent(new CustomEvent("ra-cvd-change")); } catch (er) {}
+});
 
 /* Tutuş: bir sayfa window.RA_HOLD_SWAP = { Y: "W", W: "Y", ... } verirse diyagramlardaki küp renkleri
    bu eşlemeyle değiştirilir (ör. antrenörde beyaz üst tutuş). data-hold-skip içindekiler etkilenmez. */

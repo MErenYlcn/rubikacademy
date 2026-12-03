@@ -36,6 +36,8 @@
             .replace(/@T/g, colors.t).replace(/@B/g, colors.b);
     }
     function faceColor(f) { return f === "Y" ? colors.t : colors.b; }
+    /* Renk körlüğü paleti (common.js) inline style ile boyanan kutulara da uygulansın */
+    function cv(hex) { return typeof raCvdColor === "function" ? raCvdColor(hex) : hex; }
 
     /* Diyagram: pieces verilirse yalnız onlar renkli, diğerleri gri; numara = okuma sırası */
     function P(cx, cy, bottom, deg, r) {
@@ -76,14 +78,14 @@
         return pieces.map(function (p, n) {
             var bg = mode === "face" ? faceColor(p.face) : SIDE[p.side];
             var fg = (mode === "face" && bg === "#1b1d23") || mode !== "face" ? "#fff" : "#1b1d23";
-            return '<span class="chip" style="background:' + bg + ';color:' + fg + '">' + (n + 1) + "</span>";
+            return '<span class="chip" style="background:' + cv(bg) + ';color:' + fg + '">' + (n + 1) + "</span>";
         }).join("");
     }
 
     function renderPresets() {
         $("presets").innerHTML = PRESETS.map(function (p) {
             return '<button type="button" class="preset' + (p === colors ? " active" : "") + '" data-p="' + p.id + '">' +
-                '<span class="sw" style="background:' + p.t + '"></span><span class="sw" style="background:' + p.b + '"></span>' + esc(p.name) + "</button>";
+                '<span class="sw" style="background:' + cv(p.t) + '"></span><span class="sw" style="background:' + cv(p.b) + '"></span>' + esc(p.name) + "</button>";
         }).join("");
     }
 
@@ -120,7 +122,7 @@
         $("parts").innerHTML = tr.parts.map(function (x) {
             var info = PART_INFO[x.key], mix = /mix$/.test(x.key), part = x.part;
             var ref = "";
-            if (!mix) ref = '<div class="ref">Çözülmüş sıra: ' + REF[x.key].split("").map(function (c) { return '<span class="chip" style="background:' + SIDE[c] + '"></span>'; }).join("") + "</div>";
+            if (!mix) ref = '<div class="ref">Çözülmüş sıra: ' + REF[x.key].split("").map(function (c) { return '<span class="chip" style="background:' + cv(SIDE[c]) + '"></span>'; }).join("") + "</div>";
             return '<div class="part"><h3>' + esc(info.title) + pill(part.odd) + "</h3>" +
                 '<div class="dia" dir="ltr">' + diagram(st, part.pieces, 100) + "</div>" +
                 '<div class="chips" dir="ltr">' + chips(part.pieces, mix ? "face" : "side") + "</div>" + ref +
@@ -188,7 +190,7 @@
         }
         var al = CSP.align(cur), tr = CSP.trace(al, 0, 0), cp = CSP.solvePhase(cur, phaseSets.cp, "cp");
         var P = {}; tr.parts.forEach(function (x) { P[x.key] = x.part; });
-        function refChips(k) { return REF[k].split("").map(function (c) { return '<span class="chip" style="background:' + SIDE[c] + '"></span>'; }).join(""); }
+        function refChips(k) { return REF[k].split("").map(function (c) { return '<span class="chip" style="background:' + cv(SIDE[c]) + '"></span>'; }).join(""); }
         function layer(title, cKey, eKey) {
             var c = P[cKey], e = P[eKey], total = c.count + e.count, odd = total % 2 === 1;
             var pcs = c.pieces.concat(e.pieces);
