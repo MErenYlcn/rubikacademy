@@ -656,78 +656,122 @@ details.case-group[open] > summary::before { transform: rotate(45deg); }
 .manual-err.ok { color: #16a34a; }
 .manual-err { width: 100%; text-align: center; color: #dc2626; font-size: 12.5px; font-weight: 700; min-height: 1px; }
 
-/* ================= ANTRENÖR MERKEZİ (sitenin kart diliyle) ================= */
-#thHomeTop .nav-bar { display: flex; justify-content: space-between; align-items: center; }
-body.th-in #thHomeTop { display: none; }
+/* ================= ANTRENÖR MERKEZİ (ana ekran, üst çubuk, ayar paneli) ================= */
+.th-sub { margin: 6px 0 0; font-size: 14px; color: var(--text-soft); }
+.th-head { max-width: 1180px; margin: 4px auto 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.th-title { font-size: clamp(32px, 5vw, 46px); font-weight: 900; letter-spacing: -1.2px; color: var(--text); margin: 0; line-height: 1; }
+.th-icon-btn { width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+.th-icon-btn svg { width: 22px; height: 22px; }
+.th-icon-btn:hover { border-color: var(--card-border); }
+body.th-in .th-head { display: none; }
+.th-bar { max-width: 1180px; margin: 0 auto 16px; display: flex; align-items: center; gap: 12px; padding: 6px 0 14px; border-bottom: 1px solid var(--border); position: relative; }
+.th-bar[hidden] { display: none; }
+.th-back { width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+.th-back svg { width: 22px; height: 22px; }
+.th-bar-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.th-bar-t small { font-size: 12px; font-weight: 800; color: var(--text-soft); text-transform: uppercase; letter-spacing: .6px; }
+.th-bar-t b { font-size: 21px; font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.th-bar .th-icon-btn { width: 42px; height: 42px; }
+.th-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.th-seg-btn { border: 0; background: transparent; color: var(--text-soft); font: 800 13.5px Inter, sans-serif; padding: 8px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+.th-seg-btn.active { background: var(--text); color: var(--surface); }
+.th-seg[hidden] { display: none; }
 #trHome[hidden] { display: none; }
-.th-bar { max-width: 1180px; margin: 0 auto 12px; display: flex; align-items: center; gap: 12px; }
-.th-bar[hidden], .th-modes[hidden] { display: none; }
-.th-back { flex-shrink: 0; cursor: pointer; }
-.th-bar-t { flex: 1; min-width: 0; text-align: center; display: flex; flex-direction: column; }
-.th-bar-t small { font-size: 11.5px; font-weight: 900; letter-spacing: .8px; text-transform: uppercase; color: var(--text-soft); }
-.th-bar-t b { font-family: var(--font-display); font-size: clamp(22px, 3.4vw, 30px); font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.th-modes { display: flex; justify-content: center; margin: 0 auto 18px; }
-.th-modes .tool-tabs { margin: 0; }
 
-.th-trainers { max-width: 1180px; margin: 0 auto 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.th-trainers .tr-card { display: flex; align-items: center; gap: 14px; padding: 16px 16px 16px 14px; border-radius: 20px; text-align: start; cursor: pointer; font: inherit;
-    border: var(--card-bw) solid var(--card-border); box-shadow: var(--shadow); color: var(--text); transition: transform .2s ease, box-shadow .2s ease; }
-.th-trainers .tr-card:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-hover); }
-.tr-red { background: var(--tint-red); } .tr-blue { background: var(--tint-blue); } .tr-green { background: var(--tint-green); }
-html.dark-mode .tr-red { background: linear-gradient(135deg, rgba(255,91,87,.16), rgba(255,91,87,.03) 55%, var(--surface)); }
-html.dark-mode .tr-blue { background: linear-gradient(135deg, rgba(95,139,255,.18), rgba(95,139,255,.03) 55%, var(--surface)); }
-html.dark-mode .tr-green { background: linear-gradient(135deg, rgba(53,196,107,.16), rgba(53,196,107,.03) 55%, var(--surface)); }
-.tr-icon { flex-shrink: 0; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 16px; background: var(--surface); border: var(--card-bw) solid var(--card-border); }
-.tr-icon svg { width: 40px; height: 40px; }
-.tr-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.tr-text strong { font-family: var(--font-display); font-size: 17px; font-weight: 800; line-height: 1.2; }
-.tr-text span { font-size: 13px; color: var(--text-soft); line-height: 1.45; }
-.tr-go { flex-shrink: 0; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--ui-accent); border: var(--card-bw) solid var(--ink); color: var(--ui-accent-text); font-weight: 900; }
+/* Antrenör kartları */
+.hub { max-width: 1180px; margin: 0 auto 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.hub-card { --c: #3b82f6; position: relative; overflow: hidden; text-align: start; cursor: pointer; display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; row-gap: 8px; align-content: start;
+    padding: 20px; border-radius: 20px; border: 1px solid var(--border); border-inline-start: 4px solid var(--c); background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm);
+    font-family: Inter, sans-serif; transition: transform .18s, box-shadow .18s; }
+.hub-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.hub-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--c) 14%, transparent), transparent 60%); pointer-events: none; }
+.hub-card > * { position: relative; }
+.hc-blue { --c: #4f8cff; } .hc-orange { --c: #f59e0b; } .hc-green { --c: #22c55e; }
+.hc-ico { grid-row: 1 / span 2; width: 46px; height: 46px; padding: 11px; border-radius: 14px; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); box-sizing: border-box; }
+.hc-ico svg { width: 100%; height: 100%; }
+.hub-card h2 { font-size: 20px; font-weight: 900; letter-spacing: -.3px; margin: 0; align-self: center; }
+.hub-card p, .hub-card ul, .hub-card .hc-cta { grid-column: 1 / -1; }
+.hub-card p { font-size: 14px; line-height: 1.55; color: var(--text-soft); margin: 0; }
+.hub-card ul { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 7px; }
+.hub-card li { font-size: 13.5px; font-weight: 600; color: var(--text); padding-inline-start: 24px; position: relative; }
+.hub-card li::before { content: ""; position: absolute; inset-inline-start: 6px; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.hc-cta { margin-top: 4px; justify-self: start; padding: 9px 16px; border-radius: 999px; border: 2px solid var(--c); color: var(--c); font-weight: 900; font-size: 14px; transition: background .15s, color .15s; }
+.hub-card:hover .hc-cta { background: var(--c); color: #0f1115; }
 
-.lib { max-width: 1180px; margin: 0 auto; scroll-margin-top: 12px; }
-.lib-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; padding-inline-start: 14px; border-inline-start: 6px solid var(--cube-yellow, #ffd21f); }
-.lib-head h2 { font-family: var(--font-display); font-size: 26px; font-weight: 900; color: var(--text); margin: 0; }
-.bt-only { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--text-soft); cursor: pointer; }
-.bt-only input { width: 18px; height: 18px; accent-color: var(--ui-accent); cursor: pointer; }
-.pz-strip { position: sticky; top: 8px; z-index: 20; display: flex; gap: 6px; overflow-x: auto; padding: 6px; margin: 0 0 20px; border-radius: 16px;
-    background: var(--surface); border: var(--card-bw) solid var(--card-border); box-shadow: var(--shadow-sm); scrollbar-width: none; }
-.pz-strip::-webkit-scrollbar { display: none; }
-.pz-tile { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 11px; border: 0; background: transparent; color: var(--text);
-    font: 800 14px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
-.pz-tile svg { width: 28px; height: 28px; }
-.pz-tile:hover { background: var(--surface-soft, rgba(127,127,127,.12)); }
-.pz-tile.active { background: var(--ui-accent); color: var(--ui-accent-text); }
-.lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.sc2 { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 18px; color: var(--text);
-    border: var(--card-bw) solid var(--ink); background: var(--surface); box-shadow: var(--shadow-sm); transition: transform .12s, box-shadow .12s; }
-.sc2:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); }
-.sc2-main { all: unset; flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; cursor: pointer; }
-.sc2-main:focus-visible { outline: 3px solid var(--ui-accent); outline-offset: 4px; border-radius: 12px; }
-.sc2-dia { flex: none; width: 76px; height: 76px; border-radius: 12px; background: var(--diagram-bg); display: grid; place-items: center; overflow: hidden; }
-.sc2-dia svg { width: 66px !important; height: 66px !important; }
-.sc2-txt { flex: 1; min-width: 0; display: grid; gap: 3px; }
-.sc2-txt b { font-size: 17px; font-weight: 900; }
-.sc2-txt small { font-size: 12.5px; color: var(--text-soft); line-height: 1.35; }
-.sc2-prog { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--primary); }
-.sc2-prog i { flex: 1; max-width: 110px; height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; position: relative; }
-.sc2-prog i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--primary); border-radius: 99px; }
-.sc2-acts { flex: none; display: flex; flex-direction: column; gap: 6px; }
-.sc2-acts .go, .sc2-acts a { display: block; text-align: center; text-decoration: none; padding: 7px 12px; border-radius: 10px; font: 900 12.5px Inter, sans-serif; cursor: pointer; }
-.sc2-acts .go { background: var(--ui-accent); color: var(--ui-accent-text); border: var(--card-bw) solid var(--ink); }
-.sc2-acts a { color: var(--text-soft); border: 1px solid var(--border); }
-.sc2-acts a:hover { color: var(--text); }
+/* Set kütüphanesi */
+.lib { max-width: 1180px; margin: 0 auto; }
+.lib-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.lib-head h2 { font-size: 24px; font-weight: 900; letter-spacing: -.4px; color: var(--text); margin: 0; }
+.lib-note { font-size: 13px; color: var(--text-soft); margin: 0 0 14px; min-height: 1px; }
+.pz-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-bottom: 26px; }
+.pz-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px 6px 12px; border-radius: 16px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); cursor: pointer; font: 800 14px Inter, sans-serif; text-align: center; line-height: 1.15; transition: transform .15s; }
+.pz-tile:hover { transform: translateY(-2px); }
+.pz-tile svg { width: 42px; height: 42px; }
+.pz-tile.active { border: 2px solid #3b82f6; background: color-mix(in srgb, #3b82f6 14%, var(--surface)); color: var(--text); }
+.pz-tile.active span { color: #60a5fa; }
+.set-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 12px; }
+.sc2 { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 14px 10px 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); transition: border-color .15s, transform .15s; }
+.sc2:hover { border-color: #3b82f6; transform: translateY(-2px); }
+.sc2-dia { border-radius: 14px; background: var(--diagram-bg); }
+.sc2-main { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.sc2-main:focus-visible { outline: 3px solid #3b82f6; outline-offset: 4px; border-radius: 12px; }
+.sc2-dia { position: relative; width: 112px; height: 104px; display: grid; place-items: center; }
+.sc2-dia svg { width: 100% !important; height: 100% !important; max-width: 100%; max-height: 100%; }
+.sc2-meta { display: flex; align-items: center; gap: 8px; width: 80%; justify-content: center; font-size: 12px; font-weight: 800; color: var(--text-soft); }
+.sc2-meta em { font: 800 12px "JetBrains Mono", monospace; font-style: normal; color: var(--text); }
+.sc2-meta .sc2-bar { flex: 1; width: auto; margin: 0; }
+.sc2-badge { position: absolute; right: -12px; bottom: -6px; font: 800 12px "JetBrains Mono", monospace; color: var(--text); background: var(--background, #0f1115); border: 1px solid var(--border); border-radius: 8px; padding: 2px 7px; }
+.sc2-main b { font-size: 18px; font-weight: 900; color: var(--text); margin-top: 6px; }
+.sc2-main small { font-size: 13px; color: var(--text-soft); line-height: 1.35; min-height: 2.7em; }
+.sc2-bar { width: 80%; height: 5px; border-radius: 99px; background: var(--border); overflow: hidden; margin-top: 2px; }
+.sc2-bar i { display: block; height: 100%; background: #22c55e; border-radius: 99px; }
+.sc2-acts { display: flex; gap: 6px; margin-top: 8px; width: 100%; }
+.sc2-acts a, .sc2-acts button { flex: 1; text-align: center; text-decoration: none; padding: 8px 6px; border-radius: 10px; font: 800 12.5px Inter, sans-serif; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text); }
+.sc2-acts .go { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+.sc2-acts a:hover { border-color: var(--card-border); }
+.sc2.tool { border-style: dashed; }
 
+/* Antrenör / tanıma ekranında: küp seçici gizli (ana ekrandan seçilir), set sekmeleri hızlı geçiş için kalır */
 body.th-in .puzzle-pick { display: none; }
 body.th-in .setup-top { grid-template-columns: 1fr !important; }
-.tool-row[hidden], .tool-row[hidden] .tool-tabs { display: none !important; }
 
-@media (max-width: 900px) { .th-trainers { grid-template-columns: 1fr; gap: 12px; } }
+/* Ayar paneli */
+.th-sheet-bd { position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 1200; }
+.th-sheet { position: fixed; left: 50%; bottom: 0; width: min(560px, 100%); transform: translate(-50%, 105%); transition: transform .25s ease; z-index: 1201;
+    background: var(--surface); color: var(--text); border-radius: 26px 26px 0 0; border: 1px solid var(--border); padding: 10px 18px calc(22px + env(safe-area-inset-bottom)); max-height: 88vh; overflow: auto; visibility: hidden; }
+.th-sheet.show { visibility: visible; }
+.tool-row[hidden], .tool-row[hidden] .tool-tabs { display: none !important; }
+.th-sheet.show { transform: translate(-50%, 0); }
+.th-sheet-bd.show { opacity: 1; pointer-events: auto; }
+.th-grip { display: block; width: 44px; height: 5px; border-radius: 9px; background: var(--border); margin: 2px auto 10px; }
+.th-sheet-head { display: flex; justify-content: space-between; align-items: center; }
+.th-sheet-head h3 { font-size: 26px; font-weight: 900; margin: 0; }
+.th-x { border: 0; background: transparent; color: var(--text-soft); font-size: 20px; cursor: pointer; padding: 6px; }
+.th-sheet h4 { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-soft); margin: 20px 4px 8px; }
+.th-rows { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+.th-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; cursor: pointer; font-size: 15.5px; font-weight: 700; }
+.th-row + .th-row { border-top: 1px solid var(--border); }
+.th-row small { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-soft); margin-top: 3px; }
+.th-sw { appearance: none; -webkit-appearance: none; flex-shrink: 0; width: 50px; height: 30px; border-radius: 99px; background: var(--border); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
+.th-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.th-sw:checked { background: #3b82f6; }
+.th-sw:checked::after { transform: translateX(20px); }
+.th-sw:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+.th-more { display: block; margin: 16px 4px 0; font-weight: 800; font-size: 14px; color: #60a5fa; text-decoration: none; }
+
+@media (max-width: 900px) { .hub { grid-template-columns: 1fr; gap: 12px; } .hub-card ul { display: none; } .hub-card { padding: 18px; } .hc-cta { padding: 10px; } }
 @media (max-width: 560px) {
-    .lib-grid { grid-template-columns: 1fr; gap: 10px; }
-    .sc2 { padding: 10px; gap: 10px; }
-    .sc2-main { gap: 10px; }
-    .sc2-dia { width: 64px; height: 64px; }
-    .sc2-dia svg { width: 56px !important; height: 56px !important; }
+    .set-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .sc2-dia { width: 92px; height: 88px; }
+    .pz-tiles { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .pz-tile { font-size: 12px; padding: 10px 4px; }
+    .pz-tile svg { width: 34px; height: 34px; }
+    .th-bar { flex-wrap: wrap; }
+    .th-bar .th-seg { order: 3; width: 100%; }
+    .th-bar .th-seg-btn { flex: 1; }
+    .lib-head .th-seg { width: 100%; }
+    .lib-head .th-seg-btn { flex: 1; }
 }
 </style>
 
@@ -773,57 +817,75 @@ body.th-in .setup-top { grid-template-columns: 1fr !important; }
 <div class="wrap">
 
 <!-- ANTRENÖR MERKEZİ: ana ekran (antrenörler + küp + setler) · antrenör ekranı · tanıma ekranı -->
-<div id="thHomeTop">
-<nav class="nav-bar">
-    <a href="/icerikler" class="back-btn">← Geri Dön</a>
-    <button type="button" class="cvd-open" id="thGear" aria-label="Antrenör ayarları" title="Antrenör ayarları">⚙️</button>
-</nav>
-<section class="intro">
-    <div class="badge"><i></i><span>ANTRENÖR · ALGORİTMALAR</span></div>
-    <h1>Antrenör</h1>
-    <p>Bir antrenör seç ya da aşağıdan küpünü ve setini bul: aynı yerden çalışabilir ya da algoritmalara bakabilirsin.</p>
-</section>
+<div class="th-head">
+    <div><h1 class="th-title">Çalışma Alanı</h1><p class="th-sub">Antrenörler ve tüm algoritma setleri tek yerde</p></div>
+    <button type="button" class="th-icon-btn" id="thGear" aria-label="Antrenör ayarları" title="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div>
 
 <div class="th-bar" id="thBar" hidden>
-    <button type="button" class="back-btn th-back" id="thBack">← Setler</button>
+    <button type="button" class="th-back" id="thBack" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
     <div class="th-bar-t"><small id="thBarSub"></small><b id="thBarTitle"></b></div>
-    <button type="button" class="cvd-open" id="thGear2" aria-label="Antrenör ayarları" title="Antrenör ayarları">⚙️</button>
-</div>
-<div class="th-modes" id="thModeSeg" hidden>
-    <div class="tool-tabs" role="tablist">
-        <button type="button" class="tool-tab" data-tool="alg" data-m="cube" role="tab">🧊 Küple</button>
-        <button type="button" class="tool-tab" data-tool="alg" data-m="card" role="tab">🃏 Kart</button>
+    <div class="th-seg" id="thModeSeg" role="tablist">
+        <button type="button" class="th-seg-btn" data-m="cube" role="tab">🧊 Küple</button>
+        <button type="button" class="th-seg-btn" data-m="card" role="tab">🃏 Kart</button>
     </div>
+    <button type="button" class="th-icon-btn" id="thGear2" aria-label="Antrenör ayarları" title="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div>
 
 <div id="trHome">
-    <section class="th-trainers" aria-label="Antrenörler">
-        <button type="button" class="tr-card tr-red" data-go="alg">
-            <span class="tr-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#fff" stroke="#17171f" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="#f0383a" stroke="#17171f" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="#fff" stroke="#17171f" stroke-width="2.5"/><path d="M24 24 L40 8" stroke="#17171f" stroke-width="3.5" stroke-linecap="round"/><path d="M36 6 L42 6 L42 12" fill="none" stroke="#17171f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="tr-text"><strong>Algoritma Antrenörü</strong><span>Öğrendiğin case'leri karıştırma ve süreyle çalış; zorlandıkların daha sık gelsin.</span></span>
-            <span class="tr-go" aria-hidden="true">↓</span>
+    <section class="hub" aria-label="Antrenörler">
+        <button type="button" class="hub-card hc-blue" data-go="alg">
+            <span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5 15 10.5"/><path d="M9.5 2.5h5"/></svg></span>
+            <h2>Algoritma Çalış</h2>
+            <p>Karıştırmayı uygula, çöz, süreni kaydet. Zorlandığın case'ler daha sık karşına çıkar.</p>
+            <ul><li>Sadece öğrendiklerini seçebilirsin</li><li>Küple ya da küpsüz (kart) çalışma</li><li>3x3 ve 2x2'de akıllı küp</li></ul>
+            <span class="hc-cta">Setlere git ↓</span>
         </button>
-        <button type="button" class="tr-card tr-blue" data-go="recog">
-            <span class="tr-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L42 14 L24 23 L6 14 Z" fill="#ffd21f" stroke="#17171f" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 14 L24 23 L24 44 L6 35 Z" fill="#2ecc71" stroke="#17171f" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 23 L42 14 L42 35 L24 44 Z" fill="#ff7a1a" stroke="#17171f" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 17 L12 38 M18 20 L18 41 M30 20 L30 41 M36 17 L36 38" stroke="#17171f" stroke-width="1.6"/><path d="M6 21 L24 30 L42 21 M6 28 L24 37 L42 28" fill="none" stroke="#17171f" stroke-width="1.6"/></svg></span>
-            <span class="tr-text"><strong>OLL ve PLL Tanıma</strong><span>Küpe bakıp hangi OLL ya da PLL olduğunu bul; hızın ve doğruluğun ölçülsün.</span></span>
-            <span class="tr-go" aria-hidden="true">→</span>
+        <button type="button" class="hub-card hc-orange" data-go="recog">
+            <span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <h2>Hızlı Tanıma</h2>
+            <p>Küpün görüntüsünden OLL ya da PLL'in adını seç; tepki süren ve isabetin tutulur.</p>
+            <ul><li>PLL ya da OLL ile çalış</li><li>Zayıf olduğun case'leri gör</li></ul>
+            <span class="hc-cta">Tanımaya başla →</span>
         </button>
-        <button type="button" class="tr-card tr-green" data-go="cross">
-            <span class="tr-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="13" height="13" rx="2.5" fill="#4b515c" stroke="#17171f" stroke-width="2.2"/><rect x="18" y="4" width="13" height="13" rx="2.5" fill="#ffffff" stroke="#17171f" stroke-width="2.2"/><rect x="32" y="4" width="13" height="13" rx="2.5" fill="#4b515c" stroke="#17171f" stroke-width="2.2"/><rect x="4" y="18" width="13" height="13" rx="2.5" fill="#ffffff" stroke="#17171f" stroke-width="2.2"/><rect x="18" y="18" width="13" height="13" rx="2.5" fill="#ffffff" stroke="#17171f" stroke-width="2.2"/><rect x="32" y="18" width="13" height="13" rx="2.5" fill="#ffffff" stroke="#17171f" stroke-width="2.2"/><rect x="4" y="32" width="13" height="13" rx="2.5" fill="#4b515c" stroke="#17171f" stroke-width="2.2"/><rect x="18" y="32" width="13" height="13" rx="2.5" fill="#ffffff" stroke="#17171f" stroke-width="2.2"/><rect x="32" y="32" width="13" height="13" rx="2.5" fill="#4b515c" stroke="#17171f" stroke-width="2.2"/></svg></span>
-            <span class="tr-text"><strong>Cross Antrenörü</strong><span>Cross ve X-Cross'u kafanda planla, en kısa çözümle karşılaştır.</span></span>
-            <span class="tr-go" aria-hidden="true">→</span>
+        <button type="button" class="hub-card hc-green" data-go="cross">
+            <span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+            <h2>Cross Planlama</h2>
+            <p>İnceleme süresinde artıyı planla, sonra bilgisayarın en kısa çözümüyle kıyasla.</p>
+            <ul><li>Üç zorluk seviyesi</li><li>X-Cross: artı + ilk çift</li></ul>
+            <span class="hc-cta">Planlamaya başla →</span>
         </button>
     </section>
 
     <section class="lib" id="lib" aria-label="Algoritma setleri">
         <div class="lib-head">
-            <h2>Setler</h2>
-            <label class="bt-only"><input type="checkbox" id="btOnly"> <span>🧊 Yalnız akıllı küple çalışılabilenler</span></label>
+            <h2>Küpünü seç</h2>
+            <div class="th-seg" id="thDevSeg" role="tablist">
+                <button type="button" class="th-seg-btn" data-dev="std" role="tab">⏱ Timer ile</button>
+                <button type="button" class="th-seg-btn" data-dev="bt" role="tab">🧊 Akıllı küp ile</button>
+            </div>
         </div>
-        <nav class="pz-strip" id="pzTiles" aria-label="Küpler"></nav>
-        <div class="lib-grid" id="setCards"></div>
+        <p class="lib-note" id="libNote"></p>
+        <div class="pz-tiles" id="pzTiles" role="tablist"></div>
+        <div class="set-cards" id="setCards"></div>
     </section>
+</div>
+
+<!-- AYARLAR (alttan açılan panel) -->
+<div class="th-sheet-bd" id="thSheetBd"></div>
+<div class="th-sheet" id="thSheet" role="dialog" aria-modal="true" aria-labelledby="thSheetTitle">
+    <span class="th-grip" aria-hidden="true"></span>
+    <div class="th-sheet-head"><h3 id="thSheetTitle">Antrenör ayarları</h3><button type="button" class="th-x" id="thSheetX" aria-label="Kapat">✕</button></div>
+    <h4>Çözüm sonrası</h4>
+    <div class="th-rows">
+        <label class="th-row"><span>Algoritmayı göster<small>Süreyi durdurunca case adı ve çözümü açılır</small></span><input type="checkbox" class="th-sw" id="swReveal"></label>
+        <label class="th-row"><span>Süreyi kendim yazacağım<small>Ayrı bir timer kullanıyorsan sonucu elle gir</small></span><input type="checkbox" class="th-sw" id="swManual"></label>
+    </div>
+    <h4>Küp tutuşu</h4>
+    <div class="th-rows">
+        <label class="th-row"><span>Beyaz yüz yukarıda<small>Kapalıysa sarı yukarıda; yeşil hep önde</small></span><input type="checkbox" class="th-sw" id="swHold"></label>
+    </div>
+    <a class="th-more" href="/ayarlar#antrenor">Diğer ayarlar ve renk körlüğü seçenekleri →</a>
 </div>
 
 <div class="tool-row" hidden>
@@ -996,8 +1058,6 @@ body.th-in .setup-top { grid-template-columns: 1fr !important; }
         <h3 id="prefTitle" data-i18n="pref_title">⚙️ Antrenör ayarları</h3>
         <label class="pref-row"><input type="checkbox" id="prefReveal"> <span><b data-i18n="pref_reveal">Çözümden sonra algoritmayı göster</b><small data-i18n="pref_reveal_d">Kapalıyken case adı, algoritma ve Bildim/Zorlandım çıkmaz; süre kaydedilir ve sıradaki karıştırma gelir.</small></span></label>
         <label class="pref-row"><input type="checkbox" id="prefManual"> <span><b data-i18n="pref_manual">Süreyi elle gir</b><small data-i18n="pref_manual_d">Kendi zamanlayıcınla ölçtüğün süreyi yazarsın (ör. 12.34 veya 1:05.20).</small></span></label>
-        <label class="pref-row"><input type="checkbox" id="prefHold"> <span><b>Beyaz üstte tut</b><small>Kapalıyken sarı üstte; ikisinde de yeşil önde. Diyagramlar buna göre çizilir.</small></span></label>
-        <p class="cvd-note"><a href="/ayarlar#antrenor">Tüm ayarlar (renk körlüğü dostu renkler) →</a></p>
         <div class="bt-dialog-actions"><button class="btn-sm btn-bt" id="prefOk" type="button" data-i18n="pref_ok">Tamam</button></div>
     </div>
 </div>
@@ -2047,27 +2107,26 @@ function btOk(s) { return !s.noBT && (s.cube === "3x3" || s.cube === "2x2"); }
 function homeSets(pz) { return puzzleSets(pz).filter(function (s) { return dev !== "bt" || btOk(s); }); }
 
 function renderHome() {
-    document.getElementById("btOnly").checked = dev === "bt";
+    Array.prototype.forEach.call(document.querySelectorAll("#thDevSeg .th-seg-btn"), function (b) { b.classList.toggle("active", b.getAttribute("data-dev") === dev); });
+    document.getElementById("libNote").textContent = dev === "bt" ? "Akıllı küple sadece 3x3 ve 2x2 setleri çalışılabilir; seti açınca bağlantı paneli gelir." : "";
     var pzs = PUZZLES.filter(function (p) { return homeSets(p.id).length; });
     if (!pzs.some(function (p) { return p.id === homePz; })) homePz = pzs.length ? pzs[0].id : "cfop";
     document.getElementById("pzTiles").innerHTML = pzs.map(function (p) {
-        return '<button type="button" class="pz-tile' + (p.id === homePz ? " active" : "") + '" data-pz="' + p.id + '" aria-pressed="' + (p.id === homePz) + '">' +
-            puzzleIcon(p.id) + "<span>" + esc(p.label) + "</span></button>";
+        return '<button type="button" class="pz-tile' + (p.id === homePz ? " active" : "") + '" data-pz="' + p.id + '" role="tab" aria-selected="' + (p.id === homePz) + '">' +
+            puzzleIcon(p.id) + '<span>' + esc(p.label) + "</span></button>";
     }).join("");
     var html = homeSets(homePz).map(function (s) {
         var cases = DATA[s.id] || [], n = cases.length, known = s.gen ? 0 : Object.keys(markedSet(s, "known")).length, dia = "";
-        try { var rc = cases[s.gen ? 0 : Math.min(n - 1, Math.floor(n / 3))]; dia = rc ? s.draw.call(s, rc.raw || rc, 66) : ""; } catch (e) { dia = ""; }
+        try { var rc = cases[s.gen ? 0 : Math.min(cases.length - 1, Math.floor(cases.length / 3))]; dia = rc ? s.draw.call(s, rc.raw || rc, 96) : ""; } catch (e) { dia = ""; }
         var url = algUrl(s.id);
         return '<div class="sc2"><button type="button" class="sc2-main" data-set="' + s.id + '">' +
             '<span class="sc2-dia" dir="ltr">' + dia + "</span>" +
-            '<span class="sc2-txt"><b>' + esc(setLabel(s)) + "</b>" +
-            (s.gen ? '<span class="sc2-prog">' + n + " seviye</span>"
-                   : '<span class="sc2-prog">' + known + " / " + n + ' biliyorum <i style="--w:' + (n ? Math.round(known / n * 100) : 0) + '%"></i></span>') +
-            "<small>" + esc(SET_SUB[s.id] || "") + "</small></span></button>" +
-            '<div class="sc2-acts"><button type="button" class="go" data-set="' + s.id + '">Çalış</button>' +
-            (url ? '<a href="' + url + '" title="Algoritma sayfası">Algoritmalar</a>' : "") + "</div></div>";
+            "<b>" + esc(setLabel(s)) + "</b><small>" + esc(SET_SUB[s.id] || "") + "</small>" +
+            (s.gen ? '<span class="sc2-meta">' + n + " seviye</span>" : '<span class="sc2-meta"><em>' + known + "/" + n + '</em><span class="sc2-bar" aria-hidden="true"><i style="width:' + (n ? Math.round(known / n * 100) : 0) + '%"></i></span></span>') + "</button>" +
+            '<div class="sc2-acts"><button type="button" class="go" data-set="' + s.id + '">Başla</button>' +
+            (url ? '<a href="' + url + '" title="Algoritma listesi">Liste</a>' : "") + "</div></div>";
     }).join("");
-    if (homePz === "sq1") html += '<div class="sc2"><a class="sc2-main" href="/icerikler/csp"><span class="sc2-dia" style="font-size:36px">⚖️</span><span class="sc2-txt"><b>CSP · CPP İzleyici</b><small>Karıştırmanın paritesini cubeshape ya da CP adımında yakala</small></span></a><div class="sc2-acts"><a class="go" href="/icerikler/csp">Aç</a></div></div>';
+    if (homePz === "sq1") html += '<div class="sc2 tool"><a class="sc2-main" href="/icerikler/csp"><span class="sc2-dia" style="font-size:44px">⚖️</span><b>Parite İzleyici</b><small>CSP ve CPP ile pariteyi önceden gör</small></a><div class="sc2-acts"><a class="go" href="/icerikler/csp">Aç</a></div></div>';
     document.getElementById("setCards").innerHTML = html;
 }
 
@@ -2103,7 +2162,7 @@ function paintBar() {
     var pz = PUZZLES.filter(function (p) { return p.id === current.puzzle; })[0];
     document.getElementById("thBarSub").textContent = pz ? pz.label : "";
     document.getElementById("thBarTitle").textContent = setLabel(current);
-    paintTools();
+    Array.prototype.forEach.call(document.querySelectorAll("#thModeSeg .th-seg-btn"), function (b) { b.classList.toggle("active", b.getAttribute("data-m") === mode); });
 }
 function openSet(id) {
     if (busy()) return;
@@ -2134,13 +2193,14 @@ document.getElementById("trHome").addEventListener("click", function (e) {
     var sb = e.target.closest("button[data-set]");
     if (sb) openSet(sb.getAttribute("data-set"));
 });
-document.getElementById("btOnly").addEventListener("change", function () {
-    dev = this.checked ? "bt" : "std"; save(DEV_KEY, { dev: dev }); renderHome();
+document.getElementById("thDevSeg").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-dev]"); if (!b) return;
+    dev = b.getAttribute("data-dev"); save(DEV_KEY, { dev: dev }); renderHome();
 });
 document.getElementById("thModeSeg").addEventListener("click", function (e) {
     var b = e.target.closest("[data-m]"); if (!b || busy()) return;
     var mb = document.querySelector('.mode-btn[data-mode="' + b.getAttribute("data-m") + '"]'); if (mb) mb.click();
-    paintTools(); b.blur();
+    paintBar(); paintTools();
 });
 document.getElementById("thBack").addEventListener("click", function () {
     if (busy()) return;
@@ -2149,22 +2209,33 @@ document.getElementById("thBack").addEventListener("click", function () {
 });
 window.addEventListener("popstate", function () { applyUrl(); });
 
-/* Ayarlar: sitenin ayar kutusu (prefModal); tutuş seçeneği de burada (trainer-hold-v1, /ayarlar ile aynı kayıt) */
-function openPrefs() {
-    if (busy()) return;
-    var p = prefs();
-    document.getElementById("prefReveal").checked = p.reveal;
-    document.getElementById("prefManual").checked = p.manual;
-    document.getElementById("prefHold").checked = trainerHold() === "w";
-    document.getElementById("prefModal").classList.add("show");
-}
-document.getElementById("thGear").addEventListener("click", openPrefs);
-document.getElementById("thGear2").addEventListener("click", openPrefs);
-document.getElementById("prefHold").addEventListener("change", function () {
-    setTrainerHold(this.checked ? "w" : "y");
-    if (view === "home") renderHome();
-});
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.getElementById("prefModal").classList.remove("show"); });
+/* Ayar paneli: süre/gösterim tercihleri (trainer-prefs-v1) ve tutuş (trainer-hold-v1); /ayarlar ile aynı kayıtlar */
+(function () {
+    var sh = document.getElementById("thSheet"), bd = document.getElementById("thSheetBd");
+    function open() {
+        var p = prefs();
+        document.getElementById("swReveal").checked = p.reveal;
+        document.getElementById("swManual").checked = p.manual;
+        document.getElementById("swHold").checked = trainerHold() === "w";
+        sh.classList.add("show"); bd.classList.add("show");
+    }
+    function close() { sh.classList.remove("show"); bd.classList.remove("show"); }
+    document.getElementById("thGear").addEventListener("click", open);
+    document.getElementById("thGear2").addEventListener("click", function () { if (!busy()) open(); });
+    document.getElementById("thSheetX").addEventListener("click", close);
+    bd.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sh.classList.contains("show")) close(); });
+    ["swReveal", "swManual"].forEach(function (id) {
+        document.getElementById(id).addEventListener("change", function () {
+            save(PREF_KEY, { reveal: document.getElementById("swReveal").checked, manual: document.getElementById("swManual").checked });
+            applyPrefs();
+        });
+    });
+    document.getElementById("swHold").addEventListener("change", function () {
+        setTrainerHold(this.checked ? "w" : "y");
+        if (view === "home") renderHome();
+    });
+})();
 
 function applyUrl() {
     var q = new URLSearchParams(location.search), qs = q.get("set"), qt = q.get("tool");
