@@ -993,6 +993,13 @@
         return IZLE || Date.now() - g.wAt < 3 * 86400000;
     }
     function reveal(g, late) {
+        // bu cihazda giriş yapılmış ama oturum henüz geri yüklenmediyse bekle: yoksa çark "izleyen yok" diye döner,
+        // kazanan/katılımcı kendi dilimini göremez ve onay penceresi çarkın üstüne açılır
+        if (window.Account && Account.isPending && Account.isPending() && !g._rw) {
+            var once = 0;
+            Account.onChange(function () { if (once++) return; var c = S.g && S.g.id === g.id ? S.g : g; c._rw = 1; if (me() && me().uid === c.w) S.winShown = 1; reveal(c, late); });
+            return;
+        }
         var key = "ra-gw-rev:" + g.id + ":" + g.w; try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
         if (!late && Date.now() - g.wAt > 10 * 60000) return;
         seenSet(g);
@@ -1018,7 +1025,7 @@
             // sonradan izleyen kendi kapatır; canlıda kazanan olmayan için kendiliğinden kapanır
             if (canClaim) setTimeout(function () { winModal(S.g || g); }, 2600);
             else if (!late && !iWon) setTimeout(function () { if ($("gwModal").classList.contains("gw-full")) closeModal(); }, 12000);
-        });
+        }, { n: +g.n || names.length, me: iWon ? "win" : (S.joined && S.g && S.g.id === g.id ? "in" : ""), myName: myName() });
         m.onclick = function (ev) { if (ev.target === m && !iWon) closeModal(); };
     }
 
@@ -1925,7 +1932,7 @@
     /* ---------- animasyonlar: çark ve mini (slot) ---------- */
     var Draw = {
         COLORS: ["#2b50d6", "#e6252f", "#f6c719", "#179e4f", "#ff7a1a", "#7c3aed", "#0ea5e9", "#db2777"],
-        run: function (el, mode, names, winner, done) { if (!el) return; return mode === "mini" ? this.mini(el, names, winner, done) : mode === "rastgele" ? this.grid(el, names, winner, done) : this.wheel(el, names, winner, done); },
+        run: function (el, mode, names, winner, done, opt) { if (!el) return; return mode === "mini" ? this.mini(el, names, winner, done) : mode === "rastgele" ? this.grid(el, names, winner, done) : this.wheel(el, names, winner, done, opt); },
         // rastgele: katılımcı kutuları arasında ışık gezer, yavaşlayıp kazananda durur
         grid: function (el, names, winner, done) {
             var others = names.filter(function (n) { return n !== winner; });
@@ -1942,26 +1949,58 @@
                 cur = nx; cells[cur].classList.add("on"); steps++; delay = Math.min(420, delay * 1.12); setTimeout(step, delay);
             })();
         },
-        wheel: function (el, names, winner, done) {
-            // en fazla 24 dilim: kalabalıkta kazanan + rastgele 23 kişi gösterilir
+        // opt: { n: toplam katılımcı, me: "win" (izleyen kazanan) | "in" (izleyen katılımcı) | "", myName }
+        wheel: function (el, names, winner, done, opt) {
+            opt = opt || {};
+            // kalabalıkta (24+) herkes çarkta: isimsiz ince dilimler, izleyenin kendi dilimi parlar
+            if ((+opt.n || 0) > 24) return this.wheelAll(el, +opt.n, winner, done, opt);
             var others = names.filter(function (n, i) { return n !== winner || names.indexOf(winner) !== i; }).filter(function (n) { return n !== winner; });
             for (var i = others.length - 1; i > 0; i--) { var j = rnd(i + 1), t = others[i]; others[i] = others[j]; others[j] = t; }
             var wn = Math.max(1, names.filter(function (n) { return n === winner; }).length), list = others.slice(0, 24 - wn);
             for (var k = 0; k < wn; k++) list.splice(rnd(list.length + 1), 0, winner);
             if (list.length < 2) list.push("…");
             var n = list.length, seg = 360 / n, R = 140, C = this.COLORS, wi = list.indexOf(winner);
-            var p = function (a, r) { a = (a - 90) * Math.PI / 180; return (150 + r * Math.cos(a)).toFixed(2) + "," + (150 + r * Math.sin(a)).toFixed(2); };
+            var mi = opt.me === "win" ? wi : opt.me === "in" ? list.indexOf(opt.myName) : -1;
+            var p = this.pt;
             var sl = list.map(function (nm, i) {
                 var a0 = i * seg, a1 = (i + 1) * seg, col = C[i % C.length]; if (n % C.length === 1 && i === n - 1) col = C[2];
                 var dark = col === "#f6c719" || col === "#0ea5e9";
                 var label = nm.length > 12 ? nm.slice(0, 11) + "…" : nm, mid = a0 + seg / 2;
-                return '<path d="M150,150 L' + p(a0, R) + ' A' + R + ',' + R + ' 0 ' + (seg > 180 ? 1 : 0) + ',1 ' + p(a1, R) + ' Z" fill="' + col + '" stroke="#fff" stroke-width="2"/>' +
+                return '<path d="' + Draw.wedge(a0, a1, R) + '" fill="' + col + '" stroke="#fff" stroke-width="2"/>' +
                     '<text x="150" y="150" transform="rotate(' + (mid - 90) + ' 150 150) translate(' + (R - 12) + ' 0)" text-anchor="end" dominant-baseline="middle" font-size="' + (n > 16 ? 10 : n > 10 ? 12 : 14) + '" font-weight="800" fill="' + (dark ? "#15171c" : "#fff") + '" font-family="Inter,sans-serif">' + esc(label) + '</text>';
             }).join("");
+            if (mi >= 0) sl += '<path class="gw-me" d="' + Draw.wedge(mi * seg, (mi + 1) * seg, R) + '" fill="none" stroke="#fff" stroke-width="4" filter="url(#gwMeF)"/>';
+            this.spin(el, sl, wi, seg, winner, done, mi >= 0 ? "✨ Parlayan dilim sensin" : "");
+        },
+        // tüm katılımcılar: her kişi bir dilim (isimsiz); kazananın ve izleyenin yeri rastgele
+        wheelAll: function (el, n, winner, done, opt) {
+            n = Math.min(n, 1500); // çok kalabalıkta çizim hafif kalsın (dilimler zaten piksel altı)
+            var seg = 360 / n, R = 140, C = this.COLORS, wi = rnd(n), mi = -1;
+            if (opt.me === "win") mi = wi; else if (opt.me === "in") { do { mi = rnd(n); } while (mi === wi && n > 1); }
+            var st = n <= 120 ? ' stroke="rgba(255,255,255,.55)" stroke-width=".6"' : n <= 400 ? ' stroke="rgba(255,255,255,.3)" stroke-width=".3"' : '';
+            var sl = "";
+            for (var i = 0; i < n; i++) { var col = C[i % C.length]; if (n % C.length === 1 && i === n - 1) col = C[2]; sl += '<path d="' + this.wedge(i * seg, (i + 1) * seg, R) + '" fill="' + col + '"' + st + '/>'; }
+            // kazananın dilimi durunca altın rengiyle belirir
+            var ww = Math.max(seg, 3), wc = wi * seg + seg / 2;
+            sl += '<path class="gw-wwin" d="' + this.wedge(wc - ww / 2, wc + ww / 2, R) + '" fill="#fde047" stroke="#fff" stroke-width="1.5"/>';
+            if (mi >= 0) {
+                // kendi dilimin: ince olsa da görünsün diye en az 7° genişlikte parlayan beyaz dilim + "SEN"
+                var mw = Math.max(seg, 7), mc = mi * seg + seg / 2;
+                sl += '<g class="gw-me"><path d="' + this.wedge(mc - mw / 2, mc + mw / 2, R) + '" fill="#fff" stroke="#fde047" stroke-width="2" filter="url(#gwMeF)"/>' +
+                    '<text x="150" y="150" transform="rotate(' + (mc - 90) + ' 150 150) translate(' + (R - 8) + ' 0)" text-anchor="end" dominant-baseline="middle" font-size="9" font-weight="900" fill="#15171c" font-family="Inter,sans-serif">SEN</text></g>';
+            }
+            this.spin(el, sl, wi, seg, winner, done, (mi >= 0 ? "✨ Parlayan dilim sensin · " : "") + n + " katılımcının hepsi çarkta");
+        },
+        pt: function (a, r) { a = (a - 90) * Math.PI / 180; return (150 + r * Math.cos(a)).toFixed(2) + "," + (150 + r * Math.sin(a)).toFixed(2); },
+        wedge: function (a0, a1, R) { return "M150,150 L" + Draw.pt(a0, R) + " A" + R + "," + R + " 0 " + (a1 - a0 > 180 ? 1 : 0) + ",1 " + Draw.pt(a1, R) + " Z"; },
+        spin: function (el, sl, wi, seg, winner, done, leg) {
+            var p = this.pt;
             var bulbs = ""; for (var k = 0; k < 24; k++) bulbs += '<circle class="gw-bulb' + (k % 2 ? ' b2' : '') + '" cx="' + p(k * 15, 146).split(",")[0] + '" cy="' + p(k * 15, 146).split(",")[1] + '" r="2.6"/>';
-            el.innerHTML = '<div class="gw-wheel"><div class="gw-ptr"></div><svg viewBox="0 0 300 300"><defs><radialGradient id="gwHub" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e5e7eb"/></radialGradient><radialGradient id="gwShade" cx="50%" cy="50%" r="50%"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient></defs>' +
+            el.innerHTML = '<div class="gw-wheel"><div class="gw-ptr"></div><svg viewBox="0 0 300 300"><defs><radialGradient id="gwHub" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e5e7eb"/></radialGradient><radialGradient id="gwShade" cx="50%" cy="50%" r="50%"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>' +
+                '<filter id="gwMeF" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
                 '<circle cx="150" cy="150" r="150" fill="#15171c"/><g class="gw-wg">' + sl + '</g><circle cx="150" cy="150" r="140" fill="url(#gwShade)" pointer-events="none"/>' + bulbs +
-                '<circle cx="150" cy="150" r="26" fill="url(#gwHub)" stroke="#15171c" stroke-width="4"/><image href="/RubikAcademyLogo.png" x="134" y="134" width="32" height="32"/></svg></div><div class="gw-wname" id="gwWName"></div>';
+                '<circle cx="150" cy="150" r="26" fill="url(#gwHub)" stroke="#15171c" stroke-width="4"/><image href="/RubikAcademyLogo.png" x="134" y="134" width="32" height="32"/></svg></div>' +
+                (leg ? '<div class="gw-wleg">' + esc(leg) + '</div>' : '') + '<div class="gw-wname" id="gwWName"></div>';
             var g = el.querySelector(".gw-wg"), target = 360 * 6 - (wi * seg + seg / 2) + (rnd(60) - 30) / 100 * seg;
             g.style.transformOrigin = "150px 150px"; g.style.transform = "rotate(0deg)";
             var wh = el.querySelector(".gw-wheel"); wh.classList.add("spin");
