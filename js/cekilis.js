@@ -23,7 +23,8 @@
         return (function go() {
             return _fetch(url, o).then(function (r) {
                 // kota doluysa bekletme: bir kez kısa dene, sonra hemen yedeğe geç
-                if ((r.status === 429 || r.status === 503) && !S.quota && n < 1) { n++; return new Promise(function (res) { setTimeout(res, 300); }).then(go); }
+                // çekiliş sırasında kota sınırındaysa (429 arada geçiyor) pes etme: birkaç kez artan aralıkla yeniden dene
+                if ((r.status === 429 || r.status === 503) && (S.drawing ? n < 14 : !S.quota && n < 1)) { n++; return new Promise(function (res) { setTimeout(res, S.drawing ? 300 + n * 250 : 300); }).then(go); }
                 if (r.status === 429) S.quota = true; else if (r.ok) S.quota = false;
                 return r;
             });
@@ -346,15 +347,15 @@
         });
     }
     // yönetici inceleme sonuçları: { uid: "ok" | "no" }
-    function listRev(id) {
+    function listRev(id, strict) {
         var out = {};
         function page(tok) {
-            return req("/giveaways/" + id + "/rev?pageSize=300" + (tok ? "&pageToken=" + encodeURIComponent(tok) : "")).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+            return req("/giveaways/" + id + "/rev?pageSize=300" + (tok ? "&pageToken=" + encodeURIComponent(tok) : "")).then(function (r) { if (!r.ok && strict) throw new Error(r.status); return r.ok ? r.json() : {}; }).then(function (d) {
                 (d.documents || []).forEach(function (x) { var o = dec(x); out[o.id] = { v: o.v || "", b: o.b || "", b2: o.b2 || "", ts: o.ts || 0 }; });
                 return d.nextPageToken ? page(d.nextPageToken) : out;
             });
         }
-        return page().catch(function () { return out; });
+        return page().catch(function (e) { if (strict) throw e; return out; });
     }
     // Kalıcı çekiliş banı: gwban/{uid} = { name, why, by, ts, d (cihaz kimliği), f (cihaz özeti) }
     // Kurallar banlı hesabın hiçbir çekilişe katılmasına izin vermez; cihaz bilgisi aynı cihazdan açılan yeni hesapları işaretlemek için saklanır.
@@ -1159,7 +1160,8 @@
         return JSON.stringify(win.concat(oth.slice(0, 40 - win.length)).map(function (n) { return String(n).slice(0, 24); }));
     }
     function draw(redo) {
-        var g = S.g; if (!g || S.busy) return; S.busy = true;
+        var g = S.g; if (!g || S.busy) return; S.busy = true; S.drawing = true;
+        var fail = function () { alert("Veritabanı şu an çok yoğun (kota sınırı), çekiliş yapılamadı. Hiçbir şey değişmedi; birkaç saniye sonra tekrar dene."); };
         listEntries(g.id).then(function (l) {
             S.entries = l;
             // katılan yokken çekiliş yapılmaz: hiçbir şey yazmadan uyar
@@ -1176,7 +1178,7 @@
                 return (isM(w.uid) ? Promise.resolve("") : roleOf(w.uid)).then(function (r) { if (r === "askida" || r === "silindi") { pool = pool.filter(function (y) { return y.uid !== w.uid; }); return pick(); } return w; });
             }
             // yönetici incelemesi: "uygun değil" işaretlenenler hiç çekilmez; istenirse yalnız onaylananlar arasından
-            return listBans().then(function () { return listRev(g.id); }).then(function (rv) {
+            return listBans().then(function () { return listRev(g.id, true); }).then(function (rv) {
                 S.rev = rv;
                 // görsel istenen çekilişte yalnız onaylananlar çekilir; reddedilen ve bekleyen asla
                 pool = pool.filter(function (x) { var v = (rv[x.uid] || {}).v; return g.yt ? v === "ok" : v !== "no"; });
@@ -1196,17 +1198,18 @@
                 if (w && (isM(w.uid) || w.oc)) o.cAt = now;
                 if (g.man) o.man = false;
                 // aynı anda iki yöneticinin çekmesini önle: yazmadan hemen önce belge hâlâ aynı mı bak
-                return req("/giveaways/" + g.id).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+                return req("/giveaways/" + g.id).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
                     var cur = d ? dec(d) : null;
-                    if (!cur || cur.st !== g.st || (cur.w || "") !== (g.w || "")) return { ok: false };
+                    if (!cur || cur.st !== g.st || (cur.w || "") !== (g.w || "")) { alert("Çekiliş bu arada başka bir yönetici tarafından değiştirilmiş; sayfa yenileniyor."); return { ok: true, skip: 1 }; }
                     // okuma ile yazma arasında başka biri (ikinci yönetici / onaylayan kazanan) değiştirdiyse yazma
                     return patch("/giveaways/" + g.id, o, d.updateTime ? "&currentDocument.updateTime=" + encodeURIComponent(d.updateTime) : "");
                 }).then(function (r) {
-                    if (!r.ok) return;
+                    if (r.skip) return;
+                    if (!r.ok) throw new Error(r.status);
                     if (o.st === "drawn") patch("/users/" + o.w + "/notifications/" + newId(), { text: "🎉 Tebrikler! “" + g.title + "” çekilişini kazandın! 2 dakika içinde onaylamak için çekiliş sayfasını aç: rubikacademy.fun/icerikler/cekilis?id=" + g.id, ts: Date.now(), pushed: false }).catch(function () {});
                 });
             });
-        }).then(function () { S.busy = false; return fetchOne(g.id); }, function () { S.busy = false; }).then(function () { renderOne(); schedule(); });
+        }).then(function () { S.busy = false; S.drawing = false; return fetchOne(g.id); }, function () { S.busy = false; S.drawing = false; fail(); }).then(function () { renderOne(); schedule(); });
     }
     var ROLE = {};
     function roleOf(uid) {
