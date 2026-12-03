@@ -306,6 +306,7 @@ body.dark-mode .navbar {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-height: 40px; /* zil ve hesap düğmesi sonradan eklenince menü çubuğu büyüyüp sayfayı kaydırmasın */
 }
 
 .nav-links {

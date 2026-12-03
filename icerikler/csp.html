@@ -101,6 +101,26 @@ html.dark-mode .pill.odd { background: #3b1414; color: #f87171; }
 @media (max-width: 560px) { #cppOut .parts { grid-template-columns: 1fr; } }
 .step { margin: 4px 0; font-size: 14px; color: var(--text-soft); }
 .step b { color: var(--text); }
+.cpp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 6px 0 2px; }
+@media (max-width: 700px) { .cpp-grid { grid-template-columns: repeat(2, 1fr); } }
+.cpp-cell { position: relative; border-radius: 14px; padding: 14px 10px 10px; text-align: center; border: 2px solid transparent; opacity: .55; transition: opacity .2s; }
+.cpp-cell b { display: block; font-size: 15px; font-weight: 900; color: var(--text); }
+.cpp-cell small { font-size: 12.5px; font-weight: 700; }
+.cpp-cell.ok { background: rgba(34,197,94,.12); } .cpp-cell.ok small { color: #16a34a; }
+.cpp-cell.bad { background: rgba(239,68,68,.12); } .cpp-cell.bad small { color: #dc2626; }
+html.dark-mode .cpp-cell.ok small { color: #4ade80; } html.dark-mode .cpp-cell.bad small { color: #f87171; }
+.cpp-cell.on { opacity: 1; border-color: currentColor; }
+.cpp-cell.ok.on { border-color: #22c55e; } .cpp-cell.bad.on { border-color: #ef4444; }
+.cpp-here { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; font-weight: 900; padding: 1px 8px; border-radius: 99px; background: var(--text); color: var(--surface); }
+.cpp-flow { display: flex; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.cpp-fork { display: grid; gap: 8px; }
+.cpp-arr { font-weight: 900; color: var(--text-soft); }
+.cpp-step { border-radius: 12px; padding: 8px 12px 8px 10px; border: 1px solid var(--border); background: var(--surface-soft, var(--surface)); display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; opacity: .5; }
+.cpp-step.on { opacity: 1; }
+.cpp-step i { grid-row: span 2; font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 900; background: var(--border); color: var(--text); }
+.cpp-step b { font-size: 14px; color: var(--text); } .cpp-step small { font-size: 12px; color: var(--text-soft); }
+.cpp-step.ok.on { border-color: #22c55e; background: rgba(34,197,94,.1); } .cpp-step.bad.on { border-color: #ef4444; background: rgba(239,68,68,.1); }
+@media (max-width: 560px) { .cpp-flow { flex-direction: column; align-items: stretch; } .cpp-arr { transform: rotate(90deg); align-self: center; } }
 .howto ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
 details.howto > summary { cursor: pointer; font-size: 18px; font-weight: 850; color: var(--text); }
 </style>

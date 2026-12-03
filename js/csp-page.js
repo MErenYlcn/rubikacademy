@@ -201,7 +201,25 @@
         }
         var top = layer("Üst katman", "ctop", "etop"), bot = layer("Alt katman", "cbot", "ebot");
         html += '<div class="result-head" style="margin-top:14px"><h2>CPP: üst ' + (top.odd ? "olmayan" : "olası") + " · alt " + (bot.odd ? "olmayan" : "olası") + "</h2>" + verdict(top.odd !== bot.odd ? 1 : 0) + "</div>";
-        html += '<p class="muted">Kural: iki katman da olası PLL ya da ikisi de olmayan PLL ise <b>parite yok</b>; biri olası, diğeri olmayan PLL ise <b>parite var</b>. (Katmanlar çözülmüş hizaya çevrildi; numaralar mor çizgiden başlayan okuma sırası.)</p>';
+        /* 4 durum tablosu: bu karıştırmanın durumu vurgulu */
+        var par = top.odd !== bot.odd;
+        html += '<div class="cpp-grid" role="list">' + [[0, 0], [1, 1], [0, 1], [1, 0]].map(function (c) {
+            var on = (top.odd ? 1 : 0) === c[0] && (bot.odd ? 1 : 0) === c[1], p = c[0] !== c[1];
+            return '<div role="listitem" class="cpp-cell ' + (p ? "bad" : "ok") + (on ? " on" : "") + '">' +
+                (on ? '<span class="cpp-here">senin durumun</span>' : "") +
+                "<b>Üst " + (c[0] ? "✗" : "✓") + " · Alt " + (c[1] ? "✗" : "✓") + "</b><small>" + (p ? "parite var" : "parite yok") + "</small></div>";
+        }).join("") + "</div>";
+        html += '<p class="muted" style="margin-top:6px">✓ = katman 3x3\'te <b>olası</b> bir PLL (çift), ✗ = <b>olmayan</b> PLL (tek). İkisi aynıysa parite yok, farklıysa var.</p>';
+        /* akış: bu karıştırmanın yolu vurgulu */
+        html += '<div class="cpp-flow">' +
+            '<div class="cpp-step on"><i>1</i><b>İki katmana bak</b><small>köşe + kenar dizilimi</small></div><span class="cpp-arr">→</span>' +
+            '<div class="cpp-fork">' +
+              '<div class="cpp-step bad' + (par ? " on" : "") + '"><i>2</i><b>Parite var</b><small>pariteli (tek) CP algoritması</small></div>' +
+              '<div class="cpp-step ok' + (!par ? " on" : "") + '"><i>2</i><b>Parite yok</b><small>normal CP algoritması</small></div>' +
+            '</div><span class="cpp-arr">→</span>' +
+            '<div class="cpp-step on"><i>3</i><b>EP\'ye geç</b><small>paritesiz kenar dizme</small></div>' +
+        "</div>";
+        html += '<p class="muted" style="margin-top:12px">Katmanlar çözülmüş hizaya çevrildi; numaralar mor çizgiden başlayan okuma sırası.</p>';
         html += '<div class="parts">' + top.html + bot.html + "</div>";
         if (cp) html += '<p class="muted" style="margin-top:12px">CP durumu: <b>' + (cp.skip ? "köşeler zaten dizili" : esc(cp.name)) + "</b></p>";
         html += tr.odd

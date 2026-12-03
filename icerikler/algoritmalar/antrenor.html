@@ -628,6 +628,9 @@ html[dir="rtl"] .stat-table th { text-align: right; }
 .rc-thumb svg { display: block; }
 .rc-thumb small { font: 800 11px Inter, sans-serif; }
 @media (max-width: 520px) { .rc-cube { width: 200px; height: 200px; } .rc-answers { grid-template-columns: repeat(4, 1fr); } }
+/* cevaplar yüklenene kadar yer ayır (altındaki metin kaymasın) */
+.rc-answers:empty { min-height: 139px; }
+@media (max-width: 520px) { .rc-answers:empty { min-height: 286px; } }
 
 /* set satırları (gruplu) */
 #setTabs.grouped { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
@@ -690,13 +693,15 @@ body.th-in .th-head { display: none; }
 .hc-ico { grid-row: 1 / span 2; width: 46px; height: 46px; padding: 11px; border-radius: 14px; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); box-sizing: border-box; }
 .hc-ico svg { width: 100%; height: 100%; }
 .hub-card h2 { font-size: 20px; font-weight: 900; letter-spacing: -.3px; margin: 0; align-self: center; }
-.hub-card p, .hub-card ul, .hub-card .hc-cta { grid-column: 1 / -1; }
+.hub-card p, .hub-card ul, .hub-card .hc-foot { grid-column: 1 / -1; }
 .hub-card p { font-size: 14px; line-height: 1.55; color: var(--text-soft); margin: 0; }
 .hub-card ul { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 7px; }
 .hub-card li { font-size: 13.5px; font-weight: 600; color: var(--text); padding-inline-start: 24px; position: relative; }
 .hub-card li::before { content: ""; position: absolute; inset-inline-start: 6px; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
-.hc-cta { margin-top: 4px; justify-self: start; padding: 9px 16px; border-radius: 999px; border: 2px solid var(--c); color: var(--c); font-weight: 900; font-size: 14px; transition: background .15s, color .15s; }
-.hub-card:hover .hc-cta { background: var(--c); color: #0f1115; }
+.hc-foot { margin-top: 6px; padding-top: 12px; border-top: 1px dashed var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hc-stat { font-size: 13px; font-weight: 800; color: var(--c); }
+.hc-go { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); font-weight: 900; transition: background .15s, color .15s, transform .15s; }
+.hub-card:hover .hc-go { background: var(--c); color: #0f1115; transform: translateX(3px); }
 
 /* Set kütüphanesi */
 .lib { max-width: 1180px; margin: 0 auto; }
@@ -760,7 +765,14 @@ body.th-in .setup-top { grid-template-columns: 1fr !important; }
 .th-sw:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
 .th-more { display: block; margin: 16px 4px 0; font-weight: 800; font-size: 14px; color: #60a5fa; text-decoration: none; }
 
-@media (max-width: 900px) { .hub { grid-template-columns: 1fr; gap: 12px; } .hub-card ul { display: none; } .hub-card { padding: 18px; } .hc-cta { padding: 10px; } }
+@media (max-width: 900px) { .hub { grid-template-columns: 1fr; gap: 12px; } .hub-card ul { display: none; } .hub-card { padding: 18px; } }
+#trSets[hidden] { display: none; }
+/* veri yüklenirken içerik boşken alt bilgi yukarıda görünüp sonra aşağı kaymasın */
+.page { min-height: 100vh; }
+.bt-chip { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 13.5px; font-weight: 800; color: var(--text); cursor: pointer; }
+.bt-chip .th-sw { width: 40px; height: 24px; }
+.bt-chip .th-sw::after { width: 18px; height: 18px; }
+.bt-chip .th-sw:checked::after { transform: translateX(16px); }
 @media (max-width: 560px) {
     .set-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .sc2-dia { width: 92px; height: 88px; }
@@ -839,31 +851,30 @@ body.th-in .setup-top { grid-template-columns: 1fr !important; }
             <h2>Algoritma Çalış</h2>
             <p>Karıştırmayı uygula, çöz, süreni kaydet. Zorlandığın case'ler daha sık karşına çıkar.</p>
             <ul><li>Sadece öğrendiklerini seçebilirsin</li><li>Küple ya da küpsüz (kart) çalışma</li><li>3x3 ve 2x2'de akıllı küp</li></ul>
-            <span class="hc-cta">Setlere git ↓</span>
+            <span class="hc-foot"><span class="hc-stat" id="hcStatAlg">Setleri gör</span><span class="hc-go" aria-hidden="true">→</span></span>
         </button>
         <button type="button" class="hub-card hc-orange" data-go="recog">
             <span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
             <h2>Hızlı Tanıma</h2>
             <p>Küpün görüntüsünden OLL ya da PLL'in adını seç; tepki süren ve isabetin tutulur.</p>
             <ul><li>PLL ya da OLL ile çalış</li><li>Zayıf olduğun case'leri gör</li></ul>
-            <span class="hc-cta">Tanımaya başla →</span>
+            <span class="hc-foot"><span class="hc-stat" id="hcStatRecog">PLL · OLL</span><span class="hc-go" aria-hidden="true">→</span></span>
         </button>
         <button type="button" class="hub-card hc-green" data-go="cross">
             <span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
             <h2>Cross Planlama</h2>
             <p>İnceleme süresinde artıyı planla, sonra bilgisayarın en kısa çözümüyle kıyasla.</p>
             <ul><li>Üç zorluk seviyesi</li><li>X-Cross: artı + ilk çift</li></ul>
-            <span class="hc-cta">Planlamaya başla →</span>
+            <span class="hc-foot"><span class="hc-stat">Kolay · Orta · Zor</span><span class="hc-go" aria-hidden="true">→</span></span>
         </button>
     </section>
+</div>
 
+<div id="trSets" hidden>
     <section class="lib" id="lib" aria-label="Algoritma setleri">
         <div class="lib-head">
             <h2>Küpünü seç</h2>
-            <div class="th-seg" id="thDevSeg" role="tablist">
-                <button type="button" class="th-seg-btn" data-dev="std" role="tab">⏱ Timer ile</button>
-                <button type="button" class="th-seg-btn" data-dev="bt" role="tab">🧊 Akıllı küp ile</button>
-            </div>
+            <label class="bt-chip"><input type="checkbox" class="th-sw" id="btOnly"><span>🧊 Akıllı küp modu</span></label>
         </div>
         <p class="lib-note" id="libNote"></p>
         <div class="pz-tiles" id="pzTiles" role="tablist"></div>
@@ -2106,8 +2117,17 @@ function algUrl(id) { var u = ALG_URL[id]; return !u ? "" : u.charAt(0) === "/" 
 function btOk(s) { return !s.noBT && (s.cube === "3x3" || s.cube === "2x2"); }
 function homeSets(pz) { return puzzleSets(pz).filter(function (s) { return dev !== "bt" || btOk(s); }); }
 
+function renderHub() {
+    var known = 0, sets = 0;
+    SETS.forEach(function (s) { if (s.gen || !(DATA[s.id] || []).length) return; var k = Object.keys(markedSet(s, "known")).length; known += k; if (k) sets++; });
+    document.getElementById("hcStatAlg").textContent = known ? known + " case biliyorsun · " + sets + " set" : "Setleri gör";
+    try {
+        var r = JSON.parse(localStorage.getItem("recog-pll-v1") || "null");
+        document.getElementById("hcStatRecog").textContent = r && r.n ? "PLL isabet %" + Math.round(r.ok / r.n * 100) + " · " + r.n + " deneme" : "PLL · OLL";
+    } catch (e) {}
+}
 function renderHome() {
-    Array.prototype.forEach.call(document.querySelectorAll("#thDevSeg .th-seg-btn"), function (b) { b.classList.toggle("active", b.getAttribute("data-dev") === dev); });
+    document.getElementById("btOnly").checked = dev === "bt";
     document.getElementById("libNote").textContent = dev === "bt" ? "Akıllı küple sadece 3x3 ve 2x2 setleri çalışılabilir; seti açınca bağlantı paneli gelir." : "";
     var pzs = PUZZLES.filter(function (p) { return homeSets(p.id).length; });
     if (!pzs.some(function (p) { return p.id === homePz; })) homePz = pzs.length ? pzs[0].id : "cfop";
@@ -2131,31 +2151,37 @@ function renderHome() {
 }
 
 function viewUrl(v) {
-    return v === "train" && current ? "?set=" + encodeURIComponent(current.id) : v === "recog" ? "?tool=recog" : location.pathname.replace(/\.html$/, "");
+    return v === "train" && current ? "?set=" + encodeURIComponent(current.id) : v === "recog" ? "?tool=recog" : v === "sets" ? "?view=sets" : location.pathname.replace(/\.html$/, "");
 }
 function setView(v, push) {
     if (v !== view && busy()) return;
-    var prev = view;
     view = v;
     document.body.classList.toggle("th-in", v !== "home");
     document.getElementById("trHome").hidden = v !== "home";
+    document.getElementById("trSets").hidden = v !== "sets";
     document.getElementById("thBar").hidden = v === "home";
     document.getElementById("thModeSeg").hidden = v !== "train";
-    if (v === "home") {
+    document.getElementById("thBack").setAttribute("aria-label", v === "train" ? "Setlere dön" : "Ana ekrana dön");
+    if (v === "home" || v === "sets") {
         document.getElementById("toolAlg").hidden = true;
         document.getElementById("toolRecog").hidden = true;
-        if (tool === "recog" && RecogTrainer.stop) RecogTrainer.stop();
-        renderHome();
+        if (v === "home") renderHub();
+        else {
+            renderHome();
+            document.getElementById("thBarSub").textContent = "Algoritma Çalış";
+            document.getElementById("thBarTitle").textContent = "Setler";
+        }
     } else if (v === "recog") {
         selectTool("recog");
-        document.getElementById("thBarSub").textContent = "3x3";
-        document.getElementById("thBarTitle").textContent = "OLL / PLL Tanıma";
+        document.getElementById("thBarSub").textContent = "Hızlı Tanıma";
+        document.getElementById("thBarTitle").textContent = "OLL / PLL";
     } else {
         selectTool("alg");
         document.getElementById("toolAlg").hidden = false;
         paintBar();
     }
-    if (push) { try { history.pushState({ v: v, fromHome: prev === "home" }, "", viewUrl(v)); } catch (e) {} window.scrollTo(0, 0); }
+    if (push) { try { history.pushState({ v: v, inApp: true }, "", viewUrl(v)); } catch (e) {} }
+    window.scrollTo(0, 0);
 }
 function paintBar() {
     if (!current) return;
@@ -2185,17 +2211,17 @@ document.getElementById("trHome").addEventListener("click", function (e) {
         var g = go.getAttribute("data-go");
         if (g === "recog") setView("recog", true);
         else if (g === "cross") openSet("cross");
-        else document.getElementById("lib").scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
+        else setView("sets", true);
     }
+});
+document.getElementById("trSets").addEventListener("click", function (e) {
     var t = e.target.closest(".pz-tile");
     if (t) { homePz = t.getAttribute("data-pz"); save(HOMEPZ_KEY, { pz: homePz }); renderHome(); return; }
     var sb = e.target.closest("button[data-set]");
     if (sb) openSet(sb.getAttribute("data-set"));
 });
-document.getElementById("thDevSeg").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-dev]"); if (!b) return;
-    dev = b.getAttribute("data-dev"); save(DEV_KEY, { dev: dev }); renderHome();
+document.getElementById("btOnly").addEventListener("change", function () {
+    dev = this.checked ? "bt" : "std"; save(DEV_KEY, { dev: dev }); renderHome();
 });
 document.getElementById("thModeSeg").addEventListener("click", function (e) {
     var b = e.target.closest("[data-m]"); if (!b || busy()) return;
@@ -2204,8 +2230,8 @@ document.getElementById("thModeSeg").addEventListener("click", function (e) {
 });
 document.getElementById("thBack").addEventListener("click", function () {
     if (busy()) return;
-    if (history.state && history.state.fromHome) history.back();
-    else setView("home", true);
+    if (history.state && history.state.inApp) history.back();
+    else setView(view === "train" ? "sets" : "home", true);
 });
 window.addEventListener("popstate", function () { applyUrl(); });
 
@@ -2233,7 +2259,7 @@ window.addEventListener("popstate", function () { applyUrl(); });
     });
     document.getElementById("swHold").addEventListener("change", function () {
         setTrainerHold(this.checked ? "w" : "y");
-        if (view === "home") renderHome();
+        if (view === "sets") renderHome();
     });
 })();
 
@@ -2242,10 +2268,19 @@ function applyUrl() {
     var want = qs && SETS.filter(function (s) { return (s.id === qs || s.id === "roux-" + qs || s.multi === qs) && (DATA[s.id] || []).length; })[0];
     if (want) { if (!current || current.id !== want.id) selectSet(want.id); setView("train"); }
     else if (qt === "recog") setView("recog");
+    else if (q.get("view") === "sets") setView("sets");
     else setView("home");
 }
 
 document.getElementById("toolAlg").hidden = true;
+// Doğrudan bir sete / tanımaya / set listesine gelindiyse ana ekran bir an görünüp kaymasın
+(function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get("set") || q.get("view") || q.get("tool") === "recog") {
+        document.getElementById("trHome").hidden = true;
+        document.body.classList.add("th-in");
+    }
+})();
 loadAll().then(function () {
     var saved = load(SET_KEY, {});
     var q = new URLSearchParams(location.search).get("set");
