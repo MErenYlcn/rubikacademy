@@ -186,16 +186,23 @@
             cur = r.state;
         }
         var al = CSP.align(cur), tr = CSP.trace(al, 0, 0), cp = CSP.solvePhase(cur, phaseSets.cp, "cp");
-        html += '<div class="result-head" style="margin-top:14px"><h2>CPP İzi: ' + tr.odds + "</h2>" + pill(tr.odd) + "</div>";
-        html += '<p class="muted">CP adımına geldiğin durum (katmanlar çözülmüş hizaya çevrilmiş, okuma mor çizgiden başlar):</p>';
-        html += '<div class="parts">' + tr.parts.filter(function (x) { return !/mix$/.test(x.key); }).map(function (x) {
-            var info = PART_INFO[x.key], part = x.part;
-            return '<div class="part"><h3>' + esc(info.title) + pill(part.odd) + "</h3>" +
-                '<div class="dia" dir="ltr">' + diagram(al, part.pieces, 100, 0, 0) + "</div>" +
-                '<div class="chips" dir="ltr">' + chips(part.pieces, "side") + "</div>" +
-                '<div class="ref">Çözülmüş sıra: ' + REF[x.key].split("").map(function (c) { return '<span class="chip" style="background:' + SIDE[c] + '"></span>'; }).join("") + "</div>" +
-                '<div class="how">' + esc(info.how) + ": <b>" + part.count + "</b></div></div>";
-        }).join("") + "</div>";
+        var P = {}; tr.parts.forEach(function (x) { P[x.key] = x.part; });
+        function refChips(k) { return REF[k].split("").map(function (c) { return '<span class="chip" style="background:' + SIDE[c] + '"></span>'; }).join(""); }
+        function layer(title, cKey, eKey) {
+            var c = P[cKey], e = P[eKey], total = c.count + e.count, odd = total % 2 === 1;
+            var pcs = c.pieces.concat(e.pieces);
+            return { odd: odd, html: '<div class="part"><h3>' + title + '<span class="pill ' + (odd ? "odd" : "even") + '">' + (odd ? "OLMAYAN PLL" : "OLASI PLL") + "</span></h3>" +
+                '<div class="dia" dir="ltr">' + diagram(al, pcs, 100, 0, 0) + "</div>" +
+                '<div class="how"><b>Köşeler</b> (1–4):</div><div class="chips" dir="ltr">' + chips(c.pieces, "side") + '</div><div class="ref">Çözülmüş sıra: ' + refChips(cKey) + "</div>" +
+                '<div class="how">Ters duran çift: <b>' + c.count + "</b></div>" +
+                '<div class="how" style="margin-top:8px"><b>Kenarlar</b> (5–8):</div><div class="chips" dir="ltr">' + chips(e.pieces, "side").replace(/>(\d)</g, function (m, n) { return ">" + (+n + 4) + "<"; }) + '</div><div class="ref">Çözülmüş sıra: ' + refChips(eKey) + "</div>" +
+                '<div class="how">Ters duran çift: <b>' + e.count + "</b></div>" +
+                '<div class="how" style="margin-top:8px">Toplam ' + c.count + " + " + e.count + " = <b>" + total + "</b> → " + (odd ? "tek → katman 3x3'te olmayan bir PLL" : "çift → katman 3x3'te olası bir PLL") + "</div></div>" };
+        }
+        var top = layer("Üst katman", "ctop", "etop"), bot = layer("Alt katman", "cbot", "ebot");
+        html += '<div class="result-head" style="margin-top:14px"><h2>CPP: üst ' + (top.odd ? "olmayan" : "olası") + " · alt " + (bot.odd ? "olmayan" : "olası") + "</h2>" + verdict(top.odd !== bot.odd ? 1 : 0) + "</div>";
+        html += '<p class="muted">Kural: iki katman da olası PLL ya da ikisi de olmayan PLL ise <b>parite yok</b>; biri olası, diğeri olmayan PLL ise <b>parite var</b>. (Katmanlar çözülmüş hizaya çevrildi; numaralar mor çizgiden başlayan okuma sırası.)</p>';
+        html += '<div class="parts">' + top.html + bot.html + "</div>";
         if (cp) html += '<p class="muted" style="margin-top:12px">CP durumu: <b>' + (cp.skip ? "köşeler zaten dizili" : esc(cp.name)) + "</b></p>";
         html += tr.odd
             ? '<div class="verdict">' + verdict(1) + ' CP\'yi <b>tek (pariteli) CP algoritmasıyla</b> yap; böylece parite köşeleri dizerken yok olur.</div>' +
