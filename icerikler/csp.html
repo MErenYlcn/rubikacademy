@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+
+<script>
+  (function() {
+    var savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") { document.documentElement.classList.add("dark-mode"); }
+    var savedLang = localStorage.getItem("site-lang") || "tr";
+    document.documentElement.setAttribute("lang", savedLang);
+    document.documentElement.setAttribute("dir", savedLang === "ar" ? "rtl" : "ltr");
+  })();
+</script>
+
+<title>Rubik Academy - Square-1 CSP İzleyici (Cubeshape Parity)</title>
+<link rel="icon" href="/icons/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b0d14">
+
+<link rel="canonical" href="https://rubikacademy.fun/icerikler/csp">
+<meta name="description" content="Square-1 CSP izleyici: karıştırmayı gir, cubeshape sonunda parite çıkıp çıkmayacağını (çift/tek) gör, paritesiz cubeshape çözümünü bul.">
+<meta property="og:title" content="Rubik Academy - Square-1 CSP İzleyici (Cubeshape Parity)">
+<meta property="og:description" content="Square-1 CSP izleyici: karıştırmayı gir, cubeshape sonunda parite çıkıp çıkmayacağını (çift/tek) gör, paritesiz cubeshape çözümünü bul.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubikacademy.fun/icerikler/csp">
+<meta property="og:image" content="https://rubikacademy.fun/og/square1.png?v=20270141">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rubikacademy.fun/og/square1.png?v=20270141">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles/common.css?v=20270141">
+<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
+<script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
+
+<style>
+.wrap { max-width: 1180px; margin: 0 auto; }
+.intro { text-align: center; margin: 0 auto 26px; max-width: 780px; }
+.intro .badge { margin-bottom: 14px; }
+.intro h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -1.5px; font-weight: 900; color: var(--text); margin-bottom: 14px; }
+.intro h1 span + span { color: var(--primary); }
+.intro p { color: var(--text-soft); font-size: 15.5px; line-height: 1.7; }
+.box { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 22px; margin-bottom: 20px; }
+.box h2 { font-size: 20px; font-weight: 850; letter-spacing: -.3px; color: var(--text); margin-bottom: 12px; }
+.box p, .box li { color: var(--text-soft); font-size: 14.5px; line-height: 1.7; }
+.box b { color: var(--text); }
+.csp-grid { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .csp-grid { grid-template-columns: 1fr; } }
+.lbl { display: block; font-size: 13px; font-weight: 800; color: var(--text); margin: 0 0 6px; }
+.scr-input { width: 100%; min-height: 86px; resize: vertical; border-radius: 14px; border: var(--card-bw) solid var(--border); background: var(--surface-soft, var(--surface)); color: var(--text); font: 600 14px/1.5 "JetBrains Mono", monospace; padding: 10px 12px; box-sizing: border-box; }
+.scr-input:focus { outline: 3px solid var(--primary); outline-offset: 1px; }
+.scr-err { color: #ef4444; font-size: 13px; font-weight: 700; margin-top: 6px; min-height: 18px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.cbtn { border: var(--card-bw) solid var(--ink, var(--border)); border-radius: 12px; padding: 8px 14px; cursor: pointer; font: 800 13.5px "Inter", sans-serif; background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+.cbtn:hover { background: var(--ui-accent); color: var(--ui-accent-text); }
+.cbtn.sm { padding: 5px 11px; min-width: 38px; }
+.side-sec { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+.pos-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: var(--text); }
+.pos-row span.v { font: 700 13px "JetBrains Mono", monospace; color: var(--text-soft); min-width: 46px; text-align: center; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--border); border-radius: 10px; padding: 5px 9px; cursor: pointer; background: var(--surface); color: var(--text); font: 700 12.5px "Inter", sans-serif; }
+.preset.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary) inset; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #8d95a3; vertical-align: middle; }
+.result-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; }
+.result-head h2 { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 900; }
+.pill { display: inline-block; padding: 4px 14px; border-radius: 999px; font: 900 16px "Inter", sans-serif; }
+.pill.even { background: #dcfce7; color: #15803d; }
+.pill.odd { background: #fee2e2; color: #b91c1c; }
+html.dark-mode .pill.even { background: #123524; color: #4ade80; }
+html.dark-mode .pill.odd { background: #3b1414; color: #f87171; }
+.scr-diagram { display: flex; justify-content: center; padding: 10px; border-radius: 16px; background: var(--diagram-bg); margin-bottom: 16px; }
+.scr-diagram svg { width: min(100%, 360px); height: auto; }
+.parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 1100px) { .parts { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .parts { grid-template-columns: 1fr; } }
+.part { border: var(--card-bw) solid var(--border); border-radius: 16px; padding: 12px; background: var(--surface-soft, var(--surface)); }
+.part h3 { font-size: 14px; font-weight: 900; color: var(--text); margin: 0 0 6px; display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.part .pill { font-size: 12px; padding: 2px 10px; }
+.part .dia { display: flex; justify-content: center; border-radius: 12px; background: var(--diagram-bg); padding: 4px; }
+.part .dia svg { width: 100%; max-width: 230px; height: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; align-items: center; }
+.chip { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid #1b1d23; display: inline-flex; align-items: center; justify-content: center; font: 800 10px "Inter", sans-serif; color: #1b1d23; }
+.part .how { font-size: 12px; color: var(--text-soft); line-height: 1.5; margin-top: 6px; }
+.part .how b { color: var(--text); }
+.ref { font-size: 11.5px; color: var(--text-soft); display: flex; gap: 3px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+.ref .chip { width: 14px; height: 14px; border-radius: 4px; }
+.algline { font: 700 14px/1.6 "JetBrains Mono", monospace; color: var(--primary-dark, var(--primary)); overflow-wrap: anywhere; margin: 4px 0 8px; }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0; font-size: 14.5px; color: var(--text); font-weight: 700; }
+.muted { color: var(--text-soft); font-size: 13.5px; }
+.howto ol { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+details.howto > summary { cursor: pointer; font-size: 18px; font-weight: 850; color: var(--text); }
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F7KXWC8B5N');
+</script>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<header class="navbar">
+    <a href="/" class="nav-logo">
+        <img class="nav-logo-mark" src="/RubikAcademyLogo.png" alt="Rubik Academy">
+        <span class="nav-logo-text">Rubik Academy</span>
+    </a>
+    <div class="nav-right">
+        <nav class="nav-links">
+            <a href="/" data-i18n="navHome">Ana Sayfa</a>
+            <a href="/icerikler" class="active" data-i18n="navContent">İçerikler</a>
+        </nav>
+        <div class="lang-switcher" id="langSwitcher">
+            <button class="lang-switch-btn" id="langSwitchBtn" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="Dili değiştir">
+                <span class="lang-globe">🌐</span>
+                <span id="langLabel">TR</span>
+            </button>
+            <div class="lang-menu" id="langMenu" role="menu"></div>
+        </div>
+        <button class="dark-mode-btn" id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
+    </div>
+</header>
+
+<div class="page">
+<div class="wrap">
+
+<nav class="nav-bar">
+    <a href="/icerikler" class="back-btn">← Geri Dön</a>
+</nav>
+
+<section class="intro reveal">
+    <div class="badge"><i></i><span>SQUARE-1 · CSP</span></div>
+    <h1><span>CSP</span> <span>İzleyici</span></h1>
+    <p>Square-1 karıştırmasını yaz; araç <b>CSP izini</b> (çift/tek) çıkarsın, sitedeki cubeshape algoritmasıyla sonunda <b>parite gelip gelmeyeceğini</b> söylesin ve gerekirse <b>paritesiz</b> bir cubeshape çözümü bulsun.</p>
+</section>
+
+<div class="csp-grid">
+<aside class="box">
+    <label class="lbl" for="scr">Karıştırma</label>
+    <textarea id="scr" class="scr-input" dir="ltr" spellcheck="false" placeholder="(1,-1) / (0,-3) / (-1,4) / (0,-4) / (1,0) /"></textarea>
+    <div class="scr-err" id="scrErr"></div>
+    <div class="btn-row">
+        <button class="cbtn" id="btnRandom" type="button">🎲 Rastgele karıştır</button>
+        <button class="cbtn" id="btnClear" type="button">Temizle</button>
+    </div>
+
+    <div class="side-sec">
+        <span class="lbl">Sayma noktası (okumaya başlanan yer)</span>
+        <div class="pos-row">Üst katman
+            <span><button class="cbtn sm" data-pos="t" data-d="-1" type="button" aria-label="Üst sayma noktası geri">−</button>
+            <span class="v" id="posT">0</span>
+            <button class="cbtn sm" data-pos="t" data-d="1" type="button" aria-label="Üst sayma noktası ileri">+</button></span>
+        </div>
+        <div class="pos-row">Alt katman
+            <span><button class="cbtn sm" data-pos="b" data-d="-1" type="button" aria-label="Alt sayma noktası geri">−</button>
+            <span class="v" id="posB">0</span>
+            <button class="cbtn sm" data-pos="b" data-d="1" type="button" aria-label="Alt sayma noktası ileri">+</button></span>
+        </div>
+        <p class="muted">Her adım 30° (bir yuva). Diyagramdaki mor çizgi okumanın başladığı yer, numaralar okuma sırası.</p>
+    </div>
+
+    <div class="side-sec">
+        <span class="lbl">Küpünün renkleri (üst / alt)</span>
+        <div class="preset-row" id="presets"></div>
+    </div>
+</aside>
+
+<main>
+    <section class="box" id="traceBox">
+        <div class="result-head"><h2 id="traceTitle">CSP İzi</h2><span class="pill" id="tracePill"></span></div>
+        <div class="scr-diagram" id="scrDiagram" dir="ltr"></div>
+        <div class="parts" id="parts"></div>
+    </section>
+
+    <section class="box" id="siteBox">
+        <h2>Sitedeki cubeshape algoritmasıyla</h2>
+        <div id="siteOut" class="muted"></div>
+    </section>
+
+    <section class="box" id="bfsBox">
+        <h2>En kısa cubeshape çözümleri</h2>
+        <div id="bfsOut" class="muted"></div>
+    </section>
+</main>
+</div>
+
+<details class="box howto">
+    <summary>CSP nedir, iz nasıl çıkarılır?</summary>
+    <p style="margin-top:10px"><b>CSP (CubeShape Parity)</b>: Square-1'de parite, küp şekline (cubeshape) gelmeden önce bellidir. Aynı şekil için iki farklı cubeshape yolu vardır; biri pariteyi düzeltir, biri bozar. İnceleme süresinde izi çıkarıp doğru yolu seçersen çözümün sonunda parite algoritmasına gerek kalmaz.</p>
+    <ol>
+        <li>Üst katmanı sayma noktasından başlayıp saat yönünde, sonra alt katmanı kendi sayma noktasından başlayıp oku.</li>
+        <li><b>Üst/Alt dağılımı:</b> Köşeleri (ve ayrıca kenarları) sırayla geç; her üst renkli parçanın <i>önünde</i> kaç alt renkli parça olduğunu topla.</li>
+        <li><b>Sıra:</b> Üst renkli köşelerin (ve diğer üç grubun) okuma sırasını çözülmüş sırayla karşılaştır; kaç çiftin ters sırada olduğunu say. Köşeyi, okuma yönünde önce gelen yan rengiyle tanı.</li>
+        <li>Altı sayının kaçının <b>tek</b> olduğunu say: bu sayı CSP izidir. İz çift ise <span class="pill even" style="font-size:12px;padding:1px 8px">ÇİFT</span>, tek ise <span class="pill odd" style="font-size:12px;padding:1px 8px">TEK</span>.</li>
+        <li>Aynı şekil ve aynı sayma noktası için iz değişince sonuç da değişir: bir şekilde “çift → algoritma A, tek → algoritma B” öğrenirsen o şekilde bir daha parite yaşamazsın. Aşağıdaki kutular bunu karıştırmana göre senin yerine hesaplar.</li>
+    </ol>
+</details>
+
+</div>
+</div>
+
+<footer>
+    <span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span>
+</footer>
+
+<script>var PAGE_ID = "csp";</script>
+<script src="/js/i18n.js?v=20270141"></script>
+<script src="/js/common.js?v=20270141"></script>
+<script src="/js/firebase-config.js?v=20270141"></script>
+<script src="/js/account.js?v=20270141"></script>
+
+<script src="/icerikler/algoritmalar/sq1Svg.js?v=20261124b"></script>
+<script src="/js/csp.js?v=20270141"></script>
+<script src="/js/csp-page.js?v=20270141"></script>
+</body>
+</html>
