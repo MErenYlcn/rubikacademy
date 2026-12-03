@@ -1257,7 +1257,7 @@
             : st === "unsupported" ? 'Bu tarayıcı bildirimleri desteklemiyor. Chrome, Edge, Firefox ya da Safari\'nin güncel sürümünü kullan.' : '';
     }
     function askPushBanner(force, why) {
-        if (!enabled || document.getElementById("raPushAsk") || document.getElementById("raMaint") || /\/(admin|yazdir)/.test(location.pathname)) return;
+        if (!enabled || document.getElementById("raPushAsk") || document.getElementById("raMaint") || /\/(admin|yazdir)/.test(location.pathname) || document.documentElement.classList.contains("ra-embed")) return;
         if (document.getElementById("raHwAsk")) { setTimeout(function () { askPushBanner(force); }, 3000); return; } // tema penceresi açıksa sonra
         var st = pushState(); if (st === "granted") return;
         if (why === "stuck") st = "stuck";
@@ -1498,7 +1498,7 @@
     // Algoritma sayfalarındaki üyelik isteyen tıklamalar (sayfanın kendi dinleyicilerinden önce yakalanır)
     var GATES = [[".alg-edit-btn", "edit"], ["#raMarkAll button", "mark"], [".case-card[data-case]", "mark"]];
     // Üyelere özel sayfalara giden bağlantılar: sayfaya gitmeden önce kart gösterilir
-    var LOCKED = [[/\/algoritmalar\/yazdir/, "print"], [/\/algoritmalar\/antrenor/, "train"], [/\/icerikler\/cozucu/, "solver"], [/\/icerikler\/akilli-kup/, "analysis"]];
+    var LOCKED = [[/\/algoritmalar\/yazdir/, "print"],[/\/icerikler\/cozucu/, "solver"], [/\/icerikler\/akilli-kup/, "analysis"]];
     function gate(e) {
         if (member() || pageLock) return;
         var t = e.target; if (!t || !t.closest) return;
@@ -1529,4 +1529,7 @@
     // Oturum geri yüklenirken (isPending) bekleriz; sonuç gelmezse yine de kontrol et
     setTimeout(check, 4000);
     window.raMembersCheck = check;
+    /* Sayfanın kendi kilidi (antrenör): üye değilse kapatılabilir "üyelere özel" penceresi açar, false döner */
+    window.raMemberGate = function (feature) { if (member()) return true; show(feature || tx().train, true); return false; };
+    window.raIsMember = member;
 })();

@@ -752,7 +752,7 @@
             devs.forEach(function (d) {
                 var b = document.createElement("button");
                 b.type = "button"; b.className = "bt-cube";
-                b.innerHTML = '<span class="bt-icon" aria-hidden="true">🧊</span><span>' + esc(d.name || "Smart cube") +
+                b.innerHTML = '<span class="bt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg></span><span>' + esc(d.name || "Smart cube") +
                     '<small>' + esc(txt("bt_pick_known")) + '</small></span><span class="go">' + esc(txt("bt_pick_go")) + '</span>';
                 b.onclick = function () { close(); connect(d); };
                 list.appendChild(b);

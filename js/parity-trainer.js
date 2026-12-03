@@ -132,7 +132,7 @@
                 '<span class="' + (cur.bot ? "odd" : "even") + '">Alt: köşe ' + P.cbot.count + " + kenar " + P.ebot.count + " → <b>" + (cur.bot ? "olmayan" : "olası") + " PLL</b></span></div>";
             html += "<p>" + (cur.answer ? "Katmanlar farklı → <b>parite var</b>: CP'yi pariteli algoritmayla yap." : "Katmanlar aynı → <b>parite yok</b>: normal CP algoritması.") + "</p>";
         }
-        html += '<p><a href="/icerikler/' + cur.mode + '?scr=' + encodeURIComponent(cur.scr) + '" target="_blank" rel="noopener">Bu karıştırmayı ayrıntılı incele →</a></p>';
+        html += '<p><a href="/icerikler/algoritmalar/antrenor?arac=' + cur.mode + "&scr=" + encodeURIComponent(cur.scr) + '" data-arac="' + cur.mode + '" data-scr="' + esc(cur.scr) + '">Bu karıştırmayı izleyicide incele →</a></p>';
         $("ptRevealBody").innerHTML = html;
         $("ptReveal").hidden = false;
     }
