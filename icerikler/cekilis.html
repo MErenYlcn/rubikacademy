@@ -653,6 +653,13 @@ html.gw-embed body > *:not(#gwModal) { visibility: hidden !important; }
 .gw-wheel.won svg { animation: gwGlow 1.2s ease-out; }
 @keyframes gwGlow { 30% { filter: drop-shadow(0 0 26px rgba(245,158,11,.8)); } }
 .gw-wname { font-size: clamp(22px, 3.4vw, 28px) !important; min-height: 1.5em !important; }
+/* kendi dilimin: nabız gibi parlar; kazananın dilimi çark durunca belirir */
+.gw-me { animation: gwMe 1.1s ease-in-out infinite; }
+@keyframes gwMe { 50% { opacity: .55; } }
+.gw-wwin { opacity: 0; transition: opacity .5s; }
+.gw-wheel.won .gw-wwin { opacity: 1; }
+.gw-wleg { text-align: center; font: 700 13px/1.4 Inter, sans-serif; color: #fde68a; margin: 2px 0 4px; }
+@media (prefers-reduced-motion: reduce) { .gw-me { animation: none; } }
 </style>
 
 
@@ -730,6 +737,6 @@ html.gw-embed body > *:not(#gwModal) { visibility: hidden !important; }
 <script src="/js/common.js?v=20261203d"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
 <script src="/js/account.js?v=20261203d"></script>
-<script src="/js/cekilis.js?v=20261203a"></script>
+<script src="/js/cekilis.js?v=20261203b"></script>
 </body>
 </html>
