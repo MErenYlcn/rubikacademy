@@ -413,7 +413,7 @@ html.dark-mode .bottom h3 { color: #60a5fa; }
    ============================================================ */
 var PAGE_KEY = "fto";
 var SET_LBL = { "3look": "3-Look L3T", "2look": "2-Look L3T", "1look": "1-Look L3T" };
-var SET_DESC = { "3look": "3 adım: PF ile çiftleri oluştur, TL ile üst katmanı tamamla, LT ile son üçgenleri diz. 18 algoritma.", "2look": "2 adım: PF ile çiftleri oluştur, TCP ile geri kalanı tek algoritmada bitir. 28 algoritma.", "1look": "Son katmanı tek algoritmayla çöz. 12 set, her biri çift (Even) ve tek (Odd) parite gruplarına ayrılır. 179 algoritma." };
+var SET_DESC = { "3look": "3 adım: PF ile çiftleri oluştur, TL ile üst katmanı tamamla, LT ile son üçgenleri diz. 18 algoritma.", "2look": "2 adım: önce PF ile çiftleri oluştur (3-Look ile aynı PF algoritmaları), sonra TCP ile geri kalanı tek algoritmada bitir. 18 TCP algoritması.", "1look": "Son katmanı tek algoritmayla çöz. 12 set, her biri çift (Even) ve tek (Odd) parite gruplarına ayrılır. 179 algoritma." };
 var STATES = ["", "learning", "known"];
 var PROGRESS_TEXT = {
     tr: { learning: "Öğreniyorum", known: "Biliyorum" },
@@ -515,7 +515,7 @@ function render() {
     updateSummary();
 }
 
-fetch("/icerikler/algoritmalar/fto.json?v=20270141")
+fetch("/icerikler/algoritmalar/fto.json?v=20261203a")
     .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
     .then(function (data) {
         DATA = data;
