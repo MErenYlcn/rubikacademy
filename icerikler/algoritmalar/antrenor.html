@@ -758,9 +758,9 @@ html.dark-mode .hc-stat { color: var(--c); }
 .sc2-acts a:hover { border-color: var(--card-border); }
 .sc2.tool { border-style: dashed; }
 
-/* Antrenör / tanıma ekranında: küp seçici gizli (ana ekrandan seçilir), set sekmeleri hızlı geçiş için kalır */
-body.th-in .puzzle-pick { display: none; }
-body.th-in .setup-top { grid-template-columns: 1fr !important; }
+/* Antrenör / tanıma ekranında: küp seçici ve set sekmeleri gizli. Başka sete geçmek için
+   geri dönülüp setler ekranından seçilir; kutuda yalnızca case seçimi kalır. */
+body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 
 /* Ayar paneli */
 .th-sheet-bd { position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 1200; }
