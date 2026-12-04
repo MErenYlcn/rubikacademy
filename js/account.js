@@ -1444,8 +1444,21 @@
         tr: { t: "Üyelere özel", p: "{f} yalnızca üyelere açık. Ücretsiz üye ol ya da giriş yap; ilerlemen de tüm cihazlarına kaydedilsin.", go: "Giriş yap / Üye ol", home: "Ana sayfaya dön", later: "Vazgeç",
               mark: "İlerleme işaretleri", edit: "Kendi algoritmanı yazmak", print: "Yazdır / PDF", train: "Antrenör", solver: "Küp çözücü", analysis: "Çözüm Analizi" },
         en: { t: "Members only", p: "{f} is for members. Sign up for free or log in, and your progress is saved on all your devices.", go: "Log in / Sign up", home: "Back to home", later: "Not now",
-              mark: "Progress marks", edit: "Writing your own algorithm", print: "Print / PDF", train: "The trainer", solver: "The cube solver", analysis: "Solve analysis" }
+              mark: "Progress marks", edit: "Writing your own algorithm", print: "Print / PDF", train: "The trainer", solver: "The cube solver", analysis: "Solve analysis" },
+        fr: { t: "Réservé aux membres", p: "{f} est réservé aux membres. Inscris-toi gratuitement ou connecte-toi, et ta progression sera enregistrée sur tous tes appareils.", go: "Se connecter / S'inscrire", home: "Retour à l'accueil", later: "Plus tard",
+              mark: "Les marques de progression", edit: "L'écriture de ton propre algorithme", print: "Impression / PDF", train: "L'entraîneur", solver: "Le solveur de cube", analysis: "L'analyse de résolution", login: "Se connecter", for_login: "{f} : connecte-toi" },
+        ru: { t: "Только для участников", p: "{f} — только для зарегистрированных. Зарегистрируйся бесплатно или войди, и прогресс сохранится на всех твоих устройствах.", go: "Войти / Регистрация", home: "На главную", later: "Не сейчас",
+              mark: "Отметки прогресса", edit: "Свой алгоритм", print: "Печать / PDF", train: "Тренажёр", solver: "Решатель кубика", analysis: "Анализ сборки", login: "Войти", for_login: "{f}: войди в аккаунт" },
+        de: { t: "Nur für Mitglieder", p: "{f} ist nur für Mitglieder. Registriere dich kostenlos oder melde dich an, dann wird dein Fortschritt auf all deinen Geräten gespeichert.", go: "Anmelden / Registrieren", home: "Zur Startseite", later: "Nicht jetzt",
+              mark: "Fortschrittsmarkierungen", edit: "Eigene Algorithmen schreiben", print: "Drucken / PDF", train: "Der Trainer", solver: "Der Würfel-Löser", analysis: "Die Lösungsanalyse", login: "Anmelden", for_login: "{f}: bitte anmelden" },
+        ar: { t: "للأعضاء فقط", p: "{f} متاح للأعضاء فقط. سجّل مجانًا أو سجّل الدخول، وسيُحفظ تقدّمك على كل أجهزتك.", go: "تسجيل الدخول / إنشاء حساب", home: "العودة إلى الرئيسية", later: "ليس الآن",
+              mark: "علامات التقدّم", edit: "كتابة خوارزميتك الخاصة", print: "الطباعة / PDF", train: "المدرّب", solver: "حلّال المكعب", analysis: "تحليل الحل", login: "تسجيل الدخول", for_login: "{f}: سجّل الدخول" }
     };
+    TX.tr.login = "Giriş yap"; TX.tr.for_login = "{f} için giriş yap";
+    TX.en.login = "Log in"; TX.en.for_login = "{f}: log in";
+    /* Sayfanın verdiği Türkçe özellik adını (RA_MEMBERS_ONLY) seçili dile çevir */
+    var PAGE_NAMES = { "Yazdır / PDF": "print", "Antrenör": "train", "Küp çözücü": "solver", "Çözüm Analizi": "analysis" };
+    function featureName(f) { var k = PAGE_NAMES[f]; return k ? tx()[k] : (typeof raTxStr === "function" ? raTxStr(f) : f); }
     function tx() { var l = "tr"; try { l = localStorage.getItem("site-lang") || "tr"; } catch (e) {} return TX[l] || (l === "tr" ? TX.tr : TX.en); }
     function member() { return !!Account.user() || !!(Account.authPending && Account.authPending()); }
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
@@ -1469,7 +1482,7 @@
         hide();
         var x = tx();
         box = document.createElement("div"); box.className = "ra-lock"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
-        box.innerHTML = '<div class="ra-lock-box"><div class="ra-lock-ic">🔒</div><h2>' + esc(x.t) + '</h2><p>' + esc(x.p.replace("{f}", feature)) + '</p>' +
+        box.innerHTML = '<div class="ra-lock-box"><div class="ra-lock-ic">🔒</div><h2>' + esc(x.t) + '</h2><p>' + esc(x.p.replace("{f}", featureName(feature))) + '</p>' +
             '<div class="ra-lock-b"><button type="button" class="go">' + esc(x.go) + '</button>' +
             (closable ? '<button type="button" class="later">' + esc(x.later) + '</button>' : '<a href="/">' + esc(x.home) + '</a>') + '</div></div>';
         box.querySelector(".go").onclick = function () { Account.openLogin && Account.openLogin(); };
@@ -1486,7 +1499,7 @@
         if (noteEl) noteEl.remove();
         var x = tx();
         noteEl = document.createElement("div"); noteEl.className = "ra-lnote"; noteEl.setAttribute("role", "status");
-        noteEl.innerHTML = '<span>🔒 ' + esc(feature) + (x === TX.tr ? ' için giriş yap' : ': log in') + '</span><button type="button">' + esc(x === TX.tr ? "Giriş yap" : "Log in") + '</button>';
+        noteEl.innerHTML = '<span>🔒 ' + esc(x.for_login.replace("{f}", feature)) + '</span><button type="button">' + esc(x.login) + '</button>';
         noteEl.querySelector("button").onclick = function () { noteEl.remove(); noteEl = null; Account.openLogin && Account.openLogin(); };
         document.body.appendChild(noteEl);
         clearTimeout(noteT); noteT = setTimeout(function () { if (noteEl) { noteEl.remove(); noteEl = null; } }, 4000);

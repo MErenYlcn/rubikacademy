@@ -11959,3 +11959,22 @@ alg5: {
 
     }
 };
+
+/* =========================================================
+   SABİT METİN ÇEVİRİLERİ (js/metin/<dil>.js)
+   HTML'e ya da JS'e doğrudan yazılmış Türkçe metinler (data-i18n
+   anahtarı olmayanlar) için yedek katman: Türkçe metnin kendisi
+   anahtardır. Kaynak: tools/metin/*.txt → node tools/metin-derle.js
+   Türkçe dışındaki dilde sayfa açılırken ilgili dosya eşzamanlı
+   yüklenir; Türkçe kullanıcılar bu dosyayı hiç indirmez.
+========================================================= */
+SITE_I18N.text = SITE_I18N.text || {};
+SITE_I18N.textVersion = "20270143";
+(function () {
+    var l = "tr";
+    try { l = localStorage.getItem("site-lang") || "tr"; } catch (e) {}
+    if (l === "tr" || !SITE_I18N.languages[l] || SITE_I18N.text[l]) return;
+    if (document.readyState === "loading") {
+        document.write('<script src="/js/metin/' + l + '.js?v=' + SITE_I18N.textVersion + '"><\/script>');
+    }
+})();

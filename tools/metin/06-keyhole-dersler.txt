@@ -1,0 +1,600 @@
+# Keyhole (icerikler/keyhole.html), dersler, profil, videolar
+
+= Yöntemi
+en Method
+fr (méthode)
+ru метод
+de -Methode
+ar طريقة
+
+= Başlangıç yöntemi ile F2L arasındaki köprü. Bir köşe yuvasını bilerek boş bırakırsın — bu boşluk "anahtar deliği" (keyhole) olur ve orta katman kenarlarını neredeyse algoritmasız yerleştirmeni sağlar. Daha az ezber, başlangıç yönteminden daha hızlı.
+en The bridge between the beginner method and F2L. You deliberately leave one corner slot empty — this gap becomes the "keyhole" and lets you insert the middle-layer edges almost without algorithms. Less memorizing, faster than the beginner method.
+fr Le pont entre la méthode débutant et le F2L. Tu laisses volontairement un emplacement de coin vide — ce trou devient la « serrure » (keyhole) et te permet d'insérer les arêtes de la couche du milieu presque sans algorithme. Moins de mémorisation, plus rapide que la méthode débutant.
+ru Мост между методом для начинающих и F2L. Ты намеренно оставляешь один угловой слот пустым — этот пробел становится «замочной скважиной» (keyhole) и позволяет ставить рёбра среднего слоя почти без алгоритмов. Меньше зубрёжки, быстрее метода для начинающих.
+de Die Brücke zwischen Anfängermethode und F2L. Du lässt absichtlich einen Eckslot frei — diese Lücke wird zum „Schlüsselloch“ (Keyhole) und erlaubt dir, die Mittelkanten fast ohne Algorithmen einzusetzen. Weniger Auswendiglernen, schneller als die Anfängermethode.
+ar الجسر بين طريقة المبتدئين وF2L. تترك عمدًا خانة زاوية فارغة — يصبح هذا الفراغ «ثقب المفتاح» (keyhole) ويتيح لك إدخال حواف الطبقة الوسطى دون خوارزميات تقريبًا. حفظ أقل وسرعة أكبر من طريقة المبتدئين.
+
+= Keyhole nedir?
+en What is Keyhole?
+fr Qu'est-ce que le Keyhole ?
+ru Что такое Keyhole?
+de Was ist Keyhole?
+ar ما هي طريقة Keyhole؟
+
+= Başlangıç (katman katman) yönteminde orta katman kenarlarını koymak için iki uzun algoritma ezberlersin.
+en In the beginner (layer-by-layer) method you memorize two long algorithms to insert the middle-layer edges.
+fr Dans la méthode débutant (couche par couche), tu mémorises deux longs algorithmes pour placer les arêtes du milieu.
+ru В методе для начинающих (послойном) для рёбер среднего слоя нужно выучить два длинных алгоритма.
+de In der Anfängermethode (Ebene für Ebene) lernst du zwei lange Algorithmen für die Mittelkanten.
+ar في طريقة المبتدئين (طبقة طبقة) تحفظ خوارزميتين طويلتين لإدخال حواف الطبقة الوسطى.
+
+= yönteminde ise ilk katmanın
+en instead, you leave
+fr , en revanche, tu laisses
+ru же ты оставляешь
+de lässt du dagegen
+ar أما في طريقة
+
+= bir köşesini boş bırakırsın
+en one corner of the first layer empty
+fr un coin de la première couche vide
+ru один угол первого слоя пустым
+de eine Ecke der ersten Ebene frei
+ar فتترك زاوية واحدة من الطبقة الأولى فارغة
+
+= . Bu boş yuva bir "kapı" gibi çalışır: orta kenarı boşluğun üstüne getirip tek bir yüz çevirmesiyle yerine indirirsin, boşluk da çıkan parçayı geçici olarak tutar. Böylece orta katmanı ezberlemeden, sezgiyle çözersin.
+en . This empty slot works like a "door": you bring the middle edge above the gap and drop it in with a single face turn, while the gap temporarily holds the piece that comes out. So you solve the middle layer intuitively, without memorizing.
+fr . Cet emplacement vide fonctionne comme une « porte » : tu amènes l'arête au-dessus du trou et tu la fais descendre d'un seul mouvement de face, le trou gardant temporairement la pièce qui sort. Tu résous ainsi la couche du milieu à l'intuition, sans mémoriser.
+ru . Пустой слот работает как «дверь»: ставишь ребро над пробелом и опускаешь его одним поворотом грани, а пробел временно держит вытесненную деталь. Так средний слой собирается интуитивно, без заучивания.
+de . Dieser leere Slot funktioniert wie eine „Tür“: Du bringst die Mittelkante über die Lücke und setzt sie mit einer einzigen Seitendrehung ein, die Lücke hält das herausgedrehte Teil vorübergehend. So löst du die Mittelschicht intuitiv, ohne Auswendiglernen.
+ar . تعمل هذه الخانة الفارغة مثل «باب»: تضع الحافة الوسطى فوق الفراغ وتنزلها بدورة وجه واحدة، بينما يحتفظ الفراغ مؤقتًا بالقطعة الخارجة. وهكذا تحلّ الطبقة الوسطى بالحدس دون حفظ.
+
+= Bu yöntem, başlangıç yöntemini bilenler için
+en For those who know the beginner method, this is
+fr Pour ceux qui connaissent la méthode débutant, c'est
+ru Для тех, кто знает метод для начинающих, это
+de Für alle, die die Anfängermethode können, ist das
+ar لمن يعرف طريقة المبتدئين، هذه الطريقة
+
+= F2L'e geçişte doğal bir ara adımdır
+en a natural stepping stone towards F2L
+fr une étape naturelle vers le F2L
+ru естественный промежуточный шаг к F2L
+de ein natürlicher Zwischenschritt zum F2L
+ar خطوة وسيطة طبيعية نحو F2L
+
+= : hem hamle sayısını düşürür hem de ilk iki katmanı birlikte düşünmeye alıştırır.
+en : it lowers your move count and gets you used to thinking about the first two layers together.
+fr : elle réduit le nombre de mouvements et t'habitue à penser les deux premières couches ensemble.
+ru : уменьшает число ходов и приучает думать о первых двух слоях вместе.
+de : Es senkt die Zuganzahl und gewöhnt dich daran, die ersten zwei Ebenen zusammen zu denken.
+ar : تقلّل عدد الحركات وتعوّدك على التفكير في أول طبقتين معًا.
+
+= Adım adım
+en Step by step
+fr Étape par étape
+ru Шаг за шагом
+de Schritt für Schritt
+ar خطوة بخطوة
+
+= Beyaz artı
+en White cross
+fr Croix blanche
+ru Белый крест
+de Weißes Kreuz
+ar الصليب الأبيض
+
+= Her zamanki gibi beyaz artıyı kur: dört beyaz kenar, yanlardaki merkez renkleriyle eşleşsin. Beyaz altta, sarı üstte tut.
+en Build the white cross as usual: four white edges matching the side center colors. Hold white on the bottom, yellow on top.
+fr Fais la croix blanche comme d'habitude : quatre arêtes blanches assorties aux centres latéraux. Tiens le blanc en bas, le jaune en haut.
+ru Как обычно, собери белый крест: четыре белых ребра совпадают с цветами боковых центров. Держи белый внизу, жёлтый вверху.
+de Baue wie gewohnt das weiße Kreuz: vier weiße Kanten passend zu den seitlichen Mittelfarben. Weiß unten, Gelb oben halten.
+ar ابنِ الصليب الأبيض كالمعتاد: أربع حواف بيضاء تطابق ألوان المراكز الجانبية. أمسك الأبيض في الأسفل والأصفر في الأعلى.
+
+= İlk katmanın
+en First layer:
+fr Première couche :
+ru Первый слой:
+de Erste Ebene:
+ar الطبقة الأولى:
+
+= köşesi
+en corners
+fr coins
+ru угла
+de Ecken
+ar زوايا
+
+= Dört beyaz köşeden yalnızca
+en Insert only
+fr Place seulement
+ru Поставь только
+de Setze von den vier weißen Ecken nur
+ar أدخل فقط
+
+= üçünü
+en three
+fr trois
+ru три
+de drei
+ar ثلاثًا
+
+= yerleştir. Bir köşe yuvasını
+en of the four white corners. Leave one corner slot
+fr des quatre coins blancs. Laisse un emplacement de coin
+ru из четырёх белых углов. Оставь один угловой слот
+de ein. Lass einen Eckslot
+ar من الزوايا البيضاء الأربع. اترك خانة زاوية واحدة
+
+= boş bırak
+en empty
+fr vide
+ru пустым
+de frei
+ar فارغة
+
+= — işte bu boşluk anahtar deliğin. (Boş yuvanın üstündeki köşe, en sona bırakacağın çiftin köşesidir.)
+en — this gap is your keyhole. (The corner above the empty slot is the corner of the pair you will leave for last.)
+fr — ce trou est ta serrure. (Le coin au-dessus de l'emplacement vide est celui de la paire que tu garderas pour la fin.)
+ru — этот пробел и есть твоя «скважина». (Угол над пустым слотом — угол пары, которую оставишь напоследок.)
+de — diese Lücke ist dein Schlüsselloch. (Die Ecke über dem leeren Slot gehört zu dem Paar, das du zuletzt machst.)
+ar — هذا الفراغ هو ثقب المفتاح. (الزاوية فوق الخانة الفارغة هي زاوية الزوج الذي ستتركه للنهاية.)
+
+= Orta katmanın
+en Middle layer:
+fr Couche du milieu :
+ru Средний слой:
+de Mittelschicht:
+ar الطبقة الوسطى:
+
+= kenarı — boş yuvayla
+en edges — using the empty slot
+fr arêtes — avec l'emplacement vide
+ru ребра — через пустой слот
+de Kanten — mit dem leeren Slot
+ar حواف — باستخدام الخانة الفارغة
+
+= Çözülecek orta kenarı üst katmanda,
+en Bring the middle edge you want to solve, in the top layer,
+fr Amène l'arête du milieu à résoudre, dans la couche du haut,
+ru Выведи нужное среднее ребро в верхнем слое
+de Bring die zu lösende Mittelkante in der oberen Ebene
+ar ضع الحافة الوسطى المطلوبة، في الطبقة العليا،
+
+= boş yuvanın bulunduğu kolonun üstüne
+en above the column where the empty slot is
+fr au-dessus de la colonne de l'emplacement vide
+ru над колонкой с пустым слотом
+de über die Spalte mit dem leeren Slot
+ar فوق العمود الذي فيه الخانة الفارغة
+
+= getir. Boş yuvanın yüzünü (ör. sağ-ön boşsa
+en . Turn the face of the empty slot (e.g.
+fr . Tourne la face de l'emplacement vide (ex.
+ru . Поверни грань пустого слота (напр.
+de . Drehe die Seite des leeren Slots (z. B.
+ar . دوّر وجه الخانة الفارغة (مثلًا
+
+= ) çevir, üstü
+en if front-right is empty), adjust the top with
+fr si avant-droite est vide), ajuste le dessus avec
+ru если пуст правый-передний), подстрой верх ходом
+de wenn vorne rechts leer ist), richte oben mit
+ar إن كانت الأمامية اليمنى فارغة)، واضبط الأعلى بـ
+
+= ile ayarla, sonra yüzü geri getir: kenar orta katmana iner, yerinden çıkan parça boşluğa gider. U ile kenarı doğru yere hizalayıp bu "aç–hizala–kapat" mantığıyla
+en , then turn the face back: the edge drops into the middle layer and the displaced piece goes into the gap. Aligning the edge with U, use this "open–align–close" logic to insert
+fr , puis remets la face : l'arête descend dans la couche du milieu et la pièce déplacée va dans le trou. En alignant l'arête avec U, place selon cette logique « ouvrir–aligner–fermer »
+ru , затем верни грань: ребро опустится в средний слой, а вытесненная деталь уйдёт в пробел. Выравнивая ребро ходом U, по логике «открыть–выровнять–закрыть» поставь
+de aus und drehe die Seite zurück: Die Kante rutscht in die Mittelschicht, das verdrängte Teil geht in die Lücke. Richte die Kante mit U aus und setze mit dieser „öffnen–ausrichten–schließen“-Logik
+ar ، ثم أعد الوجه: تنزل الحافة إلى الطبقة الوسطى وتذهب القطعة المزاحة إلى الفراغ. بمحاذاة الحافة بـ U وبمنطق «افتح–حاذِ–أغلق» أدخل
+
+= üç
+en all three
+fr les trois
+ru все три
+de alle drei
+ar الحواف الثلاث
+
+= orta kenarı da yerleştir. Algoritma ezberlemene gerek yok; boşluğu kapı gibi kullanırsın.
+en middle edges. No need to memorize algorithms; you use the gap like a door.
+fr arêtes du milieu. Pas besoin de mémoriser d'algorithmes ; tu utilises le trou comme une porte.
+ru средних ребра. Алгоритмы учить не нужно — ты используешь пробел как дверь.
+de Mittelkanten ein. Keine Algorithmen nötig; du nutzt die Lücke wie eine Tür.
+ar الوسطى. لا حاجة لحفظ خوارزميات؛ تستخدم الفراغ كباب.
+
+= Son köşe + son kenar birlikte
+en Last corner + last edge together
+fr Dernier coin + dernière arête ensemble
+ru Последний угол + последнее ребро вместе
+de Letzte Ecke + letzte Kante zusammen
+ar الزاوية الأخيرة + الحافة الأخيرة معًا
+
+= Geriye boş yuva ve onun orta kenarı kaldı. Bu köşe-kenar
+en What's left is the empty slot and its middle edge. Join this corner-edge
+fr Il reste l'emplacement vide et son arête du milieu. Assemble cette
+ru Остались пустой слот и его среднее ребро. Соедини эту угол-рёберную
+de Übrig sind der leere Slot und seine Mittelkante. Verbinde dieses Ecke-Kante-
+ar تبقّت الخانة الفارغة وحافتها الوسطى. اجمع زوج الزاوية-الحافة
+
+= çiftini
+en pair
+fr paire coin-arête
+ru пару
+de Paar
+ar هذا
+
+= üstte birleştirip birlikte yuvasına koy (F2L mantığı). Örnek temel hamleler:
+en on top and insert it together into its slot (F2L logic). Example basic moves:
+fr en haut et insère-la ensemble dans son emplacement (logique F2L). Mouvements de base, par exemple :
+ru сверху и вставь вместе в слот (логика F2L). Примеры базовых ходов:
+de oben und setze es gemeinsam in seinen Slot (F2L-Logik). Beispiele für Grundzüge:
+ar في الأعلى وأدخله معًا في خانته (منطق F2L). أمثلة على الحركات الأساسية:
+
+= . İlk iki katman tamam.
+en . The first two layers are done.
+fr . Les deux premières couches sont faites.
+ru . Первые два слоя готовы.
+de . Die ersten zwei Ebenen sind fertig.
+ar . اكتملت أول طبقتين.
+
+= Son katman
+en Last layer
+fr Dernière couche
+ru Последний слой
+de Letzte Ebene
+ar الطبقة الأخيرة
+
+= Sarı yüzü bitir: önce
+en Finish the yellow face: first
+fr Termine la face jaune : d'abord
+ru Заверши жёлтую грань: сначала
+de Löse die gelbe Seite fertig: zuerst
+ar أكمل الوجه الأصفر: أولًا
+
+= (sarı artı
+en (yellow cross
+fr (croix jaune
+ru (жёлтый крест
+de (gelbes Kreuz
+ar (الصليب الأصفر
+
+= sarı yüz), sonra
+en yellow face), then
+fr face jaune), puis
+ru жёлтая грань), затем
+de gelbe Seite), dann
+ar الوجه الأصفر)، ثم
+
+= (köşeler
+en (corners
+fr (coins
+ru (углы
+de (Ecken
+ar (الزوايا
+
+= kenarlar). İstersen tam OLL/PLL setlerine geç.
+en edges). Move on to the full OLL/PLL sets if you like.
+fr arêtes). Passe aux sets OLL/PLL complets si tu veux.
+ru рёбра). При желании переходи к полным наборам OLL/PLL.
+de Kanten). Wenn du willst, wechsle zu den vollständigen OLL/PLL-Sets.
+ar الحواف). وانتقل إن شئت إلى مجموعات OLL/PLL الكاملة.
+
+= Video anlatım
+en Video tutorial
+fr Tutoriel vidéo
+ru Видеоурок
+de Video-Anleitung
+ar شرح بالفيديو
+
+= Keyhole yöntemi video anlatım
+en Keyhole method video tutorial
+fr Tutoriel vidéo de la méthode Keyhole
+ru Видеоурок по методу Keyhole
+de Video-Anleitung zur Keyhole-Methode
+ar شرح طريقة Keyhole بالفيديو
+
+= Boş yuvayı kapı gibi kullanma mantığını görerek anlamak için:
+en To see the logic of using the empty slot as a door:
+fr Pour voir comment utiliser l'emplacement vide comme une porte :
+ru Чтобы увидеть, как использовать пустой слот как дверь:
+de Um zu sehen, wie man den leeren Slot als Tür nutzt:
+ar لترى منطق استخدام الخانة الفارغة كباب:
+
+= Neden keyhole?
+en Why keyhole?
+fr Pourquoi le keyhole ?
+ru Зачем keyhole?
+de Warum Keyhole?
+ar لماذا keyhole؟
+
+= Daha az ezber
+en Less memorizing
+fr Moins de mémorisation
+ru Меньше зубрёжки
+de Weniger Auswendiglernen
+ar حفظ أقل
+
+= Orta katman için algoritma ezberlemezsin; boş yuvayı kullanırsın.
+en You don't memorize algorithms for the middle layer; you use the empty slot.
+fr Tu ne mémorises pas d'algorithme pour la couche du milieu ; tu utilises l'emplacement vide.
+ru Для среднего слоя не нужно учить алгоритмы — используешь пустой слот.
+de Für die Mittelschicht lernst du keine Algorithmen; du nutzt den leeren Slot.
+ar لا تحفظ خوارزميات للطبقة الوسطى؛ تستخدم الخانة الفارغة.
+
+= Daha az hamle
+en Fewer moves
+fr Moins de mouvements
+ru Меньше ходов
+de Weniger Züge
+ar حركات أقل
+
+= Başlangıç yöntemine göre ilk iki katmanı daha kısa çözersin.
+en You solve the first two layers in fewer moves than with the beginner method.
+fr Tu résous les deux premières couches plus vite qu'avec la méthode débutant.
+ru Первые два слоя собираются короче, чем методом для начинающих.
+de Du löst die ersten zwei Ebenen kürzer als mit der Anfängermethode.
+ar تحلّ أول طبقتين بحركات أقل من طريقة المبتدئين.
+
+= F2L'e köprü
+en A bridge to F2L
+fr Un pont vers le F2L
+ru Мост к F2L
+de Brücke zum F2L
+ar جسر إلى F2L
+
+= İlk iki katmanı birlikte düşünmeye alışır, F2L'e yumuşak geçiş yaparsın.
+en You get used to thinking about the first two layers together and move smoothly to F2L.
+fr Tu prends l'habitude de penser les deux premières couches ensemble et passes en douceur au F2L.
+ru Привыкаешь думать о первых двух слоях вместе и плавно переходишь к F2L.
+de Du gewöhnst dich daran, die ersten zwei Ebenen zusammen zu denken, und wechselst sanft zu F2L.
+ar تعتاد التفكير في أول طبقتين معًا وتنتقل بسلاسة إلى F2L.
+
+= Sezgisel
+en Intuitive
+fr Intuitif
+ru Интуитивно
+de Intuitiv
+ar بالحدس
+
+= Neyin neden olduğunu anlarsın; küp hissini geliştirir.
+en You understand why things happen; it builds your feel for the cube.
+fr Tu comprends le pourquoi de chaque chose ; ça développe ton sens du cube.
+ru Понимаешь, что и почему происходит; развивает чувство кубика.
+de Du verstehst, warum etwas passiert; das schult dein Würfelgefühl.
+ar تفهم سبب كل شيء؛ ويطوّر إحساسك بالمكعب.
+
+= Sırada ne var?
+en What's next?
+fr Et ensuite ?
+ru Что дальше?
+de Wie geht es weiter?
+ar ما التالي؟
+
+= Keyhole'u kavradıktan sonra sıradaki adım tam
+en Once you understand Keyhole, the next step is full
+fr Une fois le Keyhole compris, l'étape suivante est le
+ru Освоив Keyhole, следующий шаг — полный
+de Wenn du Keyhole verstanden hast, ist der nächste Schritt das volle
+ar بعد إتقان Keyhole تكون الخطوة التالية
+
+= : her köşe-kenar çiftini birlikte, boş yuva gerekmeden çözmek. Ardından son katman setleri.
+en : solving each corner-edge pair together, without needing an empty slot. Then the last-layer sets.
+fr complet : résoudre chaque paire coin-arête ensemble, sans emplacement vide. Puis les sets de dernière couche.
+ru : собирать каждую пару угол-ребро вместе, без пустого слота. Затем наборы последнего слоя.
+de : jedes Ecke-Kante-Paar zusammen lösen, ohne leeren Slot. Danach die Sets der letzten Ebene.
+ar الكامل: حلّ كل زوج زاوية-حافة معًا دون الحاجة لخانة فارغة. ثم مجموعات الطبقة الأخيرة.
+
+= Sezgisel F2L rehberi
+en Intuitive F2L guide
+fr Guide F2L intuitif
+ru Руководство по интуитивному F2L
+de Leitfaden für intuitives F2L
+ar دليل F2L بالحدس
+
+= Başlangıç yöntemi
+en Beginner method
+fr Méthode débutant
+ru Метод для начинающих
+de Anfängermethode
+ar طريقة المبتدئين
+
+# --- Dersler ---
+= Adım Adım
+en Step-by-Step
+fr Pas à pas :
+ru Пошагово:
+de Schritt für Schritt:
+ar خطوة بخطوة:
+
+= Dersler
+en Lessons
+fr Leçons
+ru Уроки
+de Lektionen
+ar الدروس
+
+= Hiç bilmeden başla: önce küpü başlangıç yöntemiyle çöz, sonra CFOP ile hızlan. Her derste açıklama, 3B örnek ve antrenörle pratik var.
+en Start from zero: first solve the cube with the beginner method, then speed up with CFOP. Every lesson has an explanation, a 3D example and practice with the trainer.
+fr Pars de zéro : résous d'abord le cube avec la méthode débutant, puis accélère avec CFOP. Chaque leçon propose une explication, un exemple 3D et de la pratique avec l'entraîneur.
+ru Начни с нуля: сначала собери кубик методом для начинающих, затем ускорься с CFOP. В каждом уроке — объяснение, 3D-пример и практика с тренажёром.
+de Fang bei null an: Löse den Würfel zuerst mit der Anfängermethode, dann werde mit CFOP schneller. Jede Lektion hat eine Erklärung, ein 3D-Beispiel und Übung mit dem Trainer.
+ar ابدأ من الصفر: حلّ المكعب أولًا بطريقة المبتدئين، ثم أسرِع مع CFOP. في كل درس شرح ومثال ثلاثي الأبعاد وتمرين مع المدرّب.
+
+= İlerlemenin kaydedilmesi için
+en To save your progress,
+fr Pour enregistrer ta progression,
+ru Чтобы прогресс сохранялся,
+de Damit dein Fortschritt gespeichert wird,
+ar لحفظ تقدّمك
+
+= Küpü ilk kez çözmek için 8 ders. Hiç algoritma bilmeden başla.
+en 8 lessons to solve the cube for the first time. Start without knowing any algorithms.
+fr 8 leçons pour résoudre le cube pour la première fois. Commence sans connaître aucun algorithme.
+ru 8 уроков, чтобы впервые собрать кубик. Начни, не зная ни одного алгоритма.
+de 8 Lektionen, um den Würfel zum ersten Mal zu lösen. Starte ohne einen einzigen Algorithmus.
+ar 8 دروس لحلّ المكعب لأول مرة. ابدأ دون معرفة أي خوارزمية.
+
+= Küpü tanı ve notasyon
+en Meet the cube and notation
+fr Découvrir le cube et la notation
+ru Знакомство с кубиком и нотация
+de Den Würfel kennenlernen und Notation
+ar تعرّف على المكعب والترميز
+
+= Beyaz köşeler
+en White corners
+fr Coins blancs
+ru Белые углы
+de Weiße Ecken
+ar الزوايا البيضاء
+
+= Orta katman
+en Middle layer
+fr Couche du milieu
+ru Средний слой
+de Mittelschicht
+ar الطبقة الوسطى
+
+= Sarı artı
+en Yellow cross
+fr Croix jaune
+ru Жёлтый крест
+de Gelbes Kreuz
+ar الصليب الأصفر
+
+= Sarı kenarları eşleştir
+en Match the yellow edges
+fr Assortir les arêtes jaunes
+ru Совмести жёлтые рёбра
+de Gelbe Kanten zuordnen
+ar طابق الحواف الصفراء
+
+= Sarı köşeleri yerleştir
+en Place the yellow corners
+fr Placer les coins jaunes
+ru Расставь жёлтые углы
+de Gelbe Ecken platzieren
+ar ضع الزوايا الصفراء في أماكنها
+
+= Sarı köşeleri çevir — küp çözüldü!
+en Twist the yellow corners — cube solved!
+fr Tourner les coins jaunes — cube résolu !
+ru Поверни жёлтые углы — кубик собран!
+de Gelbe Ecken drehen — Würfel gelöst!
+ar دوّر الزوايا الصفراء — حُلّ المكعب!
+
+= Hızlanma: CFOP
+en Speeding up: CFOP
+fr Accélérer : CFOP
+ru Ускорение: CFOP
+de Schneller werden: CFOP
+ar التسريع: CFOP
+
+= Başlangıç yöntemini bitirdiysen, 1 dakikanın altına ve ötesine.
+en Finished the beginner method? Go under 1 minute and beyond.
+fr Tu as fini la méthode débutant ? Passe sous la minute et au-delà.
+ru Освоил метод для начинающих? Вперёд — меньше минуты и быстрее.
+de Anfängermethode geschafft? Ab unter 1 Minute und weiter.
+ar أنهيت طريقة المبتدئين؟ انطلق إلى أقل من دقيقة وما بعدها.
+
+= Yarışmaya hazırsın
+en You're ready to compete
+fr Prêt pour la compétition
+ru Ты готов к соревнованиям
+de Bereit für Wettbewerbe
+ar أنت جاهز للمسابقات
+
+= ~{0} dk
+en ~{0} min
+fr ~{0} min
+ru ~{0} мин
+de ~{0} Min.
+ar ~{0} د
+
+# --- Profil ---
+= Profilim
+en My profile
+fr Mon profil
+ru Мой профиль
+de Mein Profil
+ar ملفي
+
+= İlerlemeni (bildiğin case'ler, trainer istatistikleri, günlük çözümler) her cihazda görmek ve paylaşılabilir profilin olması için giriş yap.
+en Log in to see your progress (known cases, trainer stats, daily solves) on every device and get a shareable profile.
+fr Connecte-toi pour retrouver ta progression (cas connus, statistiques d'entraînement, résolutions du jour) sur chaque appareil et avoir un profil partageable.
+ru Войди, чтобы видеть прогресс (известные кейсы, статистику тренажёра, ежедневные сборки) на любом устройстве и получить профиль, которым можно поделиться.
+de Melde dich an, um deinen Fortschritt (bekannte Cases, Trainer-Statistiken, tägliche Solves) auf jedem Gerät zu sehen und ein teilbares Profil zu bekommen.
+ar سجّل الدخول لترى تقدّمك (الحالات التي تعرفها وإحصاءات المدرّب والحلول اليومية) على كل جهاز ويكون لك ملف قابل للمشاركة.
+
+= Geri bildirim gönder
+en Send feedback
+fr Envoyer un avis
+ru Отправить отзыв
+de Feedback senden
+ar أرسل ملاحظاتك
+
+= Teşekkürler
+en Thanks
+fr Remerciements
+ru Благодарности
+de Danksagung
+ar شكر
+
+= İletişim: {0}
+en Contact: {0}
+fr Contact : {0}
+ru Контакты: {0}
+de Kontakt: {0}
+ar التواصل: {0}
+
+# --- Videolar ---
+= 3×3 videoları
+en 3×3 videos
+fr Vidéos 3×3
+ru Видео по 3×3
+de 3×3-Videos
+ar فيديوهات 3×3
+
+= 3×3'ü sıfırdan öğren; başlangıç yönteminden CFOP'a kadar.
+en Learn the 3×3 from scratch, from the beginner method to CFOP.
+fr Apprends le 3×3 de zéro, de la méthode débutant au CFOP.
+ru Изучи 3×3 с нуля — от метода для начинающих до CFOP.
+de Lerne den 3×3 von Grund auf, von der Anfängermethode bis CFOP.
+ar تعلّم 3×3 من الصفر، من طريقة المبتدئين إلى CFOP.
+
+= Videolar hazırlanıyor. Yeni videolar önce YouTube kanalımızda yayınlanıyor.
+en Videos are being prepared. New videos are published on our YouTube channel first.
+fr Les vidéos sont en préparation. Les nouvelles vidéos sortent d'abord sur notre chaîne YouTube.
+ru Видео готовятся. Новые ролики сначала выходят на нашем YouTube-канале.
+de Die Videos sind in Arbeit. Neue Videos erscheinen zuerst auf unserem YouTube-Kanal.
+ar الفيديوهات قيد الإعداد. تُنشر الفيديوهات الجديدة أولًا على قناتنا في YouTube.
+
+= YouTube kanalına git
+en Go to the YouTube channel
+fr Aller sur la chaîne YouTube
+ru Перейти на YouTube-канал
+de Zum YouTube-Kanal
+ar اذهب إلى قناة YouTube
+
+# --- Geliştiriciye açık sayfalar ---
+= Bu sayfa yalnızca geliştiricilere açık.
+en This page is only open to developers.
+fr Cette page est réservée aux développeurs.
+ru Эта страница доступна только разработчикам.
+de Diese Seite ist nur für Entwickler zugänglich.
+ar هذه الصفحة متاحة للمطوّرين فقط.
+
+= Bu sayfa şu an yalnızca geliştiricilere açık.
+en This page is currently only open to developers.
+fr Cette page est pour l'instant réservée aux développeurs.
+ru Сейчас эта страница доступна только разработчикам.
+de Diese Seite ist derzeit nur für Entwickler zugänglich.
+ar هذه الصفحة متاحة حاليًا للمطوّرين فقط.
+
+= Devam etmek için yönetici hesabıyla giriş yap.
+en Log in with an administrator account to continue.
+fr Connecte-toi avec un compte administrateur pour continuer.
+ru Войди с аккаунтом администратора, чтобы продолжить.
+de Melde dich mit einem Administratorkonto an, um fortzufahren.
+ar سجّل الدخول بحساب مدير للمتابعة.

@@ -1,0 +1,246 @@
+# Doğrulama taramasında Türkçe kalan, Türkçe'ye özgü harf içermeyen kısa metinler
+
+= Hesap
+en Account
+fr Compte
+ru Аккаунт
+de Konto
+ar الحساب
+
+= Oturumlar (cihazlar)
+en Sessions (devices)
+fr Sessions (appareils)
+ru Сессии (устройства)
+de Sitzungen (Geräte)
+ar الجلسات (الأجهزة)
+
+= Veriler & Bildirimler
+en Data & Notifications
+fr Données & notifications
+ru Данные и уведомления
+de Daten & Benachrichtigungen
+ar البيانات والإشعارات
+
+= Bildirimlere izin ver
+en Allow notifications
+fr Autoriser les notifications
+ru Разрешить уведомления
+de Benachrichtigungen erlauben
+ar اسمح بالإشعارات
+
+= Duyurular
+en Announcements
+fr Annonces
+ru Объявления
+de Ankündigungen
+ar الإعلانات
+
+= Fikrin
+en Your opinion
+fr Ton avis
+ru Твоё мнение
+de Deine Meinung
+ar رأيك
+
+= Memnuniyet
+en Satisfaction
+fr Satisfaction
+ru Оценка
+de Zufriedenheit
+ar الرضا
+
+= E-posta adresin
+en Your email address
+fr Ton adresse e-mail
+ru Твой адрес почты
+de Deine E-Mail-Adresse
+ar بريدك الإلكتروني
+
+= teslimat bilgilerinin silinmesini istersen
+en if you want your delivery details deleted, write to
+fr si tu veux que tes informations de livraison soient supprimées, écris à
+ru если хочешь удалить данные доставки, напиши на
+de wenn deine Lieferdaten gelöscht werden sollen, schreib an
+ar إن أردت حذف بيانات التوصيل فراسل
+
+= adresine yaz.
+en .
+fr .
+ru .
+de .
+ar .
+
+= Lobi
+en Lobby
+fr Salle d'attente
+ru Лобби
+de Lobby
+ar الردهة
+
+= Tam PLL: son katman tek algoritmada
+en Full PLL: the last layer in one algorithm
+fr PLL complet : la dernière couche en un algorithme
+ru Полный PLL: последний слой одним алгоритмом
+de Volles PLL: die letzte Ebene mit einem Algorithmus
+ar PLL الكامل: الطبقة الأخيرة بخوارزمية واحدة
+
+= @kullaniciadi
+en @username
+fr @nomutilisateur
+ru @имяпользователя
+de @benutzername
+ar @اسم_المستخدم
+
+= Kart
+en Cards
+fr Cartes
+ru Карточки
+de Karten
+ar البطاقات
+
+= 2-Look OLL · 2-Look PLL · Tam OLL · Tam PLL
+en 2-Look OLL · 2-Look PLL · Full OLL · Full PLL
+fr 2-Look OLL · 2-Look PLL · OLL complet · PLL complet
+ru 2-Look OLL · 2-Look PLL · Полный OLL · Полный PLL
+de 2-Look OLL · 2-Look PLL · Volles OLL · Volles PLL
+ar 2-Look OLL · 2-Look PLL · OLL الكامل · PLL الكامل
+
+= Kenar Parity
+en Edge Parity
+fr Parité des arêtes
+ru Чётность рёбер
+de Kantenparität
+ar تكافؤ الحواف
+
+= Alternatifler
+en Alternatives
+fr Alternatives
+ru Альтернативы
+de Alternativen
+ar البدائل
+
+= Alternatifler ({0#})
+en Alternatives ({0})
+fr Alternatives ({0})
+ru Альтернативы ({0})
+de Alternativen ({0})
+ar البدائل ({0})
+
+= yaz.
+en from the stream.
+fr du live.
+ru из трансляции.
+de aus dem Stream ein.
+ar الظاهر في البث.
+
+= Rekor tablosu
+en Records table
+fr Tableau des records
+ru Таблица рекордов
+de Rekordtabelle
+ar جدول الأرقام القياسية
+
+= Elle yaz
+en Type manually
+fr Saisie manuelle
+ru Ввести вручную
+de Manuell eingeben
+ar اكتب يدويًا
+
+= Ayrıca küpü
+en You can also stop it by putting the cube
+fr Tu peux aussi arrêter en reposant le cube
+ru Ещё можно остановить, положив кубик
+de Du kannst auch stoppen, indem du den Würfel
+ar ويمكنك أيضًا الإيقاف بإعادة المكعب
+
+= da durdurabilirsin.
+en .
+fr .
+ru .
+de .
+ar .
+
+= Ayarla
+en Set up
+fr Régler
+ru Настроить
+de Einrichten
+ar اضبط
+
+= Sohbet
+en Chat
+fr Chat
+ru Чат
+de Chat
+ar الدردشة
+
+= Listeyi yenile
+en Refresh list
+fr Actualiser la liste
+ru Обновить список
+de Liste aktualisieren
+ar حدّث القائمة
+
+= Videoyu oynat
+en Play video
+fr Lire la vidéo
+ru Воспроизвести видео
+de Video abspielen
+ar شغّل الفيديو
+
+= Mini
+en Mini
+fr Mini
+ru Мини
+de Mini
+ar مصغّر
+
+= 🎡 Çark
+en 🎡 Wheel
+fr 🎡 Roue
+ru 🎡 Колесо
+de 🎡 Glücksrad
+ar 🎡 العجلة
+
+= Çark
+en Wheel
+fr Roue
+ru Колесо
+de Glücksrad
+ar العجلة
+
+= Rastgele
+en Random
+fr Aléatoire
+ru Случайно
+de Zufällig
+ar عشوائي
+
+= © SpeedCubeDB (Square-1 setleri)
+en © SpeedCubeDB (Square-1 sets)
+fr © SpeedCubeDB (sets Square-1)
+ru © SpeedCubeDB (наборы Square-1)
+de © SpeedCubeDB (Square-1-Sets)
+ar © SpeedCubeDB (مجموعات Square-1)
+
+= © LowCubes · CubeRoot (FTO setleri)
+en © LowCubes · CubeRoot (FTO sets)
+fr © LowCubes · CubeRoot (sets FTO)
+ru © LowCubes · CubeRoot (наборы FTO)
+de © LowCubes · CubeRoot (FTO-Sets)
+ar © LowCubes · CubeRoot (مجموعات FTO)
+
+= Lisans metni
+en License text
+fr Texte de la licence
+ru Текст лицензии
+de Lizenztext
+ar نص الترخيص
+
+= Kurallar
+en Rules
+fr Règles
+ru Правила
+de Regeln
+ar القواعد

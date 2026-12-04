@@ -1,0 +1,127 @@
+# i18n.js'de bazı dillerde eksik kalan anahtarların Türkçe metinleri (yedek olarak buradan çevrilir)
+
+= Küpü tamamen çözünce sıradaki karıştırma otomatik gelir.
+en Solve the cube completely and the next scramble comes automatically.
+fr Résous entièrement le cube et le mélange suivant arrive automatiquement.
+ru Полностью собери кубик — следующий скрамбл появится автоматически.
+de Löse den Würfel vollständig, dann kommt der nächste Scramble automatisch.
+ar حلّ المكعب بالكامل وسيأتي الخلط التالي تلقائيًا.
+
+= Sıradaki karıştırma geliyor…
+en Next scramble coming…
+fr Le mélange suivant arrive…
+ru Следующий скрамбл на подходе…
+de Nächster Scramble kommt…
+ar الخلط التالي قادم…
+
+= Süren
+en Your time
+fr Ton temps
+ru Твоё время
+de Deine Zeit
+ar وقتك
+
+= ↻ Tekrar dene
+en ↻ Try again
+fr ↻ Réessayer
+ru ↻ Ещё раз
+de ↻ Erneut versuchen
+ar ↻ حاول مجددًا
+
+= Sıralamaya göndermeden istediğin kadar tekrar deneyebilirsin. Gönderdiğinde süren o gün için kilitlenir.
+en You can retry as often as you like before submitting to the ranking. Once you submit, your time is locked for the day.
+fr Tu peux réessayer autant que tu veux avant d'envoyer au classement. Une fois envoyé, ton temps est verrouillé pour la journée.
+ru До отправки в рейтинг можно пробовать сколько угодно. После отправки время фиксируется на этот день.
+de Vor dem Einreichen kannst du beliebig oft neu versuchen. Nach dem Einreichen ist deine Zeit für den Tag gesperrt.
+ar يمكنك المحاولة كما تشاء قبل الإرسال إلى الترتيب. وبعد الإرسال يُقفل وقتك لذلك اليوم.
+
+= Sıralamaya göndermek ve kaydetmek için giriş yap.
+en Log in to submit to the ranking and save.
+fr Connecte-toi pour envoyer au classement et enregistrer.
+ru Войди, чтобы отправить результат в рейтинг и сохранить его.
+de Melde dich an, um in die Rangliste einzureichen und zu speichern.
+ar سجّل الدخول للإرسال إلى الترتيب والحفظ.
+
+= Sıralama şu an kullanılamıyor.
+en The ranking is currently unavailable.
+fr Le classement est indisponible pour le moment.
+ru Рейтинг сейчас недоступен.
+de Die Rangliste ist derzeit nicht verfügbar.
+ar الترتيب غير متاح حاليًا.
+
+= Üst yüzü saat yönünde 72° (beşte bir tur) çevir.
+en Turn the top face 72° (one fifth) clockwise.
+fr Tourne la face du haut de 72° (un cinquième de tour) dans le sens horaire.
+ru Поверни верхнюю грань на 72° (пятая часть оборота) по часовой стрелке.
+de Dreh die obere Seite um 72° (ein Fünftel) im Uhrzeigersinn.
+ar دوّر الوجه العلوي 72° (خُمس دورة) باتجاه عقارب الساعة.
+
+= 144° (iki adım). U2' ters yönde 144°.
+en 144° (two steps). U2' is 144° the other way.
+fr 144° (deux crans). U2' : 144° dans l'autre sens.
+ru 144° (два шага). U2' — 144° в обратную сторону.
+de 144° (zwei Schritte). U2' sind 144° in die andere Richtung.
+ar 144° (خطوتان). وU2' تعني 144° في الاتجاه المعاكس.
+
+= Sağ, ön ve sol yüzler; yüze dışarıdan bakarken saat yönünde.
+en Right, front and left faces; clockwise looking at that face.
+fr Faces droite, avant et gauche ; sens horaire en regardant la face.
+ru Правая, передняя и левая грани; по часовой, если смотреть на грань.
+de Rechte, vordere und linke Seite; im Uhrzeigersinn, wenn man auf die Seite schaut.
+ar الأوجه اليمنى والأمامية واليسرى؛ باتجاه عقارب الساعة عند النظر إلى الوجه.
+
+= Ters yön (saat yönünün tersi).
+en Counter-clockwise.
+fr Sens inverse (antihoraire).
+ru Обратное направление (против часовой).
+de Gegen den Uhrzeigersinn.
+ar الاتجاه المعاكس (عكس عقارب الساعة).
+
+= Tam OLL
+en Full OLL
+fr OLL complet
+ru Полный OLL
+de Volles OLL
+ar OLL الكامل
+
+= Tam PLL
+en Full PLL
+fr PLL complet
+ru Полный PLL
+de Volles PLL
+ar PLL الكامل
+
+= 178 case: son katmanın üst yüzünü tek algoritmayla yönlendir. Algoritmalar AUF'suz, orijinal hâliyle; diyagramdaki gibi tut ve uygula.
+en 178 cases: orient the whole top face with one algorithm. Algorithms are shown without AUFs, in their original form; hold as in the diagram and apply.
+fr 178 cas : oriente toute la face du haut en un algorithme. Les algorithmes sont donnés sans AUF, dans leur forme d'origine ; tiens comme sur le diagramme et applique.
+ru 178 кейсов: ориентируй всю верхнюю грань одним алгоритмом. Алгоритмы без AUF, в исходном виде; держи как на схеме и выполняй.
+de 178 Cases: Orientiere die ganze obere Seite mit einem Algorithmus. Algorithmen ohne AUF, im Original; halte wie im Diagramm und führe aus.
+ar 178 حالة: وجّه الوجه العلوي كله بخوارزمية واحدة. الخوارزميات دون AUF وبصيغتها الأصلية؛ أمسك كما في المخطط ونفّذ.
+
+= 151 case: son katmanı tek algoritmayla diz. Algoritmalar başta/sonda U hizalaması olmadan, orijinal hâliyle; bittiğinde gerekirse U ile hizala.
+en 151 cases: permute the last layer with one algorithm. Algorithms are shown without pre/post AUF, in their original form; align with U at the end if needed.
+fr 151 cas : permute la dernière couche en un algorithme. Algorithmes sans AUF avant/après, dans leur forme d'origine ; aligne avec U à la fin si besoin.
+ru 151 кейс: расставь последний слой одним алгоритмом. Алгоритмы без AUF в начале/конце, в исходном виде; при необходимости выровняй U в конце.
+de 151 Cases: Permutiere die letzte Ebene mit einem Algorithmus. Algorithmen ohne AUF vorher/nachher, im Original; richte am Ende bei Bedarf mit U aus.
+ar 151 حالة: رتّب الطبقة الأخيرة بخوارزمية واحدة. الخوارزميات دون محاذاة U في البداية/النهاية وبصيغتها الأصلية؛ حاذِ بـ U في النهاية إن لزم.
+
+= Üst katmanı x, alt katmanı y adım çevir; bir adım 30°. Pozitif: o katmana dışarıdan bakınca saat yönü.
+en Turn the top layer x steps and the bottom layer y steps; one step is 30°. Positive: clockwise looking at that layer.
+fr Tourne la couche du haut de x crans et celle du bas de y crans ; un cran vaut 30°. Positif : sens horaire en regardant la couche.
+ru Поверни верхний слой на x шагов, нижний — на y; один шаг 30°. Положительно: по часовой, если смотреть на слой.
+de Dreh die obere Ebene x Schritte und die untere y Schritte; ein Schritt sind 30°. Positiv: im Uhrzeigersinn, wenn man auf die Ebene schaut.
+ar دوّر الطبقة العليا x خطوة والسفلى y خطوة؛ الخطوة 30°. الموجب: باتجاه عقارب الساعة عند النظر إلى الطبقة.
+
+= Sağ yarıyı 180° çevir (kesik önden arkaya uzanır).
+en Turn the right half 180° (the slice runs front to back).
+fr Tourne la moitié droite de 180° (la coupe va de l'avant vers l'arrière).
+ru Поверни правую половину на 180° (разрез идёт спереди назад).
+de Dreh die rechte Hälfte um 180° (der Schnitt verläuft von vorn nach hinten).
+ar دوّر النصف الأيمن 180° (يمتد الشق من الأمام إلى الخلف).
+
+= Üst katmanı 90° çevir.
+en Turn the top layer 90°.
+fr Tourne la couche du haut de 90°.
+ru Поверни верхний слой на 90°.
+de Dreh die obere Ebene um 90°.
+ar دوّر الطبقة العليا 90°.

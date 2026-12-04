@@ -511,7 +511,7 @@
         });
     }
     function transferTo(uid, name) {
-        ask("Oda <b>" + esc(name) + "</b> kişisine devredilsin mi? Sen moderatör olarak kalırsın.", "Odayı devret").then(function (ok) { if (ok && comp) doTransfer(uid, name); });
+        ask("<b>" + esc(name) + "</b> kişisine oda devredilsin mi? Sen moderatör olarak kalırsın.", "Odayı devret").then(function (ok) { if (ok && comp) doTransfer(uid, name); });
     }
     function doTransfer(uid, name) {
         var l = modList().filter(function (x) { return x !== uid; });
