@@ -272,7 +272,10 @@
     function winEdHtml(g, p) {
         if (!isOwner() || p === "open") return "";
         return '<details class="gw-madd gw-wed" id="gwWEd"><summary>✍️ Kazananı elle düzenle</summary><p class="gw-note">Yanlış kişi görünüyorsa katılımcılardan doğru kişiyi seç. Onaylanmış sayılır; çark yeniden dönmez, kazanana bildirim gider. Yalnız sen görürsün.</p>' +
-            '<div class="gw-maddr"><select id="gwWSel" aria-label="Kazanan"><option value="">Katılımcılar yükleniyor…</option></select><button type="button" class="btn sm primary" id="gwWBtn" disabled>Kazanan yap</button></div><p class="gw-msg" id="gwWMsg"></p></details>';
+            '<div class="gw-maddr"><select id="gwWSel" aria-label="Kazanan"><option value="">Katılımcılar yükleniyor…</option></select></div>' +
+            // çekiliş başka yerde / veritabanı kapalıyken yapıldıysa gerçek çekiliş saati girilir (boş = şimdi)
+            '<label class="gw-f" style="margin-top:8px"><span>Çekiliş saati</span><input type="datetime-local" id="gwWAt" value="' + (function () { var t = g.wAt || Date.now(), d = new Date(t); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); })() + '"></label>' +
+            '<div class="gw-maddr"><button type="button" class="btn sm primary" id="gwWBtn" disabled>Kazanan yap</button></div><p class="gw-msg" id="gwWMsg"></p></details>';
     }
     function bindWinEd(g) {
         var d = $("gwWEd"); if (!d) return;
@@ -287,9 +290,11 @@
         $("gwWBtn").onclick = function () {
             var uid = $("gwWSel").value, x = (S.wedList || []).filter(function (y) { return y.uid === uid; })[0], m = $("gwWMsg"), b = this;
             if (!x) { m.textContent = "Bir kişi seç."; m.className = "gw-msg bad"; return; }
-            if (!confirm("Kazanan “" + x.name + "” olarak kaydedilsin mi?")) return;
+            if (!confirm("Kazanan “" + x.name + "” olarak kaydedilsin mi?\nÇekiliş saati: " + ($("gwWAt") && $("gwWAt").value ? new Date($("gwWAt").value).toLocaleString("tr-TR") : "şimdi"))) return;
             b.disabled = true;
-            var now = Date.now(), o = { st: "claimed", w: x.uid, wName: x.name, wAt: now, claimBy: now, cAt: now, man: true };
+            var at = $("gwWAt") && $("gwWAt").value ? new Date($("gwWAt").value).getTime() : Date.now();
+            if (!at || at > Date.now() + 60000) { m.textContent = "Geçerli bir çekiliş saati seç (gelecekte olamaz)."; m.className = "gw-msg bad"; b.disabled = false; return; }
+            var o = { st: "claimed", w: x.uid, wName: x.name, wAt: at, claimBy: at, cAt: at, man: true };
             patch("/giveaways/" + g.id, o).then(function (r) {
                 if (!r.ok) throw 0;
                 if (!isM(x.uid)) patch("/users/" + x.uid + "/notifications/" + newId(), { text: "🎉 Tebrikler! “" + g.title + "” çekilişinin kazananı sensin. Ödül için çekiliş sayfasını aç: rubikacademy.fun/icerikler/cekilis?id=" + g.id, ts: Date.now(), pushed: false }).catch(function () {});
@@ -1452,6 +1457,7 @@
         var sig = g.id + "|" + items.length + "|" + h5(keys.join(","));
         if (sig === twSig) return; twSig = sig;
         var tok = ++twTok, i = 0, t0 = 0;
+        var found = [], cand = [], a = 0; // fps() görsel yoksa near()'ı hemen çağırır: önce tanımlanmalı
         // 1) izler (görsel başına bir kez, sonra önbellekten)
         (function fps() {
             if (tok !== twTok) return;
@@ -1460,7 +1466,6 @@
             twFp(it.src).then(function (f) { it.f = f; if (i % 8 === 0 || i === items.length) twStat("🖼️ Görseller karşılaştırılıyor… " + i + "/" + items.length); setTimeout(fps, 0); });
         })();
         // 2) çiftler: birebir aynı dosya → kesin; değilse ön eleme (sayfayı kilitlememek için parça parça)
-        var found = [], cand = [], a = 0;
         function near() {
             if (tok !== twTok) return;
             t0 = Date.now();
