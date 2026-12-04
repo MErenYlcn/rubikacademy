@@ -498,7 +498,15 @@ var CVD_FAMILY = {
     "#1e6fe6": "B", "#1e6fe0": "B", "#2c6fe6": "B", "#1d5bff": "B", "#4f7dff": "B",
     "#eef2f3": "W",
     /* Square-1 çizimleri (sq1Svg.js, CSP/CPP izleyici) */
-    "#e5262d": "R", "#1fa34a": "G", "#2563eb": "B", "#f8c81c": "Y"
+    "#e5262d": "R", "#1fa34a": "G", "#2563eb": "B", "#f8c81c": "Y",
+    /* cubing.js 3B küpler (TwistyPlayer: sanal küp, çözücü, algoritma oynatıcı, dersler, çözüm tekrarı) */
+    "#ff0000": "R", "#ff8000": "O", "#44ee00": "G", "#2266ff": "B", "#f4f400": "Y",
+    /* Antrenör bulmaca simgeleri (PZ_COL) ve FTO çizimleri (ftoSvg.js) */
+    "#ffd23f": "Y", "#21a558": "G", "#e8412f": "R",
+    "#16c60c": "G", "#e8ff24": "Y", "#ff9500": "O", "#2f9bff": "B", "#e3121b": "R",
+    /* Timer karıştırma görseli, Megaminx çizimleri, akıllı küp ağı */
+    "#43a047": "G", "#1e88e5": "B", "#14a83b": "G", "#f4d40b": "Y", "#2457e6": "B", "#e3262c": "R",
+    "#1a9c4a": "G", "#c9a400": "Y", "#b3122b": "R", "#d94f0a": "O", "#0b55c4": "B", "#ffd500": "Y"
 };
 /* pro / deu: tek türe göre seçildi (Machado 2009 benzetimi, beyaz ve gri dahil en zor ayrılan
    iki renk arasındaki OKLab farkı: protanopi 4,1 → 15,6, döteranopi 5,5 → 17,9).
@@ -517,6 +525,22 @@ function raCvdColor(hex) {
     var pal = CVD_PALETTES[cvdTheme()], fam = hex && CVD_FAMILY[String(hex).toLowerCase()];
     return (pal && fam && pal[fam]) || hex;
 }
+/* cubing.js (puzzle-geometry) yüz renklerini çevirir; 3B küp oluşturulurken çağrılır */
+window.raPgColor = raCvdColor;
+/* cubing.js Cube3D (varsayılan 3x3 görünümü) yüz renkleri (sayı olarak).
+   Seçili palete çevrilmiş [renk, soluk renk] döner; tema kapalıysa null. */
+window.raCube3DColor = function (num) {
+    var fam = { 16750848: "O", 65280: "G", 16711680: "R", 2254591: "B", 16776960: "Y" }[num];
+    var pal = CVD_PALETTES[cvdTheme()];
+    if (!fam || !pal || !pal[fam]) return null;
+    var hex = pal[fam].replace("#", ""), c = 0, d = 0;
+    for (var i = 0; i < 3; i++) {
+        var v = parseInt(hex.substr(i * 2, 2), 16) / 255;
+        c = c * 256 + Math.round(v * 255);
+        d = d * 256 + Math.round(v * 0.53 * 255);
+    }
+    return [c, d];
+};
 /* Ayar başka sekmede/çerçevede (ör. antrenör içindeki CSP/CPP iframe'i) değişince bu sayfayı da güncelle */
 window.addEventListener("storage", function (e) {
     if (e.key !== "cvd-theme") return;
@@ -554,6 +578,7 @@ function applyCvd(theme) {
     cvdRecolor(document.body);
     // Sonradan çizilen diyagramlar (antrenör, algoritma sayfaları) da çevrilsin
     if (theme) cvdWatch();
+    try { document.dispatchEvent(new CustomEvent("ra-cvd-change")); } catch (er) {}
 }
 function cvdWatch() {
     if (!cvdObserver && window.MutationObserver && document.body) {

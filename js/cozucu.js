@@ -10,6 +10,8 @@
     var V = "20270141";
     var FACES = "URFDLB";
     var COLOR = { U: "#f6c719", R: "#ff7a1a", F: "#179e4f", D: "#eef2f3", L: "#d12d28", B: "#2c6fe6" };
+    /* Ekranda gösterilen renk: renk körlüğü teması açıksa seçili palete çevrilir */
+    function col(c) { var h = COLOR[c]; return h && typeof raCvdColor === "function" ? raCvdColor(h) : h; }
     var CNAME = { U: "c_yellow", R: "c_orange", F: "c_green", D: "c_white", L: "c_red", B: "c_blue" };
     // ağ yerleşimi: [yüz, sütun, satır] (3x3 blok koordinatı)
     var NET = [["U", 1, 0], ["L", 0, 1], ["F", 1, 1], ["R", 2, 1], ["B", 3, 1], ["D", 1, 2]];
@@ -46,7 +48,7 @@
     function renderNet() {
         Array.prototype.forEach.call(document.querySelectorAll("#net .st"), function (b) {
             var c = state[+b.getAttribute("data-k")];
-            b.style.background = c ? COLOR[c] : "";
+            b.style.background = c ? col(c) : "";
             b.classList.toggle("empty", !c);
             b.setAttribute("aria-label", c ? T(CNAME[c]) : T("empty", "boş"));
         });
@@ -58,13 +60,13 @@
             var cnt = {}; state.forEach(function (c) { if (c) cnt[c] = (cnt[c] || 0) + 1; });
             cc.innerHTML = FACES.split("").map(function (f) {
                 var k = cnt[f] || 0, ok = k === 9;
-                return '<span class="cc' + (ok ? " ok" : (k > 9 ? " over" : "")) + '"><i style="background:' + COLOR[f] + '"></i>' + k + '/9</span>';
+                return '<span class="cc' + (ok ? " ok" : (k > 9 ? " over" : "")) + '"><i style="background:' + col(f) + '"></i>' + k + '/9</span>';
             }).join("");
         }
     }
     function buildPalette() {
         $("palette").innerHTML = FACES.split("").map(function (f) {
-            return '<button type="button" class="pc" data-c="' + f + '" style="background:' + COLOR[f] + '"><span data-i18n="' + CNAME[f] + '">' + esc(T(CNAME[f])) + '</span></button>';
+            return '<button type="button" class="pc" data-c="' + f + '" style="background:' + col(f) + '"><span data-i18n="' + CNAME[f] + '">' + esc(T(CNAME[f])) + '</span></button>';
         }).join("");
         $("palette").addEventListener("click", function (e) { var b = e.target.closest(".pc"); if (b) { paint = b.getAttribute("data-c"); renderPalette(); } });
         renderPalette();
@@ -194,7 +196,7 @@
         var s = sample();
         if (s) {
             var R = refs(), dots = document.querySelectorAll("#camGrid i");
-            s.forEach(function (rgb, i) { dots[i].style.setProperty("--c", COLOR[classify(rgb, R)]); });
+            s.forEach(function (rgb, i) { dots[i].style.setProperty("--c", col(classify(rgb, R))); });
         }
     }
     function stepText() {
@@ -255,6 +257,9 @@
 
     function init() {
         blank(); buildNet(); buildPalette(); renderNet();
+        var recol = function () { Array.prototype.forEach.call(document.querySelectorAll(".pc, .hold i[data-c]"), function (b) { b.style.background = col(b.getAttribute("data-c")); }); renderNet(); };
+        recol();
+        document.addEventListener("ra-cvd-change", recol);
         $("solveBtn").addEventListener("click", solve);
         $("clearBtn").addEventListener("click", function () { blank(); renderNet(); clearResult(); camReset(); $("camBox").hidden = true; $("camStart").hidden = false; });
         $("solvedBtn").addEventListener("click", function () { solvedState(); renderNet(); clearResult(); });
