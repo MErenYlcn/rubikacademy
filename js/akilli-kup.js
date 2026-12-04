@@ -1184,7 +1184,7 @@
     function mcUnit() { return MagnetTimer.source() === "magnet" ? " µT" : "°"; }
     function mcCube(on) {
         var c = ["#1a9c4a", "#c9a400", "#b3122b", "#1a9c4a", "#1a9c4a", "#d94f0a", "#ffffff", "#0b55c4", "#ffd500"];
-        return '<div class="mc-cube' + (on ? " on" : "") + '">' + c.map(function (x) { return '<span style="background:' + x + '"></span>'; }).join("") + '</div>';
+        return '<div class="mc-cube' + (on ? " on" : "") + '">' + c.map(function (x) { return '<span style="background:' + (typeof raCvdColor === "function" ? raCvdColor(x) : x) + '"></span>'; }).join("") + '</div>';
     }
     function mcFrame(step, title, art, body) {
         return '<div class="mc-top"><small>Adım ' + step + '/3</small><div class="mc-dots">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= step ? "on" : "") + '"></i>'; }).join("") + '</div><button type="button" class="c-ab" id="mcX" aria-label="Kapat" title="Kapat">✕</button></div>' +
@@ -1559,7 +1559,7 @@
         var st = c.asString(), idx = is2 ? [0, 2, 6, 8] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
         return '<div class="c-netg' + (is2 ? " two" : "") + '">' + NET_POS.map(function (n) {
             var fi = "URFDLB".indexOf(n[0]);
-            return '<div class="c-netf" style="grid-column:' + (n[1] + 1) + ';grid-row:' + (n[2] + 1) + '">' + idx.map(function (i) { return '<i style="background:' + NET_COL[st[fi * 9 + i]] + '"></i>'; }).join("") + '</div>';
+            return '<div class="c-netf" style="grid-column:' + (n[1] + 1) + ';grid-row:' + (n[2] + 1) + '">' + idx.map(function (i) { return '<i style="background:' + (typeof raCvdColor === "function" ? raCvdColor(NET_COL[st[fi * 9 + i]]) : NET_COL[st[fi * 9 + i]]) + '"></i>'; }).join("") + '</div>';
         }).join("") + '</div>';
     }
     function renderNow() {

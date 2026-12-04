@@ -1207,7 +1207,7 @@ body.th-in .setup-top { grid-template-columns: 1fr !important; }
 
 <script>var PAGE_ID = "antrenor";</script>
 <script src="/js/i18n.js?v=20270141"></script>
-<script src="/js/common.js?v=20261203e"></script>
+<script src="/js/common.js?v=20261204a"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
 <script src="/js/account.js?v=20261203d"></script>
 
@@ -1587,12 +1587,12 @@ function pzSq1() {
     for (var k = 0; k < 4; k++) {
         var o = k * 90;
         h += pzPoly([C, R(o - 15), R(o + 15)], PZ_COL.top, 0.8);
-        h += pzPoly([C, R(o + 15), R(o + 45), R(o + 75)], k % 2 ? PZ_COL.top : "#fbbf24", 0.86);
+        h += pzPoly([C, R(o + 15), R(o + 45), R(o + 75)], k % 2 ? PZ_COL.top : "#ffd21f", 0.86);
     }
     return h;
 }
 function pzFto() { // önden bakılan sekizyüzlü: elmasın dört üçgen yüzü, her biri 9 küçük üçgen
-    var C = [50, 50], T = [[50, 6], [94, 50], [50, 94], [6, 50]], cols = ["#ef4444", "#3b82f6", "#22c55e", "#f59e0b"], h = '<polygon points="50,6 94,50 50,94 6,50" fill="' + PZ_COL.base + '" stroke="' + PZ_COL.base + '" stroke-width="5" stroke-linejoin="round"/>';
+    var C = [50, 50], T = [[50, 6], [94, 50], [50, 94], [6, 50]], cols = ["#ef4444", "#2c6fe6", "#16b364", "#f97316"], h = '<polygon points="50,6 94,50 50,94 6,50" fill="' + PZ_COL.base + '" stroke="' + PZ_COL.base + '" stroke-width="5" stroke-linejoin="round"/>';
     for (var k = 0; k < 4; k++) {
         var A = C, B = T[k], D = T[(k + 1) % 4];
         var pt = function (i, j) { return [A[0] + (B[0] - A[0]) * i / 3 + (D[0] - B[0]) * j / 3, A[1] + (B[1] - A[1]) * i / 3 + (D[1] - B[1]) * j / 3]; };
