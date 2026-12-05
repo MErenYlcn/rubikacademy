@@ -940,7 +940,7 @@
     /* ---------- kategori sekmeleri: paneli bölümlere ayırır, yalnız seçili kategori görünür ---------- */
     var ADM_CATS = [
         ["ev", "🏠", "Ev yarışmaları", ["Ev yarışmaları"]],
-        ["users", "👥", "Kullanıcılar", ["Kullanıcılar", "En aktif kullanıcılar", "Günlük sıralama"]],
+        ["users", "👥", "Kullanıcılar", ["Kullanıcılar", "Şikayetler", "En aktif kullanıcılar", "Günlük sıralama"]],
         ["fb", "📮", "Geri bildirim", ["Mobil uygulama geri bildirimleri", "Web sitesi geri bildirimleri"]],
         ["notify", "🔔", "Bildirimler", ["Bildirim gönder", "Duyuru geçmişi"]],
         ["stats", "📊", "İstatistik", ["Genel bakış", "Site istatistikleri", "Ayrıntılı istatistik"]],
