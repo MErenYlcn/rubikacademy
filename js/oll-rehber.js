@@ -1,0 +1,116 @@
+/* OLL tanıma rehberi + antrenörde "neden bu?" açıklamaları (antrenör → Tanıma → OLL).
+   3B görünümde üst yüzün tamamı ve iki yan yüzün üst sırası görünür. Gerçekler: üstteki sarı kenarların şekli
+   (nokta / L / çizgi / artı), sarı köşe sayısı, yan yüzlerdeki sarılar. Yanlış cevapta görünüm, seçilen case'in
+   4 olası açısıyla (U ile çevirme) karşılaştırılır. Desenler oll-pll.json / tanima-oll.json'dan. */
+(function () {
+    // pattern: 0-8 üst (arka sıradan, soldan sağa), 9-11 ön, 12-14 sağ, 15-17 arka, 18-20 sol (llSvg sırası)
+    var ORD = [9, 10, 11, 14, 13, 12, 17, 16, 15, 18, 19, 20];
+    function rotTop(t) { var o = []; for (var i = 0; i < 9; i++) o.push(t[(2 - (i % 3)) * 3 + Math.floor(i / 3)]); return o; }
+    // görünüm: üst 9 (pattern ile aynı sıra) + sol yüz üst sırası (ön şerit) + sağ yüz üst sırası (sağ şerit, önden arkaya değil soldan sağa)
+    function orientations(p) {
+        var top = p.slice(0, 9).split(""), ring = ORD.map(function (i) { return p.charAt(i); }), out = [];
+        for (var k = 0; k < 4; k++) {
+            out.push(top.concat(ring.slice(0, 6)));
+            top = rotTop(top); ring = ring.slice(3).concat(ring.slice(0, 3));
+        }
+        return out;
+    }
+    function fromView(v) { var a = []; for (var i = 0; i < 9; i++) a.push(v.charAt(i)); return a.concat([9, 10, 11, 18, 19, 20].map(function (i) { return v.charAt(i); })); }
+    function Y(c) { return c === "U"; }
+
+    function edgeType(s) {
+        var e = [Y(s[1]), Y(s[3]), Y(s[5]), Y(s[7])], n = e.filter(Boolean).length;
+        if (n === 0) return "nokta"; if (n === 4) return "arti";
+        if (n === 2) return (e[0] && e[3]) || (e[1] && e[2]) ? "cizgi" : "L";
+        return "tek";
+    }
+    var EDGE = { nokta: "nokta (hiçbir kenar sarı değil)", L: "L şekli (iki komşu kenar sarı)", cizgi: "düz çizgi (karşılıklı iki kenar sarı)", arti: "artı (dört kenar da sarı)", tek: "tek kenar" };
+    var EDGE_S = { nokta: "nokta", L: "L", cizgi: "çizgi", arti: "artı", tek: "tek kenar" };
+    function corners(s) { return [0, 2, 6, 8].filter(function (i) { return Y(s[i]); }).length; }
+    var SIDE_POS = [["dış köşe", "orta", "iç köşe"], ["iç köşe", "orta", "dış köşe"]];
+    function sideTxt(x, k) { var l = []; x.forEach(function (c, i) { if (Y(c)) l.push(SIDE_POS[k][i]); }); return l.length ? l.join(", ") : "yok"; }
+    var TOP_POS = ["arka köşe", "sağ-arka kenar", "sağ köşe", "sol-arka kenar", "orta", "sağ-ön kenar", "sol köşe", "sol-ön kenar", "ön köşe"];
+
+    function facts(s) {
+        var et = edgeType(s), nc = corners(s), L = s.slice(9, 12), R = s.slice(12, 15), f = [];
+        var nl = L.filter(Y).length, nr = R.filter(Y).length;
+        f.push(["e:" + et, "üstte kenarlar " + EDGE[et]]);
+        f.push(["c:" + nc, "üstte " + nc + " sarı köşe"]);
+        f.push(["ec:" + et + nc, "üstte " + EDGE_S[et] + " ve " + nc + " sarı köşe"]);
+        f.push(["sv:" + (nl + nr), "yan yüzlerde toplam " + (nl + nr) + " sarı"]);
+        f.push(["sl:" + L.map(Y).join(), "sol yüzün üst sırasında sarı: " + sideTxt(L, 0)]);
+        f.push(["sr:" + R.map(Y).join(), "sağ yüzün üst sırasında sarı: " + sideTxt(R, 1)]);
+        [0, 2, 6, 8, 1, 3, 5, 7].forEach(function (i) { f.push(["t" + i + ":" + Y(s[i]), "üstte " + TOP_POS[i] + (Y(s[i]) ? " sarı" : " sarı değil")]); });
+        return f;
+    }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    var SUBSET = { "Dot": "Nokta", "Edges oriented": "Artı · köşe OLL'leri", "Corners oriented": "Köşeler yönlü", "Line": "Çizgi", "L shape": "Küçük L", "Square": "Kare", "Fish": "Balık", "Lightning": "Şimşek", "Knight": "At", "Awkward": "Garip", "P shape": "P şekli", "T shape": "T şekli", "C shape": "C şekli", "W shape": "W şekli" };
+    function subTr(s) { return SUBSET[s] || s || ""; }
+
+    /* Doğru cevapta kısa gerekçe */
+    function reason(c, view) {
+        var s = fromView(view), et = edgeType(s), nc = corners(s), nl = s.slice(9, 12).filter(Y).length, nr = s.slice(12, 15).filter(Y).length;
+        return "Üstte " + EDGE_S[et] + " + " + nc + " sarı köşe · yanlarda " + (nl + nr) + " sarı (sol " + nl + ", sağ " + nr + ") → " + c.name + (c.subset ? " (" + subTr(c.subset) + ")" : "");
+    }
+    /* Yanlış cevapta: neden "guess" değil de "real"? cases: tanima-oll.json case listesi */
+    function explain(real, guess, view, cases) {
+        var byName = {}; cases.forEach(function (c) { byName[c.name] = c; });
+        var s = fromView(view), fs = facts(s), rc = byName[real], gc = byName[guess];
+        var html = "<h4>Neden " + esc(guess) + " değil de " + esc(real) + "?</h4>";
+        html += "<p>Gördüğün: " + esc(fs[2][1]) + "; " + esc(fs[4][1]) + "; " + esc(fs[5][1]) + ".</p>";
+        if (gc) {
+            var ga = orientations(gc.pattern).map(facts), gk = {};
+            ga.forEach(function (f) { f.forEach(function (x) { gk[x[0]] = 1; }); });
+            var never = fs.filter(function (x) { return !gk[x[0]]; })[0];
+            if (never) html += "<p><b>" + esc(guess) + "</b> olamaz, çünkü onda hiçbir açıdan şu görünmez: " + esc(never[1]) + ".</p>";
+            else {
+                var mine = {}, best = null, bn = -1; fs.forEach(function (x) { mine[x[0]] = 1; });
+                ga.forEach(function (f) { var n = f.filter(function (x) { return mine[x[0]]; }).length; if (n > bn) { bn = n; best = f; } });
+                var diff = fs.filter(function (x) { return best.every(function (y) { return y[0] !== x[0]; }); })[0];
+                var cat = diff && diff[0].split(":")[0], other = diff && best.filter(function (y) { return y[0].split(":")[0] === cat; })[0];
+                if (diff && other) html += "<p><b>" + esc(guess) + "</b> çok benzer görünür, ama onda " + esc(other[1]) + " olurdu. Burada ise " + esc(diff[1]) + ".</p>";
+            }
+        }
+        if (rc) html += '<div class="rw-tip"><b>' + esc(real) + ":</b> " + esc(summary(rc)) + "</div>";
+        if (gc) html += '<div class="rw-tip"><b>' + esc(guess) + ":</b> " + esc(summary(gc)) + "</div>";
+        return html;
+    }
+    function summary(c) {
+        var p = c.pattern.split(""), et = edgeType(p), nc = corners(p);
+        var side = 0; for (var i = 9; i < 21; i++) if (Y(p[i])) side++;
+        return subTr(c.subset) + " grubu: üstte " + EDGE_S[et] + " + " + nc + " sarı köşe, yanlarda toplam " + side + " sarı.";
+    }
+
+    /* Öğrenme sayfası */
+    function guideHtml(cases, draw, opts) {
+        opts = opts || {};
+        var groups = {}, order = [];
+        cases.forEach(function (c) { var k = edgeType(c.pattern.split("")) + corners(c.pattern.split("")); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(c); });
+        var ROWS = [["nokta", "Nokta", "Üstte yalnız orta sarı. En zor grup; köşelere ve yanlardaki sarılara bak."], ["L", "L şekli", "İki komşu kenar sarı, ortayla birlikte küçük bir L yapar."], ["cizgi", "Çizgi", "Karşılıklı iki kenar sarı, ortayla düz bir çizgi."], ["arti", "Artı", "Dört kenar sarı: yalnız köşeler kaldı (köşe OLL'leri, OCLL)."]];
+        var html = "<p>OLL'de amaç üst yüzü tamamen sarı yapmak. Tanırken üç şeye sırayla bak: <b>1)</b> üstteki sarı kenarların şekli, <b>2)</b> üstte kaç sarı köşe var, <b>3)</b> yan yüzlerde sarılar nerede (far, 2'li blok, tek sarı).</p>" +
+            "<h3>1 · Kenarlar: dört temel şekil</h3><div class='rg-terms'>" +
+            ROWS.map(function (r) { return "<div class='rg-term'><b>" + r[1] + "</b><span>" + r[2] + "</span></div>"; }).join("") +
+            "</div><h3>2 · Köşe sayısı ile grubu daralt</h3><div class='og-table'>" +
+            ROWS.map(function (r) {
+                var ks = [0, 1, 2, 4].filter(function (n) { return groups[r[0] + n]; });
+                return "<div class='og-row'><b>" + r[1] + "</b>" + ks.map(function (n) {
+                    var subs = {}; groups[r[0] + n].forEach(function (c) { subs[subTr(c.subset)] = 1; });
+                    return "<span><i>" + n + " köşe</i> " + Object.keys(subs).join(", ") + " <small>(" + groups[r[0] + n].length + ")</small></span>";
+                }).join("") + "</div>";
+            }).join("") +
+            "</div><h3>3 · Yan yüzlere bak</h3><p>Aynı şekil ve aynı köşe sayısında case'ler yan yüzlerdeki sarılarla ayrılır. İki köşenin birlikte sarı olduğu yüz (far), tek sarı ya da hiç sarı olmayan yüz case'i belirler. Antrenördeki açıklamalar bunu her cevaptan sonra gösterir.</p>" +
+            "<h3>4 · Tüm case'ler</h3>" +
+            ROWS.map(function (r) {
+                return [0, 1, 2, 4].filter(function (n) { return groups[r[0] + n]; }).map(function (n) {
+                    return "<div class='og-grp'><h4>" + r[1] + " + " + n + " köşe</h4><div class='og-cases'>" + groups[r[0] + n].map(function (c) {
+                        return "<div class='og-case'>" + (draw ? draw(c) : "") + "<b>" + esc(c.name.replace("OLL ", "")) + "</b><small>" + esc(subTr(c.subset)) + "</small></div>";
+                    }).join("") + "</div></div>";
+                }).join("");
+            }).join("") +
+            "<p style='margin-top:14px;font-size:13.5px'>Antrenörde her cevaptan sonra case'in neden o olduğu kısaca yazılır; yanlışta seçtiğinle farkı açıklanır.</p>" +
+            (opts.startHref ? "<div class='rg-go'><a href='" + opts.startHref + "'>🎯 Anladım, antrenörde çalış</a></div>" : "");
+        return html;
+    }
+
+    window.OllRehber = { explain: explain, reason: reason, guideHtml: guideHtml };
+})();

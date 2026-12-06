@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+
+<script>
+  (function() {
+    var savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") { document.documentElement.classList.add("dark-mode"); }
+    var savedLang = localStorage.getItem("site-lang") || "tr";
+    document.documentElement.setAttribute("lang", savedLang);
+    document.documentElement.setAttribute("dir", savedLang === "ar" ? "rtl" : "ltr");
+  })();
+</script>
+
+<title>Rubik Academy - OLL Tanıma Rehberi</title>
+<link rel="icon" href="/icons/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b0d14">
+
+<link rel="canonical" href="https://rubikacademy.fun/icerikler/oll-tanima">
+<meta name="description" content="OLL tanıma rehberi: üstteki sarı kenar şekli, sarı köşe sayısı ve yan yüzlerdeki sarılarla 57 OLL'i tanı; grup tablosu ve tüm case'ler.">
+<meta property="og:title" content="OLL Tanıma Rehberi — Rubik Academy">
+<meta property="og:description" content="Üste ve yanlara bak, OLL'i bir bakışta tanı.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubikacademy.fun/icerikler/oll-tanima">
+<meta property="og:image" content="https://rubikacademy.fun/og/icerikler.png?v=20270141">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rubikacademy.fun/og/icerikler.png?v=20270141">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles/common.css?v=20270141">
+<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
+<script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
+
+
+<style>
+.wrap { max-width: 980px; margin: 0 auto; }
+.intro { text-align: center; margin: 0 auto 26px; max-width: 760px; }
+.intro .badge { margin-bottom: 14px; }
+.intro h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -1.5px; font-weight: 900; color: var(--text); margin-bottom: 14px; }
+.intro h1 span + span { color: var(--primary); }
+.intro p { color: var(--text-soft); font-size: 16px; line-height: 1.7; }
+.box { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 22px; }
+.rc-guide { line-height: 1.6; font-size: 15px; color: var(--text-soft); }
+.rc-guide b { color: var(--text); }
+.rc-guide h3 { margin: 22px 0 10px; font-size: 20px; font-weight: 850; color: var(--text); letter-spacing: -.3px; }
+.rc-guide > p:first-child { margin-top: 0; }
+.rc-strip { display: inline-flex; gap: 3px; vertical-align: middle; direction: ltr; }
+.rc-strip i { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid #17171f; display: block; }
+.rc-strip i.gap { width: 6px; border: 0; }
+.rg-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.rg-term { padding: 12px 14px; border-radius: 16px; background: var(--surface-soft); border: 1.5px solid var(--border); }
+.rg-term b { display: block; margin: 8px 0 2px; font-size: 15.5px; }
+.rg-term span { font-size: 13.5px; }
+ol.rg-steps { padding-inline-start: 22px; margin: 0; }
+ol.rg-steps > li { margin-bottom: 12px; }
+ol.rg-steps ul { margin: 4px 0 0; padding-inline-start: 18px; }
+.rg-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.rg-case { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 16px; background: var(--surface-soft); border: 1.5px solid var(--border); font-size: 14px; }
+.rg-case svg { width: 58px; height: 58px; flex-shrink: 0; }
+.rg-case b { display: block; font-size: 15.5px; }
+.rg-go { display: flex; justify-content: center; margin-top: 20px; }
+.rg-go a { padding: 13px 24px; border-radius: 15px; border: var(--card-bw) solid var(--ink); background: var(--ui-accent); color: var(--ui-accent-text); font: 900 15px Inter, sans-serif; text-decoration: none; box-shadow: var(--shadow-sm); }
+.og-table { display: grid; gap: 8px; }
+.og-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--surface-soft); border: 1.5px solid var(--border); }
+.og-row > b { min-width: 70px; color: var(--text); }
+.og-row span { font-size: 13.5px; padding: 4px 9px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+.og-row span i { font-style: normal; font-weight: 800; color: var(--text); }
+.og-grp h4 { margin: 16px 0 8px; font-size: 15.5px; font-weight: 850; color: var(--text); }
+.og-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.og-case { text-align: center; padding: 8px 6px; border-radius: 14px; background: var(--surface-soft); border: 1.5px solid var(--border); }
+.og-case svg { width: 56px; height: 56px; display: block; margin: 0 auto 4px; }
+.og-case b { display: block; color: var(--text); font-size: 14px; }
+.og-case small { font-size: 11.5px; }
+@media (max-width: 760px) { .box { padding: 18px 16px; } .rg-terms { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F7KXWC8B5N');
+</script>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<header class="navbar">
+    <a href="/" class="nav-logo">
+        <img class="nav-logo-mark" src="/RubikAcademyLogo.png" alt="Rubik Academy">
+        <span class="nav-logo-text">Rubik Academy</span>
+    </a>
+
+    <div class="nav-right">
+        <nav class="nav-links">
+            <a href="/" data-i18n="navHome">Ana Sayfa</a>
+            <a href="/icerikler" class="active" data-i18n="navContent">İçerikler</a>
+        </nav>
+
+        <div class="lang-switcher" id="langSwitcher">
+            <button class="lang-switch-btn" id="langSwitchBtn" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="Dili değiştir">
+                <span class="lang-globe">🌐</span>
+                <span id="langLabel">TR</span>
+            </button>
+            <div class="lang-menu" id="langMenu" role="menu"></div>
+        </div>
+
+        <button class="dark-mode-btn" id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
+    </div>
+</header>
+
+
+<div class="page">
+<div class="wrap">
+<nav class="nav-bar">
+    <a href="/icerikler" class="back-btn" data-i18n="back_btn">← Geri Dön</a>
+</nav>
+<section class="intro">
+    <div class="badge"><i></i><span>3x3 · OLL · TANIMA</span></div>
+    <h1><span>OLL</span> <span>Tanıma</span></h1>
+    <p>Algoritmayı bilmek yetmez; hızlanmanın sırrı case'i bir bakışta tanımak. Burada üstteki sarı şekle, köşe sayısına ve yan yüzlere bakarak 57 OLL'i nasıl ayırt edeceğini öğren, sonra antrenörde çalış.</p>
+</section>
+<section class="box rc-guide" id="rgBox"><p>Yükleniyor…</p></section>
+</div>
+</div>
+
+<footer>
+    <span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span>
+</footer>
+
+<script>var PAGE_ID = "oll_tanima";</script>
+<script src="/js/i18n.js?v=20270141"></script>
+<script src="/js/common.js?v=20261204a"></script>
+<script src="/js/firebase-config.js?v=20270141"></script>
+<script src="/js/account.js?v=20261203d"></script>
+<script src="/icerikler/algoritmalar/ll.js"></script>
+<script src="/js/oll-rehber.js?v=20261206c"></script>
+<script>
+(function () {
+    var box = document.getElementById("rgBox");
+    fetch("/icerikler/algoritmalar/tanima-oll.json?v=20270141").then(function (r) { return r.json(); }).then(function (d) {
+        box.innerHTML = OllRehber.guideHtml(d.cases, function (c) { return llSvg(c.pattern, "oll", 56); }, { startHref: "/icerikler/algoritmalar/antrenor?tool=recog&mod=oll" });
+    }).catch(function () { box.innerHTML = "<p>İçerik yüklenemedi. Sayfayı yenile.</p>"; });
+})();
+</script>
+
+</body>
+</html>

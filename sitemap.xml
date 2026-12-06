@@ -208,6 +208,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://rubikacademy.fun/icerikler/oll-tanima</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://rubikacademy.fun/icerikler/keyhole</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

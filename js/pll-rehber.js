@@ -131,5 +131,12 @@
         return html;
     }
 
-    window.PllRehber = { explain: explain, guideHtml: guideHtml, tip: function (n) { return TIP[n] || ""; } };
+    var TYPE_S = { BAR: "3'lü çizgi", FARo: "far (ortası karşıt)", FARa: "far (ortası komşu)", BLi: "ortaya yapışık blok", BLd: "dış uçta blok", NO: "ne far ne blok" };
+    /* Doğru cevapta kısa gerekçe: bu görünümde ne var → case */
+    function reason(real, view) {
+        var s = [9, 10, 11, 18, 19, 20].map(function (i) { return view.charAt(i); }), n = {};
+        s.forEach(function (c) { n[c] = 1; });
+        return "Sol: " + TYPE_S[sideType(s.slice(0, 3), true)] + " · Sağ: " + TYPE_S[sideType(s.slice(3), false)] + " · " + Object.keys(n).length + " renk → " + short(real);
+    }
+    window.PllRehber = { explain: explain, reason: reason, guideHtml: guideHtml, tip: function (n) { return TIP[n] || ""; } };
 })();
