@@ -173,11 +173,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rubikacademy.fun/icerikler/yarismalar</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://rubikacademy.fun/icerikler/ev-yarismasi</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

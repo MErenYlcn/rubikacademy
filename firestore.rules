@@ -304,7 +304,7 @@ service cloud.firestore {
     // Oda (/icerikler/odalar): herkes kurar; 2x2-5x5, Pyraminx, Skewb, Megaminx, FTO, Clock. 8-16 üye, sınırsız çözüm.
     //  Tek belge: M = { uid: { n: ad, t: "ms,ms,...", s: durum, z: son görülme } }. Üye yalnız kendi girdisini yazar.
     match /rooms/{code} {
-      function rk() { return ['name', 'ev', 'cap', 'host', 'hn', 'seed', 'M', 'ban', 'ts', 'pub']; }
+      function rk() { return ['name', 'ev', 'cap', 'host', 'hn', 'seed', 'M', 'ban', 'ts', 'pub', 'lock']; }
       function rEntry(e) { return e.keys().hasOnly(['n', 't', 's', 'z']) && e.n is string && e.n.size() > 0 && e.n.size() <= 24
         && e.t is string && e.t.size() <= 40000 && e.s is string && e.s.size() <= 40 && e.z is timestamp; }
       function rBase() { let d = request.resource.data;
@@ -312,7 +312,11 @@ service cloud.firestore {
           && d.ev in ['222', '333', '444', '555', 'pyram', 'skewb', 'minx', 'fto', 'clock']
           && d.cap is int && d.cap >= 8 && d.cap <= 16 && d.M is map && d.M.size() <= d.cap
           && d.hn is string && d.hn.size() <= 24 && d.seed is string && d.seed.size() <= 24
-          && (!('ban' in d) || (d.ban is string && d.ban.size() <= 1500)); }
+          && (!('ban' in d) || (d.ban is string && d.ban.size() <= 1500))
+          && (!('lock' in d) || d.lock is bool); }
+      // şifreli oda: odada olmayan biri ancak doğru şifreyle roomjoin bileti yazdıysa girebilir
+      function rCanEnter() { return (me() in resource.data.M) || !resource.data.get('lock', false)
+        || exists(/databases/$(database)/documents/roomjoin/$(code + '_' + me())); }
       function me() { return request.auth.uid; }
       allow get, list: if true;
       allow create: if betaTester() && code.matches('^[A-Z0-9]{5}$') && rBase()
@@ -324,8 +328,25 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['M', 'ts'])
             && request.resource.data.M.diff(resource.data.M).affectedKeys().hasOnly([me()])
             && (!(me() in request.resource.data.M)
-              || (rEntry(request.resource.data.M[me()]) && !resource.data.get('ban', '').split(',').hasAny([me()])))));
+              || (rEntry(request.resource.data.M[me()]) && !resource.data.get('ban', '').split(',').hasAny([me()]) && rCanEnter()))));
       allow delete: if request.auth != null && (request.auth.uid == resource.data.host || isAdmin());
+    }
+
+    // Şifreli oda şifresi: kimse okuyamaz; yalnız oda sahibi yazar/siler
+    match /roomkeys/{code} {
+      function rkOk() { return request.resource.data.keys().hasOnly(['pw']) && request.resource.data.pw is string
+        && request.resource.data.pw.size() >= 4 && request.resource.data.pw.size() <= 32; }
+      function rkHost() { return get(/databases/$(database)/documents/rooms/$(code)).data.host == request.auth.uid; }
+      allow create, update: if betaTester() && rkOk() && rkHost();
+      allow delete: if request.auth != null && (isAdmin() || !exists(/databases/$(database)/documents/rooms/$(code)) || rkHost());
+    }
+    // Şifreli odaya giriş bileti: {kod}_{uid}. Şifre doğruysa yazılabilir; okunamaz (şifre sızmaz)
+    match /roomjoin/{tid} {
+      function tParts() { return tid.split('_'); }
+      allow create, update: if betaTester() && tid.matches('^[A-Z0-9]{5}_.+$') && tParts()[1] == request.auth.uid
+        && request.resource.data.keys().hasOnly(['pw']) && request.resource.data.pw is string
+        && request.resource.data.pw == get(/databases/$(database)/documents/roomkeys/$(tParts()[0])).data.pw;
+      allow delete: if request.auth != null && tid.matches('^[A-Z0-9]{5}_.+$') && tParts()[1] == request.auth.uid;
     }
 
     // Haftalık ev yarışması (/icerikler/haftalik): her hafta sonu Cumartesi 09:00 - Pazar 21:00 (TSİ) kendiliğinden açık.

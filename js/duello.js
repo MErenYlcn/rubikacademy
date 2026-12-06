@@ -97,7 +97,7 @@
     function enter(c) {
         duel = { code: c, doc: null, me: -1, seenRound: -1, shown: "", lastX: "" };
         try { history.replaceState(null, "", "?duel=" + c); } catch (e) {}
-        $("dLobby").hidden = true; $("dRoom").hidden = false; $("dTableBox").hidden = false; msg("");
+        $("dLobby").hidden = true; $("dRoom").hidden = false; $("dTableBox").hidden = false; msg(""); document.documentElement.classList.add("ok-inroom");
         poll(); schedule();
     }
     function schedule() {
@@ -110,7 +110,7 @@
         if (!duel) return;
         clearTimeout(duel.pollT); clearTimeout(duel.advT); duel = null;
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
-        $("dLobby").hidden = false; $("dRoom").hidden = true; $("dTableBox").hidden = true; closeFinal();
+        $("dLobby").hidden = false; $("dRoom").hidden = true; $("dTableBox").hidden = true; closeFinal(); document.documentElement.classList.remove("ok-inroom");
         if (window.AkilliKup) AkilliKup.setScramble("");
     }
     function leave() {

@@ -1,5 +1,5 @@
 /* Hafta sonu yarışması takvimi (Türkiye saati, UTC+3, yaz saati yok): Cumartesi 09:00 → Pazar 21:00.
-   haftalik.js ve Yarışmalar merkezi (yarismalar.html) ortak kullanır. */
+   haftalik.js kullanır. */
 (function () {
     var H = 3600000, D = 86400000, TR = 3 * H;
     function weekend(ms) {

@@ -189,6 +189,7 @@
         function hint() {
             var h = { idle: "Basılı tut, bırakınca başlar <small>(boşluk tuşu ya da dokun)</small>", hold: "Bekle…", ready: "Bırak!", insp: "İnceleme · basılı tut, bırakınca başlar", run: "Durdurmak için dokun / bir tuşa bas", done: "" }[self.state] || "";
             if (self.state === "idle" && opts.canStart && !opts.canStart()) h = opts.blockedText ? opts.blockedText() : "";
+            if (self.ext != null) h = self.ext;
             hEl.innerHTML = h;
         }
         function loop() {
@@ -201,7 +202,7 @@
             raf = requestAnimationFrame(loop);
         }
         function down() {
-            if (self.manual) return;
+            if (self.manual || self.ext != null) return;
             if (self.state === "run") { stop(); return; }
             if (self.state === "done") return;
             if (self.state !== "idle" && self.state !== "insp") return;
@@ -226,6 +227,10 @@
         self.cancel = function () { clearTimeout(holdT); iT0 = 0; inspPen = ""; tEl.textContent = "0.00"; set("idle"); };
         self.show = function (txt) { if (self.state === "idle" || self.state === "done") tEl.textContent = txt; };
         self.refresh = hint;
+        // dış kaynak (akıllı küp) süreyi yönetirken: dokunma/boşluk devre dışı, ipucu ve süre dışarıdan
+        self.ext = null;
+        self.external = function (h) { self.ext = h; if (h != null) { clearTimeout(holdT); iT0 = 0; if (self.state !== "idle") { self.state = "idle"; pad.className = "ok-tm idle"; } } pad.classList.toggle("ext", h != null); hint(); };
+        self.setTime = function (txt) { tEl.textContent = txt; };
         self.focus = function () { if (self.manual) inp.focus(); };
         function busy(e) { var t = e.target; return t && t.closest && t.closest("input, textarea, select, [contenteditable], .ok-modal, .ra-hw"); }
         function key(e) {

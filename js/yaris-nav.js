@@ -1,9 +1,8 @@
-/* Yarışma sayfaları arasında ortak gezinme şeridi: Tümü · Ev Yarışması · Hafta Sonu · Odalar · Düello · Rekorlar.
-   <script src="/js/yaris-nav.js" data-cur="ev|hafta|oda|duel|hub"></script> — .nav-bar'ın hemen altına eklenir. */
+/* Yarışma sayfaları arasında ortak gezinme şeridi: Ev Yarışması · Hafta Sonu · Odalar · Düello · Rekorlar.
+   <script src="/js/yaris-nav.js" data-cur="ev|hafta|oda|duel"></script> — .nav-bar'ın hemen altına eklenir. */
 (function () {
     var me = document.currentScript, cur = (me && me.getAttribute("data-cur")) || "";
     var ITEMS = [
-        ["hub", "/icerikler/yarismalar", "🏁", "Tümü"],
         ["ev", "/icerikler/ev-yarismasi", "📺", "Ev Yarışması"],
         ["hafta", "/icerikler/haftalik", "📅", "Hafta Sonu", 1],
         ["oda", "/icerikler/odalar", "🧊", "Odalar", 1],
@@ -17,7 +16,7 @@
         ".yr-nav a.on{background:var(--ui-accent,var(--primary));border-color:transparent;color:var(--ui-accent-text,#fff)}" +
         ".yr-nav a sup{font-size:9px;font-weight:900;letter-spacing:.3px;padding:1px 5px;border-radius:6px;background:rgba(139,92,246,.18);color:#a78bfa;vertical-align:middle}" +
         ".yr-nav a.on sup{background:rgba(255,255,255,.25);color:inherit}" +
-        "html.c-stream .yr-nav,body.c-in-room .yr-nav{display:none}";
+        "html.c-stream .yr-nav,body.c-in-room .yr-nav,html.ok-inroom .yr-nav{display:none!important}";
     function run() {
         if (document.getElementById("yrNav")) return;
         var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -30,7 +29,7 @@
         var bar = document.querySelector(".nav-bar");
         if (bar) {
             bar.parentNode.insertBefore(n, bar.nextSibling);
-            var back = bar.querySelector(".back-btn"); if (back && cur !== "hub") back.setAttribute("href", "/icerikler/yarismalar");
+            var back = bar.querySelector(".back-btn"); if (back) back.setAttribute("href", "/icerikler#yarismalar");
         } else { var w = document.querySelector(".wrap") || document.body; w.insertBefore(n, w.firstChild); }
         var on = n.querySelector(".on"); if (on && on.scrollIntoView) n.scrollLeft = on.offsetLeft - 40;
     }

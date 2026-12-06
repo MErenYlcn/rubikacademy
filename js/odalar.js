@@ -7,41 +7,33 @@
 (function () {
     "use strict";
     var K = window.OdaKit, $ = K.$, esc = K.esc, fmt = K.fmt;
-    // etkinlik simgeleri (küçük SVG çizimler)
-    function grid(n) { var s = '<svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="2" width="20" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/>'; for (var i = 1; i < n; i++) { var p = 2 + 20 * i / n; s += '<path d="M' + p + ' 3V21M3 ' + p + 'H21" stroke="currentColor" stroke-width="1.4"/>'; } return s + "</svg>"; }
-    var EV_IC = {
-        "222": grid(2), "333": grid(3), "444": grid(4), "555": grid(5),
-        pyram: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5 22 20.5H2z" stroke-width="2"/><path d="M8.7 8.5h6.6M5.3 14.5h13.4M8.7 8.5l6.7 12M15.3 8.5l-6.7 12M12 14.5l-3.3 6M12 14.5l3.3 6"/></svg>',
-        skewb: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3.5" stroke-width="2"/><path d="M12 3 21 12 12 21 3 12z"/></svg>',
-        minx: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 22 9.3 18.2 21H5.8L2 9.3z" stroke-width="2"/><path d="M12 7l4.8 3.5-1.8 5.6H9l-1.8-5.6z"/></svg>',
-        fto: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12z" stroke-width="2"/><path d="M2 12h20M12 2v20M7 7l10 10M17 7 7 17"/></svg>',
-        clock: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6.5V12l3.5 2.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>'
-    };
+    // bulmaca görselleri antrenördekilerle aynı (js/puzzle-icons.js)
+    function evIc(id) { return window.PuzzleIcon ? PuzzleIcon(id) : ""; }
     var MINE_KEY = "oda-mine-v1", POLL_MS = 3500, HB_MS = 25000, LIVE_MS = 70000, MAX_ROWS = 200;
     var room = null; // { code, doc, list (benim süreler), pollT, hbT, busy }
-    var timer = null;
+    var timer = null, bt = null;
 
     /* ---------- lobi ---------- */
     function msg(t, bad) { var m = $("rMsg"); m.innerHTML = t || ""; m.className = "ok-msg" + (bad ? " bad" : ""); }
     function renderEvs() {
         $("rEvs").innerHTML = K.EVENTS.map(function (e, i) {
-            return '<label><input type="radio" name="rEv" value="' + e.id + '"' + (e.id === "333" ? " checked" : "") + '><span><i>' + EV_IC[e.id] + '</i>' + esc(e.name) + '</span></label>';
+            return '<label><input type="radio" name="rEv" value="' + e.id + '"' + (e.id === "333" ? " checked" : "") + '><span><i>' + evIc(e.id) + '</i>' + esc(e.name) + '</span></label>';
         }).join("");
     }
     function mineList() { try { return JSON.parse(localStorage.getItem(MINE_KEY)) || []; } catch (e) { return []; } }
-    function remember(code, name, ev) {
+    function remember(code, name, ev, lock) {
         var l = mineList().filter(function (x) { return x.c !== code; });
-        l.unshift({ c: code, n: name, e: ev, t: Date.now() }); l = l.slice(0, 8);
+        l.unshift({ c: code, n: name, e: ev, t: Date.now(), l: !!lock }); l = l.slice(0, 8);
         try { localStorage.setItem(MINE_KEY, JSON.stringify(l)); } catch (e) {}
     }
     function forget(code) { try { localStorage.setItem(MINE_KEY, JSON.stringify(mineList().filter(function (x) { return x.c !== code; }))); } catch (e) {} }
-    function roomBtn(code, name, ev, sub, n) {
-        return '<button type="button" class="ok-room" data-c="' + esc(code) + '"><span class="ok-room-ev">' + esc(K.evInfo(ev).short) + '</span><span class="ok-room-tx"><b>' + esc(name) + '</b><small>' + sub + '</small></span>' + (n ? '<span class="ok-room-n">' + n + '</span>' : '') + '</button>';
+    function roomBtn(code, name, ev, sub, n, lock) {
+        return '<button type="button" class="ok-room" data-c="' + esc(code) + '"><span class="ok-room-ev" title="' + esc(K.evInfo(ev).name) + '">' + evIc(ev) + '</span><span class="ok-room-tx"><b>' + (lock ? '<span class="ok-lock" title="Şifreli oda">🔒</span> ' : "") + esc(name) + '</b><small>' + sub + '</small></span>' + (n ? '<span class="ok-room-n">' + n + '</span>' : '') + '</button>';
     }
     function bindRooms(box) { Array.prototype.forEach.call(box.querySelectorAll("[data-c]"), function (b) { b.onclick = function () { join(b.getAttribute("data-c")); }; }); }
     function renderMine() {
         var l = mineList(); $("rMineBox").hidden = !l.length;
-        $("rMine").innerHTML = l.map(function (x) { return roomBtn(x.c, x.n || x.c, x.e, "Kod " + esc(x.c) + " · " + K.ago(x.t)); }).join("");
+        $("rMine").innerHTML = l.map(function (x) { return roomBtn(x.c, x.n || x.c, x.e, K.ago(x.t), 0, x.l); }).join("");
         bindRooms($("rMine"));
     }
     function loadList() {
@@ -53,7 +45,7 @@
             if (!rows.length) { box.innerHTML = '<p class="ok-empty">Şu an açık oda yok. İlk odayı sen kur!</p>'; return; }
             box.innerHTML = rows.map(function (o) {
                 var M = o.M || {}, n = Object.keys(M).length, live = Object.keys(M).filter(function (u) { return Date.now() - (M[u].z || 0) < LIVE_MS; }).length;
-                return roomBtn(o._id, o.name, o.ev, esc(K.evInfo(o.ev).name) + " · " + (live ? '<span style="color:#16a34a">● ' + live + " aktif</span>" : K.ago(o.ts)) + " · " + esc(o.hn || ""), n + "/" + o.cap);
+                return roomBtn(o._id, o.name, o.ev, esc(K.evInfo(o.ev).name) + " · " + (live ? '<span style="color:#16a34a">● ' + live + " aktif</span>" : K.ago(o.ts)) + " · " + esc(o.hn || ""), n + "/" + o.cap, o.lock);
             }).join("");
             bindRooms(box);
         }, function () { box.innerHTML = '<p class="ok-empty">Liste yüklenemedi.</p>'; });
@@ -66,12 +58,17 @@
         var cap = Math.max(8, Math.min(16, +$("rCap").value || 12));
         var code = K.code5(), me = K.uid();
         var M = {}; M[me] = { n: K.myName(), t: "", s: "", z: new Date() };
-        var doc = { name: name.slice(0, 40), ev: ev, cap: cap, host: me, hn: K.myName(), seed: Math.random().toString(36).slice(2, 12), M: M, ban: "", ts: new Date(), pub: $("rPub").checked };
+        var lock = $("rLock").checked, pw = $("rPw").value.trim();
+        if (lock && (pw.length < 4 || pw.length > 32)) { msg("Şifre 4-32 karakter olmalı.", 1); $("rPw").focus(); return; }
+        var doc = { name: name.slice(0, 40), ev: ev, cap: cap, host: me, hn: K.myName(), seed: Math.random().toString(36).slice(2, 12), M: M, ban: "", ts: new Date(), pub: true, lock: lock };
         $("rCreate").disabled = true; msg("Oda kuruluyor…");
         K.api("/rooms?documentId=" + code, { method: "POST", body: JSON.stringify({ fields: K.fieldsOf(doc) }) }).then(function (r) {
-            $("rCreate").disabled = false;
             if (!r.ok) throw new Error(r.status === 403 ? "izin yok" : r.status);
-            msg(""); remember(code, doc.name, ev); enter(code);
+            // şifre ayrı belgede: kimse okuyamaz, yalnız giriş biletini doğrulamak için kullanılır
+            if (lock) return K.patch("/roomkeys/" + code, { pw: pw }).then(function (k) { if (!k.ok) throw new Error("şifre kaydedilemedi"); });
+        }).then(function () {
+            $("rCreate").disabled = false; $("rPw").value = "";
+            msg(""); remember(code, doc.name, ev, lock); enter(code);
         }).catch(function (e) { $("rCreate").disabled = false; msg("Oda kurulamadı (" + esc(e.message) + ").", 1); });
     }
     function join(code) {
@@ -85,11 +82,39 @@
             if (String(o.ban || "").split(",").indexOf(me) >= 0) throw new Error("Bu odadan çıkarıldın");
             if (!M[me]) {
                 if (Object.keys(M).length >= o.cap) throw new Error("Oda dolu (" + o.cap + " kişi)");
-                var f = {}; f["M." + me] = { n: K.myName(), t: "", s: "", z: new Date() }; f.ts = new Date();
-                return K.patch("/rooms/" + code, f).then(function (r) { if (!r.ok) throw new Error(r.status === 403 ? "Odaya girilemedi (dolu olabilir)" : r.status); remember(code, o.name, o.ev); enter(code); });
+                var add = function () {
+                    var f = {}; f["M." + me] = { n: K.myName(), t: "", s: "", z: new Date() }; f.ts = new Date();
+                    return K.patch("/rooms/" + code, f).then(function (r) { if (!r.ok) throw new Error(r.status === 403 ? "Odaya girilemedi (dolu olabilir)" : r.status); remember(code, o.name, o.ev, o.lock); enter(code); });
+                };
+                if (!o.lock) return add();
+                msg("");
+                return askPw(o.name).then(function (pw) {
+                    if (pw == null) return;
+                    msg("Şifre kontrol ediliyor…");
+                    return K.patch("/roomjoin/" + code + "_" + me, { pw: pw }).then(function (r) {
+                        if (!r.ok) throw new Error(r.status === 403 ? "🔒 Şifre yanlış." : "Bağlantı hatası (" + r.status + ")");
+                        return add();
+                    });
+                });
             }
-            remember(code, o.name, o.ev); enter(code);
+            remember(code, o.name, o.ev, o.lock); enter(code);
         }).catch(function (e) { msg(esc(e.message), 1); });
+    }
+
+    function askPw(name) {
+        return new Promise(function (res) {
+            var m = document.createElement("div"); m.className = "ok-modal ok-pwm";
+            m.innerHTML = '<div class="ok-modal-b"><h3>🔒 ' + esc(name) + '</h3><p>Bu oda şifreli. Oda sahibinden aldığın şifreyi yaz.</p>' +
+                '<input type="password" class="ok-in" maxlength="32" autocomplete="off" placeholder="Şifre"><div class="ok-modal-a"><button type="button" class="btn" data-x>Vazgeç</button><button type="button" class="btn primary" data-ok>Gir</button></div></div>';
+            document.body.appendChild(m);
+            var inp = m.querySelector("input");
+            function done(v) { m.remove(); res(v); }
+            m.querySelector("[data-x]").onclick = function () { done(null); };
+            m.querySelector("[data-ok]").onclick = function () { if (inp.value.trim()) done(inp.value.trim()); else inp.focus(); };
+            inp.onkeydown = function (e) { if (e.key === "Enter") m.querySelector("[data-ok]").click(); else if (e.key === "Escape") done(null); };
+            m.onclick = function (e) { if (e.target === m) done(null); };
+            setTimeout(function () { inp.focus(); }, 30);
+        });
     }
 
     /* ---------- oda ---------- */
@@ -97,6 +122,7 @@
         room = { code: code, doc: null, list: null, busy: 0 };
         try { history.replaceState(null, "", "?oda=" + code); } catch (e) {}
         $("rLobby").hidden = true; $("okIntro").hidden = true; $("rRoom").hidden = false; msg("");
+        document.documentElement.classList.add("ok-inroom");
         if (!timer) timer = new K.Timer({
             el: $("rTimer"),
             canStart: function () { return !!(room && room.doc && room.list); },
@@ -106,6 +132,16 @@
                 if (st === "run") status("çözüyor");
             },
             onDone: function (ms, pen) { addSolve({ ms: ms, pen: pen }); }
+        });
+        if (!bt && window.OdaBT) bt = OdaBT.attach({
+            box: $("rBt"), timer: timer,
+            scramble: function () { return room && room.doc ? K.scramble(room.doc.ev, room.doc.seed, room.list ? room.list.length : 0) : ""; },
+            scrEl: function () { return $("rScr"); },
+            redrawScramble: function () { $("rScr").removeAttribute("data-k"); render(); },
+            canSolve: function () { return !!(room && room.doc && room.list); },
+            onStart: function () { document.documentElement.classList.add("ok-running"); status("çözüyor"); },
+            onDone: function (ms) { document.documentElement.classList.remove("ok-running"); addSolve({ ms: ms, pen: "" }); },
+            onDrop: function () { document.documentElement.classList.remove("ok-running"); addSolve({ ms: 0, pen: "dnf" }); K.toast("Bağlantı koptu: çözüm DNF sayıldı."); }
         });
         poll(true);
         clearInterval(room.pollT); room.pollT = setInterval(function () { if (document.visibilityState === "visible") poll(); }, POLL_MS);
@@ -118,6 +154,8 @@
         var code = room.code; room = null;
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
         $("rRoom").hidden = true; $("rLobby").hidden = false; $("okIntro").hidden = false;
+        document.documentElement.classList.remove("ok-inroom");
+        if (bt && bt.connected()) bt.destroy();
         document.documentElement.classList.remove("ok-running");
         if (!stay) { renderMine(); loadList(); }
         return code;
@@ -181,7 +219,8 @@
         K.ask("Oda tamamen silinsin mi? Tüm süreler gider.", "Odayı sil", true).then(function (ok) {
             if (!ok || !room) return;
             var code = room.code;
-            K.api("/rooms/" + code, { method: "DELETE" }).then(function (r) { if (!r.ok) { K.toast("Silinemedi (" + r.status + ")"); return; } forget(code); leave(); K.toast("Oda silindi"); });
+            var wasLock = room.doc && room.doc.lock;
+            K.api("/rooms/" + code, { method: "DELETE" }).then(function (r) { if (!r.ok) { K.toast("Silinemedi (" + r.status + ")"); return; } if (wasLock) K.api("/roomkeys/" + code, { method: "DELETE" }).catch(function () {}); forget(code); leave(); K.toast("Oda silindi"); });
         });
     }
     function quit() {
@@ -208,18 +247,20 @@
         if (!room || !room.doc) return;
         var d = room.doc, ev = K.evInfo(d.ev), n = room.list.length, mem = members();
         $("rTitle").textContent = d.name;
-        $("rSub").textContent = ev.name + " · ODA " + room.code;
+        $("rSub").textContent = (d.lock ? "🔒 Şifreli · " : "") + ev.name;
+        var btOk = d.ev === "333"; $("rBt").hidden = !btOk; if (!btOk && bt && bt.connected()) bt.destroy();
         $("rCount").textContent = "👥 " + mem.length + "/" + d.cap;
         $("rDel").hidden = !isHost();
         var s = K.scramble(d.ev, d.seed, n), box = $("rScr");
-        if (box.getAttribute("data-k") !== d.ev + n) { box.setAttribute("data-k", d.ev + n); box.innerHTML = K.scrHtml(s); box.className = "ok-scr" + (d.ev === "minx" ? " minx" : (d.ev === "555" || d.ev === "444" || d.ev === "clock") ? " long" : ""); }
+        if (box.getAttribute("data-k") !== d.ev + n) { box.setAttribute("data-k", d.ev + n); box.innerHTML = K.scrHtml(s); box.className = "ok-scr" + (d.ev === "minx" ? " minx" : (d.ev === "555" || d.ev === "444" || d.ev === "clock") ? " long" : ""); if (bt) bt.newScramble(); }
+        else if (bt) bt.refresh();
         $("rScrN").textContent = "#" + (n + 1);
         // son çözüm
         var last = room.list[n - 1];
         $("rLast").innerHTML = last ? 'Son: <b dir="ltr">' + K.fmtR(last) + '</b><button type="button" data-p="+2" class="' + (last.pen === "+2" ? "on" : "") + '">+2</button><button type="button" data-p="dnf" class="' + (last.pen === "dnf" ? "on" : "") + '">DNF</button><button type="button" data-del="1">🗑</button>' : '<span>İlk çözümün için timer\'ı kullan ya da süreni elle gir.</span>';
         Array.prototype.forEach.call($("rLast").querySelectorAll("[data-p]"), function (b) { b.onclick = function () { setPen(b.getAttribute("data-p")); }; });
         if ($("rLast").querySelector("[data-del]")) $("rLast").querySelector("[data-del]").onclick = delLast;
-        if (timer && last && timer.state === "idle") timer.show(K.fmtR(last));
+        if (timer && last && timer.state === "idle" && !(bt && bt.connected())) timer.show(K.fmtR(last));
         // istatistikler
         var st = K.stats(room.list);
         var tile = function (l, v, hl) { return '<div class="ok-stat' + (hl ? " hl" : "") + '"><span>' + l + '</span><b dir="ltr">' + v + '</b></div>'; };
@@ -264,19 +305,16 @@
         renderEvs(); renderMine();
         $("rCap").oninput = function () { $("rCapV").textContent = $("rCap").value; };
         $("rCreate").onclick = create;
-        $("rJoin").onclick = function () { join($("rJoinIn").value); };
-        $("rJoinIn").onkeydown = function (e) { if (e.key === "Enter") join($("rJoinIn").value); };
+        $("rLock").onchange = function () { $("rPwRow").hidden = !$("rLock").checked; if ($("rLock").checked) $("rPw").focus(); };
         $("rRefresh").onclick = loadList;
         $("rLeave").onclick = quit;
         $("rDel").onclick = delRoom;
-        $("rCopy").onclick = function () { if (room) K.copy(location.origin + "/icerikler/odalar?oda=" + room.code); };
         $("rLoginBtn").onclick = function () { if (window.Account && Account.openLogin) Account.openLogin(); };
         var upd = function () { $("rLogin").hidden = K.signedIn(); };
         if (window.Account && Account.onChange) Account.onChange(function (u) { upd(); if (u && pending) { var c = pending; pending = null; join(c); } });
         upd(); loadList();
         var q = new URLSearchParams(location.search).get("oda"), pending = null;
         if (q) {
-            $("rJoinIn").value = q.toUpperCase().slice(0, 5);
             if (K.signedIn()) join(q); else { pending = q; setTimeout(function () { if (pending && !K.signedIn() && !(Account.isPending && Account.isPending())) msg("Odaya girmek için giriş yap.", 1); }, 1500); }
         }
         document.addEventListener("visibilitychange", function () { if (room && document.visibilityState === "visible") { poll(); writeMe(lastStatus === "çözüyor" ? "" : lastStatus); } });
