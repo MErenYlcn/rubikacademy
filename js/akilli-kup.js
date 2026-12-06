@@ -1805,7 +1805,7 @@
             ask(msg, "Çık", !!(alone && isOwner())).then(function (ok) { if (ok && comp === c0) leaveComp(true); });
         };
         $("cStart").onclick = function () { startRound(false, 0, +(($("cFmt") || {}).value || 5)); };
-        if ($("cStartFin")) $("cStartFin").onclick = function () { var c0 = comp, f = +(($("cFmt") || {}).value || 5); ask("İlk tur doğrudan <b>final</b> olsun mu? (" + (f === 12 ? "Ao12" : "Ao5") + ") Final bitince yarışma biter, birincisi şampiyon olur.", "🏆 Finali başlat").then(function (ok) { if (ok && comp && comp === c0) startRound(true, 0, f); }); };
+        if ($("cStartFin")) $("cStartFin").onclick = function () { var c0 = comp, f = +(($("cFmt") || {}).value || 5); ask("İlk tur doğrudan final olsun mu? (" + (f === 12 ? "Ao12" : "Ao5") + ") Final bitince yarışma biter, birincisi şampiyon olur.", "🏆 Finali başlat").then(function (ok) { if (ok && comp && comp === c0) startRound(true, 0, f); }); };
         if ($("cFinish")) $("cFinish").onclick = finishComp;
         if ($("cCloseRoom")) $("cCloseRoom").onclick = function () {
             if (!comp || !isOwner()) return;

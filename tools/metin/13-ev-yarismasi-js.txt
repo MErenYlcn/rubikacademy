@@ -1645,12 +1645,12 @@ ru {0} · Сборка {1} / {2}
 de {0} · Solve {1} / {2}
 ar {0} · الحل {1} / {2}
 
-= ⏱ İlk süre girilince 1:30 geri sayım başlar
-en ⏱ A 1:30 countdown starts once the first time is entered
-fr ⏱ Un compte à rebours de 1:30 démarre dès le premier temps saisi
-ru ⏱ После первого введённого времени начнётся отсчёт 1:30
-de ⏱ Nach der ersten eingegebenen Zeit startet ein 1:30-Countdown
-ar ⏱ يبدأ عدّ تنازلي 1:30 عند إدخال أول وقت
+= ⏱ İlk süre girilince 1:00 geri sayım başlar
+en ⏱ A 1:00 countdown starts once the first time is entered
+fr ⏱ Un compte à rebours de 1:00 démarre dès le premier temps saisi
+ru ⏱ После первого введённого времени начнётся отсчёт 1:00
+de ⏱ Nach der ersten eingegebenen Zeit startet ein 1:00-Countdown
+ar ⏱ يبدأ عدّ تنازلي 1:00 عند إدخال أول وقت
 
 = ⏱ {0#} · süre girmezsen
 en ⏱ {0} · if you don't enter a time:
@@ -1960,3 +1960,88 @@ fr Compétition à domicile de {0}
 ru Домашнее соревнование: {0}
 de Heimwettbewerb von {0}
 ar مسابقة {0} المنزلية
+
+# Ev yarışması: her tur Ao5/Ao12, 8-24 kişi, doğrudan final (Aralık 2026)
+= ) ya da 12 çözüm (
+en ) or 12 solves (
+fr ) ou 12 résolutions (
+ru ) или 12 сборок (
+de ) oder 12 Solves (
+ar ) أو 12 حلًا (
+
+= yarışması. Her tur istenirse 5 çözüm (
+en competition. Each round can be 5 solves (
+fr pour 8 à 24 personnes. Chaque manche compte au choix 5 résolutions (
+ru . Каждый раунд — по выбору 5 сборок (
+de für 8–24 Personen. Jede Runde hat wahlweise 5 Solves (
+ar . كل جولة حسب الرغبة 5 حلول (
+
+= ), istenirse 12 çözüm (
+en ) or 12 solves (
+fr ) ou 12 résolutions (
+ru ) или 12 сборок (
+de ) oder 12 Solves (
+ar ) أو 12 حلًا (
+
+= ); tur bitince sıralama çıkar, sonra yeni tur ya da final. İstenirse yarışma doğrudan finalle başlar. Herkes kendi timer'ıyla çözer ve süresini
+en ); after each round the ranking appears, then a new round or the final. The competition can also start straight with the final. Everyone solves with their own timer and
+fr ) ; à la fin de la manche le classement s'affiche, puis nouvelle manche ou finale. La compétition peut aussi commencer directement par la finale. Chacun résout avec son propre chrono et
+ru ); после раунда появляется рейтинг, затем новый раунд или финал. Соревнование можно начать сразу с финала. Каждый собирает со своим таймером и
+de ); nach der Runde erscheint die Rangliste, dann eine neue Runde oder das Finale. Der Wettbewerb kann auch direkt mit dem Finale beginnen. Alle lösen mit ihrem eigenen Timer und
+ar )؛ بعد الجولة يظهر الترتيب، ثم جولة جديدة أو النهائي. يمكن أيضًا بدء المسابقة بالنهائي مباشرة. يحلّ كل شخص بمؤقّته الخاص و
+
+= Katılım sınırı (8-24 kişi)
+en Player limit (8–24)
+fr Limite de joueurs (8 à 24)
+ru Лимит участников (8–24)
+de Teilnehmerlimit (8–24)
+ar حد المشاركين (8–24)
+
+= Katılım sınırı
+en Player limit
+fr Limite de joueurs
+ru Лимит участников
+de Teilnehmerlimit
+ar حد المشاركين
+
+= Kişi sayısı
+en Number of players
+fr Nombre de joueurs
+ru Число участников
+de Anzahl Teilnehmer
+ar عدد الأشخاص
+
+= Tur formatı
+en Round format
+fr Format de la manche
+ru Формат раунда
+de Rundenformat
+ar صيغة الجولة
+
+= Doğrudan final
+en Straight to the final
+fr Directement en finale
+ru Сразу финал
+de Direkt ins Finale
+ar مباشرة إلى النهائي
+
+= Finali başlat
+en Start the final
+fr Lancer la finale
+ru Начать финал
+de Finale starten
+ar ابدأ النهائي
+
+= İlk tur doğrudan final olsun mu? ({0}) Final bitince yarışma biter, birincisi şampiyon olur.
+en Make the first round the final? ({0}) When the final ends the competition is over and the winner is the champion.
+fr La première manche sera-t-elle directement la finale ? ({0}) À la fin de la finale, la compétition se termine et le premier est champion.
+ru Сделать первый раунд сразу финалом? ({0}) После финала соревнование заканчивается, победитель становится чемпионом.
+de Soll die erste Runde direkt das Finale sein? ({0}) Nach dem Finale endet der Wettbewerb, der Erste wird Champion.
+ar هل تكون الجولة الأولى هي النهائي مباشرة؟ ({0}) عند انتهاء النهائي تنتهي المسابقة ويصبح الأول بطلًا.
+
+= Tur {0#} · Ao12
+en Round {0} · Ao12
+fr Manche {0} · Ao12
+ru Раунд {0} · Ao12
+de Runde {0} · Ao12
+ar الجولة {0} · Ao12
