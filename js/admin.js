@@ -499,11 +499,20 @@
         }).join("") + '</div><p class="a-note" style="margin-top:4px">Son 14 günde her gün aktif olan üye sayısı.</p>';
     }
 
+    /* Kullanıcı listesi her üye için okuma harcar (liste + rol ≈ 2 okuma/kişi): panel açılınca değil, isteyince yüklenir */
+    function usersIdle() {
+        var html = '<div><button type="button" class="a-btn main" data-uload>👥 Kullanıcıları yükle</button>' +
+            '<p class="a-note" style="margin-top:6px">Her yüklemede kişi başına yaklaşık 2 Firestore okuması harcanır.</p></div>';
+        ["aUsersList", "aOverview", "aActive", "aSiteStats"].forEach(function (id) {
+            var e = $id(id); if (!e) return; e.innerHTML = html;
+            var b = e.querySelector("[data-uload]"); if (b) b.addEventListener("click", renderUsers);
+        });
+    }
     function renderUsers() {
         var box = $id("aUsersList"); box.innerHTML = '<p class="a-note">Yükleniyor…</p>';
         _selected = {}; _selMode = false;
         var smb = $id("uSelMode"); if (smb) { smb.setAttribute("aria-pressed", "false"); smb.classList.remove("main"); smb.textContent = "☑ Seç"; }
-        listUsers().then(function (users) {
+        return listUsers().then(function (users) {
             _users = users;
             $id("aUsersCount").textContent = users.length + " kullanıcı";
             // ana sayfadaki üye sayısını güncelle (değiştiyse)
@@ -940,7 +949,7 @@
     /* ---------- kategori sekmeleri: paneli bölümlere ayırır, yalnız seçili kategori görünür ---------- */
     var ADM_CATS = [
         ["ev", "🏠", "Ev yarışmaları", ["Ev yarışmaları"]],
-        ["users", "👥", "Kullanıcılar", ["Kullanıcılar", "En aktif kullanıcılar", "Günlük sıralama"]],
+        ["users", "👥", "Kullanıcılar", ["Kullanıcılar", "Şikayetler", "En aktif kullanıcılar", "Günlük sıralama"]],
         ["fb", "📮", "Geri bildirim", ["Mobil uygulama geri bildirimleri", "Web sitesi geri bildirimleri"]],
         ["notify", "🔔", "Bildirimler", ["Bildirim gönder", "Duyuru geçmişi"]],
         ["stats", "📊", "İstatistik", ["Genel bakış", "Site istatistikleri", "Ayrıntılı istatistik"]],
@@ -981,7 +990,7 @@
     function packsLoad() {
         var box = $id("aPackBox"); if (!box) return;
         box.innerHTML = '<p class="a-note">Yükleniyor…</p>';
-        Promise.all([runQ("packs"), runQ("grants"), _users.length ? _users : listUsers().then(function (u) { _users = u; return u; }, function () { return []; })]).then(function (r) {
+        Promise.all([runQ("packs"), runQ("grants"), _users]).then(function (r) {
             _packs = r[0].map(function (d) { var f = d.fields || {}, data = {}; try { data = JSON.parse(aval(f.data) || "{}") || {}; } catch (e) {} return { id: d.name.split("/").pop(), name: aval(f.name) || "?", kind: aval(f.kind) || "theme", desc: aval(f.desc) || "", data: data }; });
             _grants = {}; r[1].forEach(function (d) { _grants[d.name.split("/").pop()] = (aval((d.fields || {}).p) || []).filter(Boolean); });
             packsRender();
@@ -1185,7 +1194,7 @@
             if (b.hasAttribute("data-pkgive")) {
                 var pid = b.getAttribute("data-pkgive"), inp = box.querySelector('[data-pkwho="' + pid + '"]'), nm = (inp.value || "").trim();
                 var m = _users.filter(function (u) { return u.name === nm || u.uid === nm; });
-                if (m.length !== 1) { alert(m.length ? "Bu adla birden çok kullanıcı var; Kullanıcılar listesinden seçip toplu atamayı kullan." : "Kullanıcı bulunamadı. Listeden seç."); return; }
+                if (m.length !== 1) { alert(m.length ? "Bu adla birden çok kullanıcı var; Kullanıcılar listesinden seçip toplu atamayı kullan." : (_users.length ? "Kullanıcı bulunamadı. Listeden seç." : "Önce Kullanıcılar sekmesinden kullanıcıları yükle.")); return; }
                 b.disabled = true;
                 packGrant(m[0].uid, pid, true).then(packsRender, function () { b.disabled = false; alert("Atanamadı. Kurallar yayınlandı mı?"); });
                 return;
@@ -1273,7 +1282,8 @@
         function list() {
             var q = ($id("bcSearch").value || "").trim().toLocaleLowerCase("tr"), opts = Array.prototype.slice.call(sel.options, 1);
             var hit = opts.filter(function (o) { return !q || o.text.toLocaleLowerCase("tr").indexOf(q) >= 0; }).slice(0, 30);
-            $id("bcList").innerHTML = hit.length ? hit.map(function (o) { return '<button type="button" class="bc-u' + (sel.value === o.value ? " on" : "") + '" data-u="' + esc(o.value) + '"><span class="bc-av">' + esc((o.text || "?").trim().charAt(0).toLocaleUpperCase("tr")) + '</span>' + esc(o.text) + '</button>'; }).join("") : '<p class="a-note">Üye bulunamadı.</p>';
+            $id("bcList").innerHTML = hit.length ? hit.map(function (o) { return '<button type="button" class="bc-u' + (sel.value === o.value ? " on" : "") + '" data-u="' + esc(o.value) + '"><span class="bc-av">' + esc((o.text || "?").trim().charAt(0).toLocaleUpperCase("tr")) + '</span>' + esc(o.text) + '</button>'; }).join("") : (_users.length ? '<p class="a-note">Üye bulunamadı.</p>' : '<p class="a-note">Üye listesi henüz yüklenmedi. <button type="button" class="a-btn sm" data-uload2>👥 Kullanıcıları yükle</button></p>');
+            var ub = $id("bcList").querySelector("[data-uload2]"); if (ub) ub.addEventListener("click", function () { ub.disabled = true; renderUsers().then(list); });
         }
         $id("bcText").addEventListener("input", function () { $id("bcCnt").textContent = this.value.length + "/500"; });
         $id("bcWho").addEventListener("click", function (e) {
@@ -1739,6 +1749,7 @@
             '<button class="bc-send" id="bcSend"><span id="bcSendTx">🚀 Herkese şimdi gönder</span></button><span class="a-msg" id="bcMsg"></span>' +
             '<p class="a-note">Bildirime izin verenlere telefon/sistem bildirimi, herkese site içi bildirim olarak düşer. Telefon bildirimi birkaç dakika içinde ulaşır.</p></div></div>' +
             '<div class="box"><h2>📜 Duyuru geçmişi <button class="a-btn sm" id="bcReload" style="float:right">↻</button></h2><div id="aBcList"><p class="a-note">Yükleniyor…</p></div></div>' +
+            '<div class="box"><h2>🚩 Şikayetler <span class="a-sub" id="aRepCount" style="margin:0"></span></h2><p class="a-note">Kullanıcıların uygulama içinden bildirdiği sohbet mesajları ve profiller (Google Play kullanıcı içeriği kuralı). İncele, gerekirse içeriği sil ya da hesabı askıya al, sonra kapat.</p><div class="a-ctrl"><button class="a-btn main" id="aRepLoad">↻ Yükle</button></div><div id="aRepList" class="a-list"></div></div>' +
             '<div class="box"><h2>👥 Kullanıcılar <span class="a-sub" id="aUsersCount" style="margin:0"></span></h2>' +
             '<div class="u-tools"><input id="uSearch" type="search" placeholder="Ada göre ara…" autocomplete="off">' +
             '<div class="u-tools-row"><select id="uFilter" aria-label="Süz"><option value="all">Tümü</option><optgroup label="Aktiflik"><option value="a0">🟢 Şu an aktif (10 dk)</option><option value="a1">Son 24 saat aktif</option><option value="a7">Son 7 gün aktif</option><option value="new">Bu hafta katılan</option><option value="pasif">30 günden eski</option></optgroup><optgroup label="Rol"><option value="r:any">Rolü olanlar</option><option value="r:admin">Admin</option><option value="r:gelistirici">Geliştirici</option><option value="r:tester">Tester</option><option value="r:organizator">Organizatör</option></optgroup></select>' +
@@ -1749,7 +1760,6 @@
             '<div class="u-meta"><span id="uShown"></span><button type="button" class="u-allsel" id="uAllSel" hidden>Görünenlerin hepsini seç</button></div></div>' +
             '<div class="bulk-bar" id="uBulk" hidden><b id="uSelCount">0</b> seçili · <select id="uBulkRole"><option value="">Rol ata…</option><option value="uye">Üye</option><option value="admin">Admin</option><option value="gelistirici">Geliştirici</option><option value="tester">Tester</option><option value="organizator">Organizatör</option></select> <button class="a-btn sm" id="uBulkRoleGo">Uygula</button> <button class="a-btn sm" id="uBulkNotify">Bildirim gönder</button> · <select id="uBulkPack"><option value="">Paket ata…</option></select> <button class="a-btn sm" id="uBulkPackGo">🎁 Ata</button><span class="a-msg" id="uBulkMsg" style="margin:0"></span></div>' +
             '<div id="aUsersList"></div></div>' +
-            '<div class="box"><h2>🚩 Şikayetler <span class="a-sub" id="aRepCount" style="margin:0"></span></h2><p class="a-note">Kullanıcıların uygulama içinden bildirdiği sohbet mesajları ve profiller (Google Play kullanıcı içeriği kuralı). İncele, gerekirse içeriği sil ya da hesabı askıya al, sonra kapat.</p><div class="a-ctrl"><button class="a-btn main" id="aRepLoad">↻ Yükle</button></div><div id="aRepList" class="a-list"></div></div>' +
             [["M", "📱 Mobil uygulama geri bildirimleri", "Android uygulamasının içinden /geri-bildirim sayfasıyla gönderilenler (kapalı test kullanıcıları dahil)."],
              ["W", "🌐 Web sitesi geri bildirimleri", "Tarayıcıdan (rubikacademy.fun) ya da ana ekrana eklenmiş siteden gönderilenler."]].map(function (x) {
                 return '<div class="box"><h2>' + x[1] + ' <span class="a-sub" id="aAfbCount' + x[0] + '" style="margin:0"></span></h2><p class="a-note">' + x[2] + ' Okuduğunu sil.</p>' +
@@ -1830,7 +1840,7 @@
             }, function () { $id("bcSend").disabled = false; msg($id("bcMsg"), "Gönderilemedi.", "bad"); });
         });
         renderDaily(); renderDayChips(); renderComps(); renderErrs();
-        renderUsers();   // kullanıcılar ve tüm verileri otomatik gelsin
+        usersIdle();     // kullanıcı listesi kendiliğinden yüklenmez (Firestore okuma kotası): butonla yüklenir
     }
     function renderGate(kind) {
         if (kind === "forbidden") {
