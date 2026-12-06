@@ -72,6 +72,20 @@ ol.rg-steps ul { margin: 4px 0 0; padding-inline-start: 18px; }
 .rg-case b { display: block; font-size: 15.5px; }
 .rg-go { display: flex; justify-content: center; margin-top: 20px; }
 .rg-go a { padding: 13px 24px; border-radius: 15px; border: var(--card-bw) solid var(--ink); background: var(--ui-accent); color: var(--ui-accent-text); font: 900 15px Inter, sans-serif; text-decoration: none; box-shadow: var(--shadow-sm); }
+.rg-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; margin: -4px -4px 6px; scrollbar-width: thin; border-bottom: 1.5px solid var(--border); }
+.rg-tabs button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text-soft); font: 750 13.5px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+.rg-tabs button em { font-style: normal; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--border); color: var(--text); font-size: 11.5px; font-weight: 900; }
+.rg-tabs button.done em { background: var(--primary); color: #fff; }
+.rg-tabs button.on { border-color: var(--ink, var(--text)); background: var(--ui-accent); color: var(--ui-accent-text); }
+.rg-tabs button.on em { background: rgba(0,0,0,.18); color: inherit; }
+.rg-panel h3 { margin: 14px 0 8px !important; }
+.rg-panel h3 em { font-style: normal; font-size: 13px; font-weight: 800; color: var(--text-soft); margin-inline-end: 4px; }
+.rg-lead { margin: 0 0 14px; font-size: 15.5px; }
+.rg-note { margin-top: 14px; color: var(--text-soft); font-size: 13.5px; }
+.rg-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1.5px solid var(--border); }
+.rg-nav button, .rg-nav a { padding: 11px 18px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text); font: 800 14px Inter, sans-serif; cursor: pointer; text-decoration: none; }
+.rg-nav .rg-next, .rg-nav .rg-start { border: var(--card-bw) solid var(--ink); background: var(--ui-accent); color: var(--ui-accent-text); font-weight: 900; box-shadow: var(--shadow-sm); }
+@media (max-width: 760px) { .rg-nav button, .rg-nav a { padding: 10px 13px; font-size: 13px; } }
 @media (max-width: 760px) { .box { padding: 18px 16px; } .rg-terms { grid-template-columns: 1fr 1fr; } }
 </style>
 
@@ -138,14 +152,15 @@ ol.rg-steps ul { margin: 4px 0 0; padding-inline-start: 18px; }
 <script src="/js/firebase-config.js?v=20270141"></script>
 <script src="/js/account.js?v=20261203d"></script>
 <script src="/icerikler/algoritmalar/ll.js"></script>
-<script src="/js/pll-rehber.js?v=20261206c"></script>
+<script src="/js/pll-rehber.js?v=20261206d"></script>
+<script src="/js/rg-tabs.js?v=20261206d"></script>
 <script>
 (function () {
     var box = document.getElementById("rgBox");
     fetch("/icerikler/algoritmalar/oll-pll.json?v=20270141").then(function (r) { return r.json(); }).then(function (d) {
         var PAT = {};
         d.pll.forEach(function (g) { g.cases.forEach(function (c) { PAT[c.name] = c.pattern; }); });
-        box.innerHTML = PllRehber.guideHtml(PAT, function (n) { return llSvg(PAT[n], "pll", 58); }, { page: true, startHref: "/icerikler/algoritmalar/antrenor?tool=recog" });
+        RgTabs.mount(box, PllRehber.guideSections(PAT, function (n) { return llSvg(PAT[n], "pll", 58); }), { startHref: "/icerikler/algoritmalar/antrenor?tool=recog" });
     }).catch(function () { box.innerHTML = "<p>İçerik yüklenemedi. Sayfayı yenile.</p>"; });
 })();
 </script>

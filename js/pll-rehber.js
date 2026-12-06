@@ -106,29 +106,40 @@
     }
 
     /* Rehber: terimler, karar sırası, case ipuçları */
-    function guideHtml(PAT, draw, opts) {
-        opts = opts || {};
+    /* Öğrenme sayfası: bölüm bölüm (her bölüm ayrı sekmede gösterilir) → [{id, title, html}] */
+    function guideSections(PAT, draw) {
         var term = function (six, name, txt) { return '<div class="rg-term">' + strip(six.split("")) + "<b>" + name + "</b><span>" + txt + "</span></div>"; };
-        var html = (opts.page ? "" : "<h2>📖 PLL nasıl tanınır?</h2>") +
-            "<p>Küpü çevirmeden yalnız <b>iki yan yüzün üst sırasına</b> bak: soldaki 3 ve sağdaki 3 çıkartma. Hızlı tanımanın sırrı aşağıdaki desenleri bir bakışta görmek.</p>" +
-            "<h3>1 · Desenler</h3><div class='rg-terms'>" +
-            term("RFR", "Far", "Bir yüzün iki köşesi aynı renk, ortası farklı (araba farları gibi).") +
-            term("FBF", "Karşıt / komşu renk", "Yeşil ↔ mavi ve kırmızı ↔ turuncu karşıt renklerdir. Farın ortası karşıt mı, komşu mu? Çok şey söyler.") +
-            term("RRR", "3'lü çizgi", "Bir yüzün üç çıkartması da aynı renk: o yüz zaten çözülmüş.") +
-            term("FFR", "2'li blok", "Yan yana iki çıkartma aynı renk. Ortadaki köşeye yapışık mı, dış uçta mı, ona bak.") +
-            "</div>" +
-            "<h3>2 · Karar sırası</h3><ol class='rg-steps'>" +
-            "<li><b>3'lü çizgi var mı?</b><ul><li>Diğer yüzde far → <b>U</b></li><li>Diğer yüzde 2'li blok → <b>J</b></li><li>Diğer yüzde hiçbiri (3 farklı renk) → <b>F</b></li></ul></li>" +
-            "<li><b>İki yüzde de far mı var?</b><ul><li>İki farın ortası da karşıt renk → <b>H</b></li><li>Biri karşıt, biri komşu → <b>U</b></li><li>İkisi de komşu: 3 renk → <b>U</b>, 2 ya da 4 renk → <b>Z</b></li></ul></li>" +
-            "<li><b>Far + fara yapışık 2'li blok?</b><ul><li>Far ortası karşıt renk → <b>T</b></li><li>Far ortası komşu renk → <b>R</b> (far solda Ra, sağda Rb)</li></ul></li>" +
-            "<li><b>Far + fara değmeyen 2'li blok?</b><ul><li>Toplam 3 renk → <b>A</b></li><li>Toplam 4 renk → <b>G</b> (Ga/Gc)</li></ul></li>" +
-            "<li><b>Tek far, blok yok?</b><ul><li>Far ortası karşıt → <b>Gb / Gd</b></li><li>Far ortası komşu: 3 renk → <b>R</b>, 4 renk → <b>A</b> ya da <b>Ga / Gc</b></li></ul></li>" +
-            "<li><b>Far da çizgi de yok?</b> En zor durum. İki yüzde de blok: 3 renk → <b>A</b> ya da <b>J</b>, 4 renk → <b>N</b>, <b>V</b> ya da <b>Y</b>. Tek blok ya da hiç blok yoksa aşağıdaki ipuçlarıyla ayır; hiçbir açıdan far, blok ya da çizgi çıkmayan tek case <b>E</b>'dir.</li>" +
-            "</ol><h3>3 · Case ipuçları</h3><div class='rg-cases'>" +
-            Object.keys(TIP).map(function (n) { return '<div class="rg-case">' + (PAT[n] && draw ? draw(n) : "") + "<div><b>" + esc(short(n)) + "</b>" + esc(TIP[n]) + "</div></div>"; }).join("") +
-            "</div><p style='margin-top:14px;color:var(--text-soft);font-size:13.5px'>Antrenörde yanlış cevap verdiğinde, gördüğün iki yüzün neden o case olmadığı da cevabın altında açıklanır.</p>" +
-            "<div class='rg-go'>" + (opts.startHref ? "<a href='" + opts.startHref + "'>🎯 Anladım, antrenörde çalış</a>" : "<button type='button' data-rg-start>🎯 Anladım, çalışmaya başla</button>") + "</div>";
-        return html;
+        var cards = function (names) {
+            return "<div class='rg-cases'>" + names.map(function (s) {
+                var n = s + " perm";
+                return '<div class="rg-case">' + (PAT[n] && draw ? draw(n) : "") + "<div><b>" + esc(s) + "</b>" + esc(TIP[n] || "") + "</div></div>";
+            }).join("") + "</div>";
+        };
+        var lead = function (t) { return "<p class='rg-lead'>" + t + "</p>"; };
+        return [
+            { id: "bak", title: "Nasıl bakılır", html: lead("Küpü çevirmeden yalnız <b>iki yan yüzün üst sırasına</b> bak: soldaki 3 ve sağdaki 3 çıkartma. Önce bu dört deseni bir bakışta görmeyi öğren.") +
+                "<div class='rg-terms'>" +
+                term("RFR", "Far", "Bir yüzün iki köşesi aynı renk, ortası farklı (araba farları gibi).") +
+                term("FBF", "Karşıt / komşu renk", "Yeşil ↔ mavi ve kırmızı ↔ turuncu karşıt renklerdir. Farın ortası karşıt mı, komşu mu? Çok şey söyler.") +
+                term("RRR", "3'lü çizgi", "Bir yüzün üç çıkartması da aynı renk: o yüz zaten çözülmüş.") +
+                term("FFR", "2'li blok", "Yan yana iki çıkartma aynı renk. Ortadaki köşeye yapışık mı, dış uçta mı, ona bak.") +
+                "</div>" },
+            { id: "karar", title: "Karar sırası", html: lead("Desenleri tanıdıktan sonra şu soruları <b>sırayla</b> sor. İlk “evet” dediğin soru seni doğru gruba götürür.") +
+                "<ol class='rg-steps'>" +
+                "<li><b>3'lü çizgi var mı?</b><ul><li>Diğer yüzde far → <b>U</b></li><li>Diğer yüzde 2'li blok → <b>J</b></li><li>Diğer yüzde hiçbiri (3 farklı renk) → <b>F</b></li></ul></li>" +
+                "<li><b>İki yüzde de far mı var?</b><ul><li>İki farın ortası da karşıt renk → <b>H</b></li><li>Biri karşıt, biri komşu → <b>U</b></li><li>İkisi de komşu: 3 renk → <b>U</b>, 2 ya da 4 renk → <b>Z</b></li></ul></li>" +
+                "<li><b>Far + fara yapışık 2'li blok?</b><ul><li>Far ortası karşıt renk → <b>T</b></li><li>Far ortası komşu renk → <b>R</b></li></ul></li>" +
+                "<li><b>Far + fara değmeyen 2'li blok?</b><ul><li>Toplam 3 renk → <b>A</b></li><li>Toplam 4 renk → <b>G</b></li></ul></li>" +
+                "<li><b>Tek far, blok yok?</b><ul><li>Far ortası karşıt → <b>Gb / Gd</b></li><li>Far ortası komşu: 3 renk → <b>R</b>, 4 renk → <b>A</b> ya da <b>G</b></li></ul></li>" +
+                "<li><b>Far da çizgi de yok?</b> İki yüzde de blok varsa <b>N · V · Y</b> (ya da A/J); hiçbir şey yoksa <b>E</b>.</li>" +
+                "</ol>" },
+            { id: "cizgi", title: "U · J · F", html: lead("Bir yüzde <b>3'lü çizgi</b> varsa diğer yüze bak: far → U, blok → J, hiçbiri → F.") + cards(["Ua", "Ub", "Ja", "Jb", "F"]) },
+            { id: "far", title: "H · Z", html: lead("<b>İki yüzde de far</b> var. Farların ortası karşıt renkse H, komşu renkse Z.") + cards(["H", "Z"]) },
+            { id: "tr", title: "T · R", html: lead("<b>Far ve ona yapışık 2'li blok.</b> Far ortası karşıt renk → T; komşu renk → R (far hangi tarafta, ona bak).") + cards(["T", "Ra", "Rb"]) },
+            { id: "ag", title: "A · G", html: lead("<b>Far ve fara değmeyen 2'li blok</b> ya da tek far. Renkleri say: 3 renk → A, 4 renk → G.") + cards(["Aa", "Ab", "Ga", "Gb", "Gc", "Gd"]) },
+            { id: "blok", title: "N · V · Y · E", html: lead("<b>Far yok.</b> İki yüzde de 2'li blok varsa N, V ya da Y; hiçbir desen yoksa E.") + cards(["Na", "Nb", "V", "Y", "E"]) +
+                "<p class='rg-note'>Antrenörde yanlış cevap verdiğinde, gördüğün iki yüzün neden o case olmadığı da cevabın altında açıklanır.</p>" }
+        ];
     }
 
     var TYPE_S = { BAR: "3'lü çizgi", FARo: "far (ortası karşıt)", FARa: "far (ortası komşu)", BLi: "ortaya yapışık blok", BLd: "dış uçta blok", NO: "ne far ne blok" };
@@ -138,5 +149,5 @@
         s.forEach(function (c) { n[c] = 1; });
         return "Sol: " + TYPE_S[sideType(s.slice(0, 3), true)] + " · Sağ: " + TYPE_S[sideType(s.slice(3), false)] + " · " + Object.keys(n).length + " renk → " + short(real);
     }
-    window.PllRehber = { explain: explain, reason: reason, guideHtml: guideHtml, tip: function (n) { return TIP[n] || ""; } };
+    window.PllRehber = { explain: explain, reason: reason, guideSections: guideSections, tip: function (n) { return TIP[n] || ""; } };
 })();

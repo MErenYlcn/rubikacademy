@@ -81,36 +81,36 @@
         return subTr(c.subset) + " grubu: üstte " + EDGE_S[et] + " + " + nc + " sarı köşe, yanlarda toplam " + side + " sarı.";
     }
 
-    /* Öğrenme sayfası */
-    function guideHtml(cases, draw, opts) {
-        opts = opts || {};
-        var groups = {}, order = [];
-        cases.forEach(function (c) { var k = edgeType(c.pattern.split("")) + corners(c.pattern.split("")); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(c); });
+    /* Öğrenme sayfası: bölüm bölüm → [{id, title, html}] */
+    function guideSections(cases, draw) {
+        var groups = {};
+        cases.forEach(function (c) { var p = c.pattern.split(""), k = edgeType(p) + corners(p); (groups[k] = groups[k] || []).push(c); });
         var ROWS = [["nokta", "Nokta", "Üstte yalnız orta sarı. En zor grup; köşelere ve yanlardaki sarılara bak."], ["L", "L şekli", "İki komşu kenar sarı, ortayla birlikte küçük bir L yapar."], ["cizgi", "Çizgi", "Karşılıklı iki kenar sarı, ortayla düz bir çizgi."], ["arti", "Artı", "Dört kenar sarı: yalnız köşeler kaldı (köşe OLL'leri, OCLL)."]];
-        var html = "<p>OLL'de amaç üst yüzü tamamen sarı yapmak. Tanırken üç şeye sırayla bak: <b>1)</b> üstteki sarı kenarların şekli, <b>2)</b> üstte kaç sarı köşe var, <b>3)</b> yan yüzlerde sarılar nerede (far, 2'li blok, tek sarı).</p>" +
-            "<h3>1 · Kenarlar: dört temel şekil</h3><div class='rg-terms'>" +
-            ROWS.map(function (r) { return "<div class='rg-term'><b>" + r[1] + "</b><span>" + r[2] + "</span></div>"; }).join("") +
-            "</div><h3>2 · Köşe sayısı ile grubu daralt</h3><div class='og-table'>" +
-            ROWS.map(function (r) {
-                var ks = [0, 1, 2, 4].filter(function (n) { return groups[r[0] + n]; });
-                return "<div class='og-row'><b>" + r[1] + "</b>" + ks.map(function (n) {
-                    var subs = {}; groups[r[0] + n].forEach(function (c) { subs[subTr(c.subset)] = 1; });
-                    return "<span><i>" + n + " köşe</i> " + Object.keys(subs).join(", ") + " <small>(" + groups[r[0] + n].length + ")</small></span>";
-                }).join("") + "</div>";
-            }).join("") +
-            "</div><h3>3 · Yan yüzlere bak</h3><p>Aynı şekil ve aynı köşe sayısında case'ler yan yüzlerdeki sarılarla ayrılır. İki köşenin birlikte sarı olduğu yüz (far), tek sarı ya da hiç sarı olmayan yüz case'i belirler. Antrenördeki açıklamalar bunu her cevaptan sonra gösterir.</p>" +
-            "<h3>4 · Tüm case'ler</h3>" +
-            ROWS.map(function (r) {
-                return [0, 1, 2, 4].filter(function (n) { return groups[r[0] + n]; }).map(function (n) {
-                    return "<div class='og-grp'><h4>" + r[1] + " + " + n + " köşe</h4><div class='og-cases'>" + groups[r[0] + n].map(function (c) {
-                        return "<div class='og-case'>" + (draw ? draw(c) : "") + "<b>" + esc(c.name.replace("OLL ", "")) + "</b><small>" + esc(subTr(c.subset)) + "</small></div>";
-                    }).join("") + "</div></div>";
-                }).join("");
-            }).join("") +
-            "<p style='margin-top:14px;font-size:13.5px'>Antrenörde her cevaptan sonra case'in neden o olduğu kısaca yazılır; yanlışta seçtiğinle farkı açıklanır.</p>" +
-            (opts.startHref ? "<div class='rg-go'><a href='" + opts.startHref + "'>🎯 Anladım, antrenörde çalış</a></div>" : "");
-        return html;
+        var ks = function (r) { return [0, 1, 2, 4].filter(function (n) { return groups[r[0] + n]; }); };
+        var lead = function (t) { return "<p class='rg-lead'>" + t + "</p>"; };
+        var out = [
+            { id: "temel", title: "Nasıl bakılır", html: lead("OLL'de amaç üst yüzü tamamen sarı yapmak. Tanırken üç şeye <b>sırayla</b> bak: <b>1)</b> üstteki sarı kenarların şekli, <b>2)</b> üstte kaç sarı köşe var, <b>3)</b> yan yüzlerde sarılar nerede.") +
+                "<div class='rg-terms'>" + ROWS.map(function (r) { return "<div class='rg-term'><b>" + r[1] + "</b><span>" + r[2] + "</span></div>"; }).join("") + "</div>" },
+            { id: "kose", title: "Köşe sayısı", html: lead("Kenar şeklini bulduktan sonra <b>üstteki sarı köşeleri say</b>. Şekil + köşe sayısı seni küçük bir gruba indirir; parantezdeki sayı o gruptaki case sayısı.") +
+                "<div class='og-table'>" + ROWS.map(function (r) {
+                    return "<div class='og-row'><b>" + r[1] + "</b>" + ks(r).map(function (n) {
+                        var subs = {}; groups[r[0] + n].forEach(function (c) { subs[subTr(c.subset)] = 1; });
+                        return "<span><i>" + n + " köşe</i> " + Object.keys(subs).join(", ") + " <small>(" + groups[r[0] + n].length + ")</small></span>";
+                    }).join("") + "</div>";
+                }).join("") + "</div>" +
+                "<p class='rg-note'>Aynı şekil ve köşe sayısındaki case'leri <b>yan yüzlerdeki sarılar</b> ayırır: iki köşenin birlikte sarı olduğu yüz (far), tek sarı ya da hiç sarı olmayan yüz. Sonraki bölümlerde her şeklin case'lerini gör.</p>" }
+        ];
+        ROWS.forEach(function (r) {
+            var n = ks(r).reduce(function (a, k) { return a + groups[r[0] + k].length; }, 0);
+            out.push({ id: r[0], title: r[1] + " (" + n + ")", html: lead(r[2]) + ks(r).map(function (k) {
+                return "<div class='og-grp'><h4>" + r[1] + " + " + k + " sarı köşe</h4><div class='og-cases'>" + groups[r[0] + k].map(function (c) {
+                    return "<div class='og-case'>" + (draw ? draw(c) : "") + "<b>" + esc(c.name.replace("OLL ", "")) + "</b><small>" + esc(subTr(c.subset)) + "</small></div>";
+                }).join("") + "</div></div>";
+            }).join("") });
+        });
+        out[out.length - 1].html += "<p class='rg-note'>Antrenörde her cevaptan sonra case'in neden o olduğu kısaca yazılır; yanlışta seçtiğinle farkı açıklanır.</p>";
+        return out;
     }
 
-    window.OllRehber = { explain: explain, reason: reason, guideHtml: guideHtml };
+    window.OllRehber = { explain: explain, reason: reason, guideSections: guideSections };
 })();
