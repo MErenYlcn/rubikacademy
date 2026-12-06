@@ -1,0 +1,41 @@
+/* Tanıma rehberi (sekmeli) — antrenör içinde */
+.rg-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.rg-term { padding: 12px 14px; border-radius: 16px; background: var(--surface-soft); border: 1.5px solid var(--border); }
+.rg-term b { display: block; margin: 8px 0 2px; font-size: 15.5px; }
+.rg-term span { font-size: 13.5px; }
+ol.rg-steps { padding-inline-start: 22px; margin: 0; }
+ol.rg-steps > li { margin-bottom: 12px; }
+ol.rg-steps ul { margin: 4px 0 0; padding-inline-start: 18px; }
+.rg-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.rg-case { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 16px; background: var(--surface-soft); border: 1.5px solid var(--border); font-size: 14px; }
+.rg-case svg { width: 58px; height: 58px; flex-shrink: 0; }
+.rg-case b { display: block; font-size: 15.5px; }
+.rg-go { display: flex; justify-content: center; margin-top: 20px; }
+.rg-go a { padding: 13px 24px; border-radius: 15px; border: var(--card-bw) solid var(--ink); background: var(--ui-accent); color: var(--ui-accent-text); font: 900 15px Inter, sans-serif; text-decoration: none; box-shadow: var(--shadow-sm); }
+.og-table { display: grid; gap: 8px; }
+.og-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--surface-soft); border: 1.5px solid var(--border); }
+.og-row > b { min-width: 70px; color: var(--text); }
+.og-row span { font-size: 13.5px; padding: 4px 9px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+.og-row span i { font-style: normal; font-weight: 800; color: var(--text); }
+.og-grp h4 { margin: 16px 0 8px; font-size: 15.5px; font-weight: 850; color: var(--text); }
+.og-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.og-case { text-align: center; padding: 8px 6px; border-radius: 14px; background: var(--surface-soft); border: 1.5px solid var(--border); }
+.og-case svg { width: 56px; height: 56px; display: block; margin: 0 auto 4px; }
+.og-case b { display: block; color: var(--text); font-size: 14px; }
+.og-case small { font-size: 11.5px; }
+.rg-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; margin: -4px -4px 6px; scrollbar-width: thin; border-bottom: 1.5px solid var(--border); }
+.rg-tabs button { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text-soft); font: 750 13.5px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+.rg-tabs button em { font-style: normal; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--border); color: var(--text); font-size: 11.5px; font-weight: 900; }
+.rg-tabs button.done em { background: var(--primary); color: #fff; }
+.rg-tabs button.on { border-color: var(--ink, var(--text)); background: var(--ui-accent); color: var(--ui-accent-text); }
+.rg-tabs button.on em { background: rgba(0,0,0,.18); color: inherit; }
+.rg-panel h3 { margin: 14px 0 8px !important; }
+.rg-panel h3 em { font-style: normal; font-size: 13px; font-weight: 800; color: var(--text-soft); margin-inline-end: 4px; }
+.rg-lead { margin: 0 0 14px; font-size: 15.5px; }
+.rg-note { margin-top: 14px; color: var(--text-soft); font-size: 13.5px; }
+.rg-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1.5px solid var(--border); }
+.rg-nav button, .rg-nav a { padding: 11px 18px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text); font: 800 14px Inter, sans-serif; cursor: pointer; text-decoration: none; }
+.rg-nav .rg-next, .rg-nav .rg-start { border: var(--card-bw) solid var(--ink); background: var(--ui-accent); color: var(--ui-accent-text); font-weight: 900; box-shadow: var(--shadow-sm); }
+@media (max-width: 760px) { .rg-nav button, .rg-nav a { padding: 10px 13px; font-size: 13px; } }
+@media (max-width: 760px) { .rg-terms { grid-template-columns: 1fr 1fr; } }
+.rg-term .rc-strip i { width: 16px; height: 16px; }

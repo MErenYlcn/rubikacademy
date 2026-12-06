@@ -142,7 +142,7 @@
     function renderKats() {
         var box = document.getElementById("rcKats"); if (!box) return;
         var F = PR() && kat ? PllRehber.FAMS.filter(function (x) { return x.id === kat; })[0] : null;
-        if (!F) { box.hidden = true; box.innerHTML = ""; return; }
+        if (!F || view === "guide") { box.hidden = true; if (!F) box.innerHTML = ""; return; }
         var st = (stats.kat || {})[kat], pc = st && st.n ? " · %" + Math.round(100 * st.ok / st.n) : "";
         box.hidden = false;
         box.innerHTML = '<span>🎯 <b>' + esc(F.t) + '</b> çalışılıyor' + pc + '</span><button type="button" class="rc-kat" data-k="">✕ Tümü</button>';
@@ -162,11 +162,39 @@
         intro.textContent = T(intro.getAttribute("data-i18n"), intro.textContent);
     }
     /* PLL rehberi ayrı öğrenme sayfasında (/icerikler/pll-tanima); burada yalnız ona giden bağlantı görünür */
+    /* Rehber artık antrenörün içinde: "Antrenman / Rehber" geçişi. Rehber seçili moda (PLL/OLL) göre çizilir. */
+    var view = "train", guideFor = null;
     function guideSync() {
-        var bar = document.getElementById("rcGuideBar"); if (!bar) return;
-        var a = bar.querySelector("a"); if (a) { a.href = "/icerikler/" + mode + "-tanima"; a.firstChild.nodeValue = "📖 " + mode.toUpperCase() + " nasıl tanınır? "; }
-        bar.hidden = false;
+        var gb = document.getElementById("rcGuideBox"), tr = document.getElementById("rcTrain"); if (!gb || !tr) return;
+        Array.prototype.forEach.call(document.querySelectorAll("#rcView button"), function (b) { var on = b.getAttribute("data-v") === view; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+        var g = view === "guide";
+        gb.hidden = !g; tr.hidden = g;
+        document.getElementById("rcKats").hidden = g || !kat || mode !== "pll";
+        document.getElementById("rcIntro").hidden = g;
+        if (g) { cancelAnimationFrame(raf); if (guideFor !== mode && DATA && cache[mode] === DATA) renderGuide(); }
     }
+    function renderGuide() {
+        var gb = document.getElementById("rcGuideBox"); if (!window.RgTabs) return;
+        guideFor = mode;
+        var secs = mode === "pll" && window.PllRehber ? PllRehber.guideSections(PAT, function (n) { return llSvg(PAT[n], "pll", 58); })
+            : mode === "oll" && window.OllRehber ? OllRehber.guideSections(DATA.cases, function (c) { return llSvg(c.pattern, "oll", 56); }) : null;
+        if (!secs) { gb.innerHTML = "<p>Rehber yüklenemedi.</p>"; return; }
+        RgTabs.mount(gb, secs, { startHref: "#antrenman" });
+    }
+    function setView(v) {
+        var was = view; view = v; guideSync();
+        if (v === "train" && was !== "train" && DATA) { if (!answered) { cancelAnimationFrame(raf); startT = performance.now(); tick(); } }
+        var t = document.getElementById("toolRecog"); if (t) t.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    document.getElementById("rcView").addEventListener("click", function (e) { var b = e.target.closest("button[data-v]"); if (b) setView(b.getAttribute("data-v")); });
+    document.getElementById("rcGuideBox").addEventListener("click", function (e) {
+        var go = e.target.closest(".pc-go, .rg-start"); if (!go) return;
+        e.preventDefault();
+        var m = go.classList.contains("pc-go") && /kat=([\w-]+)/.exec(go.getAttribute("href"));
+        view = "train";
+        if (m) setKat(m[1]); else guideSync();
+        setView("train");
+    });
     function loadMode(m) {
         mode = m; STATS_KEY = MODES[m].key; stats = load();
         try { localStorage.setItem(MODE_KEY, m); } catch (e) {}
@@ -174,7 +202,7 @@
         var got = cache[m] ? Promise.resolve(cache[m]) : fetch("/icerikler/algoritmalar/" + MODES[m].file + "?v=" + V).then(function (r) { return r.json(); });
         return got.then(function (d) {
             cache[m] = d; if (mode !== m) return;
-            DATA = d; lastName = null; buildKV(); renderKats(); renderAnswers(); renderStats(); next();
+            DATA = d; lastName = null; buildKV(); renderKats(); renderAnswers(); renderStats(); next(); if (view === "guide") { renderGuide(); guideSync(); }
 
         });
     }

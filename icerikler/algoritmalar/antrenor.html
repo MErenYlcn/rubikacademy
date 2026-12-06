@@ -41,6 +41,7 @@
 
 <link rel="stylesheet" href="/styles/common.css?v=20270141">
 <link rel="stylesheet" href="/styles/pll-kat.css?v=20261207n">
+<link rel="stylesheet" href="/styles/rehber.css?v=20261208a">
 <script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
@@ -662,6 +663,13 @@ html[dir="rtl"] .stat-table th { text-align: right; }
 .rc-why .rw-rule span { font-size: 13px; font-weight: 700; line-height: 1.35; }
 .rc-why .rw-rule small { display: block; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .4px; color: var(--text-soft); }
 .rc-why .rw-rule > b { font: 900 15px Inter, sans-serif; padding: 4px 9px; border-radius: 10px; background: #22c55e; color: #fff; }
+#rcTrain[hidden], #rcGuideBox[hidden] { display: none !important; }
+.rc-view { display: flex; width: max-content; max-width: 100%; margin: 0 auto 14px; padding: 4px; gap: 4px; border-radius: 14px; background: var(--surface-soft); border: 1.5px solid var(--border); }
+.rc-view button { padding: 8px 16px; border-radius: 10px; border: 0; background: transparent; color: var(--text-soft); font: 800 14px Inter, sans-serif; cursor: pointer; }
+.rc-view button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+.rc-gbox { line-height: 1.6; font-size: 15px; color: var(--text-soft); }
+.rc-gbox b { color: var(--text); }
+.rc-gbox h3 { font-size: 19px; font-weight: 850; color: var(--text); }
 .rc-help { font-size: 13px; color: var(--text-soft); text-align: center; margin-top: 4px; }
 @media (max-width: 900px) { .rc-grid { grid-template-columns: 1fr; } }
 .rc-modes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 10px; }
@@ -1029,8 +1037,9 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 </div>
 <p class="tool-intro" id="rcIntro" data-i18n="intro">Küpün iki yüzüne bak, hangi PLL olduğunu seç. Hızlanmanın sırrı algoritmayı değil, case'i hızlı tanımaktır.</p>
 <div class="rc-kats" id="rcKats" role="group" aria-label="Kategori" hidden></div>
-<div class="rc-guide-bar" id="rcGuideBar" hidden><a class="rc-guide-btn" href="/icerikler/pll-tanima">📖 PLL nasıl tanınır? <small>Öğrenme sayfası →</small></a></div>
-<div class="rc-grid">
+<div class="rc-view" id="rcView" role="tablist"><button type="button" class="on" data-v="train" role="tab">🎯 Antrenman</button><button type="button" data-v="guide" role="tab">📖 Rehber</button></div>
+<section class="box rc-gbox" id="rcGuideBox" hidden></section>
+<div class="rc-grid" id="rcTrain">
     <section class="box rc-stage">
         <div class="rc-cube" id="rcCube" dir="ltr"></div>
         <div class="rc-timer" id="rcTimer" dir="ltr">0.00</div>
@@ -1277,8 +1286,9 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 <script src="/js/cross-solver.js?v=20270141"></script>
 <script src="/icerikler/algoritmalar/antrenor-bt.js?v=20261203e"></script>
 <script src="/js/pll-rehber.js?v=20261207p"></script>
+<script src="/js/rg-tabs.js?v=20261206d"></script>
 <script src="/js/oll-rehber.js?v=20261207c"></script>
-<script src="/js/recog-trainer.js?v=20261207p"></script>
+<script src="/js/recog-trainer.js?v=20261208a"></script>
 <script src="/js/csp.js?v=20261203c"></script>
 <script src="/js/parity-trainer.js?v=20261203d"></script>
 
