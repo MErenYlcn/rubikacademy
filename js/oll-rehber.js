@@ -53,26 +53,36 @@
         return "Üstte " + EDGE_S[et] + " + " + nc + " sarı köşe · yanlarda " + (nl + nr) + " sarı (sol " + nl + ", sağ " + nr + ") → " + c.name + (c.subset ? " (" + subTr(c.subset) + ")" : "");
     }
     /* Yanlış cevapta: neden "guess" değil de "real"? cases: tanima-oll.json case listesi */
-    function explain(real, guess, view, cases) {
+    function explain(real, guess, view, cases, draw) {
         var byName = {}; cases.forEach(function (c) { byName[c.name] = c; });
         var s = fromView(view), fs = facts(s), rc = byName[real], gc = byName[guess];
-        var html = "<h4>Neden " + esc(guess) + " değil de " + esc(real) + "?</h4>";
-        html += "<p>Gördüğün: " + esc(fs[2][1]) + "; " + esc(fs[4][1]) + "; " + esc(fs[5][1]) + ".</p>";
+        var key = "";
         if (gc) {
             var ga = orientations(gc.pattern).map(facts), gk = {};
             ga.forEach(function (f) { f.forEach(function (x) { gk[x[0]] = 1; }); });
             var never = fs.filter(function (x) { return !gk[x[0]]; })[0];
-            if (never) html += "<p><b>" + esc(guess) + "</b> olamaz, çünkü onda hiçbir açıdan şu görünmez: " + esc(never[1]) + ".</p>";
+            if (never) key = "Burada <b>" + esc(never[1]) + "</b> var. " + esc(guess) + " hiçbir açıdan böyle görünmez.";
             else {
                 var mine = {}, best = null, bn = -1; fs.forEach(function (x) { mine[x[0]] = 1; });
                 ga.forEach(function (f) { var n = f.filter(function (x) { return mine[x[0]]; }).length; if (n > bn) { bn = n; best = f; } });
                 var diff = fs.filter(function (x) { return best.every(function (y) { return y[0] !== x[0]; }); })[0];
                 var cat = diff && diff[0].split(":")[0], other = diff && best.filter(function (y) { return y[0].split(":")[0] === cat; })[0];
-                if (diff && other) html += "<p><b>" + esc(guess) + "</b> çok benzer görünür, ama onda " + esc(other[1]) + " olurdu. Burada ise " + esc(diff[1]) + ".</p>";
+                if (diff && other) key = "Çok benzerler. Burada <b>" + esc(diff[1]) + "</b>. " + esc(guess) + " olsaydı " + esc(other[1]) + " olurdu.";
             }
         }
-        if (rc) html += '<div class="rw-tip"><b>' + esc(real) + ":</b> " + esc(summary(rc)) + "</div>";
-        if (gc) html += '<div class="rw-tip"><b>' + esc(guess) + ":</b> " + esc(summary(gc)) + "</div>";
+        function card(c, cls, tag) {
+            if (!c) return "";
+            var p = c.pattern.split(""), side = 0; for (var i = 9; i < 21; i++) if (Y(p[i])) side++;
+            return '<div class="rw-c ' + cls + '"><span class="rw-tag">' + tag + '</span>' + (draw ? '<div class="rw-d">' + draw(c) + '</div>' : "") +
+                '<b class="rw-n">' + esc(c.name) + '</b><small>' + esc(subTr(c.subset)) + '</small>' +
+                '<div class="rw-ch"><i>' + EDGE_S[edgeType(p)] + ' + ' + corners(p) + ' köşe</i><i>yanda ' + side + ' sarı</i></div></div>';
+        }
+        var L = s.slice(9, 12), R = s.slice(12, 15);
+        var html = '<div class="rw-vs">' + card(gc, "bad", "✗ Senin cevabın") + '<span class="rw-vsx">vs</span>' + card(rc, "good", "✓ Doğrusu") + '</div>';
+        if (key) html += '<div class="rw-key"><span>💡</span><p>' + key + '</p></div>';
+        html += '<div class="rw-seen2"><span>Küpte gördüğün</span><div>' +
+            '<i>Üst: ' + EDGE_S[edgeType(s)] + ' + ' + corners(s) + ' köşe</i>' +
+            '<i>Sol sıra: ' + sideTxt(L, 0) + '</i><i>Sağ sıra: ' + sideTxt(R, 1) + '</i></div></div>';
         return html;
     }
     function summary(c) {

@@ -90,8 +90,8 @@
             document.getElementById("rcReveal").classList.add("show");
             var why = document.getElementById("rcWhy");
             var ex = mode === "pll" && window.PllRehber ? PllRehber.explain(cur.name, name, curView, PAT, DATA.colors)
-                : mode === "oll" && window.OllRehber ? OllRehber.explain(cur.name, name, curView, DATA.cases) : "";
-            if (why && ex) { why.innerHTML = ex + '<p class="rw-more"><a href="/icerikler/' + mode + '-tanima">📖 ' + mode.toUpperCase() + ' tanıma rehberini oku →</a></p>'; why.hidden = false; }
+                : mode === "oll" && window.OllRehber ? OllRehber.explain(cur.name, name, curView, DATA.cases, function (c) { return diag(c, 64); }) : "";
+            if (why && ex) { why.innerHTML = ex + '<a class="rw-more" href="/icerikler/' + mode + '-tanima"><span>📖</span>' + mode.toUpperCase() + ' tanıma rehberi<b>→</b></a>'; why.hidden = false; }
             document.getElementById("rcNext").focus();
         }
     }
