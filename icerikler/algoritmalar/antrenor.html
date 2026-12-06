@@ -656,18 +656,12 @@ html[dir="rtl"] .stat-table th { text-align: right; }
 .rc-why .rw-tipline { margin-top: 4px; color: var(--text-soft); font-size: 13.5px; }
 .rc-why .rw-skip { margin-top: 6px; font-size: 12px; color: var(--text-soft); opacity: .75; }
 .rc-why .rw-more a { color: var(--primary); text-decoration: none; }
-.rc-kats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 0 10px; scrollbar-width: none; }
-.rc-kats::-webkit-scrollbar { display: none; }
-.rc-kat { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text-soft); font: 800 13px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
-.rc-kat i { font-style: normal; font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 99px; background: var(--border); color: var(--text); }
-.rc-kat.done i { background: rgba(34,197,94,.18); color: #22c55e; }
-.rc-kat.on { border-color: var(--primary); background: var(--primary); color: #fff; }
-.rc-kat.on i { background: rgba(255,255,255,.22); color: #fff; }
-.rc-why .pc-card { margin-top: 10px; }
-.rc-why .rw-seen3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-.rc-why .rw-seen3 > span { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .4px; color: var(--text-soft); }
-.rc-why .rw-seen3 em { font-style: normal; font-weight: 900; font-size: 13.5px; }
-.rc-why .rw-mir { margin: 8px 0 0; font-size: 12.5px; color: var(--text-soft); }
+.rc-kats { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 10px; font-size: 13.5px; }
+.rc-kat { padding: 5px 11px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text); font: 800 12.5px Inter, sans-serif; cursor: pointer; }
+.rc-why .rw-rule { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin-top: 10px; padding: 9px 10px; border-radius: 12px; background: rgba(34,197,94,.1); border: 1.5px solid rgba(34,197,94,.45); }
+.rc-why .rw-rule span { font-size: 13px; font-weight: 700; line-height: 1.35; }
+.rc-why .rw-rule small { display: block; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .4px; color: var(--text-soft); }
+.rc-why .rw-rule > b { font: 900 15px Inter, sans-serif; padding: 4px 9px; border-radius: 10px; background: #22c55e; color: #fff; }
 .rc-help { font-size: 13px; color: var(--text-soft); text-align: center; margin-top: 4px; }
 @media (max-width: 900px) { .rc-grid { grid-template-columns: 1fr; } }
 .rc-modes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 10px; }
@@ -1282,9 +1276,9 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 <script src="/js/custom-algs.js?v=20270141"></script>
 <script src="/js/cross-solver.js?v=20270141"></script>
 <script src="/icerikler/algoritmalar/antrenor-bt.js?v=20261203e"></script>
-<script src="/js/pll-rehber.js?v=20261207n"></script>
+<script src="/js/pll-rehber.js?v=20261207p"></script>
 <script src="/js/oll-rehber.js?v=20261207c"></script>
-<script src="/js/recog-trainer.js?v=20261207k"></script>
+<script src="/js/recog-trainer.js?v=20261207p"></script>
 <script src="/js/csp.js?v=20261203c"></script>
 <script src="/js/parity-trainer.js?v=20261203d"></script>
 

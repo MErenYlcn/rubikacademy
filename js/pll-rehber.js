@@ -79,7 +79,6 @@
     function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
     /* Yanlış cevap: neden "guess" değil de "real"? view: tanima-pll.json görünüm dizisi (sol yüz 9-17, sağ yüz 18-26) */
-    var EXC = null;
     function explain(real, guess, view, PAT, colors, draw) {
         var s = viewSix(view), fs = facts(s), key = "";
         var gp = PAT[guess];
@@ -104,8 +103,9 @@
         if (key) html += '<div class="rw-key"><span>💡</span><p>' + key + '</p></div>';
         var c = classify(s);
         if (c.row) {
-            if (!EXC) EXC = examples(patSixes(PAT));
-            html += famCard(c.fam, EXC, colors, { on: c.row[0], mir: c.mir, seen: s });
+            // antrenörde yalnız eşleşen kural (kategorinin tamamı rehberde)
+            var r = c.row, flip = c.mir && r[3], hl = c.mir ? r[5].map(function (i) { return 5 - i; }) : r[5];
+            html += '<div class="rw-rule">' + stripHl(s, colors, hl) + '<span><small>' + esc(c.fam.t) + '</small>' + esc(flip ? r[1].replace("sağ ucunda", "sol ucunda") : r[1]) + '</span><b>' + esc(flip ? r[3] : r[2]) + '</b></div>';
         } else if (TIP[real]) html += '<div class="rw-tip"><b>' + esc(short(real)) + ":</b> " + esc(TIP[real]) + "</div>";
         return html;
     }

@@ -108,7 +108,7 @@
             var why = document.getElementById("rcWhy");
             var ex = mode === "pll" && window.PllRehber ? PllRehber.explain(cur.name, name, curView, PAT, DATA.colors, function (n) { return diag({ name: n }, 64); })
                 : mode === "oll" && window.OllRehber ? OllRehber.explain(cur.name, name, curView, DATA.cases, function (c) { return diag(c, 64); }) : "";
-            if (why && ex) { why.innerHTML = ex + '<a class="rw-more" href="/icerikler/' + mode + '-tanima"><span>📖</span>' + mode.toUpperCase() + ' tanıma rehberi<b>→</b></a>'; why.hidden = false; }
+            if (why && ex) { why.innerHTML = ex + '<a class="rw-more" href="/icerikler/' + mode + '-tanima' + (famView(curView) ? "#" + famView(curView).fam.id : "") + '"><span>📖</span>' + (famView(curView) ? esc(famView(curView).fam.t) + " kartını rehberde gör" : mode.toUpperCase() + " tanıma rehberi") + '<b>→</b></a>'; why.hidden = false; }
             document.getElementById("rcNext").focus();
         }
     }
@@ -138,17 +138,14 @@
         box.innerHTML = html;
         if (answered) Array.prototype.forEach.call(box.querySelectorAll(".rc-ans"), function (b) { b.disabled = true; if (cur && b.getAttribute("data-n") === cur.name) b.classList.add("right"); });
     }
+    // Kategoriler rehberde; burada yalnız rehberden "bu kategoriyi çalış" ile gelinince küçük bir şerit görünür
     function renderKats() {
         var box = document.getElementById("rcKats"); if (!box) return;
-        if (!PR()) { box.hidden = true; return; }
+        var F = PR() && kat ? PllRehber.FAMS.filter(function (x) { return x.id === kat; })[0] : null;
+        if (!F) { box.hidden = true; box.innerHTML = ""; return; }
+        var st = (stats.kat || {})[kat], pc = st && st.n ? " · %" + Math.round(100 * st.ok / st.n) : "";
         box.hidden = false;
-        var ks = stats.kat || {};
-        var chip = function (id, label, extra) {
-            var st = id && ks[id], pc = st && st.n ? Math.round(100 * st.ok / st.n) : null, done = st && st.n >= 10 && pc >= 90;
-            return '<button type="button" class="rc-kat' + ((kat || "") === id ? " on" : "") + (done ? " done" : "") + '" data-k="' + id + '">' + (extra || "") + '<span>' + esc(label) + '</span>' +
-                (pc !== null ? '<i>' + (done ? "✓ " : "") + pc + '%</i>' : "") + '</button>';
-        };
-        box.innerHTML = chip("", "Tümü", "") + PllRehber.FAMS.map(function (F) { return chip(F.id, F.t); }).join("");
+        box.innerHTML = '<span>🎯 <b>' + esc(F.t) + '</b> çalışılıyor' + pc + '</span><button type="button" class="rc-kat" data-k="">✕ Tümü</button>';
     }
     function setKat(k) {
         kat = k || null; try { if (kat) localStorage.setItem(KAT_KEY, kat); else localStorage.removeItem(KAT_KEY); } catch (e) {}
