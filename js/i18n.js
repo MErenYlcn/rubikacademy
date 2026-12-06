@@ -165,7 +165,7 @@ var SITE_I18N = {
                 f3t: "Çözüm Analizi",
                 f3p: "Bluetooth küpünü bağla; Cross, F2L, OLL ve PLL sürelerini tek tek gör.",
                 f4t: "Ev Yarışması",
-                f4p: "Canlı yayında 8-16 kişilik yarışmalar: aynı karıştırma, canlı sıralama, final turu.",
+                f4p: "Canlı yayında 8-24 kişilik yarışmalar: aynı karıştırma, canlı sıralama, final turu.",
                 f5t: "Sanal 3D Küp",
                 f5p: "Küpün yanında değil mi? Klavyeyle ya da dokunarak tarayıcında çöz.",
                 f6t: "Küp Çözücü",
@@ -229,7 +229,7 @@ var SITE_I18N = {
                 f3t: "Solve Analysis",
                 f3p: "Connect your Bluetooth cube and see your Cross, F2L, OLL and PLL splits.",
                 f4t: "Home Competition",
-                f4p: "Live-stream competitions for 8-16 people: same scrambles, live standings, a final round.",
+                f4p: "Live-stream competitions for 8-24 people: same scrambles, live standings, a final round.",
                 f5t: "Virtual 3D Cube",
                 f5p: "No cube nearby? Solve one in your browser with keyboard or touch.",
                 f6t: "Cube Solver",
@@ -293,7 +293,7 @@ var SITE_I18N = {
                 f3t: "Cube connecté",
                 f3p: "Connecte ton cube Bluetooth et vois tes temps Cross, F2L, OLL et PLL.",
                 f4t: "Compétition à la maison",
-                f4p: "Compétitions en direct de 8 à 16 personnes : mêmes mélanges, classement en direct, finale.",
+                f4p: "Compétitions en direct de 8 à 24 personnes : mêmes mélanges, classement en direct, finale.",
                 f5t: "Cube 3D virtuel",
                 f5p: "Pas de cube sous la main ? Résous-en un dans ton navigateur, au clavier ou au toucher.",
                 f6t: "Solveur de cube",
@@ -357,7 +357,7 @@ var SITE_I18N = {
                 f3t: "Умный кубик",
                 f3p: "Подключи Bluetooth-кубик и смотри время Cross, F2L, OLL и PLL.",
                 f4t: "Домашние соревнования",
-                f4p: "Соревнования в прямом эфире на 8–16 человек: одинаковые скрамблы, живая таблица, финал.",
+                f4p: "Соревнования в прямом эфире на 8–24 человек: одинаковые скрамблы, живая таблица, финал.",
                 f5t: "Виртуальный 3D-кубик",
                 f5p: "Нет кубика под рукой? Собери его в браузере с клавиатуры или касаниями.",
                 f6t: "Решатель кубика",
@@ -421,7 +421,7 @@ var SITE_I18N = {
                 f3t: "Solve Analysis",
                 f3p: "Verbinde deinen Bluetooth-Würfel und sieh deine Cross-, F2L-, OLL- und PLL-Zeiten.",
                 f4t: "Heim-Wettbewerb",
-                f4p: "Live-Wettbewerbe für 8–16 Personen: gleiche Scrambles, Live-Rangliste, Finalrunde.",
+                f4p: "Live-Wettbewerbe für 8–24 Personen: gleiche Scrambles, Live-Rangliste, Finalrunde.",
                 f5t: "Virtueller 3D-Würfel",
                 f5p: "Kein Würfel zur Hand? Löse einen im Browser per Tastatur oder Touch.",
                 f6t: "Würfel-Löser",
@@ -485,7 +485,7 @@ var SITE_I18N = {
                 f3t: "المكعب الذكي",
                 f3p: "اربط مكعب البلوتوث وشاهد أوقات Cross وF2L وOLL وPLL.",
                 f4t: "مسابقة المنزل",
-                f4p: "مسابقات مباشرة لـ 8-16 شخصًا: الخلطات نفسها، ترتيب مباشر، جولة نهائية.",
+                f4p: "مسابقات مباشرة لـ 8-24 شخصًا: الخلطات نفسها، ترتيب مباشر، جولة نهائية.",
                 f5t: "مكعب ثلاثي الأبعاد",
                 f5p: "ليس معك مكعب؟ حلّه في المتصفح باللوحة أو باللمس.",
                 f6t: "حلّال المكعب",
@@ -11969,7 +11969,7 @@ alg5: {
    yüklenir; Türkçe kullanıcılar bu dosyayı hiç indirmez.
 ========================================================= */
 SITE_I18N.text = SITE_I18N.text || {};
-SITE_I18N.textVersion = "20270143";
+SITE_I18N.textVersion = "20270144";
 (function () {
     var l = "tr";
     try { l = localStorage.getItem("site-lang") || "tr"; } catch (e) {}

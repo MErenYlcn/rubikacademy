@@ -84,12 +84,12 @@ ru Домашнее соревнование
 de Heimwettbewerb
 ar مسابقة منزلية
 
-= 8-16 kişilik
-en An 8–16 player
+= 8-24 kişilik
+en An 8–24 player
 fr Une compétition
-ru Соревнование на 8–16 человек
+ru Соревнование на 8–24 человек
 de Ein Wettbewerb
-ar مسابقة من 8 إلى 16 شخصًا
+ar مسابقة من 8 إلى 24 شخصًا
 
 = 3x3 ya da 2x2
 en 3x3 or 2x2
@@ -100,9 +100,9 @@ ar 3x3 أو 2x2
 
 = yarışması. Her tur 5 çözüm (
 en competition. Each round is 5 solves (
-fr pour 8 à 16 personnes. Chaque manche compte 5 résolutions (
+fr pour 8 à 24 personnes. Chaque manche compte 5 résolutions (
 ru . Каждый раунд — 5 сборок (
-de für 8–16 Personen. Jede Runde hat 5 Solves (
+de für 8–24 Personen. Jede Runde hat 5 Solves (
 ar . كل جولة 5 حلول (
 
 = ); tur bitince sıralama çıkar, sonra yeni tur ya da final. Herkes kendi timer'ıyla çözer ve süresini
@@ -511,14 +511,14 @@ ru соревнование
 de wettbewerb
 ar منزلية
 
-= , herkesin evinden katılabildiği canlı küp yarışmasıdır. Organizatör bir yarışma açar ve kodu paylaşır; izleyiciler kodla katılır, aynı karıştırmaları evde kendi küpleriyle çözer ve sürelerini yazar. Her tur 5 çözümdür (
+= , herkesin evinden katılabildiği canlı küp yarışmasıdır. Organizatör bir yarışma açar ve kodu paylaşır; izleyiciler kodla katılır, aynı karıştırmaları evde kendi küpleriyle çözer ve sürelerini yazar. Her tur 5 çözüm (
 en is a live cube competition anyone can join from home. The organizer opens a competition and shares the code; viewers join with the code, solve the same scrambles at home on their own cubes and enter their times. Each round is 5 solves (
 fr est une compétition de cube en direct à laquelle chacun participe depuis chez soi. L'organisateur ouvre une compétition et partage le code ; les spectateurs rejoignent avec le code, résolvent les mêmes mélanges chez eux avec leur cube et saisissent leurs temps. Chaque manche compte 5 résolutions (
 ru — это онлайн-соревнование по кубику, в котором можно участвовать из дома. Организатор создаёт соревнование и делится кодом; зрители входят по коду, собирают те же скрамблы дома на своих кубиках и вводят время. Каждый раунд — 5 сборок (
 de ist ein Live-Würfelwettbewerb, an dem alle von zu Hause teilnehmen können. Der Organisator eröffnet einen Wettbewerb und teilt den Code; Zuschauer treten mit dem Code bei, lösen dieselben Scrambles zu Hause mit ihren eigenen Würfeln und tragen ihre Zeiten ein. Jede Runde hat 5 Solves (
 ar هي مسابقة مكعب مباشرة يمكن للجميع المشاركة فيها من منازلهم. يفتح المنظّم مسابقة ويشارك الرمز؛ ينضم المشاهدون بالرمز ويحلّون الخلطات نفسها في المنزل بمكعباتهم ويكتبون أوقاتهم. كل جولة 5 حلول (
 
-= ); tur bitince sıralama ekrana gelir ve paylaşılabilir, ardından yeni tur ya da final başlar.
+= ) olabilir; tur bitince sıralama ekrana gelir ve paylaşılabilir, ardından yeni tur ya da final başlar.
 en ); after each round the ranking appears on screen and can be shared, then a new round or the final begins.
 fr ) ; à la fin de la manche, le classement s'affiche et peut être partagé, puis une nouvelle manche ou la finale commence.
 ru ); после раунда на экране появляется рейтинг, которым можно поделиться, затем начинается новый раунд или финал.

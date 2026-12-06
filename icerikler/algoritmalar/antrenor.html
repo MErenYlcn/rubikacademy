@@ -617,6 +617,24 @@ html[dir="rtl"] .stat-table th { text-align: right; }
 .rc-row small { color: var(--text-soft); font-family: "JetBrains Mono", monospace; }
 .rc-reset { margin-top: 12px; padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text); font: 800 12.5px Inter, sans-serif; cursor: pointer; }
 .rc-empty { font-size: 13px; color: var(--text-soft); }
+/* PLL tanıma rehberi + yanlış cevapta "neden?" açıklaması */
+.rc-why { margin-top: 10px; padding: 12px 14px; border-radius: 16px; background: var(--surface-soft); border: 1.5px solid var(--border); font-size: 14px; line-height: 1.55; text-align: start; }
+.rc-why h4 { margin: 0 0 6px; font-size: 14.5px; font-weight: 900; }
+.rc-why p { margin: 6px 0 0; }
+.rc-why .rw-seen { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rc-why .rw-tip { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); color: var(--text-soft); }
+.rc-why .rw-tip b { color: var(--text); }
+.rc-strip { display: inline-flex; gap: 3px; vertical-align: middle; direction: ltr; }
+.rc-strip i { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #17171f; display: block; }
+.rc-strip i.gap { width: 6px; border: 0; }
+.rc-guide-bar { text-align: center; margin: -6px 0 14px; }
+.rc-guide-btn { display: inline-block; text-decoration: none; padding: 9px 16px; border-radius: 14px; border: var(--card-bw) solid var(--border); background: var(--surface); color: var(--text); font: 800 14px Inter, sans-serif; cursor: pointer; }
+.rc-guide-btn small { color: var(--text-soft); font-weight: 700; margin-inline-start: 4px; }
+.rc-why .rw-more { margin-top: 8px; font-weight: 800; }
+.rc-why .rw-short { margin: 0; }
+.rc-why .rw-tipline { margin-top: 4px; color: var(--text-soft); font-size: 13.5px; }
+.rc-why .rw-skip { margin-top: 6px; font-size: 12px; color: var(--text-soft); opacity: .75; }
+.rc-why .rw-more a { color: var(--primary); text-decoration: none; }
 .rc-help { font-size: 13px; color: var(--text-soft); text-align: center; margin-top: 4px; }
 @media (max-width: 900px) { .rc-grid { grid-template-columns: 1fr; } }
 .rc-modes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 10px; }
@@ -970,12 +988,14 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
     <button type="button" class="rc-mode" data-mode="oll" aria-pressed="false">OLL</button>
 </div>
 <p class="tool-intro" id="rcIntro" data-i18n="intro">Küpün iki yüzüne bak, hangi PLL olduğunu seç. Hızlanmanın sırrı algoritmayı değil, case'i hızlı tanımaktır.</p>
+<div class="rc-guide-bar" id="rcGuideBar" hidden><a class="rc-guide-btn" href="/icerikler/pll-tanima">📖 PLL nasıl tanınır? <small>Öğrenme sayfası →</small></a></div>
 <div class="rc-grid">
     <section class="box rc-stage">
         <div class="rc-cube" id="rcCube" dir="ltr"></div>
         <div class="rc-timer" id="rcTimer" dir="ltr">0.00</div>
         <div class="rc-feedback" id="rcFeedback" role="status" aria-live="polite"></div>
         <div class="rc-reveal" id="rcReveal"><span id="rcRevealDiag" dir="ltr"></span><div><b id="rcRevealName"></b><code id="rcRevealAlg" dir="ltr"></code></div><button type="button" class="rc-next" id="rcNext" data-i18n="next">Devam →</button></div>
+        <div class="rc-why" id="rcWhy" hidden></div>
         <div class="rc-answers" id="rcAnswers"></div>
         <p class="rc-help" data-i18n="help">Doğru cevapta sonraki case kendiliğinden gelir. Yanlışta doğrusu gösterilir.</p>
     </section>
@@ -1215,7 +1235,9 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 <script src="/js/custom-algs.js?v=20270141"></script>
 <script src="/js/cross-solver.js?v=20270141"></script>
 <script src="/icerikler/algoritmalar/antrenor-bt.js?v=20261203e"></script>
-<script src="/js/recog-trainer.js?v=20270141"></script>
+<script src="/js/pll-rehber.js?v=20261206d"></script>
+<script src="/js/oll-rehber.js?v=20261206d"></script>
+<script src="/js/recog-trainer.js?v=20261206c"></script>
 <script src="/js/csp.js?v=20261203c"></script>
 <script src="/js/parity-trainer.js?v=20261203d"></script>
 

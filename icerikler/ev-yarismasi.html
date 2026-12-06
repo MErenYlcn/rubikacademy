@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#0b0d14">
 
 <link rel="canonical" href="https://rubikacademy.fun/icerikler/ev-yarismasi">
-<meta name="description" content="Evden katılınan canlı küp yarışması: 8-16 kişilik 3x3 / 2x2 yarışması, Ao5 turları, final ve paylaşılabilir sonuçlar.">
+<meta name="description" content="Evden katılınan canlı küp yarışması: 8-24 kişilik 3x3 / 2x2 yarışması, Ao5 ya da Ao12 turları, final ve paylaşılabilir sonuçlar.">
 <meta property="og:title" content="Ev Yarışması — Rubik Academy">
 <meta property="og:description" content="Evden canlı küp yarışması: kodla katıl, 5 çözüm yaz, sıralamayı paylaş.">
 <meta property="og:type" content="website">
@@ -272,6 +272,8 @@
 .c-lab b { color: var(--text); font-size: 15px; }
 .c-cap { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font: 800 13px Inter, sans-serif; color: var(--text-soft); }
 .c-cap input { flex: 1; accent-color: var(--ui-accent); }
+.c-cap input.c-capn { flex: 0 0 64px; width: 64px; padding: 7px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 900 15px "JetBrains Mono", monospace; text-align: center; }
+.c-orgfmt { margin: 0 0 4px; width: 100%; justify-content: flex-start; }
 #cCreateBox.locked .c-cap { opacity: .5; pointer-events: none; }
 /* ZKT odası tarzı: üstte büyük karıştırma + görsel, altında yarışmacı sütunları; süre girişi yanda */
 .c-room { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "scr" "play" "res" "side"; gap: 12px; }
@@ -639,7 +641,7 @@ html.c-stream .c-strip-x:hover { opacity: 1; }
 <section class="intro">
     <div class="badge"><i></i><span>CANLI YAYIN YARIŞMASI</span></div>
     <h1>Ev <span>Yarışması</span></h1>
-    <p><b>Ev yarışması</b>, herkesin evinden katılabildiği canlı küp yarışmasıdır. Organizatör bir yarışma açar ve kodu paylaşır; izleyiciler kodla katılır, aynı karıştırmaları evde kendi küpleriyle çözer ve sürelerini yazar. Her tur 5 çözümdür (<b>Ao5</b>); tur bitince sıralama ekrana gelir ve paylaşılabilir, ardından yeni tur ya da final başlar.</p>
+    <p><b>Ev yarışması</b>, herkesin evinden katılabildiği canlı küp yarışmasıdır. Organizatör bir yarışma açar ve kodu paylaşır; izleyiciler kodla katılır, aynı karıştırmaları evde kendi küpleriyle çözer ve sürelerini yazar. Her tur 5 çözüm (<b>Ao5</b>) ya da 12 çözüm (<b>Ao12</b>) olabilir; tur bitince sıralama ekrana gelir ve paylaşılabilir, ardından yeni tur ya da final başlar.</p>
 </section>
 
 <section class="box c-joincard" id="cJoinCard">
@@ -696,7 +698,7 @@ html.c-stream .c-strip-x:hover { opacity: 1; }
 <section class="box" id="akComp">
     <div id="cLobby">
         <h2>🏠 Ev yarışması</h2>
-        <p class="ak-req">8-16 kişilik <b>3x3</b> ya da <b>2x2</b> yarışması. Her tur 5 çözüm (<b>Ao5</b>), final istenirse 12 çözüm (<b>Ao12</b>); tur bitince sıralama çıkar, sonra yeni tur ya da final. Herkes kendi timer'ıyla çözer ve süresini <b>elle yazar</b> (+2 ve DNF seçilebilir).</p>
+        <p class="ak-req">8-24 kişilik <b>3x3</b> ya da <b>2x2</b> yarışması. Her tur istenirse 5 çözüm (<b>Ao5</b>), istenirse 12 çözüm (<b>Ao12</b>); tur bitince sıralama çıkar, sonra yeni tur ya da final. İstenirse yarışma doğrudan finalle başlar. Herkes kendi timer'ıyla çözer ve süresini <b>elle yazar</b> (+2 ve DNF seçilebilir).</p>
                 <div class="c-livewrap" id="cLiveWrap" hidden><h3>🔴 Şu an canlı</h3><div id="cLive"></div></div>
         <div class="ak-lobby">
             <div id="cCreateBox"><h3>Yarışma oluştur</h3>
@@ -705,8 +707,8 @@ html.c-stream .c-strip-x:hover { opacity: 1; }
                 <input id="cName" class="c-in" maxlength="40" placeholder="Yarışma adı (ör. Cumartesi ev yarışması)">
                 <label class="c-lab">Küp</label>
                 <div class="ak-fmt" role="radiogroup" aria-label="Küp"><label><input type="radio" name="cEv" value="333" checked><span>3x3<small>Rubik küp</small></span></label><label><input type="radio" name="cEv" value="222"><span>2x2<small>Pocket küp</small></span></label></div>
-                <label class="c-lab" for="cCapR">Kişi sayısı: <b id="cCapV">8</b></label>
-                <div class="c-cap"><span>8</span><input type="range" id="cCapR" min="8" max="16" step="1" value="8"><span>16</span></div>
+                <label class="c-lab" for="cCapN">Katılım sınırı (8-24 kişi)</label>
+                <div class="c-cap"><span>8</span><input type="range" id="cCapR" min="8" max="24" step="1" value="8" aria-label="Katılım sınırı"><span>24</span><input type="number" id="cCapN" class="c-capn" min="8" max="24" step="1" value="8" inputmode="numeric" aria-label="Kişi sayısı"></div>
                 <button type="button" class="btn primary" id="cCreate">➕ Yarışma oluştur</button></div>
         </div>
     </div>
@@ -765,7 +767,7 @@ html.c-stream .c-strip-x:hover { opacity: 1; }
             </div>
             <div class="c-side">
                 <div class="c-card c-scrs" id="cScrs" hidden></div>
-                <div class="c-org" id="cOrg" hidden><b id="cOrgWho">👑 Oda sahibi:</b><button type="button" class="btn primary sm" id="cStart">▶ Turu başlat</button><button type="button" class="btn sm" id="cEnd">⏹ Turu şimdi bitir</button><button type="button" class="btn sm" id="cFinish" hidden>🏁 Yarışmayı bitir</button><button type="button" class="btn sm" id="cCloseRoom" hidden>🗑 Odayı kapat</button></div>
+                <div class="c-org" id="cOrg" hidden><b id="cOrgWho">👑 Oda sahibi:</b><label class="c-finfmt c-orgfmt" id="cFmtWrap">Tur formatı <select id="cFmt"><option value="5">Ao5 (5 çözüm)</option><option value="12">Ao12 (12 çözüm)</option></select></label><button type="button" class="btn primary sm" id="cStart">▶ Turu başlat</button><button type="button" class="btn sm" id="cStartFin">🏆 Doğrudan final</button><button type="button" class="btn sm" id="cEnd">⏹ Turu şimdi bitir</button><button type="button" class="btn sm" id="cFinish" hidden>🏁 Yarışmayı bitir</button><button type="button" class="btn sm" id="cCloseRoom" hidden>🗑 Odayı kapat</button></div>
                 <div class="c-card c-chat">
                     <div class="c-card-h">💬 Sohbet</div>
                     <div class="c-chat-list" id="cChatList" aria-live="polite"></div>
@@ -844,7 +846,7 @@ html.c-stream .c-strip-x:hover { opacity: 1; }
 <script src="/js/comp-share.js?v=20270141"></script>
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
-<script src="/js/akilli-kup.js?v=20261204a"></script>
+<script src="/js/akilli-kup.js?v=20261206g"></script>
 <script src="/js/rekorlar.js?v=20270141"></script>
 </body>
 </html>

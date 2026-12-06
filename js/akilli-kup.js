@@ -393,7 +393,7 @@
     function closeFinal() { $("akFinal").classList.remove("show"); }
     /* =========================================================
        EV YARIŞMASI — comps/{kod} + comps/{kod}/p/{uid}
-       8-16 kişi, 3x3 ya da 2x2, her tur 5 çözüm (Ao5). Organizatör turları yönetir.
+       8-24 kişi, 3x3 ya da 2x2, her tur 5 (Ao5) ya da 12 çözüm (Ao12). Organizatör turları yönetir; istenirse ilk tur doğrudan final.
        Süre girişi: akıllı küp (bt), timer (boşluk/dokunma), elle yazma.
     ========================================================= */
     var comp = null; // { code, doc, players, mode, uid, round, orig, shownR }
@@ -520,7 +520,7 @@
     }
     function banned(uid) { return String((comp && comp.doc && comp.doc.ban) || "").split(",").indexOf(uid) >= 0; }
     var betaOk = true, betaP = Promise.resolve(true); // ev yarışması herkese açık (oda kurmak: organizatör / geliştirici)
-    var SLOT_MS = window.__evSlotMs || 90000; // 1:30 içinde süre girilmezse DNF
+    var SLOT_MS = window.__evSlotMs || 60000; // 1 dk içinde süre girilmezse DNF
     // k. çözümde ilk süreyi gönderen kişinin gönderim anı; kimse göndermediyse null (sayaç başlamaz)
     function slotStart(k) {
         var first = null;
@@ -573,7 +573,7 @@
         return comp.players.filter(function (p) { return eligible(p.uid) && (p.uid === comp.uid && !comp.watch ? myTimes().length : timesOf(p).length) === k && p.uid !== comp.uid; });
     }
     function scrList() { return String((comp && comp.doc && comp.doc.scr) || "").split("|").filter(Boolean); }
-    // Turdaki çözüm sayısı = karıştırma sayısı: normal turlar 5 (Ao5), istenirse final 12 (Ao12)
+    // Turdaki çözüm sayısı = karıştırma sayısı: her tur 5 (Ao5) ya da 12 (Ao12), turu başlatan seçer
     function NS() { return scrList().length === 12 ? 12 : 5; }
     function rS(r) { return (r && r.s) || 5; }
     function eligible(uid) { var a = String((comp.doc && comp.doc.adv) || ""); return !a || a.split(",").indexOf(uid) >= 0; }
@@ -596,7 +596,7 @@
         return n < NS() && n <= syncInfo().min;
     }
     function evName(e) { return e === "222" ? "2x2" : "3x3"; }
-    function roundLabel(d) { return d.fin ? "🏆 Final" + (NS() === 12 ? " · Ao12" : "") : "Tur " + (d.round || 1); }
+    function roundLabel(d) { return (d.fin ? "🏆 Final" : "Tur " + (d.round || 1)) + (comp && d === comp.doc && NS() === 12 ? " · Ao12" : ""); }
     function slotsArr() { var a = []; for (var i = 0; i < NS(); i++) a.push(i); return a; }
     function compHint() {
         var d = comp.doc || {};
@@ -718,7 +718,7 @@
         });
     }
     function createCompNow() {
-            var c = code5(), u = Account.user(), cap = Math.max(8, Math.min(16, +($("cCapR") && $("cCapR").value) || 8));
+            var c = code5(), u = Account.user(), cap = Math.max(8, Math.min(24, Math.round(+($("cCapN") && $("cCapN").value) || +($("cCapR") && $("cCapR").value) || 8)));
             var evc = (document.querySelector('input[name="cEv"]:checked') || {}).value === "222" ? "222" : "333";
             var name = ($("cName").value || "").trim().slice(0, 40) || (myName() + " ev yarışması");
             var f = { host: u.uid, hName: myName(), name: name, cap: cap, ev: evc, round: 0, fin: 0, st: "lobby", scr: "", adv: "", R: "[]", mods: "" };
@@ -1401,12 +1401,12 @@
         if (topN && lr) adv = lr.rows.filter(function (r) { return r.a != null && r.a < DNF; }).slice(0, topN).map(function (r) { return r.u; }).join(",");
         var s = []; for (var i = 0; i < (sn === 12 ? 12 : 5); i++) s.push(d.ev === "222" ? genScramble222() : genScramble());
         closeFinal();
-        // Her turdan önce hazırlık (bu sürede odaya katılım açık): ilk tur 3 dk, sonrakiler 2 dk
+        // Her turdan önce hazırlık (bu sürede odaya katılım açık): 1 dk
         var first = d.st === "lobby";
         comp.startedByMe = (d.round || 0) + 1;
         compPatch({ round: (d.round || 0) + 1, st: "prep", pa: Date.now() + (first ? FIRST_PREP_MS : PREP_MS), scr: s.join("|"), fin: fin ? 1 : 0, adv: adv }).then(compPoll);
     }
-    var PREP_MS = window.__evPrepMs || 120000, FIRST_PREP_MS = window.__evPrepMs || 180000;
+    var PREP_MS = window.__evPrepMs || 60000, FIRST_PREP_MS = window.__evPrepMs || 60000;
     function prepLeft() { return comp && comp.doc && comp.doc.st === "prep" ? Math.max(0, (comp.doc.pa || 0) - Date.now()) : null; }
     // Hazırlık bitince (ya da "Hemen başlat" ile) oda sahibi / moderatör turu başlatır
     function checkPrep(force) {
@@ -1515,9 +1515,9 @@
             r.rows.map(function (x, i) { return '<tr data-ri="' + i + '"' + (i === 0 ? ' class="win"' : '') + '><td>' + (i + 1) + '</td><td>' + esc(x.n) + '<span class="c-recb"></span></td><td class="mono"><b>' + (x.a == null ? "-" : fmt(x.a)) + '</b></td><td class="mono small">' + x.t.map(fmt).join(", ") + '</td></tr>'; }).join("") +
             '</tbody></table></div>' +
             '<div class="ak-fin-b"><button type="button" class="btn primary" id="cShareImg">🖼️ Görsel paylaş</button><button type="button" class="btn" id="cShareTxt">📝 Metin paylaş</button></div>' +
-            (host && latest && !r.f ? '<div class="c-next"><label>Sonraki tura geçenler <select id="cAdv"><option value="0">Herkes</option><option value="8">İlk 8</option><option value="4">İlk 4</option><option value="2">İlk 2</option></select></label>' +
+            (host && latest && !r.f ? '<div class="c-next"><label>Sonraki tura geçenler <select id="cAdv"><option value="0">Herkes</option><option value="16">İlk 16</option><option value="12">İlk 12</option><option value="8">İlk 8</option><option value="4">İlk 4</option><option value="2">İlk 2</option></select></label>' +
                 '<div class="ak-fin-b"><button type="button" class="btn" id="cNextR">▶ Yeni tur başlat</button><button type="button" class="btn primary" id="cFinalR">🏆 Final turu başlat</button></div>' +
-                '<label class="c-finfmt">Final formatı <select id="cFinFmt"><option value="5">Ao5 (5 çözüm)</option><option value="12">Ao12 (12 çözüm)</option></select></label>' +
+                '<label class="c-finfmt">Tur formatı <select id="cFinFmt"><option value="5">Ao5 (5 çözüm)</option><option value="12">Ao12 (12 çözüm)</option></select></label>' +
                 '<div class="ak-fin-b" style="margin-top:6px"><button type="button" class="btn" id="cFinishR">🏁 Final olmadan yarışmayı bitir</button></div></div>' : "") +
             (latest && r.f ? '<p class="ak-fin-s">Yarışma bitti 🎉</p>' : "") +
             (d.ok === 1 ? '' : '<p class="ak-fin-s c-pend">⏳ Sonuçlar yönetici kontrolünden (double check) sonra rekorlara, profillere ve sertifikalara işlenir.</p>') +
@@ -1542,7 +1542,7 @@
                 else save();
             });
         };
-        if ($("cNextR")) $("cNextR").onclick = function () { startRound(false, +$("cAdv").value); };
+        if ($("cNextR")) $("cNextR").onclick = function () { startRound(false, +$("cAdv").value, +(($("cFinFmt") || {}).value || 5)); };
         if ($("cFinalR")) $("cFinalR").onclick = function () { startRound(true, +$("cAdv").value, +(($("cFinFmt") || {}).value || 5)); };
         if ($("cFinishR")) $("cFinishR").onclick = finishComp;
         markRecords(r);
@@ -1581,7 +1581,7 @@
         else if (n > si.min) { head = roundLabel(d) + " · " + (n + 1) + ". çözüm birazdan"; h = '<div class="c-st">✅ ' + n + '. çözüm kaydedildi · herkes bitirince ' + (n + 1) + '. karıştırma</div>' + bar(n); }
         else { show = n; head = roundLabel(d) + " · Çözüm " + (n + 1) + " / " + NS(); h = ''; }
         var left = slotLeft();
-        if (left == null && d.st === "run" && player && si.min < NS() && n <= si.min && comp.editIdx == null) h += '<div class="c-cd">⏱ İlk süre girilince 1:30 geri sayım başlar</div>';
+        if (left == null && d.st === "run" && player && si.min < NS() && n <= si.min && comp.editIdx == null) h += '<div class="c-cd">⏱ İlk süre girilince 1:00 geri sayım başlar</div>';
         if (left != null && d.st === "run" && player) { var sec = Math.max(0, Math.ceil(left / 1000)); h += '<div class="c-cd' + (sec <= 20 ? " warn" : "") + '">⏱ ' + Math.floor(sec / 60) + ':' + ("0" + sec % 60).slice(-2) + (sec ? ' · süre girmezsen <b>DNF</b>' : ' · süre doldu, DNF yazılıyor') + '</div>'; }
         // Organizatör: bu çözümü girmeyenleri beklemeden geç (onlara DNF yazılır)
         var lt = isHost() ? lateList() : [];
@@ -1684,6 +1684,8 @@
         var who = owner ? '<span class="c-role own">' + ic("owner") + 'Oda sahibi</span>' : '<span class="c-role mod">' + ic("mod") + 'Moderatör</span>';
         if ($("cOrgWho").innerHTML !== who) $("cOrgWho").innerHTML = who;
         $("cStart").hidden = d.st !== "lobby"; $("cStart").disabled = comp.players.length < minPlayers();
+        if ($("cStartFin")) { $("cStartFin").hidden = d.st !== "lobby"; $("cStartFin").disabled = $("cStart").disabled; }
+        if ($("cFmtWrap")) $("cFmtWrap").hidden = d.st !== "lobby";
         $("cEnd").hidden = d.st !== "run";
         if ($("cFinish")) $("cFinish").hidden = !(d.st === "end" && !d.fin);
         if ($("cCloseRoom")) { $("cCloseRoom").hidden = !owner; $("cCloseRoom").disabled = false; }
@@ -1770,7 +1772,8 @@
         initCompRole();
         loadLive(); clearInterval(liveT); liveT = setInterval(function () { if (!comp && document.visibilityState === "visible") loadLive(); }, 180000); // 15 okuma: 3 dakikada bir
         $("cCreate").onclick = createComp;
-        if ($("cCapR")) $("cCapR").oninput = function () { $("cCapV").textContent = this.value; };
+        if ($("cCapR")) $("cCapR").oninput = function () { if ($("cCapN")) $("cCapN").value = this.value; if ($("cCapV")) $("cCapV").textContent = this.value; };
+        if ($("cCapN")) $("cCapN").oninput = $("cCapN").onchange = function (e) { var v = Math.round(+this.value); if (v >= 8 && v <= 24) $("cCapR").value = v; else if (e.type === "change") { v = Math.max(8, Math.min(24, v || 8)); this.value = v; $("cCapR").value = v; } };
         $("cJoin").onclick = function () { joinComp($("cJoinIn").value); };
         $("cJoinIn").onkeydown = function (e) { if (e.key === "Enter") joinComp($("cJoinIn").value); };
         if ($("cLoginNote")) $("cLoginNote").hidden = signedIn() || !!(window.Account && Account.isPending && Account.isPending());
@@ -1801,7 +1804,8 @@
             var c0 = comp;
             ask(msg, "Çık", !!(alone && isOwner())).then(function (ok) { if (ok && comp === c0) leaveComp(true); });
         };
-        $("cStart").onclick = function () { startRound(false, 0); };
+        $("cStart").onclick = function () { startRound(false, 0, +(($("cFmt") || {}).value || 5)); };
+        if ($("cStartFin")) $("cStartFin").onclick = function () { var c0 = comp, f = +(($("cFmt") || {}).value || 5); ask("İlk tur doğrudan final olsun mu? (" + (f === 12 ? "Ao12" : "Ao5") + ") Final bitince yarışma biter, birincisi şampiyon olur.", "🏆 Finali başlat").then(function (ok) { if (ok && comp && comp === c0) startRound(true, 0, f); }); };
         if ($("cFinish")) $("cFinish").onclick = finishComp;
         if ($("cCloseRoom")) $("cCloseRoom").onclick = function () {
             if (!comp || !isOwner()) return;

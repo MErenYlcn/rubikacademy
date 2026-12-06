@@ -10,7 +10,7 @@
     var MODE_KEY = "recog-mode-v1", mode = "pll", cache = {};
     try { if (MODES[localStorage.getItem(MODE_KEY)]) mode = localStorage.getItem(MODE_KEY); } catch (e) {}
     var STATS_KEY = MODES[mode].key;
-    var DATA = null, cur = null, startT = 0, raf = 0, answered = false, lastName = null;
+    var DATA = null, cur = null, curView = "", okTimer = 0, startT = 0, raf = 0, answered = false, lastName = null;
     var stats = load();
     function load() { try { return JSON.parse(localStorage.getItem(STATS_KEY)) || { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; } catch (e) { return { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; } }
     function save() { try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {} }
@@ -39,13 +39,21 @@
         return DATA.cases[0];
     }
     function next() {
+        clearTimeout(okTimer);
         cur = pick(); lastName = cur.name; answered = false;
-        var v = cur.views[Math.floor(Math.random() * cur.views.length)];
+        var v = cur.views[Math.floor(Math.random() * cur.views.length)]; curView = v;
+        var why = document.getElementById("rcWhy"); if (why) { why.hidden = true; why.innerHTML = ""; }
         document.getElementById("rcCube").innerHTML = cubeSvg(v);
         document.getElementById("rcFeedback").textContent = ""; document.getElementById("rcFeedback").className = "rc-feedback";
         document.getElementById("rcReveal").classList.remove("show");
         Array.prototype.forEach.call(document.querySelectorAll(".rc-ans"), function (b) { b.disabled = false; b.classList.remove("right", "wrong"); });
         cancelAnimationFrame(raf); startT = performance.now(); tick();
+    }
+    function whyShort() {
+        var r = mode === "pll" && window.PllRehber ? PllRehber.reason(cur.name, curView) : mode === "oll" && window.OllRehber ? OllRehber.reason(cur, curView) : "";
+        if (!r) return "";
+        var tip = mode === "pll" && window.PllRehber ? PllRehber.tip(cur.name) : "";
+        return '<p class="rw-short"><b>Neden ' + esc(mode === "oll" ? cur.name : short(cur.name)) + '?</b> ' + esc(r) + '</p>' + (tip ? '<p class="rw-tipline">' + esc(tip) + '</p>' : "") + '<p class="rw-skip">Dokun ya da Enter: sonraki</p>';
     }
     function answer(name, btn) {
         if (answered) return; answered = true;
@@ -62,7 +70,10 @@
         });
         if (ok) {
             fb.className = "rc-feedback ok"; fb.textContent = "✓ " + short(cur.name) + " · " + (t / 1000).toFixed(2) + " s";
-            setTimeout(function () { if (answered) next(); }, 650);
+            // kısa gerekçe: neden bu case? (okumak için biraz bekler; dokunup/Enter ile hemen geçilir)
+            var wy = document.getElementById("rcWhy"), rs = whyShort();
+            if (wy && rs) { wy.innerHTML = rs; wy.hidden = false; }
+            okTimer = setTimeout(function () { if (answered) next(); }, rs ? 2200 : 650);
         } else {
             btn.classList.add("wrong");
             fb.className = "rc-feedback bad"; fb.textContent = "✗ " + T("was", "Doğrusu:") + " " + short(cur.name);
@@ -71,6 +82,10 @@
             document.getElementById("rcRevealName").textContent = cur.name;
             document.getElementById("rcRevealAlg").textContent = mine || cur.alg;
             document.getElementById("rcReveal").classList.add("show");
+            var why = document.getElementById("rcWhy");
+            var ex = mode === "pll" && window.PllRehber ? PllRehber.explain(cur.name, name, curView, PAT, DATA.colors)
+                : mode === "oll" && window.OllRehber ? OllRehber.explain(cur.name, name, curView, DATA.cases) : "";
+            if (why && ex) { why.innerHTML = ex + '<p class="rw-more"><a href="/icerikler/' + mode + '-tanima">📖 ' + mode.toUpperCase() + ' tanıma rehberini oku →</a></p>'; why.hidden = false; }
             document.getElementById("rcNext").focus();
         }
     }
@@ -97,9 +112,16 @@
             var on = b.getAttribute("data-mode") === mode;
             b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
         });
+        guideSync();
         var intro = document.getElementById("rcIntro");
         intro.setAttribute("data-i18n", mode === "pll" ? "intro" : "intro_" + mode);
         intro.textContent = T(intro.getAttribute("data-i18n"), intro.textContent);
+    }
+    /* PLL rehberi ayrı öğrenme sayfasında (/icerikler/pll-tanima); burada yalnız ona giden bağlantı görünür */
+    function guideSync() {
+        var bar = document.getElementById("rcGuideBar"); if (!bar) return;
+        var a = bar.querySelector("a"); if (a) { a.href = "/icerikler/" + mode + "-tanima"; a.firstChild.nodeValue = "📖 " + mode.toUpperCase() + " nasıl tanınır? "; }
+        bar.hidden = false;
     }
     function loadMode(m) {
         mode = m; STATS_KEY = MODES[m].key; stats = load();
@@ -109,6 +131,7 @@
         return got.then(function (d) {
             cache[m] = d; if (mode !== m) return;
             DATA = d; lastName = null; renderAnswers(); renderStats(); next();
+
         });
     }
     document.getElementById("rcModes").addEventListener("click", function (e) {
@@ -130,7 +153,8 @@
         var b = e.target.closest(".rc-ans"); if (b) answer(b.getAttribute("data-n"), b);
     });
     document.getElementById("rcNext").addEventListener("click", next);
-    document.addEventListener("keydown", function (e) { if (!document.getElementById("toolRecog").hidden && answered && (e.key === "Enter" || e.key === " ") && document.getElementById("rcReveal").classList.contains("show")) { e.preventDefault(); next(); } });
+    document.getElementById("rcWhy").addEventListener("click", function (e) { if (answered && !document.getElementById("rcReveal").classList.contains("show") && !e.target.closest("a")) next(); });
+    document.addEventListener("keydown", function (e) { if (!document.getElementById("toolRecog").hidden && answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); next(); } });
     document.getElementById("rcReset").addEventListener("click", function () {
         if (!confirm(T("reset_confirm", "Tanıma istatistikleri silinsin mi?"))) return;
         stats = { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; save(); renderStats();
@@ -140,6 +164,7 @@
         if (started) return; started = true;
         fetch("/icerikler/algoritmalar/oll-pll.json?v=" + V).then(function (r) { return r.json(); }).then(function (d) {
             d.pll.forEach(function (g) { g.cases.forEach(function (c) { PAT[c.name] = c.pattern; }); });
+            var qm = new URLSearchParams(location.search).get("mod"); if (MODES[qm]) mode = qm;
             return loadMode(mode);
         }).catch(fail);
     }

@@ -359,12 +359,12 @@ ru Анализ сборки CFOP со смарт-кубом Bluetooth: врем
 de CFOP-Lösungsanalyse mit Bluetooth-Smartcube: Zeiten für Cross, F2L, OLL und PLL, Zuganzahl und TPS.
 ar تحليل حلّ CFOP بمكعب ذكي بالبلوتوث: أزمنة cross وF2L وOLL وPLL وعدد الحركات وTPS.
 
-= Evden katılınan canlı küp yarışması: 8-16 kişilik 3x3 / 2x2 yarışması, Ao5 turları, final ve paylaşılabilir sonuçlar.
-en A live cube competition you join from home: 8–16 players, 3x3 / 2x2, Ao5 rounds, a final and shareable results.
-fr Une compétition de cube en direct depuis chez toi : 8 à 16 joueurs, 3x3 / 2x2, manches Ao5, finale et résultats partageables.
-ru Онлайн-соревнование по кубику из дома: 8–16 участников, 3x3 / 2x2, раунды Ao5, финал и результаты, которыми можно поделиться.
-de Ein Live-Würfelwettbewerb von zu Hause: 8–16 Teilnehmer, 3x3 / 2x2, Ao5-Runden, Finale und teilbare Ergebnisse.
-ar مسابقة مكعب مباشرة من المنزل: 8–16 مشاركًا، 3x3 / 2x2، جولات Ao5، ونهائي ونتائج قابلة للمشاركة.
+= Evden katılınan canlı küp yarışması: 8-24 kişilik 3x3 / 2x2 yarışması, Ao5 ya da Ao12 turları, final ve paylaşılabilir sonuçlar.
+en A live cube competition you join from home: 8–24 players, 3x3 / 2x2, Ao5 or Ao12 rounds, a final and shareable results.
+fr Une compétition de cube en direct depuis chez toi : 8 à 24 joueurs, 3x3 / 2x2, manches Ao5 ou Ao12, finale et résultats partageables.
+ru Онлайн-соревнование по кубику из дома: 8–24 участников, 3x3 / 2x2, раунды Ao5 или Ao12, финал и результаты, которыми можно поделиться.
+de Ein Live-Würfelwettbewerb von zu Hause: 8–24 Teilnehmer, 3x3 / 2x2, Ao5- oder Ao12-Runden, Finale und teilbare Ergebnisse.
+ar مسابقة مكعب مباشرة من المنزل: 8–24 مشاركًا، 3x3 / 2x2، جولات Ao5 أو Ao12، ونهائي ونتائج قابلة للمشاركة.
 
 = FTO (Face-Turning Octahedron) Bencisco L3T algoritmaları: 3-Look (PF, TL, LT), 2-Look (PF, TCP) ve 1-Look L3T (179 case), diyagramlarla.
 en FTO (Face-Turning Octahedron) Bencisco L3T algorithms: 3-Look (PF, TL, LT), 2-Look (PF, TCP) and 1-Look L3T (179 cases), with diagrams.
