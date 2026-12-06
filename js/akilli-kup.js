@@ -520,7 +520,7 @@
     }
     function banned(uid) { return String((comp && comp.doc && comp.doc.ban) || "").split(",").indexOf(uid) >= 0; }
     var betaOk = true, betaP = Promise.resolve(true); // ev yarışması herkese açık (oda kurmak: organizatör / geliştirici)
-    var SLOT_MS = window.__evSlotMs || 90000; // 1:30 içinde süre girilmezse DNF
+    var SLOT_MS = window.__evSlotMs || 60000; // 1 dk içinde süre girilmezse DNF
     // k. çözümde ilk süreyi gönderen kişinin gönderim anı; kimse göndermediyse null (sayaç başlamaz)
     function slotStart(k) {
         var first = null;
@@ -1581,7 +1581,7 @@
         else if (n > si.min) { head = roundLabel(d) + " · " + (n + 1) + ". çözüm birazdan"; h = '<div class="c-st">✅ ' + n + '. çözüm kaydedildi · herkes bitirince ' + (n + 1) + '. karıştırma</div>' + bar(n); }
         else { show = n; head = roundLabel(d) + " · Çözüm " + (n + 1) + " / " + NS(); h = ''; }
         var left = slotLeft();
-        if (left == null && d.st === "run" && player && si.min < NS() && n <= si.min && comp.editIdx == null) h += '<div class="c-cd">⏱ İlk süre girilince 1:30 geri sayım başlar</div>';
+        if (left == null && d.st === "run" && player && si.min < NS() && n <= si.min && comp.editIdx == null) h += '<div class="c-cd">⏱ İlk süre girilince 1:00 geri sayım başlar</div>';
         if (left != null && d.st === "run" && player) { var sec = Math.max(0, Math.ceil(left / 1000)); h += '<div class="c-cd' + (sec <= 20 ? " warn" : "") + '">⏱ ' + Math.floor(sec / 60) + ':' + ("0" + sec % 60).slice(-2) + (sec ? ' · süre girmezsen <b>DNF</b>' : ' · süre doldu, DNF yazılıyor') + '</div>'; }
         // Organizatör: bu çözümü girmeyenleri beklemeden geç (onlara DNF yazılır)
         var lt = isHost() ? lateList() : [];
