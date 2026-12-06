@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<script>/* Algoritma listeleri ve CSP/CPP izleyici antrenör sayfasında birleşti: doğrudan açılırsa oraya yönlendir; ?embed=1 ile çerçevede açılırsa gömülü görünüm */(function(){try{var L=location,p=L.pathname.replace(/\.html$/,"").replace(/\/$/,""),q=L.search,T="/icerikler/algoritmalar/antrenor",m,u=null;if(/[?&]embed=1/.test(q)){if(window.top!==window)document.documentElement.classList.add("ra-embed");return}if(window.top!==window)return;if(p==="/icerikler/algoritmalar"){if(!/[?&]kal=1/.test(q)&&L.hash!=="#istek")u=T+"?view=sets"}else if(m=p.match(/^\/icerikler\/(csp|cpp)$/)){var s=q.match(/[?&]scr=([^&]*)/);u=T+"?arac="+m[1]+(s?"&scr="+s[1]:"")}else if(m=p.match(/^\/icerikler\/algoritmalar\/([a-z0-9-]+)$/)){u=T+"?liste="+m[1]+L.hash}if(u)L.replace(u)}catch(e){}})();</script>
+<script>/* ?embed=1 ile antrenör sayfasındaki çerçevede açılırsa gömülü görünüm (doğrudan açılınca normal sayfa) */(function(){try{if(/[?&]embed=1/.test(location.search)&&window.top!==window)document.documentElement.classList.add("ra-embed")}catch(e){}})();</script>
 <meta charset="UTF-8">
 <script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -370,7 +370,7 @@ html.dark-mode .bottom h3 { color: #60a5fa; }
 <div class="set-tabs" id="setTabs"></div>
 <p class="set-desc" id="setDesc"></p>
 
-<div class="print-row"><a class="print-link" id="printLink" href="/icerikler/algoritmalar/antrenor?set=sq-shape" data-i18n="train_btn">🎯 Antrenörde çalış</a>&nbsp;<a class="print-link" href="/icerikler/algoritmalar/antrenor?arac=csp">⚖️ CSP İzleyici</a></div>
+<div class="print-row"><a class="print-link" id="printLink" href="/icerikler/algoritmalar/antrenor?set=sq-shape" data-i18n="train_btn">🎯 Antrenörde çalış</a>&nbsp;<a class="print-link" href="/icerikler/csp">⚖️ CSP İzleyici</a></div>
 
 <!-- İlerleme özeti -->
 <div class="progress-summary" id="progressSummary"></div>

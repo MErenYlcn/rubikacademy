@@ -195,29 +195,6 @@ html[dir="rtl"] .item-go { transform: scaleX(-1); }
     .items > .item:first-child .item-p { -webkit-line-clamp: 2; }
 }
 
-/* ÖNE ÇIKAN: Algoritmalar ve Antrenör */
-.feat { --c: #6c5ce7; --c2: #4f46e5; position: relative; isolation: isolate; overflow: hidden; max-width: 1000px; margin: 0 auto 30px; padding: 24px; border-radius: 26px;
-    background: linear-gradient(135deg, #6c5ce7 0%, #4f46e5 55%, #3b82f6 100%); color: #fff; box-shadow: 0 18px 40px -18px rgba(79, 70, 229, .65); }
-.feat::after { content: ""; position: absolute; z-index: -1; top: -50px; inset-inline-end: -40px; width: 250px; height: 250px; background: #fff; opacity: .12;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000'%3E%3Crect x='2' y='2' width='30' height='30' rx='7'/%3E%3Crect x='35' y='2' width='30' height='30' rx='7'/%3E%3Crect x='68' y='2' width='30' height='30' rx='7'/%3E%3Crect x='2' y='35' width='30' height='30' rx='7'/%3E%3Crect x='35' y='35' width='30' height='30' rx='7'/%3E%3Crect x='68' y='35' width='30' height='30' rx='7'/%3E%3Crect x='2' y='68' width='30' height='30' rx='7'/%3E%3Crect x='35' y='68' width='30' height='30' rx='7'/%3E%3Crect x='68' y='68' width='30' height='30' rx='7'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23000'%3E%3Crect x='2' y='2' width='30' height='30' rx='7'/%3E%3Crect x='35' y='2' width='30' height='30' rx='7'/%3E%3Crect x='68' y='2' width='30' height='30' rx='7'/%3E%3Crect x='2' y='35' width='30' height='30' rx='7'/%3E%3Crect x='35' y='35' width='30' height='30' rx='7'/%3E%3Crect x='68' y='35' width='30' height='30' rx='7'/%3E%3Crect x='2' y='68' width='30' height='30' rx='7'/%3E%3Crect x='35' y='68' width='30' height='30' rx='7'/%3E%3Crect x='68' y='68' width='30' height='30' rx='7'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(16deg); }
-.feat-top { display: flex; align-items: center; gap: 14px; }
-.feat-ico { width: 54px; height: 54px; flex-shrink: 0; padding: 13px; border-radius: 50%; background: rgba(255, 255, 255, .18); box-shadow: 0 0 0 6px rgba(255, 255, 255, .08); box-sizing: border-box; }
-.feat-ico svg { width: 100%; height: 100%; display: block; }
-.feat-kick { font-size: 11px; font-weight: 900; letter-spacing: 1.4px; opacity: .85; }
-.feat h2 { font-size: 26px !important; font-weight: 900 !important; letter-spacing: -.5px !important; margin: 2px 0 0 !important; color: #fff !important; line-height: 1.1; text-transform: none !important; }
-.feat p { margin: 12px 0 0; max-width: 560px; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, .88); }
-.feat-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.feat-links a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22);
-    color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; transition: background .15s; }
-.feat-links a:hover { background: rgba(255, 255, 255, .26); }
-.feat-links a i { width: 8px; height: 8px; border-radius: 2px; background: #fff; opacity: .8; }
-.feat-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 13px 20px; border-radius: 15px; background: #fff; color: #312e81; font-size: 15px; font-weight: 900; text-decoration: none;
-    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .45); transition: transform .15s; }
-.feat-cta:hover { transform: translateY(-2px); }
-.feat-cta svg { width: 16px; height: 16px; transition: transform .2s; } .feat-cta:hover svg { transform: translateX(3px); }
-.feat-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.feat-foot small { margin-top: 18px; font-size: 12.5px; font-weight: 700; color: rgba(255, 255, 255, .75); }
-@media (max-width: 600px) { .feat { padding: 20px 18px; border-radius: 22px; } .feat h2 { font-size: 23px !important; } .feat-cta { width: 100%; justify-content: center; } }
 </style>
 
 <!-- Google tag (gtag.js) -->
@@ -310,27 +287,6 @@ html[dir="rtl"] .item-go { transform: scaleX(-1); }
     </section>
 
     <!-- ======================================================
-         ÖNE ÇIKAN: ALGORİTMALAR VE ANTRENÖR (tek sayfa)
-    ====================================================== -->
-    <section class="feat" aria-label="Algoritmalar ve Antrenör">
-        <div class="feat-top">
-            <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#fff"><rect x="2.5" y="2.5" width="5.6" height="5.6" rx="1.5"/><rect x="9.2" y="2.5" width="5.6" height="5.6" rx="1.5"/><rect x="15.9" y="2.5" width="5.6" height="5.6" rx="1.5"/></g><g fill="#fff" opacity=".6"><rect x="2.5" y="9.2" width="5.6" height="5.6" rx="1.5"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.5"/><rect x="15.9" y="9.2" width="5.6" height="5.6" rx="1.5"/><rect x="2.5" y="15.9" width="5.6" height="5.6" rx="1.5"/><rect x="9.2" y="15.9" width="5.6" height="5.6" rx="1.5"/></g><path d="M16.4 15.6v6.1l5.1-3z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
-            <div><span class="feat-kick">LİSTE · ANTRENMAN · PRATİK</span><h2>Algoritmalar ve Antrenör</h2></div>
-        </div>
-        <p>Tüm küplerin algoritma listeleri diyagramlarıyla. Bir set seç, karıştırma ve süreyle çalış; zorlandığın case'ler daha sık gelsin.</p>
-        <div class="feat-links">
-            <a href="/icerikler/algoritmalar/antrenor?view=sets"><i></i>Algoritma listeleri</a>
-            <a href="/icerikler/algoritmalar/antrenor?tool=recog"><i></i>Hızlı Tanıma</a>
-            <a href="/icerikler/algoritmalar/antrenor?set=cross"><i></i>Cross Planlama</a>
-            <a href="/icerikler/algoritmalar/antrenor?arac=csp"><i></i>Square-1 CSP · CPP</a>
-        </div>
-        <div class="feat-foot">
-            <a class="feat-cta" href="/icerikler/algoritmalar/antrenor">Pratik yap <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a>
-            <small>10 küp · 3x3'ten Square-1, FTO ve 3BLD'ye</small>
-        </div>
-    </section>
-
-    <!-- ======================================================
          KARTLAR
     ====================================================== -->
     <section class="group">
@@ -376,11 +332,31 @@ html[dir="rtl"] .item-go { transform: scaleX(-1); }
             </span>
             <span class="item-go" aria-hidden="true">→</span>
         </a>
+        <!-- ALGORİTMALAR -->
+        <a href="/icerikler/algoritmalar" class="item" aria-label="Algoritmalar">
+            <span class="item-logo purple"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11.5"/><path d="M9 8.5h6M9 12h4"/></g></svg></span>
+            <span class="item-info">
+                <span class="item-tag" data-i18n="tag_algo">REFERANS</span>
+                <h3 data-i18n="item_algos">Algoritmalar</h3>
+                <span class="item-p" data-i18n="item_algos_p">OLL, PLL, COLL, WV, CLL, EG ve daha fazlası — hız geliştirmen için gereken tüm algoritma listeleri tek yerde.</span>
+            </span>
+            <span class="item-go" aria-hidden="true">→</span>
+        </a>
         </div>
     </section>
     <section class="group">
         <h2 class="group-title" data-i18n="grp_practice">Pratik yap</h2>
         <div class="items">
+        <!-- ANTRENÖR -->
+        <a href="/icerikler/algoritmalar/antrenor" class="item" aria-label="Algoritma Antrenörü">
+            <span class="item-logo red"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></g><circle cx="12" cy="12" r="1.8" fill="#fff"/></svg></span>
+            <span class="item-info">
+                <span class="item-tag" data-i18n="tag_trainer">PRATİK</span>
+                <h3 data-i18n="item_trainer">Algoritma Antrenörü</h3>
+                <span class="item-p" data-i18n="item_trainer_p">OLL, PLL, COLL, WV ve 2x2 case'lerini karıştırma ve süreyle çalış; zorlandıkların daha sık gelsin.</span>
+            </span>
+            <span class="item-go" aria-hidden="true">→</span>
+        </a>
         <!-- AKILLI KÜP -->
         <a href="/icerikler/akilli-kup" class="item" aria-label="Çözüm Analizi">
             <span class="item-logo blue"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"/></g><rect x="4" y="13" width="3" height="5.5" rx="1" fill="#fff"/><rect x="8.5" y="9" width="3" height="9.5" rx="1" fill="#fff"/><rect x="13" y="11.5" width="3" height="7" rx="1" fill="#fff" fill-opacity=".75"/><rect x="17.5" y="14.5" width="3" height="4" rx="1" fill="#fff" fill-opacity=".55"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3.5a4 4 0 0 1 4 4"/><path d="M15.5 6.3a1.3 1.3 0 0 1 1.3 1.3"/></g></svg></span>
@@ -428,6 +404,26 @@ html[dir="rtl"] .item-go { transform: scaleX(-1); }
                 <span class="item-tag" data-i18n="tag_solver">ARAÇ</span>
                 <h3 data-i18n="item_solver">Küp Çözücü</h3>
                 <span class="item-p" data-i18n="item_solver_p">Renkleri gir ya da kamerayla tara; çözümü 3B küpte adım adım izle.</span>
+            </span>
+            <span class="item-go" aria-hidden="true">→</span>
+        </a>
+        <!-- SQUARE-1 CSP İZLEYİCİ -->
+        <a href="/icerikler/csp" class="item" aria-label="Square-1 CSP İzleyici">
+            <span class="item-logo orange"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z"/><path d="M12 5v14"/><path d="M5 12h4M15 12h4"/></g></svg></span>
+            <span class="item-info">
+                <span class="item-tag">ARAÇ · SQUARE-1</span>
+                <h3>CSP İzleyici</h3>
+                <span class="item-p">Square-1 karıştırmasını gir; cubeshape yaparken parite gelip gelmeyeceğini çift/tek iziyle gör.</span>
+            </span>
+            <span class="item-go" aria-hidden="true">→</span>
+        </a>
+        <!-- SQUARE-1 CPP İZLEYİCİ -->
+        <a href="/icerikler/cpp" class="item" aria-label="Square-1 CPP İzleyici">
+            <span class="item-logo purple"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z"/><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/><path d="M10 14l4-4"/></g></svg></span>
+            <span class="item-info">
+                <span class="item-tag">ARAÇ · SQUARE-1</span>
+                <h3>CPP İzleyici</h3>
+                <span class="item-p">CO ve EO'dan sonra köşe dizme (CP) adımında katmanların olası/olmayan PLL olduğunu ve pariteyi gör.</span>
             </span>
             <span class="item-go" aria-hidden="true">→</span>
         </a>
