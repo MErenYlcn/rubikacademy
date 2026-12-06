@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+
+<script>
+  (function() {
+    var savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") { document.documentElement.classList.add("dark-mode"); }
+    var savedLang = localStorage.getItem("site-lang") || "tr";
+    document.documentElement.setAttribute("lang", savedLang);
+    document.documentElement.setAttribute("dir", savedLang === "ar" ? "rtl" : "ltr");
+  })();
+</script>
+
+<title>Rubik Academy - Yarışmalar</title>
+<link rel="icon" href="/icons/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b0d14">
+
+<link rel="canonical" href="https://rubikacademy.fun/icerikler/yarismalar">
+<meta name="description" content="Rubik Academy yarışmaları tek yerde: canlı ev yarışmaları, her hafta sonu otomatik açılan online yarışma, arkadaşlarınla küp odaları ve akıllı küp düelloları.">
+<meta property="og:title" content="Yarışmalar — Rubik Academy">
+<meta property="og:description" content="Ev yarışması, hafta sonu yarışması, odalar ve düello: hepsi tek yerde.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubikacademy.fun/icerikler/yarismalar">
+<meta property="og:image" content="https://rubikacademy.fun/og/ev-yarismasi.png?v=20270141">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rubikacademy.fun/og/ev-yarismasi.png?v=20270141">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles/common.css?v=20270141">
+<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
+<script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
+
+<link rel="stylesheet" href="/styles/oda.css?v=20261207a">
+<style>
+.yh-now { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 18px; border-radius: 20px; margin-bottom: 20px; text-decoration: none; color: #fff; background: linear-gradient(120deg, #6d28d9, #db2777); box-shadow: var(--shadow); }
+.yh-now.off { background: linear-gradient(120deg, #334155, #475569); }
+.yh-now .yh-dot { font: 900 11px Inter, sans-serif; letter-spacing: .5px; padding: 4px 9px; border-radius: 99px; background: rgba(255,255,255,.18); }
+.yh-now .yh-dot.live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #f87171; margin-inline-end: 6px; animation: yhp 1.4s infinite; }
+@keyframes yhp { 50% { opacity: .3; } }
+.yh-now b { display: block; font-size: 18px; font-weight: 900; }
+.yh-now small { display: block; font-size: 13.5px; opacity: .85; margin-top: 2px; }
+.yh-now > div { flex: 1 1 200px; }
+.yh-now .yh-cta { font: 900 14px Inter, sans-serif; padding: 10px 16px; border-radius: 12px; background: #fff; color: #111; white-space: nowrap; }
+.yh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.yh-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 22px; text-decoration: none; color: var(--text); background: var(--surface); border: var(--card-bw) solid var(--card-border); box-shadow: var(--shadow); transition: transform .15s; }
+.yh-card:hover { transform: translateY(-2px); }
+.yh-top { display: flex; align-items: center; gap: 12px; }
+.yh-ic { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-size: 24px; flex-shrink: 0; }
+.yh-top h2 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -.3px; }
+.yh-top small { display: block; font-size: 11px; font-weight: 900; letter-spacing: .5px; color: var(--text-soft); text-transform: uppercase; }
+.yh-card p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--text-soft); }
+.yh-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.yh-meta span { font-size: 12.5px; font-weight: 750; padding: 5px 9px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); }
+.yh-go { font: 900 14px Inter, sans-serif; color: var(--primary); }
+.yh-test { position: absolute; top: 14px; inset-inline-end: 14px; font: 900 10px Inter, sans-serif; letter-spacing: .4px; padding: 3px 8px; border-radius: 8px; background: rgba(139,92,246,.16); color: #a78bfa; }
+.yh-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.yh-more a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; text-decoration: none; color: var(--text); background: var(--surface); border: 1.5px solid var(--border); font-weight: 800; }
+.yh-more a span { font-size: 22px; }
+.yh-more a small { display: block; font-weight: 600; font-size: 12.5px; color: var(--text-soft); }
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F7KXWC8B5N');
+</script>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<header class="navbar">
+    <a href="/" class="nav-logo">
+        <img class="nav-logo-mark" src="/RubikAcademyLogo.png" alt="Rubik Academy">
+        <span class="nav-logo-text">Rubik Academy</span>
+    </a>
+
+    <div class="nav-right">
+        <nav class="nav-links">
+            <a href="/" data-i18n="navHome">Ana Sayfa</a>
+            <a href="/icerikler" class="active" data-i18n="navContent">İçerikler</a>
+        </nav>
+
+        <div class="lang-switcher" id="langSwitcher">
+            <button class="lang-switch-btn" id="langSwitchBtn" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="Dili değiştir">
+                <span class="lang-globe">🌐</span>
+                <span id="langLabel">TR</span>
+            </button>
+            <div class="lang-menu" id="langMenu" role="menu"></div>
+        </div>
+
+        <button class="dark-mode-btn" id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
+    </div>
+</header>
+
+<div class="page">
+<div class="wrap">
+<nav class="nav-bar">
+    <a href="/icerikler" class="back-btn" data-i18n="back_btn">← Geri Dön</a>
+</nav>
+<section class="intro">
+    <div class="badge"><i></i><span>YARIŞMALAR</span></div>
+    <h1>Yarış<span>malar</span></h1>
+    <p>Bütün yarışma türleri tek yerde. Canlı yayında organizatörlü bir yarışmaya katıl, hafta sonu kendi başına Ao5 at, arkadaşlarınla oda kur ya da akıllı küple düelloya gir.</p>
+</section>
+
+<a class="yh-now off" id="yhNow" href="/icerikler/haftalik"><span class="yh-dot" id="yhDot">HAFTA SONU</span><div><b id="yhName">Hafta Sonu Yarışması</b><small id="yhWhen">&nbsp;</small></div><span class="yh-cta" id="yhCta">Göz at →</span></a>
+
+<div class="yh-grid">
+    <a class="yh-card" href="/icerikler/ev-yarismasi">
+        <div class="yh-top"><span class="yh-ic" style="background:linear-gradient(135deg,#ff8a1f,#e84393)">📺</span><div><small>Canlı yayın</small><h2>Ev Yarışması</h2></div></div>
+        <p>Organizatör yarışmayı açar ve kodu paylaşır. Kodla katılırsın, herkes aynı karıştırmaları çözer; turlar bitince sıralama ve final.</p>
+        <div class="yh-meta"><span>👤 Organizatörlü</span><span>👥 8–24 kişi</span><span>🧊 Tüm küpler</span></div>
+        <span class="yh-go">Aç →</span>
+    </a>
+    <a class="yh-card" href="/icerikler/haftalik"><span class="yh-test">TEST</span>
+        <div class="yh-top"><span class="yh-ic" style="background:linear-gradient(135deg,#6d28d9,#db2777)">📅</span><div><small>Her hafta sonu</small><h2>Hafta Sonu Yarışması</h2></div></div>
+        <p>Kendiliğinden açılır, her hafta yeni bir isimle. İstediğin an gir, 5 çözüm yap. Tek tur, doğrudan final, kimseyi beklemezsin.</p>
+        <div class="yh-meta"><span>🕘 Cmt 09:00 – Paz 21:00</span><span>👥 Herkes</span><span>🧊 3x3 · Ao5</span></div>
+        <span class="yh-go">Aç →</span>
+    </a>
+    <a class="yh-card" href="/icerikler/odalar"><span class="yh-test">TEST</span>
+        <div class="yh-top"><span class="yh-ic" style="background:linear-gradient(135deg,#0ea5e9,#22c55e)">🧊</span><div><small>Arkadaşlarınla</small><h2>Odalar</h2></div></div>
+        <p>Kendi odanı kur, kodu gönder. Aynı karıştırmaları birlikte çözün, istediğiniz kadar. Oda açık kalır.</p>
+        <div class="yh-meta"><span>🕘 Her zaman</span><span>👥 8–16 kişi</span><span>🧊 9 event</span></div>
+        <span class="yh-go">Aç →</span>
+    </a>
+    <a class="yh-card" href="/icerikler/duello"><span class="yh-test">TEST</span>
+        <div class="yh-top"><span class="yh-ic" style="background:linear-gradient(135deg,#ef4444,#3b82f6)">⚔️</span><div><small>Akıllı küp</small><h2>Düello</h2></div></div>
+        <p>Bluetooth küple kapış: 1v1, 2v2 ya da 3v3. Takımda sürelerin ortalaması sayılır.</p>
+        <div class="yh-meta"><span>🕘 Her zaman</span><span>👥 2–6 kişi</span><span>📶 Bluetooth küp</span></div>
+        <span class="yh-go">Aç →</span>
+    </a>
+</div>
+
+<div class="yh-more">
+    <a href="/icerikler/ev-yarismasi#rekorlar"><span>🥇</span><div>Rekorlar<small>Ev yarışmalarının en iyi tekil ve Ao5'leri</small></div></a>
+    <a href="/icerikler/akilli-kup"><span>📊</span><div>Çözüm Analizi<small>Akıllı küple kendi çözümünü incele</small></div></a>
+</div>
+
+</div>
+</div>
+
+<footer>
+    <span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span>
+</footer>
+
+<script>var PAGE_ID = "yarismalar";</script>
+<script src="/js/i18n.js?v=20270141"></script>
+<script src="/js/common.js?v=20261208a"></script>
+<script src="/js/firebase-config.js?v=20270141"></script>
+<script src="/js/account.js?v=20261206h"></script>
+<script src="/js/haftalik-takvim.js?v=20261208a"></script>
+<script src="/js/yaris-nav.js?v=20261208a" data-cur="hub"></script>
+<script>
+(function () {
+    var T = window.HaftaTakvim; if (!T) return;
+    function cd(ms) { ms = Math.max(0, ms); var d = Math.floor(ms / T.D), h = Math.floor(ms % T.D / T.H), m = Math.floor(ms % T.H / 60000); return (d ? d + " gün " : "") + (d || h ? h + " sa " : "") + m + " dk"; }
+    function tick() {
+        var now = Date.now(), w = T.weekend(now), open = now >= w.start && now < w.end;
+        var el = document.getElementById("yhNow");
+        el.classList.toggle("off", !open);
+        document.getElementById("yhDot").className = "yh-dot" + (open ? " live" : "");
+        document.getElementById("yhDot").textContent = open ? "ŞİMDİ AÇIK" : "HAFTA SONU";
+        document.getElementById("yhName").textContent = w.name;
+        document.getElementById("yhWhen").textContent = open ? "Pazar 21:00'e kadar · kalan " + cd(w.end - now) : "Cumartesi 09:00'da açılıyor · " + cd(w.start - now) + " sonra";
+        document.getElementById("yhCta").textContent = open ? "Katıl →" : "Göz at →";
+    }
+    tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>
