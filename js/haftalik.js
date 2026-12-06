@@ -181,6 +181,10 @@
         }).join("") : '<p class="ok-empty">Şu an seninle aynı anda yarışan yok. Kimseyi beklemene gerek yok, çözümlerine başla!</p>';
         // sıralama
         var board = open ? doc : prevDoc, w = open ? cur : prev, brs = open ? rs : rows(prevDoc);
+        // kapalıyken: geçen hafta sonu yarışma olmadıysa (kimse katılmadıysa) sıralama kutusu hiç görünmez
+        var sec = $("wBoardSec"), empty = !open && !(board && board.L && Object.keys(board.L).length);
+        if (sec) sec.hidden = empty;
+        if (empty) return;
         $("wBoardT").textContent = open ? "🏆 Canlı sıralama" : "🏆 Geçen hafta sonu: " + w.name;
         $("wBoardS").textContent = open ? brs.filter(function (r) { return r.a != null; }).length + " kişi tamamladı" : board && board.L && Object.keys(board.L).length ? dateLabel(w) + " · " + Object.keys(board.L).length + " yarışmacı" : dateLabel(w);
         $("wBoard").innerHTML = podium(brs) + (brs.length ? table(brs) : '<p class="ok-empty">' + (open ? "Henüz kimse süre girmedi. İlk sen ol!" : "Bu yarışmaya kimse katılmadı.") + '</p>');

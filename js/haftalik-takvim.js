@@ -14,14 +14,14 @@
         var id = y + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
         return { sat: sat, id: id, start: sat + 9 * H, end: sat + D + 21 * H, name: compName(sat), year: y, month: d.getUTCMonth(), day: d.getUTCDate() };
     }
-    var CITIES = ["İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Eskişehir", "Konya", "Kayseri", "Trabzon", "Samsun", "Gaziantep", "Adana", "Mersin", "Denizli",
-        "Muğla", "Çanakkale", "Edirne", "Kocaeli", "Sakarya", "Bolu", "Erzurum", "Van", "Diyarbakır", "Malatya", "Sivas", "Kastamonu", "Rize", "Hatay", "Aydın",
-        "Manisa", "Balıkesir", "Tekirdağ", "Zonguldak", "Ordu", "Giresun", "Nevşehir", "Afyon", "Isparta", "Uşak", "Kütahya", "Yalova"];
-    function season(m) { return m === 11 || m <= 1 ? "Kış" : m <= 4 ? "Bahar" : m <= 7 ? "Yaz" : "Sonbahar"; }
+    /* Ad: ayın kaçıncı hafta sonu olduğuna göre (Cumartesi tarihi). Ayın son hafta sonu "Finali".
+       Örnek: Aralık Open 2026 → Aralık Kupası 2026 → Aralık Challenge 2026 → Aralık Hız Kupası 2026 → Aralık Finali 2026 */
+    var AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    var KIND = ["Open", "Kupası", "Challenge", "Hız Kupası"];
     function compName(sat) {
-        var d = new Date(sat + TR), idx = Math.round(sat / (7 * D)), se = season(d.getUTCMonth());
-        var styles = ["Open", se + " Open", "Cube Days", "Speedcubing", "Küp Kupası", se + " Kupası", "Challenge", "Cubing Fest"];
-        return CITIES[((idx % CITIES.length) + CITIES.length) % CITIES.length] + " " + styles[((idx % 8) + 8) % 8] + " " + d.getUTCFullYear();
+        var d = new Date(sat + TR), m = d.getUTCMonth(), y = d.getUTCFullYear(), day = d.getUTCDate();
+        var last = new Date(sat + 7 * D + TR).getUTCMonth() !== m;
+        return AY[m] + " " + (last ? "Finali" : KIND[Math.min(3, Math.floor((day - 1) / 7))]) + " " + y;
     }
     window.HaftaTakvim = { weekend: weekend, info: info, compName: compName, H: H, D: D, TR: TR };
 })();
