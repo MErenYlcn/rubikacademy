@@ -252,6 +252,101 @@ service cloud.firestore {
       }
     }
 
+    // Düello / Odalar / Hafta sonu yarışması şimdilik test aşamasında: yalnız tester, geliştirici ve admin yazar
+    function betaTester() {
+      return request.auth != null && (isAdmin()
+        || (exists(/databases/$(database)/documents/roles/$(request.auth.uid))
+            && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role in ['tester', 'gelistirici', 'admin']));
+    }
+
+    // Takım düellosu (/icerikler/duello): 1v1, 2v2, 3v3; yalnız Bluetooth akıllı küple. Tek belge (okuma kotası için):
+    //  slot 0..(mode-1) = A takımı, mode..(2*mode-1) = B takımı. Her oyuncu yalnız kendi slotunun alanlarını yazar
+    //  (u = uid, n = ad, x = durum, l = tur süreleri "ms,ms,..."). Oda sahibi her alanı değiştirir (takım değiştirme, atma, turlar).
+    match /duels/{code} {
+      function dk() { return ['host', 'mode', 'fmt', 'round', 'scr', 'st', 'ts',
+        'u0', 'n0', 'x0', 'l0', 'u1', 'n1', 'x1', 'l1', 'u2', 'n2', 'x2', 'l2',
+        'u3', 'n3', 'x3', 'l3', 'u4', 'n4', 'x4', 'l4', 'u5', 'n5', 'x5', 'l5']; }
+      function dchg() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      function slotKeys(s) { return ['u' + s, 'n' + s, 'x' + s, 'l' + s, 'ts']; }
+      function inAny() { let d = resource.data; return request.auth.uid in [d.u0, d.u1, d.u2, d.u3, d.u4, d.u5]; }
+      // kendi slotunu günceller
+      function dOwn(s) { return resource.data['u' + s] == request.auth.uid && request.resource.data['u' + s] == request.auth.uid
+        && dchg().hasOnly(['n' + s, 'x' + s, 'l' + s, 'ts']); }
+      // boş slota oturur (maç başlamadan)
+      function dJoin(s) { return resource.data['u' + s] == '' && request.resource.data['u' + s] == request.auth.uid
+        && !inAny() && int(s) < resource.data.mode * 2 && dchg().hasOnly(slotKeys(s)); }
+      // slotundan kalkar
+      function dLeave(s) { return resource.data['u' + s] == request.auth.uid && request.resource.data['u' + s] == ''
+        && dchg().hasOnly(slotKeys(s)); }
+      function dSlot(s) { return dOwn(s) || dJoin(s) || dLeave(s); }
+      function dSizes() { let d = request.resource.data;
+        return d.n0.size() <= 24 && d.n1.size() <= 24 && d.n2.size() <= 24 && d.n3.size() <= 24 && d.n4.size() <= 24 && d.n5.size() <= 24
+          && d.x0.size() <= 40 && d.x1.size() <= 40 && d.x2.size() <= 40 && d.x3.size() <= 40 && d.x4.size() <= 40 && d.x5.size() <= 40
+          && d.l0.size() <= 200 && d.l1.size() <= 200 && d.l2.size() <= 200 && d.l3.size() <= 200 && d.l4.size() <= 200 && d.l5.size() <= 200
+          && d.scr is string && d.scr.size() <= 200; }
+      allow get: if request.auth != null;
+      allow list: if isAdmin();
+      allow create: if betaTester() && code.matches('^[A-Z0-9]{5}$')
+        && request.resource.data.keys().hasOnly(dk()) && request.resource.data.keys().hasAll(dk())
+        && request.resource.data.host == request.auth.uid && request.resource.data.u0 == request.auth.uid
+        && request.resource.data.mode in [1, 2, 3] && request.resource.data.fmt in [3, 5, 12]
+        && dSizes();
+      allow update: if betaTester() && request.resource.data.keys().hasOnly(dk()) && request.resource.data.keys().hasAll(dk())
+        && request.resource.data.host == resource.data.host && request.resource.data.mode == resource.data.mode
+        && request.resource.data.fmt in [3, 5, 12]
+        && (request.auth.uid == resource.data.host || isAdmin()
+          || dSlot('0') || dSlot('1') || dSlot('2') || dSlot('3') || dSlot('4') || dSlot('5'))
+        && dSizes();
+      allow delete: if request.auth != null && (request.auth.uid == resource.data.host || isAdmin()
+        || (resource.data.ts is timestamp && resource.data.ts < request.time - duration.value(6, 'h')));
+    }
+
+    // Oda (/icerikler/odalar): herkes kurar; 2x2-5x5, Pyraminx, Skewb, Megaminx, FTO, Clock. 8-16 üye, sınırsız çözüm.
+    //  Tek belge: M = { uid: { n: ad, t: "ms,ms,...", s: durum, z: son görülme } }. Üye yalnız kendi girdisini yazar.
+    match /rooms/{code} {
+      function rk() { return ['name', 'ev', 'cap', 'host', 'hn', 'seed', 'M', 'ban', 'ts', 'pub']; }
+      function rEntry(e) { return e.keys().hasOnly(['n', 't', 's', 'z']) && e.n is string && e.n.size() > 0 && e.n.size() <= 24
+        && e.t is string && e.t.size() <= 40000 && e.s is string && e.s.size() <= 40 && e.z is timestamp; }
+      function rBase() { let d = request.resource.data;
+        return d.keys().hasOnly(rk()) && d.name is string && d.name.size() > 0 && d.name.size() <= 40
+          && d.ev in ['222', '333', '444', '555', 'pyram', 'skewb', 'minx', 'fto', 'clock']
+          && d.cap is int && d.cap >= 8 && d.cap <= 16 && d.M is map && d.M.size() <= d.cap
+          && d.hn is string && d.hn.size() <= 24 && d.seed is string && d.seed.size() <= 24
+          && (!('ban' in d) || (d.ban is string && d.ban.size() <= 1500)); }
+      function me() { return request.auth.uid; }
+      allow get, list: if true;
+      allow create: if betaTester() && code.matches('^[A-Z0-9]{5}$') && rBase()
+        && request.resource.data.host == me() && request.resource.data.M.keys().hasOnly([me()])
+        && rEntry(request.resource.data.M[me()]);
+      allow update: if betaTester() && rBase() && request.resource.data.host == resource.data.host
+        && ((me() == resource.data.host || isAdmin())
+          || (!suspended(me())
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['M', 'ts'])
+            && request.resource.data.M.diff(resource.data.M).affectedKeys().hasOnly([me()])
+            && (!(me() in request.resource.data.M)
+              || (rEntry(request.resource.data.M[me()]) && !resource.data.get('ban', '').split(',').hasAny([me()])))));
+      allow delete: if request.auth != null && (request.auth.uid == resource.data.host || isAdmin());
+    }
+
+    // Haftalık ev yarışması (/icerikler/haftalik): her hafta sonu Cumartesi 09:00 - Pazar 21:00 (TSİ) kendiliğinden açık.
+    //  Belge kimliği Cumartesi tarihi (YYYY-MM-DD). Tek belge: L = { uid: { n, t: "ms,..." (en çok 5), s: durum, z } }
+    match /weekly/{wid} {
+      function wOpen() { let p = wid.split('-'); let d = timestamp.date(int(p[0]), int(p[1]), int(p[2])); let s = d + duration.value(6, 'h');
+        return d.dayOfWeek() == 6 && request.time >= s - duration.value(5, 'm') && request.time <= s + duration.value(36, 'h') + duration.value(5, 'm'); }
+      function wEntry(e) { return e.keys().hasOnly(['n', 't', 's', 'z']) && e.n is string && e.n.size() > 0 && e.n.size() <= 24
+        && e.t is string && e.t.size() <= 60 && e.t.split(',').size() <= 5 && e.s is string && e.s.size() <= 40 && e.z is timestamp; }
+      allow get, list: if true;
+      allow create: if betaTester()
+        && wid.matches('^20[0-9][0-9]-[01][0-9]-[0-3][0-9]$') && wOpen()
+        && request.resource.data.keys().hasOnly(['L']) && request.resource.data.L.keys().hasOnly([request.auth.uid])
+        && wEntry(request.resource.data.L[request.auth.uid]);
+      allow update: if betaTester() && wOpen()
+        && request.resource.data.keys().hasOnly(['L'])
+        && request.resource.data.L.diff(resource.data.L).affectedKeys().hasOnly([request.auth.uid])
+        && (!(request.auth.uid in request.resource.data.L) || wEntry(request.resource.data.L[request.auth.uid]));
+      allow delete: if isAdmin();
+    }
+
     // Rekor tablosu (/icerikler/rekorlar): ev yarışması kişisel rekorları. Herkes okur; sahibi yazar (ms, 0 = yok)
     match /records/{uid} {
       function okT(f) { return request.resource.data[f] is int && request.resource.data[f] >= 0 && request.resource.data[f] < 3600000; }

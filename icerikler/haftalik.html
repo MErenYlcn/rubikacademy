@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+
+<script>
+  (function() {
+    var savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") { document.documentElement.classList.add("dark-mode"); }
+    var savedLang = localStorage.getItem("site-lang") || "tr";
+    document.documentElement.setAttribute("lang", savedLang);
+    document.documentElement.setAttribute("dir", savedLang === "ar" ? "rtl" : "ltr");
+  })();
+</script>
+
+<title>Rubik Academy - Hafta Sonu Yarışması</title>
+<link rel="icon" href="/icons/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b0d14">
+
+<link rel="canonical" href="https://rubikacademy.fun/icerikler/haftalik">
+<meta name="description" content="Her hafta sonu Cumartesi 09:00 - Pazar 21:00 arası açık online 3x3 yarışması: istediğin an gir, Ao5 yap, canlı sıralamada yerini gör.">
+<meta property="og:title" content="Hafta Sonu Yarışması — Rubik Academy">
+<meta property="og:description" content="Her hafta sonu yeni bir yarışma: Cumartesi 09:00 - Pazar 21:00, 3x3 Ao5, canlı sıralama.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubikacademy.fun/icerikler/haftalik">
+<meta property="og:image" content="https://rubikacademy.fun/og/ev-yarismasi.png?v=20270141">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rubikacademy.fun/og/ev-yarismasi.png?v=20270141">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles/common.css?v=20270141">
+<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
+<script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
+
+
+<link rel="stylesheet" href="/styles/oda.css?v=20261207a">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F7KXWC8B5N');
+</script>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<header class="navbar">
+    <a href="/" class="nav-logo">
+        <img class="nav-logo-mark" src="/RubikAcademyLogo.png" alt="Rubik Academy">
+        <span class="nav-logo-text">Rubik Academy</span>
+    </a>
+
+    <div class="nav-right">
+        <nav class="nav-links">
+            <a href="/" data-i18n="navHome">Ana Sayfa</a>
+            <a href="/icerikler" class="active" data-i18n="navContent">İçerikler</a>
+        </nav>
+
+        <div class="lang-switcher" id="langSwitcher">
+            <button class="lang-switch-btn" id="langSwitchBtn" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="Dili değiştir">
+                <span class="lang-globe">🌐</span>
+                <span id="langLabel">TR</span>
+            </button>
+            <div class="lang-menu" id="langMenu" role="menu"></div>
+        </div>
+
+        <button class="dark-mode-btn" id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
+    </div>
+</header>
+
+<div class="page">
+<div class="wrap">
+<nav class="nav-bar">
+    <a href="/icerikler" class="back-btn" data-i18n="back_btn">← Geri Dön</a>
+</nav>
+<section class="intro">
+    <div class="badge"><i></i><span>HER HAFTA SONU · OTOMATİK</span></div>
+    <h1>Hafta Sonu <span>Yarışması</span></h1>
+    <p>Her hafta sonu yeni bir isimle kendiliğinden açılan online ev yarışması. <b>Cumartesi 09:00</b>'dan <b>Pazar 21:00</b>'a kadar istediğin an gir, 5 çözümünü yap (<b>Ao5</b>, tek tur: doğrudan final). Aynı anda yarışanları canlı görürsün ama kimseyi beklemezsin. Arkadaşlarınla serbest çözmek için <a href="/icerikler/odalar">🧊 Odalar</a>.</p>
+</section>
+
+<section class="box ok-gate" id="okGate"><div class="ok-gate-i">🧪</div><p class="ok-gate-t">Yükleniyor…</p><button type="button" class="btn primary ok-gate-l" hidden>Giriş yap</button></section>
+<section class="wk-hero ok-gate-c">
+    <small id="wState"></small>
+    <h2 id="wName">-</h2>
+    <p id="wDesc"></p>
+    <div class="wk-meta" id="wMeta"></div>
+    <div class="wk-cd" id="wCd"></div>
+    <button type="button" class="btn primary lg" id="wGo" hidden>▶ Yarışmaya katıl</button>
+</section>
+
+<section class="ok-gate-c box" id="wPlay" hidden>
+    <div class="ok-play">
+        <div class="ok-main">
+            <div class="wk-prog ok-hide-run" id="wProg"></div>
+            <div><div class="ok-scr-h"><span>Karıştırma <b id="wScrN">1 / 5</b></span><span class="muted">beyaz üst · yeşil ön</span></div><div class="ok-scr" id="wScr" dir="ltr"></div></div>
+            <div id="wTimer"></div>
+            <div class="ok-last" id="wLast"></div>
+        </div>
+        <div class="ok-side ok-hide-run">
+            <div class="ok-stats" id="wStats"></div>
+            <div class="box" style="margin:0;box-shadow:none" id="wLiveBox"><div class="ok-hrow"><h2>🔴 Şu an yarışanlar</h2><small class="ok-pill" id="wLiveN"></small></div><div class="wk-live ok-scroll short" style="border:0" id="wLive"></div></div>
+            <button type="button" class="btn" id="wShare">📤 Sonucumu paylaş</button>
+        </div>
+    </div>
+</section>
+
+<section class="ok-gate-c box ok-hide-run">
+    <div class="ok-hrow"><h2 id="wBoardT">🏆 Sıralama</h2><small class="muted" id="wBoardS" style="font-size:13px;font-weight:700"></small></div>
+    <div id="wBoard"><p class="ok-empty">Yükleniyor…</p></div>
+</section>
+
+<section class="box ok-how ok-hide-run">
+    <h2>Kurallar</h2>
+    <ul>
+        <li>Yarışma her hafta sonu <b>Cumartesi 09:00</b>'da açılır, <b>Pazar 21:00</b>'de kapanır (Türkiye saati). Her hafta sonunun kendine ait bir adı vardır.</li>
+        <li>Etkinlik <b>3x3</b>, format <b>Ao5</b>: 5 çözümün en iyisi ve en kötüsü atılır, kalan 3'ün ortalaması alınır. 2 DNF = DNF ortalama.</li>
+        <li>Tek tur vardır, o da <b>final</b>. Herkes aynı 5 karıştırmayı çözer; çözümlerini tek oturumda yapmak zorunda değilsin, kaldığın yerden devam edersin.</li>
+        <li>Süreyi timer ile tut ya da elle gir. İstersen 15 sn WCA incelemesi aç (15-17 sn +2, 17 sn üstü DNF).</li>
+        <li>Pazar 21:00'de sıralama kesinleşir; bir sonraki hafta sonuna kadar sonuçlar burada görünür.</li>
+    </ul>
+</section>
+
+</div>
+</div>
+
+<footer>
+    <span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span>
+</footer>
+
+<script>var PAGE_ID = "haftalik";</script>
+<script src="/js/i18n.js?v=20270141"></script>
+<script src="/js/common.js?v=20261204a"></script>
+<script src="/js/firebase-config.js?v=20270141"></script>
+<script src="/js/account.js?v=20261206h"></script>
+<script src="/js/timer-core.js?v=20270141"></script>
+<script src="/js/oda-kit.js?v=20261207a"></script>
+<script src="/js/haftalik.js?v=20261207a"></script>
+</body>
+</html>
