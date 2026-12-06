@@ -10,7 +10,7 @@
     var MODE_KEY = "recog-mode-v1", mode = "pll", cache = {};
     try { if (MODES[localStorage.getItem(MODE_KEY)]) mode = localStorage.getItem(MODE_KEY); } catch (e) {}
     var STATS_KEY = MODES[mode].key;
-    var DATA = null, cur = null, startT = 0, raf = 0, answered = false, lastName = null;
+    var DATA = null, cur = null, curView = "", startT = 0, raf = 0, answered = false, lastName = null;
     var stats = load();
     function load() { try { return JSON.parse(localStorage.getItem(STATS_KEY)) || { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; } catch (e) { return { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; } }
     function save() { try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {} }
@@ -40,7 +40,8 @@
     }
     function next() {
         cur = pick(); lastName = cur.name; answered = false;
-        var v = cur.views[Math.floor(Math.random() * cur.views.length)];
+        var v = cur.views[Math.floor(Math.random() * cur.views.length)]; curView = v;
+        var why = document.getElementById("rcWhy"); if (why) { why.hidden = true; why.innerHTML = ""; }
         document.getElementById("rcCube").innerHTML = cubeSvg(v);
         document.getElementById("rcFeedback").textContent = ""; document.getElementById("rcFeedback").className = "rc-feedback";
         document.getElementById("rcReveal").classList.remove("show");
@@ -71,6 +72,8 @@
             document.getElementById("rcRevealName").textContent = cur.name;
             document.getElementById("rcRevealAlg").textContent = mine || cur.alg;
             document.getElementById("rcReveal").classList.add("show");
+            var why = document.getElementById("rcWhy");
+            if (why && mode === "pll" && window.PllRehber) { why.innerHTML = PllRehber.explain(cur.name, name, curView, PAT, DATA.colors); why.hidden = false; }
             document.getElementById("rcNext").focus();
         }
     }
@@ -97,9 +100,34 @@
             var on = b.getAttribute("data-mode") === mode;
             b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
         });
+        guideSync();
         var intro = document.getElementById("rcIntro");
         intro.setAttribute("data-i18n", mode === "pll" ? "intro" : "intro_" + mode);
         intro.textContent = T(intro.getAttribute("data-i18n"), intro.textContent);
+    }
+    /* PLL rehberi: ilk girişte açılır, sonra "📖 PLL nasıl tanınır?" ile tekrar açılır; açıkken çalışma alanı gizlenir */
+    var GUIDE_KEY = "recog-pll-guide-v1", guideOpen = false;
+    function guideSync() {
+        var bar = document.getElementById("rcGuideBar"), box = document.getElementById("rcGuide"), grid = document.querySelector("#toolRecog .rc-grid");
+        if (!bar || !box || !window.PllRehber) return;
+        var pll = mode === "pll";
+        bar.hidden = !pll || guideOpen;
+        box.hidden = !(pll && guideOpen);
+        if (grid) grid.hidden = pll && guideOpen;
+    }
+    function openGuide() {
+        var box = document.getElementById("rcGuide"); if (!box || !window.PllRehber) return;
+        if (!box.innerHTML) box.innerHTML = PllRehber.guideHtml(PAT, function (n) { return llSvg(PAT[n], "pll", 54); });
+        guideOpen = true; cancelAnimationFrame(raf); guideSync();
+    }
+    function closeGuide() {
+        guideOpen = false; try { localStorage.setItem(GUIDE_KEY, "1"); } catch (e) {}
+        guideSync(); if (DATA) next();
+        var c = document.getElementById("toolRecog"); if (c && c.scrollIntoView) try { c.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    }
+    if (document.getElementById("rcGuideBtn")) {
+        document.getElementById("rcGuideBtn").addEventListener("click", openGuide);
+        document.getElementById("rcGuide").addEventListener("click", function (e) { if (e.target.closest("[data-rg-start]")) closeGuide(); });
     }
     function loadMode(m) {
         mode = m; STATS_KEY = MODES[m].key; stats = load();
@@ -109,6 +137,8 @@
         return got.then(function (d) {
             cache[m] = d; if (mode !== m) return;
             DATA = d; lastName = null; renderAnswers(); renderStats(); next();
+            var seen = true; try { seen = !!localStorage.getItem(GUIDE_KEY); } catch (e) {}
+            if (m === "pll" && !seen && window.PllRehber) openGuide();
         });
     }
     document.getElementById("rcModes").addEventListener("click", function (e) {
