@@ -640,7 +640,20 @@ html[dir="rtl"] .stat-table th { text-align: right; }
 .rc-modes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 10px; }
 .rc-mode { padding: 7px 16px; border-radius: 999px; border: var(--card-bw) solid var(--ink); background: var(--surface); color: var(--text); font: 900 14px Inter, sans-serif; cursor: pointer; box-shadow: var(--shadow-sm); }
 .rc-mode.active { background: var(--ui-accent); color: var(--ui-accent-text); }
-.rc-answers.thumbs { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); max-height: 430px; overflow-y: auto; padding: 2px 4px 4px 2px; }
+.rc-answers.thumbs { display: block; padding: 2px; }
+.rc-grps { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+.rc-grp { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 3px 5px; border-radius: 12px; border: var(--card-bw) solid var(--ink); background: var(--surface); color: var(--text); cursor: pointer; box-shadow: var(--shadow-sm); position: relative; min-width: 0; }
+.rc-grp svg { display: block; }
+.rc-grp span { font: 800 11px Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.rc-grp i { position: absolute; top: 3px; right: 5px; font: 800 9.5px Inter, sans-serif; font-style: normal; color: var(--text-soft); }
+.rc-grp b { font-size: 20px; line-height: 30px; height: 30px; }
+.rc-grp.on { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; }
+.rc-grp.on i { color: inherit; opacity: .8; }
+.rc-gcases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.rc-gcases.all { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); max-height: 430px; overflow-y: auto; }
+.rc-ghint { margin-top: 10px; text-align: center; color: var(--text-soft); font-size: 13.5px; font-weight: 600; }
+.rc-ghint b { color: var(--text); }
+@media (max-width: 520px) { .rc-grps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; } .rc-grp span { font-size: 10px; } .rc-answers.thumbs { grid-template-columns: none; } }
 .rc-sub { grid-column: 1 / -1; font: 800 12px Inter, sans-serif; color: var(--text-soft); letter-spacing: .02em; margin-top: 6px; }
 .rc-thumb { padding: 5px 3px 3px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .rc-thumb svg { display: block; }
@@ -1237,7 +1250,7 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 <script src="/icerikler/algoritmalar/antrenor-bt.js?v=20261203e"></script>
 <script src="/js/pll-rehber.js?v=20261206d"></script>
 <script src="/js/oll-rehber.js?v=20261206d"></script>
-<script src="/js/recog-trainer.js?v=20261206c"></script>
+<script src="/js/recog-trainer.js?v=20261207b"></script>
 <script src="/js/csp.js?v=20261203c"></script>
 <script src="/js/parity-trainer.js?v=20261203d"></script>
 

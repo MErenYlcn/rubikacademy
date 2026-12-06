@@ -12,6 +12,9 @@
     var STATS_KEY = MODES[mode].key;
     var DATA = null, cur = null, curView = "", okTimer = 0, startT = 0, raf = 0, answered = false, lastName = null;
     var stats = load();
+    // OLL: önce şekil (alt grup), sonra o gruptaki case seçilir (57 case arasında kaydırmak yerine iki dokunuş)
+    var GRP_KEY = "recog-oll-all-v1", grp = null, showAll = false;
+    try { showAll = localStorage.getItem(GRP_KEY) === "1"; } catch (e) {}
     function load() { try { return JSON.parse(localStorage.getItem(STATS_KEY)) || { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; } catch (e) { return { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; } }
     function save() { try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {} }
     function lang() { return localStorage.getItem("site-lang") || "tr"; }
@@ -46,6 +49,7 @@
         document.getElementById("rcCube").innerHTML = cubeSvg(v);
         document.getElementById("rcFeedback").textContent = ""; document.getElementById("rcFeedback").className = "rc-feedback";
         document.getElementById("rcReveal").classList.remove("show");
+        if (MODES[mode].thumbs && grp !== null) { grp = null; renderAnswers(); }
         Array.prototype.forEach.call(document.querySelectorAll(".rc-ans"), function (b) { b.disabled = false; b.classList.remove("right", "wrong"); });
         cancelAnimationFrame(raf); startT = performance.now(); tick();
     }
@@ -64,6 +68,8 @@
         if (ok) { stats.ok++; stats.sum += t; stats.streak++; cs.ok++; cs.sum += t; } else stats.streak = 0;
         save(); renderStats();
         var fb = document.getElementById("rcFeedback");
+        // yanlışta doğru case'in grubunu aç ki doğrusu yeşil görünsün
+        if (!ok && MODES[mode].thumbs && !showAll && grp !== cur.subset) { grp = cur.subset; renderAnswers(); btn = document.querySelector('.rc-ans[data-n="' + name.replace(/"/g, '\\"') + '"]') || btn; }
         Array.prototype.forEach.call(document.querySelectorAll(".rc-ans"), function (b) {
             b.disabled = true;
             if (b.getAttribute("data-n") === cur.name) b.classList.add("right");
@@ -75,7 +81,7 @@
             if (wy && rs) { wy.innerHTML = rs; wy.hidden = false; }
             okTimer = setTimeout(function () { if (answered) next(); }, rs ? 2200 : 650);
         } else {
-            btn.classList.add("wrong");
+            if (btn && btn.classList) btn.classList.add("wrong");
             fb.className = "rc-feedback bad"; fb.textContent = "✗ " + T("was", "Doğrusu:") + " " + short(cur.name);
             var mine = window.CustomAlgs ? CustomAlgs.get(MODES[mode].set, "", cur.name) : null;
             document.getElementById("rcRevealDiag").innerHTML = diag(cur, 70);
@@ -99,13 +105,21 @@
             }).join("");
             return;
         }
-        // OLL: alt gruplara göre küçük diyagramlı butonlar
-        var html = "", last = null;
-        DATA.cases.forEach(function (c) {
-            if (c.subset !== last) { last = c.subset; html += '<div class="rc-sub">' + esc(c.subset) + '</div>'; }
-            html += '<button type="button" class="rc-ans rc-thumb" data-n="' + esc(c.name) + '" aria-label="' + esc(c.name) + '">' + diag(c, 46) + '<small>' + esc(short(c.name)) + '</small></button>';
-        });
+        // OLL: 1) şekil seç (grup), 2) o gruptaki case'i seç. "Tümü" ile eski uzun liste.
+        var groups = [], by = {};
+        DATA.cases.forEach(function (c) { if (!by[c.subset]) { by[c.subset] = []; groups.push(c.subset); } by[c.subset].push(c); });
+        var thumb = function (c, size) { return '<button type="button" class="rc-ans rc-thumb" data-n="' + esc(c.name) + '" aria-label="' + esc(c.name) + '">' + diag(c, size) + '<small>' + esc(short(c.name)) + '</small></button>'; };
+        var html = '<div class="rc-grps" role="group" aria-label="Şekil">' + groups.map(function (g) {
+            return '<button type="button" class="rc-grp' + (!showAll && grp === g ? " on" : "") + '" data-g="' + esc(g) + '">' + diag(by[g][0], 30) + '<span>' + esc(g) + '</span><i>' + by[g].length + '</i></button>';
+        }).join("") + '<button type="button" class="rc-grp rc-grp-all' + (showAll ? " on" : "") + '" data-g="*"><b>☰</b><span>Tümü</span></button></div>';
+        if (showAll) {
+            html += '<div class="rc-gcases all">';
+            groups.forEach(function (g) { html += '<div class="rc-sub">' + esc(g) + '</div>' + by[g].map(function (c) { return thumb(c, 46); }).join(""); });
+            html += '</div>';
+        } else if (grp && by[grp]) html += '<div class="rc-gcases"><div class="rc-sub">' + esc(grp) + '</div>' + by[grp].map(function (c) { return thumb(c, 58); }).join("") + '</div>';
+        else html += '<p class="rc-ghint">👆 Önce üst yüzdeki <b>şekli</b> seç, sonra case\'i.</p>';
         box.innerHTML = html;
+        if (answered) Array.prototype.forEach.call(box.querySelectorAll(".rc-ans"), function (b) { b.disabled = true; if (cur && b.getAttribute("data-n") === cur.name) b.classList.add("right"); });
     }
     function renderModes() {
         Array.prototype.forEach.call(document.querySelectorAll(".rc-mode"), function (b) {
@@ -150,6 +164,13 @@
         }).join("") : '<p class="rc-empty">' + esc(T("no_stats", "Henüz deneme yok.")) + '</p>';
     }
     document.getElementById("rcAnswers").addEventListener("click", function (e) {
+        var g = e.target.closest(".rc-grp");
+        if (g) {
+            var k = g.getAttribute("data-g");
+            if (k === "*") { showAll = !showAll; try { localStorage.setItem(GRP_KEY, showAll ? "1" : "0"); } catch (x) {} grp = null; }
+            else { showAll = false; try { localStorage.setItem(GRP_KEY, "0"); } catch (x) {} grp = grp === k ? null : k; }
+            renderAnswers(); return;
+        }
         var b = e.target.closest(".rc-ans"); if (b) answer(b.getAttribute("data-n"), b);
     });
     document.getElementById("rcNext").addEventListener("click", next);
