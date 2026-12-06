@@ -106,9 +106,10 @@
     }
 
     /* Rehber: terimler, karar sırası, case ipuçları */
-    function guideHtml(PAT, draw) {
+    function guideHtml(PAT, draw, opts) {
+        opts = opts || {};
         var term = function (six, name, txt) { return '<div class="rg-term">' + strip(six.split("")) + "<b>" + name + "</b><span>" + txt + "</span></div>"; };
-        var html = "<h2>📖 PLL nasıl tanınır?</h2>" +
+        var html = (opts.page ? "" : "<h2>📖 PLL nasıl tanınır?</h2>") +
             "<p>Küpü çevirmeden yalnız <b>iki yan yüzün üst sırasına</b> bak: soldaki 3 ve sağdaki 3 çıkartma. Hızlı tanımanın sırrı aşağıdaki desenleri bir bakışta görmek.</p>" +
             "<h3>1 · Desenler</h3><div class='rg-terms'>" +
             term("RFR", "Far", "Bir yüzün iki köşesi aynı renk, ortası farklı (araba farları gibi).") +
@@ -125,8 +126,8 @@
             "<li><b>Far da çizgi de yok?</b> En zor durum. İki yüzde de blok: 3 renk → <b>A</b> ya da <b>J</b>, 4 renk → <b>N</b>, <b>V</b> ya da <b>Y</b>. Tek blok ya da hiç blok yoksa aşağıdaki ipuçlarıyla ayır; hiçbir açıdan far, blok ya da çizgi çıkmayan tek case <b>E</b>'dir.</li>" +
             "</ol><h3>3 · Case ipuçları</h3><div class='rg-cases'>" +
             Object.keys(TIP).map(function (n) { return '<div class="rg-case">' + (PAT[n] && draw ? draw(n) : "") + "<div><b>" + esc(short(n)) + "</b>" + esc(TIP[n]) + "</div></div>"; }).join("") +
-            "</div><p style='margin-top:14px;color:var(--text-soft);font-size:13.5px'>Yanlış cevap verdiğinde, gördüğün iki yüzün neden o case olmadığı da altta açıklanır.</p>" +
-            "<div class='rg-go'><button type='button' data-rg-start>🎯 Anladım, çalışmaya başla</button></div>";
+            "</div><p style='margin-top:14px;color:var(--text-soft);font-size:13.5px'>Antrenörde yanlış cevap verdiğinde, gördüğün iki yüzün neden o case olmadığı da cevabın altında açıklanır.</p>" +
+            "<div class='rg-go'>" + (opts.startHref ? "<a href='" + opts.startHref + "'>🎯 Anladım, antrenörde çalış</a>" : "<button type='button' data-rg-start>🎯 Anladım, çalışmaya başla</button>") + "</div>";
         return html;
     }
 
