@@ -77,6 +77,9 @@
     var scr = "", scrMoves = [], prefix = [], prog = 0, dev = [];
     var phase = "idle";              // idle | scrambling | ready | solving | done
     var t0 = 0, tick = 0, moves = [], st = null, lastResult = null;
+    // Takım düellosu (/icerikler/duello, js/duello.js) çözüm olaylarını buradan alır
+    function hook(name, a, b) { var h = window.AK_HOOKS; if (h && typeof h[name] === "function") { try { return h[name](a, b); } catch (e) { if (window.console) console.error(e); } } }
+    function el(id) { return document.getElementById(id) || { style: {}, classList: { add: function () {}, remove: function () {}, toggle: function () {} } }; }
 
     /* ---------- karıştırma takibi ---------- */
     // keep: son çözümün süresi, aşamaları ve DNF düğmesi ekranda kalsın (bt ile otomatik yeni karıştırma)
@@ -112,11 +115,12 @@
             else h = "Karıştırmayı uygula (" + prog + " / " + scrMoves.length + ")";
         } else if (phase === "ready") h = "✅ Karıştırma tamam. <b>İlk hamlende süre başlar.</b>";
         else if (phase === "solving") h = "Çözülüyor…";
-        else if (phase === "done") h = tab === "comp" ? "Kaydedildi ✓" : "Bitti! Yeni karıştırma için butona bas.";
+        else if (phase === "done") h = tab === "comp" ? "Kaydedildi ✓" : tab === "duel" ? "Bitti! Süren takımına gönderildi." : "Bitti! Yeni karıştırma için butona bas.";
         if (phase === "scrambling" && autoScr && !prog && !dev.length) h = "✅ Bitti! Yeni karıştırma hazır, uygula.";
         else if (phase === "holding") h = "Bırakınca süre başlar…";
         else if (tab === "comp" && comp) h = compHint();
-        else h = conn ? "" : "🔗 Başlamak için akıllı küpünü bağla.";
+        else if (!h) h = conn ? "" : "🔗 Başlamak için akıllı küpünü bağla.";
+        if (tab === "duel") { var dh = hook("hint", phase, h); if (typeof dh === "string") h = dh; }
         $("akHint").innerHTML = h;
         var sv = $("akSolve"); if (sv) sv.hidden = tab === "comp"; // yarışmada süre girişi oda içinde
     }
@@ -127,10 +131,11 @@
         if (!cube) cube = new Cube();
         cube.move(m);
         if (tab === "comp" && (!comp || comp.mode !== "bt" || !compCanSolve())) return;
+        if (tab === "duel" && !hook("canSolve")) return;
         if (phase === "scrambling") {
             var s = cube.asString(), k = prefix.lastIndexOf(s);
             if (k >= 0) { prog = k; dev = []; } else dev.push(m);
-            if (prog === scrMoves.length) { phase = "ready"; dev = []; }
+            if (prog === scrMoves.length) { phase = "ready"; dev = []; hook("ready"); } else hook("scrambling", prog, scrMoves.length);
             renderScramble(); renderHint();
             return;
         }
@@ -149,7 +154,7 @@
     function startSolve() {
         phase = "solving"; t0 = now(); moves = [];
         st = { face: null, cross: null, pairs: [null, null, null, null], oll: null, pll: null, crossIdx: 0, pairIdx: [0, 0, 0, 0], ollIdx: 0 };
-        startTick(); renderHint(); renderStages(st); miniShow("run");
+        startTick(); renderHint(); renderStages(st); miniShow("run"); hook("start");
     }
     function stageCheck() {
         var t = now() - t0, n = moves.length;
@@ -162,6 +167,8 @@
             if (p === 4 && st.oll == null && faceUniform(cube, OPP[st.face])) { st.oll = t; st.ollIdx = n; }
         }
         renderStages(st);
+        var p = st.pairs.filter(function (x) { return x != null; }).length;
+        hook("stage", st.oll != null ? "PLL" : p ? "F2L " + p + "/4" : st.cross != null ? "F2L" : "Cross");
     }
     function finishSolve() {
         var t = now() - t0;
@@ -171,10 +178,10 @@
         st.pll = t;
         var r = buildResult(t);
         lastResult = r;
-        if (tab !== "comp") saveHist(r);
+        if (tab === "analysis") saveHist(r);
         renderStages(st); renderResult(r); renderHist(); renderHint();
         setLast(Math.round(t), false); miniShow("done");
-        compDone(Math.round(t));
+        compDone(Math.round(t)); hook("done", Math.round(t));
         // Çözüm analizi: küp çözüldü, yeni karıştırmayı otomatik ver (sonuçlar ekranda kalır)
         if (tab === "analysis" && conn) { autoScr = true; setScramble(genScramble(), true); }
     }
@@ -205,7 +212,7 @@
     /* ---------- son çözüm + DNF ---------- */
     var last = null; // { ms, dnf, ctx: "a"|"d", ts }
     function setLast(ms, dnf, why) {
-        last = { ms: ms, dnf: !!dnf, ctx: tab === "comp" ? "c" : "a", ts: Date.now(), idx: comp ? myTimes().length : -1 };
+        last = { ms: ms, dnf: !!dnf, ctx: tab === "comp" ? "c" : tab === "duel" ? "d" : "a", ts: Date.now(), idx: comp ? myTimes().length : -1 };
         renderLast(why);
     }
     function renderLast(why) {
@@ -225,6 +232,7 @@
         if (last.ctx === "a") {
             var h = loadHist(); if (h[0] && Math.abs(h[0].ts - last.ts) < 5000) { h[0].dnf = last.dnf; try { localStorage.setItem(HIST_KEY, JSON.stringify(h)); } catch (e) {} renderHist(); }
         } else if (last.ctx === "c") compSetDnf(last.idx, last.dnf);
+        else if (last.ctx === "d") hook("dnf", last.dnf, last.ms);
         renderLast();
     }
     function startTick() { stopTick(); tick = setInterval(function () { $("akTime").textContent = fmt(now() - t0); }, 37); }
@@ -334,7 +342,7 @@
             if (window.raNoteCube) raNoteCube(c.deviceName);
             $("akConnect").hidden = true; $("akDisc").hidden = false; $("akConnect").disabled = false; $("akReset").hidden = false;
             if (phase !== "solving") { phase = "scrambling"; syncProgress(); }
-            renderScramble(); renderHint();
+            renderScramble(); renderHint(); hook("conn", true);
         }).catch(function (err) {
             if (bt.requestDevice !== orig) bt.requestDevice = orig;
             connecting = false; $("akConnect").disabled = false;
@@ -347,11 +355,12 @@
         sub = null; conn = null; modelKnown = false;
         if (phase === "solving") { // çözüm sırasında bağlantı koptu: DNF
             var t = now() - t0; stopTick(); phase = "done";
-            if (tab !== "comp") { var r = buildResult(t); r.dnf = true; r.t = DNF; saveHist(r); renderHist(); }
+            if (tab === "analysis") { var r = buildResult(t); r.dnf = true; r.t = DNF; saveHist(r); renderHist(); }
             setLast(DNF, true, "Bağlantı koptu"); miniShow("done");
-            compDone(DNF);
+            compDone(DNF); hook("done", DNF);
         }
         if (phase !== "done") phase = "idle";
+        hook("conn", false);
         setConn("Bağlı değil", ""); $("akConnect").hidden = false; $("akDisc").hidden = true; $("akReset").hidden = true; $("akBatt").textContent = "";
         renderScramble(); renderHint();
     }
@@ -1639,13 +1648,15 @@
             return '<th class="' + (r.uid === comp.uid ? "me" : "") + '"><div class="c-pn"><span class="c-cx">' + esc(r.n) + '</span>' + off + '</div>' + (badge ? '<div class="c-roles">' + badge + '</div>' : '') + acts + '</th>';
         }).join("");
         var line = function (label, cls, fn) { return '<tr class="' + cls + '"><td class="c-rl">' + label + '</td>' + rows.map(function (r) { return '<td class="' + (r.uid === comp.uid ? "me" : "") + '">' + fn(r) + '</td>'; }).join("") + '</tr>'; };
-        var tHtml = rows.length ? '<table class="c-grid-t"><thead><tr><th class="c-rl">#</th>' + headCells + '</tr></thead><tbody>' +
+        // Özet satırları (sıra, ortalamalar) başlıkla birlikte üstte sabit; çözümler en yeni üstte (tablo kendi kutusunda kayar, sayfa uzamaz)
+        var tHtml = rows.length ? '<table class="c-grid-t"><thead><tr><th class="c-rl">#</th>' + headCells + '</tr>' +
             line("SIRA", "c-rank", function (r) { return r.a == null ? "-" : (rows.indexOf(r) + 1) + "."; }) +
             line("AO" + NS(), "c-avg", function (r) { return '<b class="' + (bestAo != null && r.a === bestAo ? "best" : "") + '">' + (r.a == null ? "-" : fmt(r.a)) + "</b>"; }) +
             // Ao12 finalinde: son 5 çözümün Ao5'i ve şimdiye kadarki en iyi Ao5 (en iyisi Ao5 rekoru olarak sayılır)
             (NS() === 12 ? line("SON AO5", "c-avg5", function (r) { var t = r.t.filter(function (x) { return x != null; }), a = t.length >= 5 ? avgOf(t.slice(-5), 5) : null; return a == null ? "-" : fmt(a); }) +
                 line("EN İYİ AO5", "c-avg5", function (r) { var b = bestAo5(r.t.filter(function (x) { return x != null; })); return b == null ? "-" : "<b>" + fmt(b) + "</b>"; }) : "") +
-            slotsArr().filter(function (i) { return i <= cur || rows.some(function (r) { return r.t[i] != null; }); }).map(function (i) {
+            '</thead><tbody>' +
+            slotsArr().filter(function (i) { return i <= cur || rows.some(function (r) { return r.t[i] != null; }); }).reverse().map(function (i) {
                 return line(String(i + 1), i === cur ? "cur" : "", function (r) {
                     var x = r.t[i]; if (x == null) return i === cur ? '<span class="c-wait">…</span>' : "-";
                     var sus = host && window.RACompShare ? (r.sus || (r.sus = RACompShare.suspect(r.t, d.ev)))[i] : null;
@@ -1853,10 +1864,11 @@
     function setTab(t) {
         tab = t;
         Array.prototype.forEach.call(document.querySelectorAll(".ak-tab"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); });
-        $("akComp").hidden = t !== "comp"; $("akAnalysisExtra").hidden = t !== "analysis";
-        $("akNew").hidden = t !== "analysis";
-        $("akPad").hidden = true; $("cType").hidden = true;
-        $("akConnBox").hidden = t === "comp"; // yarışmada akıllı küp kullanılmıyor
+        el("akComp").hidden = t !== "comp"; el("akAnalysisExtra").hidden = t !== "analysis";
+        el("akNew").hidden = t !== "analysis";
+        el("akPad").hidden = true; el("cType").hidden = true;
+        el("akConnBox").hidden = t === "comp"; // yarışmada akıllı küp kullanılmıyor
+        if (t === "duel") { setScramble(hook("scramble") || ""); return; }
         if (t === "analysis") setScramble(genScramble());
         else if (t === "comp") { if (comp && comp.doc) nextScramble(true); else setScramble(""); }
     }
@@ -1875,6 +1887,7 @@
         Array.prototype.forEach.call(document.querySelectorAll(".ak-tab"), function (b) { b.onclick = function () { setTab(b.getAttribute("data-tab")); }; });
         $("akFinal").onclick = function (e) { if (e.target === $("akFinal")) closeFinal(); };
         var qs = new URLSearchParams(location.search), ev = qs.get("ev"), EV_PAGE = window.AK_PAGE === "ev";
+        if (window.AK_PAGE === "duel") { renderStages(null); setTab("duel"); hook("init"); return; }
         // Ev yarışması ayrı sayfada: eski bağlantılar oraya gitsin
         if (!EV_PAGE && (ev || qs.get("tab") === "ev")) { location.replace("/icerikler/ev-yarismasi" + (ev ? "?ev=" + encodeURIComponent(ev) : "")); return; }
         renderStages(null); renderHist();
@@ -1904,6 +1917,7 @@
     }
     // Ev yarışması sayfasında emojiler yerine RA ikonları
     if (window.RAIcons && $("akComp")) RAIcons.watch([$("cJoinCard"), $("akComp"), $("akFinal"), document.querySelector(".ev-how")]);
-    window.AkilliKup = { setScramble: setScramble, comp: function () { return comp; }, refreshRole: function () { initCompRole(); return betaP; } }; // test/geliştirme için
+    window.AkilliKup = { setScramble: setScramble, genScramble: genScramble, setTab: setTab, renderHint: function () { renderHint(); },
+        state: function () { return { phase: phase, conn: !!conn, scr: scr, prog: prog, total: scrMoves.length }; }, comp: function () { return comp; }, refreshRole: function () { initCompRole(); return betaP; } }; // test/geliştirme için
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

@@ -357,7 +357,12 @@ body.c-locked .c-join-h .c-refresh { display: none; }
 .c-chat-form input { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
 .c-chat-login { font-size: 13px; color: var(--text-soft); margin-top: 8px; }
 .c-rescard { grid-area: res; padding: 0; overflow: hidden; }
-.c-rescard .c-table { overflow-x: auto; }
+.c-rescard .c-table { overflow: auto; max-height: min(460px, 62vh); overscroll-behavior: contain; }
+.c-rescard .c-grid-t thead { position: sticky; top: 0; z-index: 3; }
+.c-rescard .c-grid-t thead td, .c-rescard .c-grid-t thead th { background: var(--surface); }
+.c-rescard .c-grid-t thead tr.c-avg td, .c-rescard .c-grid-t thead tr.c-avg5 td { background: var(--surface-soft); }
+.c-rescard .c-grid-t thead td.me, .c-rescard .c-grid-t thead th.me { background: linear-gradient(var(--ui-accent-soft), var(--ui-accent-soft)), var(--surface); }
+.c-rescard .c-grid-t thead tr:last-child td { box-shadow: inset 0 -2px 0 var(--border); }
 .c-out { padding: 8px 14px 12px; }
 .c-out:empty { display: none; }
 table.c-grid-t { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -846,7 +851,7 @@ html.c-stream .c-strip-x:hover { opacity: 1; }
 <script src="/js/comp-share.js?v=20270141"></script>
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
-<script src="/js/akilli-kup.js?v=20261206h"></script>
+<script src="/js/akilli-kup.js?v=20261207a"></script>
 <script src="/js/rekorlar.js?v=20270141"></script>
 </body>
 </html>

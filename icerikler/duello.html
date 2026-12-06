@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+
+<script>
+  (function() {
+    var savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") { document.documentElement.classList.add("dark-mode"); }
+    var savedLang = localStorage.getItem("site-lang") || "tr";
+    document.documentElement.setAttribute("lang", savedLang);
+    document.documentElement.setAttribute("dir", savedLang === "ar" ? "rtl" : "ltr");
+  })();
+</script>
+
+<title>Rubik Academy - Düello</title>
+<link rel="icon" href="/icons/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b0d14">
+
+<link rel="canonical" href="https://rubikacademy.fun/icerikler/duello">
+<meta name="description" content="Bluetooth akıllı küple 1v1, 2v2 ve 3v3 canlı düello: aynı karıştırma, takım süresi takımın ortalaması, mo3 / ao5 / ao12.">
+<meta property="og:title" content="Akıllı Küp Düellosu — Rubik Academy">
+<meta property="og:description" content="1v1, 2v2, 3v3: akıllı küpünü bağla, takımınla aynı karıştırmayı çöz, ortalaması düşük takım kazanır.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubikacademy.fun/icerikler/duello">
+<meta property="og:image" content="https://rubikacademy.fun/og/ev-yarismasi.png?v=20270141">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://rubikacademy.fun/og/ev-yarismasi.png?v=20270141">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles/common.css?v=20270141">
+<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
+<script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
+
+<style>
+.wrap { max-width: 1020px; margin: 0 auto; }
+[hidden] { display: none !important; }
+.intro { text-align: center; margin: 0 auto 24px; max-width: 760px; }
+.intro .badge { margin-bottom: 14px; }
+.intro h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -1.5px; font-weight: 900; color: var(--text); margin-bottom: 14px; }
+.intro h1 span { color: var(--primary); }
+.intro p { color: var(--text-soft); font-size: 16px; line-height: 1.7; }
+.box { background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 22px; box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 20px; }
+.box h2 { font-size: 21px; font-weight: 850; letter-spacing: -.3px; color: var(--text); margin-bottom: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 12px; border: var(--card-bw) solid var(--ink); background: var(--surface); color: var(--text); font: 800 14px Inter, sans-serif; cursor: pointer; box-shadow: var(--shadow-sm); text-decoration: none; }
+.btn:hover { background: var(--surface-soft); }
+.btn.primary { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; }
+.btn.primary:hover { background: var(--ui-accent-hover); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.sm { padding: 7px 12px; font-size: 13px; }
+
+/* bağlantı */
+.ak-conn { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ak-conn-ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: var(--ui-accent-soft); flex-shrink: 0; }
+.ak-conn-tx { flex: 1; min-width: 200px; }
+.ak-conn-tx b { display: block; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+.ak-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--surface-soft); color: var(--text-soft); }
+.ak-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
+.ak-pill.ok { color: #16a34a; } .ak-pill.ok::before { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+.ak-pill.wait::before { background: #f59e0b; } .ak-pill.bad { color: #dc2626; } .ak-pill.bad::before { background: #ef4444; }
+#akBatt { font-size: 12.5px; font-weight: 700; color: var(--text-soft); margin-inline-start: 6px; }
+.ak-nobt { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--tint-orange); color: var(--text); font-size: 13.5px; line-height: 1.6; }
+
+/* sekmeler */
+.ak-tabs { display: flex; gap: 6px; padding: 5px; background: var(--surface); border: var(--card-bw) solid var(--card-border); border-radius: 16px; box-shadow: var(--shadow-sm); margin: 0 auto 20px; width: max-content; max-width: 100%; }
+.ak-tab { border: 0; background: transparent; color: var(--text-soft); font: 800 14.5px Inter, sans-serif; padding: 10px 18px; border-radius: 12px; cursor: pointer; }
+.ak-tab.on { background: var(--ui-accent); color: var(--ui-accent-text); }
+
+/* çözüm alanı */
+.ak-solve { text-align: center; }
+.ak-scr { font: 800 19px/1.7 "JetBrains Mono", monospace; color: var(--text); word-spacing: 3px; margin: 2px 0 8px; min-height: 1.7em; }
+.ak-scr span { padding: 1px 3px; border-radius: 6px; transition: .15s; }
+.ak-scr span.done { color: var(--text-soft); opacity: .45; }
+.ak-scr span.cur { background: var(--ui-accent); color: var(--ui-accent-text); }
+.ak-hint { min-height: 24px; font-size: 14.5px; font-weight: 600; color: var(--text-soft); }
+.ak-hint b { color: var(--text); }
+.ak-time { font: 900 clamp(56px, 14vw, 88px)/1 "JetBrains Mono", monospace; color: var(--text); margin: 6px auto 14px; user-select: none; -webkit-user-select: none; transition: color .15s; }
+.ak-last { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.ak-last span { font-size: 13px; font-weight: 800; color: var(--text-soft); }
+.ak-last b { font: 900 26px "JetBrains Mono", monospace; color: var(--text); }
+.ak-last small { font-size: 12.5px; font-weight: 800; color: #dc2626; }
+/* mini süre ekranı */
+.ak-mini { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 1900; opacity: 0; transition: opacity .2s; }
+.ak-mini.show { opacity: 1; pointer-events: auto; background: rgba(0,0,0,.35); }
+.ak-mini-box { position: relative; min-width: min(420px, 90vw); padding: 26px 22px 18px; border-radius: 26px; background: var(--surface); border: var(--card-bw) solid var(--card-border); box-shadow: var(--shadow-hover); text-align: center; transform: scale(.92); transition: transform .2s; touch-action: none; }
+.ak-mini.show .ak-mini-box { transform: none; }
+.ak-mini.run .ak-mini-dnf, .ak-mini.run .ak-x { display: none; }
+.ak-mini-dnf[hidden] { display: none; }
+
+.ak-stages { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 14px; }
+.ak-st { font-size: 12.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; background: var(--surface-soft); color: var(--text-soft); border: 1px solid var(--border); transition: .2s; }
+.ak-st.on { background: var(--c); color: #fff; border-color: transparent; box-shadow: 0 4px 14px -4px var(--c); }
+.ak-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* sonuç */
+.ak-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.ak-sum div { background: var(--surface-soft); border-radius: 14px; padding: 12px; text-align: center; }
+.ak-sum b { display: block; font: 900 22px "JetBrains Mono", monospace; color: var(--text); }
+.ak-sum span { font-size: 12px; font-weight: 800; color: var(--text-soft); }
+.ak-bar { display: flex; height: 16px; border-radius: 999px; overflow: hidden; gap: 2px; margin: 4px 0 14px; }
+.ak-bar i { display: block; min-width: 4px; }
+.ak-tbl { overflow-x: auto; }
+.ak-tbl table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ak-tbl th { text-align: start; font-size: 12px; color: var(--text-soft); font-weight: 800; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.ak-tbl td { padding: 8px; border-bottom: 1px solid var(--border); color: var(--text); font-weight: 700; white-space: nowrap; }
+.ak-tbl td:nth-child(2), .ak-tbl td:nth-child(3), .ak-tbl td:nth-child(4) { font-family: "JetBrains Mono", monospace; }
+.ak-tbl td.ak-mv { font: 600 12.5px "JetBrains Mono", monospace; color: var(--text-soft); white-space: normal; min-width: 220px; }
+.ak-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 8px; vertical-align: middle; }
+.ak-tip { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--ui-accent-soft); color: var(--text); font-size: 14px; line-height: 1.7; }
+.ak-tip a { color: var(--primary); font-weight: 800; }
+.ak-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.ak-list button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: 600 13px Inter, sans-serif; }
+.ak-list button:hover { background: var(--surface-soft); }
+.ak-list b { font: 800 15px "JetBrains Mono", monospace; }
+.ak-list span { color: var(--text-soft); }
+.ak-link { border: 0; background: none; color: var(--text-soft); font: 700 12.5px Inter, sans-serif; text-decoration: underline; cursor: pointer; margin-top: 10px; }
+.ak-empty { color: var(--text-soft); font-size: 14px; }
+
+/* oyuncu kartları ve sonuç penceresi */
+.ak-lobby { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.ak-lobby > div { min-width: 0; }
+.ak-lobby > div { background: var(--surface-soft); border-radius: 16px; padding: 16px; }
+.ak-lobby h3 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
+.ak-lobby p { font-size: 13.5px; color: var(--text-soft); line-height: 1.6; margin-bottom: 12px; }
+.ak-join { display: flex; gap: 8px; }
+.ak-join input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 800 16px "JetBrains Mono", monospace; letter-spacing: 3px; text-transform: uppercase; }
+.ak-msg { min-height: 18px; margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--text-soft); }
+.ak-msg.bad { color: #dc2626; }
+.ak-room-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.ak-code { font: 900 22px "JetBrains Mono", monospace; letter-spacing: 4px; color: var(--primary); }
+.ak-room-top small { display: block; font-size: 12px; font-weight: 800; color: var(--text-soft); letter-spacing: 0; }
+.ak-players { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; }
+.ak-vs { align-self: center; font: 900 18px var(--font-display); color: var(--text-soft); }
+.ak-pl { background: var(--surface-soft); border: 2px solid transparent; border-radius: 18px; padding: 16px; text-align: center; transition: .2s; }
+.ak-pl.me { border-color: var(--ui-accent); }
+.ak-pl.win { box-shadow: 0 0 0 3px rgba(34,197,94,.35); }
+.ak-pl.wait { display: grid; place-content: center; border: 2px dashed var(--border); background: transparent; }
+.ak-pl-n { font-weight: 800; color: var(--text); font-size: 15px; } .ak-pl-n small { color: var(--text-soft); font-weight: 700; }
+.ak-pl-w { font: 900 40px var(--font-display); color: var(--text); margin: 4px 0; }
+.ak-pl-t { font: 800 20px "JetBrains Mono", monospace; color: var(--text); }
+.ak-pl-s { font-size: 12.5px; font-weight: 700; color: var(--text-soft); margin-top: 4px; min-height: 18px; }
+.ak-room-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.ak-room-foot p { font-size: 13.5px; color: var(--text-soft); font-weight: 600; }
+.ak-login { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--tint-blue); font-size: 13.5px; color: var(--text); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.ak-fmt { display: flex; gap: 8px; margin-bottom: 12px; }
+.ak-fmt label { flex: 1; cursor: pointer; }
+.ak-fmt input { position: absolute; opacity: 0; pointer-events: none; }
+.ak-fmt span { display: block; text-align: center; padding: 9px 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font: 900 16px "JetBrains Mono", monospace; color: var(--text); }
+.ak-fmt small { display: block; font: 700 11px Inter, sans-serif; color: var(--text-soft); margin-top: 2px; }
+.ak-fmt input:checked + span { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; }
+.ak-fmt input:checked + span small { color: inherit; opacity: .85; }
+.ak-modal > .ak-final { position: relative; max-width: 520px; padding: 22px 18px 18px; text-align: center; animation: akPop .25s ease; }
+@keyframes akPop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+.ak-x { position: absolute; top: 10px; inset-inline-end: 10px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--surface-soft); color: var(--text); font-size: 15px; cursor: pointer; }
+.ak-fin-k { font-size: 16px; color: var(--text); margin-bottom: 12px; }
+.ak-final h3 { color: var(--text); font-size: 19px; margin-bottom: 12px; }
+.ak-fin { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ak-fin-p { background: var(--surface); border-radius: 16px; padding: 14px; border: 2px solid transparent; }
+.ak-fin-p.win { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+.ak-fin-a { font: 900 34px "JetBrains Mono", monospace; color: var(--text); margin-top: 4px; }
+.ak-fin-f { font-size: 12px; font-weight: 800; color: var(--text-soft); }
+.ak-fin-l { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 8px; }
+.ak-fin-l span { font: 700 12.5px "JetBrains Mono", monospace; padding: 3px 7px; border-radius: 8px; background: var(--surface-soft); color: var(--text-soft); }
+.ak-fin-w { margin-top: 8px; font-weight: 900; color: #16a34a; }
+.ak-fin-s { margin: 12px 0; font-weight: 800; color: var(--text); }
+.ak-fin-b { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+.ak-req { font-size: 14px; color: var(--text-soft); margin: -4px 0 12px; }
+.ak-req b { color: var(--text); }
+
+/* ev yarışması */
+.c-in { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 14px Inter, sans-serif; margin-bottom: 10px; }
+#cCreateBox.locked .c-in, #cCreateBox.locked .ak-fmt { opacity: .5; pointer-events: none; }
+.c-lab { display: block; font-size: 13px; font-weight: 800; color: var(--text-soft); margin: 4px 0 6px; }
+.c-lab b { color: var(--text); font-size: 15px; }
+.c-cap { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font: 800 13px Inter, sans-serif; color: var(--text-soft); }
+.c-cap input { flex: 1; accent-color: var(--ui-accent); }
+#cCreateBox.locked .c-cap { opacity: .5; pointer-events: none; }
+.c-livewrap { margin-bottom: 14px; }
+.c-livewrap h3 { font-size: 16px; color: var(--text); margin-bottom: 8px; }
+.c-live { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface-soft); margin-bottom: 8px; }
+.c-live-tx { flex: 1; min-width: 0; } .c-live-tx b { display: block; color: var(--text); font-size: 15px; } .c-live-tx small { color: var(--text-soft); font-size: 12.5px; font-weight: 700; }
+.c-dot { width: 10px; height: 10px; border-radius: 50%; background: #9ca3af; flex-shrink: 0; }
+.c-dot.on { background: #ef4444; box-shadow: 0 0 0 0 rgba(239,68,68,.6); animation: cPulse 1.6s infinite; }
+@keyframes cPulse { 0% { box-shadow: 0 0 0 0 rgba(239,68,68,.55); } 70% { box-shadow: 0 0 0 9px rgba(239,68,68,0); } 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); } }
+.ak-pill.live { color: var(--text); }
+.ak-pill.live::before { background: #ef4444; }
+.c-watch-badge { margin-bottom: 12px; padding: 10px 12px; border-radius: 12px; background: var(--tint-blue); font-size: 13.5px; color: var(--text); }
+.c-scrs { margin-bottom: 12px; padding: 12px; border-radius: 14px; background: var(--surface-soft); font-size: 13.5px; }
+.c-scrs > b { display: block; margin-bottom: 6px; color: var(--text); }
+.c-scrs div { display: flex; gap: 8px; padding: 3px 0; color: var(--text-soft); } .c-scrs code { font: 700 13.5px "JetBrains Mono", monospace; color: var(--text); }
+.c-mode { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+.c-mode span { font-size: 13px; font-weight: 800; color: var(--text-soft); }
+.c-mode button { border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 800 13px Inter, sans-serif; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+.c-mode button.on { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; }
+.c-mine { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; min-height: 8px; }
+.c-lbl { font-size: 13px; font-weight: 800; color: var(--text-soft); margin-inline-end: 4px; }
+.c-chip { min-width: 62px; text-align: center; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font: 800 14px "JetBrains Mono", monospace; cursor: pointer; }
+.c-chip.empty { color: var(--text-soft); opacity: .6; cursor: default; }
+.c-chip.dnf { color: #dc2626; }
+.c-ao { margin-inline-start: 6px; font-size: 13px; font-weight: 800; color: var(--text-soft); } .c-ao b { font: 900 17px "JetBrains Mono", monospace; color: var(--text); }
+.c-table { overflow-x: auto; }
+.c-table table, .c-res table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.c-table th, .c-res th { text-align: start; font-size: 12px; color: var(--text-soft); font-weight: 800; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.c-table td, .c-res td { padding: 8px; border-bottom: 1px solid var(--border); color: var(--text); font-weight: 700; }
+.c-table tr.me td { background: var(--ui-accent-soft); }
+.c-table tr.out td { color: var(--text-soft); opacity: .6; }
+.mono { font-family: "JetBrains Mono", monospace; } .small { font-size: 12px; color: var(--text-soft); }
+.c-kick { border: 0; background: none; color: #dc2626; font-weight: 900; cursor: pointer; }
+.c-act { white-space: nowrap; text-align: end; }
+.c-mini { border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 800 11.5px Inter, sans-serif; padding: 3px 6px; border-radius: 8px; cursor: pointer; margin-inline-end: 4px; }
+.c-org { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: var(--tint-orange); font-size: 13.5px; color: var(--text); }
+.c-res { max-height: 50vh; overflow: auto; text-align: start; margin: 10px 0 12px; }
+.c-res tr.win td { background: rgba(34,197,94,.15); }
+.c-next { margin: 12px 0 4px; padding: 10px; border-radius: 14px; background: var(--surface-soft); }
+.c-next label { display: block; font-size: 13px; font-weight: 800; color: var(--text-soft); margin-bottom: 8px; }
+.c-next select { margin-inline-start: 6px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; }
+.c-type { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 14px 0 10px; }
+.c-type input { flex: 1; min-width: 160px; max-width: 260px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font: 800 18px "JetBrains Mono", monospace; text-align: center; }
+.c-type .ak-msg { flex-basis: 100%; text-align: center; }
+.ak-pad { display: block; width: 100%; margin: 14px 0 12px; padding: 18px 12px; border-radius: 16px; border: 2px dashed var(--border); background: var(--surface-soft); color: var(--text-soft); font: 600 15px Inter, sans-serif; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ak-pad b { color: var(--text); } .ak-pad small { display: block; font-size: 12px; margin-top: 4px; }
+.ak-mini.nobt .ak-stages { display: none; }
+.ak-mini.hold .ak-time { color: #22c55e; }
+.ak-mini.hold .ak-x, .ak-mini.hold .ak-mini-dnf { display: none; }
+.ak-modal > .ak-final { max-width: 640px; }
+
+/* MAC penceresi */
+.ak-modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 16px; }
+.ak-modal.show { display: flex; }
+.ak-modal > div { background: var(--surface); border-radius: 20px; padding: 20px; max-width: 420px; width: 100%; box-shadow: var(--shadow-hover); }
+.ak-modal h3 { color: var(--text); margin-bottom: 8px; }
+.ak-modal p { color: var(--text-soft); font-size: 13.5px; line-height: 1.6; margin-bottom: 10px; }
+.ak-modal input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font: 700 16px "JetBrains Mono", monospace; }
+
+@media (max-width: 760px) {
+    .box { padding: 18px 16px; }
+    .ak-lobby { grid-template-columns: minmax(0, 1fr); }
+    .ak-players { grid-template-columns: 1fr 1fr; } .ak-vs { display: none; }
+    .ak-pl-w { font-size: 32px; } .ak-scr { font-size: 15px; }
+    .ak-tab { padding: 9px 12px; font-size: 13.5px; }
+}
+</style>
+<link rel="stylesheet" href="/styles/oda.css?v=20261207a">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F7KXWC8B5N');
+</script>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<header class="navbar">
+    <a href="/" class="nav-logo">
+        <img class="nav-logo-mark" src="/RubikAcademyLogo.png" alt="Rubik Academy">
+        <span class="nav-logo-text">Rubik Academy</span>
+    </a>
+
+    <div class="nav-right">
+        <nav class="nav-links">
+            <a href="/" data-i18n="navHome">Ana Sayfa</a>
+            <a href="/icerikler" class="active" data-i18n="navContent">İçerikler</a>
+        </nav>
+
+        <div class="lang-switcher" id="langSwitcher">
+            <button class="lang-switch-btn" id="langSwitchBtn" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="Dili değiştir">
+                <span class="lang-globe">🌐</span>
+                <span id="langLabel">TR</span>
+            </button>
+            <div class="lang-menu" id="langMenu" role="menu"></div>
+        </div>
+
+        <button class="dark-mode-btn" id="darkModeBtn" onclick="toggleDarkMode()">🌙</button>
+    </div>
+</header>
+
+<div class="page">
+<div class="wrap">
+<nav class="nav-bar">
+    <a href="/icerikler" class="back-btn" data-i18n="back_btn">← Geri Dön</a>
+</nav>
+<section class="intro">
+    <div class="badge"><i></i><span>BLUETOOTH · 1v1 · 2v2 · 3v3</span></div>
+    <h1>Akıllı Küp <span>Düellosu</span></h1>
+    <p>Bluetooth akıllı küpünü bağla, rakiplerinle <b>aynı karıştırmayı</b> aynı anda çöz. Süreler küpten otomatik gelir. Takım maçlarında her turun takım süresi, takımdaki herkesin süresinin <b>ortalamasıdır</b> (2v2'de iki süre toplanıp 2'ye, 3v3'te üç süre toplanıp 3'e bölünür).</p>
+</section>
+
+<section class="box ok-gate" id="okGate"><div class="ok-gate-i">🧪</div><p class="ok-gate-t">Yükleniyor…</p><button type="button" class="btn primary ok-gate-l" hidden>Giriş yap</button></section>
+<section class="box ok-gate-c" id="akConnBox">
+    <div class="ak-conn">
+        <div class="ak-conn-ic" aria-hidden="true">🧊</div>
+        <div class="ak-conn-tx"><b>Akıllı küp</b><span class="ak-pill" id="akConnState">Bağlı değil</span><span id="akBatt"></span></div>
+        <button type="button" class="btn primary" id="akConnect">🔗 Küpü bağla</button>
+        <button type="button" class="btn" id="akDisc" hidden>Bağlantıyı kes</button>
+    </div>
+    <div class="ak-nobt" id="akNoBt" hidden>Bu tarayıcı Bluetooth desteklemiyor. Akıllı küp için <b>Chrome</b> ya da <b>Edge</b> kullan (Android, Windows, Mac).</div>
+</section>
+
+<section class="ok-gate-c box" id="dLobby">
+    <div class="dv-req" id="dReq">🧊 Düello yalnızca <b>Bluetooth akıllı küple</b> oynanır: önce yukarıdan küpünü bağla.</div>
+    <div class="ok-lobby">
+        <div>
+            <h2>➕ Oda kur</h2>
+            <label class="ok-lab">Maç türü</label>
+            <div class="dv-modes" role="radiogroup" aria-label="Maç türü">
+                <label><input type="radio" name="dMode" value="1" checked><span><em>🔴🔵</em><b>1v1</b><small>Bire bir</small></span></label>
+                <label><input type="radio" name="dMode" value="2"><span><em>🔴🔴🔵🔵</em><b>2v2</b><small>2 kişilik takım</small></span></label>
+                <label><input type="radio" name="dMode" value="3"><span><em>🔴🔴🔴🔵🔵🔵</em><b>3v3</b><small>3 kişilik takım</small></span></label>
+            </div>
+            <label class="ok-lab">Format</label>
+            <div class="dv-fmt" role="radiogroup" aria-label="Maç formatı"><label><input type="radio" name="dFmt" value="3"><span>mo3<small>3 tur</small></span></label><label><input type="radio" name="dFmt" value="5" checked><span>ao5<small>5 tur</small></span></label><label><input type="radio" name="dFmt" value="12"><span>ao12<small>12 tur</small></span></label></div>
+            <button type="button" class="btn primary lg" id="dCreate" style="margin-top:16px;width:100%">⚔️ Oda kur</button>
+        </div>
+        <div>
+            <h2>🎟️ Odaya katıl</h2>
+            <p class="muted" style="font-size:14px;line-height:1.6;margin-bottom:10px">Arkadaşının paylaştığı 5 haneli kodu yaz. Az kişili takıma otomatik oturursun; oda sahibi takımları değiştirebilir.</p>
+            <div class="ok-code-in"><input id="dJoinIn" maxlength="5" placeholder="KOD" autocomplete="off" autocapitalize="characters" enterkeyhint="go"><button type="button" class="btn primary" id="dJoin">Katıl</button></div>
+            <div class="ok-how" style="margin-top:16px;font-size:13.5px">
+                <b>Takım süresi nasıl hesaplanır?</b><br>Örnek 2v2: Ali 10.00, Ayşe 14.00 çözerse takımın o turdaki süresi (10.00 + 14.00) / 2 = <b>12.00</b>. Takımdan biri DNF olursa takımın o turu DNF sayılır. Maç sonunda takım süreleriyle mo3 / ao5 / ao12 alınır.
+            </div>
+        </div>
+    </div>
+    <div class="ok-login" id="dLogin" hidden>🔒 Düello için giriş yapman gerekiyor. <button type="button" class="btn sm" id="dLoginBtn">Giriş yap</button></div>
+    <div class="ok-msg" id="dMsg"></div>
+</section>
+
+<section class="ok-gate-c box" id="dRoom" hidden>
+    <div class="ok-top">
+        <div class="ok-top-l"><small>ODA KODU</small><h2 class="mono" style="letter-spacing:4px;color:var(--primary)" id="dCode">-----</h2></div>
+        <div class="ok-top-r"><span class="ok-pill" id="dFmt">-</span><span class="ok-pill" id="dRound">-</span><button type="button" class="btn sm" id="dCopy">🔗 Bağlantı</button><button type="button" class="btn sm" id="dLeave">🚪 Çık</button></div>
+    </div>
+    <div class="dv-arena">
+        <div class="dv-team a" id="dTeamA"></div>
+        <div class="dv-vs"><i>VS</i><small id="dVsS"></small></div>
+        <div class="dv-team b" id="dTeamB"></div>
+    </div>
+    <div class="dv-rounds" id="dRounds"></div>
+    <div class="dv-ctl"><p id="dHint"></p><div class="ok-top-r" id="dBtns"></div></div>
+</section>
+
+<section class="ok-gate-c box ak-solve" id="akSolve">
+    <div class="ak-scr" id="akScr" dir="ltr"></div>
+    <div class="ak-hint" id="akHint"></div>
+    <div class="ak-last" id="akLast" hidden><span>Son çözüm</span><b id="akLastT" dir="ltr">-</b><small id="akLastWhy"></small><button type="button" class="btn sm" id="akDnf">DNF</button></div>
+    <div class="ak-actions">
+        <button type="button" class="btn" id="akNew" hidden>🔀 Yeni karıştırma</button>
+        <button type="button" class="btn" id="akReset" hidden title="Küp durumunu bildiremiyorsa: küpü çözülmüş hale getirip bas">✅ Küpüm çözülmüş</button>
+    </div>
+</section>
+
+<section class="ok-gate-c box" id="dTableBox" hidden>
+    <h2>📋 Turlar <small class="muted" style="font-size:13px;font-weight:700">· en yeni üstte</small></h2>
+    <div class="ok-stats" id="dSum" style="margin-bottom:12px"></div>
+    <div class="ok-scroll" id="dTable"></div>
+</section>
+
+<div id="akAnalysisExtra" class="ok-gate-c">
+    <section class="box" id="akResult" hidden></section>
+    <div id="akHist" hidden></div>
+</div>
+
+<div class="ak-mini" id="akMini" aria-live="polite">
+    <div class="ak-mini-box">
+        <button type="button" class="ak-x" id="akMiniX" aria-label="Kapat">✕</button>
+        <div class="ak-time" id="akTime" dir="ltr">0.00</div>
+        <div class="ak-stages" id="akStages"></div>
+        <button type="button" class="btn sm ak-mini-dnf" id="akMiniDnf">DNF</button>
+    </div>
+</div>
+<div class="ak-modal" id="akFinal" role="dialog" aria-modal="true"><div class="ak-final" id="akFinalBox"></div></div>
+<div class="ak-modal" id="akMac" role="dialog" aria-modal="true">
+    <div>
+        <h3>Küpün MAC adresi</h3>
+        <p>Bu küp bağlantı için MAC adresini istiyor. Küpün kutusunda / uygulamasında yazar (ör. <b>AB:12:CD:34:EF:56</b>). Bir kez yazman yeter.</p>
+        <input id="akMacIn" placeholder="AB:12:CD:34:EF:56" dir="ltr">
+        <div class="ak-msg bad" id="akMacErr"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button type="button" class="btn" id="akMacNo">Vazgeç</button><button type="button" class="btn primary" id="akMacOk">Bağlan</button></div>
+    </div>
+</div>
+
+</div>
+</div>
+
+<footer>
+    <span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span>
+</footer>
+
+<script>var PAGE_ID = "duello";</script>
+<script src="/js/i18n.js?v=20270141"></script>
+<script src="/js/common.js?v=20261204a"></script>
+<script src="/js/firebase-config.js?v=20270141"></script>
+<script src="/js/account.js?v=20261206h"></script>
+<script src="/js/vendor/cubejs/cube.js?v=20270141"></script>
+<script src="/js/solve-replay.js?v=20270141"></script>
+<script src="/js/oda-kit.js?v=20261207a"></script>
+<script>window.AK_PAGE = "duel";</script>
+<script src="/js/duello.js?v=20261207a"></script>
+<script src="/js/akilli-kup.js?v=20261207a"></script>
+</body>
+</html>
