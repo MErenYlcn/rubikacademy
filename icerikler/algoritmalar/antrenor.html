@@ -40,6 +40,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="/styles/common.css?v=20270141">
+<link rel="stylesheet" href="/styles/pll-kat.css?v=20261207n">
 <script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
@@ -655,6 +656,18 @@ html[dir="rtl"] .stat-table th { text-align: right; }
 .rc-why .rw-tipline { margin-top: 4px; color: var(--text-soft); font-size: 13.5px; }
 .rc-why .rw-skip { margin-top: 6px; font-size: 12px; color: var(--text-soft); opacity: .75; }
 .rc-why .rw-more a { color: var(--primary); text-decoration: none; }
+.rc-kats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 0 10px; scrollbar-width: none; }
+.rc-kats::-webkit-scrollbar { display: none; }
+.rc-kat { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text-soft); font: 800 13px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+.rc-kat i { font-style: normal; font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 99px; background: var(--border); color: var(--text); }
+.rc-kat.done i { background: rgba(34,197,94,.18); color: #22c55e; }
+.rc-kat.on { border-color: var(--primary); background: var(--primary); color: #fff; }
+.rc-kat.on i { background: rgba(255,255,255,.22); color: #fff; }
+.rc-why .pc-card { margin-top: 10px; }
+.rc-why .rw-seen3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.rc-why .rw-seen3 > span { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .4px; color: var(--text-soft); }
+.rc-why .rw-seen3 em { font-style: normal; font-weight: 900; font-size: 13.5px; }
+.rc-why .rw-mir { margin: 8px 0 0; font-size: 12.5px; color: var(--text-soft); }
 .rc-help { font-size: 13px; color: var(--text-soft); text-align: center; margin-top: 4px; }
 @media (max-width: 900px) { .rc-grid { grid-template-columns: 1fr; } }
 .rc-modes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 10px; }
@@ -1021,6 +1034,7 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
     <button type="button" class="rc-mode" data-mode="oll" aria-pressed="false">OLL</button>
 </div>
 <p class="tool-intro" id="rcIntro" data-i18n="intro">Küpün iki yüzüne bak, hangi PLL olduğunu seç. Hızlanmanın sırrı algoritmayı değil, case'i hızlı tanımaktır.</p>
+<div class="rc-kats" id="rcKats" role="group" aria-label="Kategori" hidden></div>
 <div class="rc-guide-bar" id="rcGuideBar" hidden><a class="rc-guide-btn" href="/icerikler/pll-tanima">📖 PLL nasıl tanınır? <small>Öğrenme sayfası →</small></a></div>
 <div class="rc-grid">
     <section class="box rc-stage">
@@ -1268,9 +1282,9 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 <script src="/js/custom-algs.js?v=20270141"></script>
 <script src="/js/cross-solver.js?v=20270141"></script>
 <script src="/icerikler/algoritmalar/antrenor-bt.js?v=20261203e"></script>
-<script src="/js/pll-rehber.js?v=20261206d"></script>
+<script src="/js/pll-rehber.js?v=20261207n"></script>
 <script src="/js/oll-rehber.js?v=20261207c"></script>
-<script src="/js/recog-trainer.js?v=20261207c"></script>
+<script src="/js/recog-trainer.js?v=20261207k"></script>
 <script src="/js/csp.js?v=20261203c"></script>
 <script src="/js/parity-trainer.js?v=20261203d"></script>
 

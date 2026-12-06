@@ -15,6 +15,17 @@
     // OLL: önce şekil (alt grup), sonra o gruptaki case seçilir (57 case arasında kaydırmak yerine iki dokunuş)
     var GRP_KEY = "recog-oll-all-v1", grp = null, showAll = false;
     try { showAll = localStorage.getItem(GRP_KEY) === "1"; } catch (e) {}
+    // PLL: iki yüz kategorisine göre çalışma (pll-rehber.js FAMS). kat = null → tüm görünümler
+    var KAT_KEY = "recog-pll-kat-v1", kat = null, KV = null;
+    try { kat = localStorage.getItem(KAT_KEY) || null; } catch (e) {}
+    function PR() { return mode === "pll" && window.PllRehber && PllRehber.classify ? PllRehber : null; }
+    function famView(v) { return PR() ? PllRehber.classify(PllRehber.viewSix(v)) : null; }
+    function buildKV() {
+        KV = null; if (!PR() || !kat || !DATA) return;
+        KV = {}; var any = false;
+        DATA.cases.forEach(function (c) { var l = c.views.filter(function (v) { return famView(v).fam.id === kat; }); if (l.length) { KV[c.name] = l; any = true; } });
+        if (!any) { kat = null; KV = null; }
+    }
     function load() { try { return JSON.parse(localStorage.getItem(STATS_KEY)) || { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; } catch (e) { return { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; } }
     function save() { try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) {} }
     function lang() { return localStorage.getItem("site-lang") || "tr"; }
@@ -33,7 +44,8 @@
         // zorlandığın ve az gördüğün case'ler daha sık gelir
         var w = DATA.cases.map(function (c) {
             var s = stats.cases[c.name];
-            if (c.name === lastName) return 0.2;
+            if (KV && !KV[c.name]) return 0;
+            if (c.name === lastName) return KV ? 0.6 : 0.2;
             if (!s) return 3;
             return 1 + 3 * (1 - s.ok / s.n) + Math.min(2, (s.sum / Math.max(1, s.ok)) / 2000);
         });
@@ -44,7 +56,8 @@
     function next() {
         clearTimeout(okTimer);
         cur = pick(); lastName = cur.name; answered = false;
-        var v = cur.views[Math.floor(Math.random() * cur.views.length)]; curView = v;
+        var vs = KV && KV[cur.name] ? KV[cur.name] : cur.views;
+        var v = vs[Math.floor(Math.random() * vs.length)]; curView = v;
         var why = document.getElementById("rcWhy"); if (why) { why.hidden = true; why.innerHTML = ""; }
         document.getElementById("rcCube").innerHTML = cubeSvg(v);
         document.getElementById("rcFeedback").textContent = ""; document.getElementById("rcFeedback").className = "rc-feedback";
@@ -54,6 +67,8 @@
         cancelAnimationFrame(raf); startT = performance.now(); tick();
     }
     function whyShort() {
+        var fv = famView(curView);
+        if (fv && fv.row) return '<p class="rw-short"><b>' + esc(fv.fam.t) + '</b> · ' + esc(fv.row[1]) + ' → <b>' + esc(short(cur.name)) + '</b></p><p class="rw-skip">Dokun ya da Enter: sonraki</p>';
         var r = mode === "pll" && window.PllRehber ? PllRehber.reason(cur.name, curView) : mode === "oll" && window.OllRehber ? OllRehber.reason(cur, curView) : "";
         if (!r) return "";
         var tip = mode === "pll" && window.PllRehber ? PllRehber.tip(cur.name) : "";
@@ -66,7 +81,9 @@
         var cs = stats.cases[cur.name] || (stats.cases[cur.name] = { n: 0, ok: 0, sum: 0 });
         stats.n++; cs.n++;
         if (ok) { stats.ok++; stats.sum += t; stats.streak++; cs.ok++; cs.sum += t; } else stats.streak = 0;
-        save(); renderStats();
+        var fv = famView(curView);
+        if (fv) { var ks = (stats.kat = stats.kat || {}), kk = ks[fv.fam.id] || (ks[fv.fam.id] = { n: 0, ok: 0 }); kk.n++; if (ok) kk.ok++; }
+        save(); renderStats(); renderKats();
         var fb = document.getElementById("rcFeedback");
         // yanlışta doğru case'in grubunu aç ki doğrusu yeşil görünsün
         if (!ok && MODES[mode].thumbs && !showAll && grp !== cur.subset) { grp = cur.subset; renderAnswers(); btn = document.querySelector('.rc-ans[data-n="' + name.replace(/"/g, '\\"') + '"]') || btn; }
@@ -89,7 +106,7 @@
             document.getElementById("rcRevealAlg").textContent = mine || cur.alg;
             document.getElementById("rcReveal").classList.add("show");
             var why = document.getElementById("rcWhy");
-            var ex = mode === "pll" && window.PllRehber ? PllRehber.explain(cur.name, name, curView, PAT, DATA.colors)
+            var ex = mode === "pll" && window.PllRehber ? PllRehber.explain(cur.name, name, curView, PAT, DATA.colors, function (n) { return diag({ name: n }, 64); })
                 : mode === "oll" && window.OllRehber ? OllRehber.explain(cur.name, name, curView, DATA.cases, function (c) { return diag(c, 64); }) : "";
             if (why && ex) { why.innerHTML = ex + '<a class="rw-more" href="/icerikler/' + mode + '-tanima"><span>📖</span>' + mode.toUpperCase() + ' tanıma rehberi<b>→</b></a>'; why.hidden = false; }
             document.getElementById("rcNext").focus();
@@ -121,6 +138,22 @@
         box.innerHTML = html;
         if (answered) Array.prototype.forEach.call(box.querySelectorAll(".rc-ans"), function (b) { b.disabled = true; if (cur && b.getAttribute("data-n") === cur.name) b.classList.add("right"); });
     }
+    function renderKats() {
+        var box = document.getElementById("rcKats"); if (!box) return;
+        if (!PR()) { box.hidden = true; return; }
+        box.hidden = false;
+        var ks = stats.kat || {};
+        var chip = function (id, label, extra) {
+            var st = id && ks[id], pc = st && st.n ? Math.round(100 * st.ok / st.n) : null, done = st && st.n >= 10 && pc >= 90;
+            return '<button type="button" class="rc-kat' + ((kat || "") === id ? " on" : "") + (done ? " done" : "") + '" data-k="' + id + '">' + (extra || "") + '<span>' + esc(label) + '</span>' +
+                (pc !== null ? '<i>' + (done ? "✓ " : "") + pc + '%</i>' : "") + '</button>';
+        };
+        box.innerHTML = chip("", "Tümü", "") + PllRehber.FAMS.map(function (F) { return chip(F.id, F.t); }).join("");
+    }
+    function setKat(k) {
+        kat = k || null; try { if (kat) localStorage.setItem(KAT_KEY, kat); else localStorage.removeItem(KAT_KEY); } catch (e) {}
+        buildKV(); renderKats(); lastName = null; next();
+    }
     function renderModes() {
         Array.prototype.forEach.call(document.querySelectorAll(".rc-mode"), function (b) {
             var on = b.getAttribute("data-mode") === mode;
@@ -144,7 +177,7 @@
         var got = cache[m] ? Promise.resolve(cache[m]) : fetch("/icerikler/algoritmalar/" + MODES[m].file + "?v=" + V).then(function (r) { return r.json(); });
         return got.then(function (d) {
             cache[m] = d; if (mode !== m) return;
-            DATA = d; lastName = null; renderAnswers(); renderStats(); next();
+            DATA = d; lastName = null; buildKV(); renderKats(); renderAnswers(); renderStats(); next();
 
         });
     }
@@ -178,14 +211,17 @@
     document.addEventListener("keydown", function (e) { if (!document.getElementById("toolRecog").hidden && answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); next(); } });
     document.getElementById("rcReset").addEventListener("click", function () {
         if (!confirm(T("reset_confirm", "Tanıma istatistikleri silinsin mi?"))) return;
-        stats = { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; save(); renderStats();
+        stats = { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; save(); renderStats(); renderKats();
     });
     function onLang() { if (DATA) { renderStats(); renderModes(); } }
     function start() {
         if (started) return; started = true;
         fetch("/icerikler/algoritmalar/oll-pll.json?v=" + V).then(function (r) { return r.json(); }).then(function (d) {
             d.pll.forEach(function (g) { g.cases.forEach(function (c) { PAT[c.name] = c.pattern; }); });
-            var qm = new URLSearchParams(location.search).get("mod"); if (MODES[qm]) mode = qm;
+            var qs = new URLSearchParams(location.search), qm = qs.get("mod"); if (MODES[qm]) mode = qm;
+            if (qs.get("kat")) { kat = qs.get("kat"); try { localStorage.setItem(KAT_KEY, kat); } catch (e) {} }
+            var kb = document.getElementById("rcKats");
+            if (kb) kb.addEventListener("click", function (e) { var b = e.target.closest(".rc-kat"); if (b) setKat(b.getAttribute("data-k")); });
             return loadMode(mode);
         }).catch(fail);
     }
