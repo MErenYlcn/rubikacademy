@@ -499,6 +499,12 @@
         }).join("") + '</div><p class="a-note" style="margin-top:4px">Son 14 günde her gün aktif olan üye sayısı.</p>';
     }
 
+    // Kotayı korumak için kutu boş başlar: yükle düğmesine basılınca fn çalışır
+    function idleBox(id, label, fn, note) {
+        var e = $id(id); if (!e) return;
+        e.innerHTML = '<div><button type="button" class="a-btn main" data-idle>' + label + '</button>' + (note ? '<p class="a-note" style="margin-top:6px">' + note + '</p>' : '') + '</div>';
+        e.querySelector("[data-idle]").addEventListener("click", function () { fn(); });
+    }
     /* Kullanıcı listesi her üye için okuma harcar (liste + rol ≈ 2 okuma/kişi): panel açılınca değil, isteyince yüklenir */
     function usersIdle() {
         var html = '<div><button type="button" class="a-btn main" data-uload>👥 Kullanıcıları yükle</button>' +
@@ -601,7 +607,15 @@
     }
 
     /* ---------- ev yarışmaları (comps/{kod}, comps/{kod}/p/{uid}) ---------- */
+    // Aynı panel açılışında birkaç kutu (yarışmalar, istatistik, kullanım) tüm odaları ister: 2 dk içinde tek okuma
+    var _compsP = null, _compsAt = 0;
     function listComps() {
+        if (_compsP && Date.now() - _compsAt < 120000) return _compsP;
+        _compsAt = Date.now();
+        _compsP = listCompsNow().catch(function (e) { _compsP = null; throw e; });
+        return _compsP;
+    }
+    function listCompsNow() {
         var out = [];
         function page(tok) {
             return authed(docsBase() + "/comps?pageSize=300" + (tok ? "&pageToken=" + encodeURIComponent(tok) : ""), { method: "GET" })
@@ -624,6 +638,7 @@
     }
     function tFmt(x) { return +x >= 99999999 ? "DNF" : fmt(+x); }
     function deleteComp(code) {
+        _compsP = null; // liste değişti: önbellekteki oda listesi geçersiz
         return Promise.all([compPlayers(code), listDocNames("/comps/" + code + "/w"), listDocNames("/comps/" + code + "/m")]).then(function (res) {
             return Promise.all(res[0].map(function (p) { return delDoc("/comps/" + code + "/p/" + p.uid); }).concat(res[1].map(delDoc), res[2].map(delDoc)));
         }).then(function () { return delDoc("/comps/" + code); });
@@ -800,6 +815,7 @@
         var t = document.createElement("div"); t.innerHTML = compCard(o, true); old.replaceWith(t.firstChild);
     }
     function compPatchAdmin(code, fields, del) {
+        _compsP = null;
         var body = {}, mask = Object.keys(fields).concat(del || []);
         Object.keys(fields).forEach(function (k) { var v = fields[k]; body[k] = typeof v === "number" ? { integerValue: String(v) } : v && v.ts ? { timestampValue: new Date().toISOString() } : { stringValue: String(v) }; });
         return authed(docsBase() + "/comps/" + code + "?" + mask.map(function (k) { return "updateMask.fieldPaths=" + k; }).join("&"), { method: "PATCH", body: JSON.stringify({ fields: body }) }).then(function (r) { return r.ok; }, function () { return false; });
@@ -1811,13 +1827,16 @@
         });
         $id("aUsageLoad").addEventListener("click", renderUsage);
         $id("aFbLoad").addEventListener("click", renderFeedback);
-        bindBulk(); renderBroadcasts(); renderMaintenance(); renderAnon();
+        // Firestore okuma kotası: panel açılınca yalnız ucuz kutular yüklenir; diğerleri butonla
+        bindBulk(); renderMaintenance();
+        idleBox("aBcList", "📣 Duyuruları yükle", renderBroadcasts, "Tüm duyurular okunur (yarışma duyuruları dahil).");
+        idleBox("aAnon", "👣 Ziyaretçi istatistiklerini yükle", renderAnon, "Her hesapsız cihaz 1 okuma: binlerce okuma tutabilir.");
         bcFormInit();
         if ($id("aRepLoad")) { $id("aRepLoad").addEventListener("click", renderReports); renderReports(); }
         if ($id("aAfbListW")) {
             Array.prototype.forEach.call(root.querySelectorAll("[data-afbload]"), function (b) { b.addEventListener("click", function () { renderAppFb(true); }); });
             ["W", "M"].forEach(function (s) { $id("aAfbFilter" + s).addEventListener("change", function () { renderAppFb(false); }); });
-            renderAppFb(true);
+            ["W", "M"].forEach(function (s) { $id("aAfbList" + s).innerHTML = '<p class="a-note">Geri bildirimleri görmek için yükle düğmesine bas.</p>'; });
         }
         if ($id("aPackLoad")) { $id("aPackLoad").addEventListener("click", packsLoad); packsBind(); packsLoad(); }
         // Kullanıcılar listesinde seçilenlere toplu paket atama
@@ -1839,7 +1858,9 @@
                 else msg($id("bcMsg"), "Gönderilemedi (kuralları yayımladın mı?)", "bad");
             }, function () { $id("bcSend").disabled = false; msg($id("bcMsg"), "Gönderilemedi.", "bad"); });
         });
-        renderDaily(); renderDayChips(); renderComps(); renderErrs();
+        idleBox("aDailyList", "📅 Günlük sıralamayı yükle", function () { renderDaily(); renderDayChips(); }, "Son 14 günün gönderimleri okunur (gün başına en çok 300).");
+        idleBox("aCompList", "🏁 Ev yarışmalarını yükle", renderComps, "Tüm yarışma odaları okunur.");
+        idleBox("aErrList", "🐞 Hata kayıtlarını yükle", renderErrs, "En çok 500 kayıt okunur.");
         usersIdle();     // kullanıcı listesi kendiliğinden yüklenmez (Firestore okuma kotası): butonla yüklenir
     }
     function renderGate(kind) {
