@@ -998,17 +998,20 @@
         if (t) { t.style.cursor = "pointer"; t.onclick = function () { location.href = "/icerikler/gunluk"; }; }
     }
     // Günün karıştırması siteden kaldırıldı: akşam hatırlatması kapalı (dailyNudge kullanılmıyor)
-    // Çekiliş: katıldığın çekilişin saati geldiyse (çekilişten 1 dk önce – 30 dk sonra) sitenin her sayfasında
-    // 15 sn'de bir bakılır; kazandıysan hemen uyarı çıkar (onay için 2 dakikan var)
+    // Çekiliş: katıldığın çekilişin saati geldiyse (çekiliş anından 10 dk sonrasına kadar) sitenin her sayfasında
+    // 30 sn'de bir bakılır; kazandıysan uyarı çıkar (onay için 2 dakikan var). Okuma kotası: katılımcı sayısı × yoklama
+    // olduğu için pencere dar, aralık seyrek; çekiliş sayfası zaten kendi yoklamasını yapar.
     var gwT = 0;
     function gwWatch() {
         clearInterval(gwT);
-        var j = parse(lsGet("ra-gw-joined")) || {}, now = Date.now(), ids = Object.keys(j).filter(function (k) { return now > j[k] - 60000 && now < j[k] + 1800000; });
+        var j = parse(lsGet("ra-gw-joined")) || {}, now = Date.now(), ids = Object.keys(j).filter(function (k) { return now > j[k] - 5000 && now < j[k] + 600000; });
         // sayfa açık kalırsa çekiliş saati gelince izlemeye başla
-        Object.keys(j).forEach(function (k) { var dt = j[k] - 60000 - now; if (dt > 0 && dt < 12 * 3600000) setTimeout(gwWatch, dt + 500); });
+        Object.keys(j).forEach(function (k) { var dt = j[k] - 5000 - now; if (dt > 0 && dt < 12 * 3600000) setTimeout(gwWatch, dt + 500); });
         if (!user || !ids.length || /\/cekilis/.test(location.pathname)) return;
         var shown = {};
         var tick = function () {
+            var t = Date.now(); ids = ids.filter(function (k) { return t < j[k] + 600000; });
+            if (!ids.length) { clearInterval(gwT); return; }
             ids.forEach(function (id) {
                 fetch(pubUrl("/giveaways/" + id)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
                     var f = (d && d.fields) || {}, w = f.w && f.w.stringValue, st = f.st && f.st.stringValue, cb = Date.parse((f.claimBy && f.claimBy.timestampValue) || "") || 0;
@@ -1021,7 +1024,7 @@
                 }).catch(function () {});
             });
         };
-        tick(); gwT = setInterval(tick, 15000);
+        tick(); gwT = setInterval(function () { if (document.visibilityState === "visible") tick(); }, 30000);
     }
     document.addEventListener("account-synced", function () { setTimeout(gwWatch, 1500); });
     function showToast(text) {

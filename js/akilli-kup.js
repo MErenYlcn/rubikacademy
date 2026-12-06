@@ -797,10 +797,10 @@
     function compPoll() {
         if (!comp) return;
         if (comp.live) {
-            // Canlı dinleme bazen (özellikle iPhone Safari'de) hata vermeden donuyor: oda belgesini 20 sn'de bir,
-            // yarışmacıları 60 sn'de bir doğrudan oku (okuma kotası için seyrek); canlı veriden farklıysa ona geç ve dinlemeyi yeniden kur
-            var now = Date.now(), wantP = now - (comp.chkP || 0) > 60000;
-            if (now - (comp.chk || 0) < 20000) { applyComp(comp.doc, comp.players); return; }
+            // Canlı dinleme bazen (özellikle iPhone Safari'de) hata vermeden donuyor: oda belgesini 60 sn'de bir,
+            // yarışmacıları 5 dk'da bir doğrudan oku (okuma kotası: bu yedek kontrol kişi sayısının karesiyle büyür); canlı veriden farklıysa ona geç ve dinlemeyi yeniden kur
+            var now = Date.now(), wantP = now - (comp.chkP || 0) > 300000;
+            if (now - (comp.chk || 0) < 60000) { applyComp(comp.doc, comp.players); return; }
             comp.chk = now; if (wantP) comp.chkP = now;
             var code0 = comp.code;
             Promise.all([apiAny(cPath(), { method: "GET" }), wantP ? apiAny(cPath("/p?pageSize=50"), { method: "GET" }) : null]).then(function (rs) {
@@ -830,7 +830,7 @@
             if (!comp || comp.live || comp.code !== code1) return;
             var t = Date.now(), changed = d0.updateTime !== comp.docUT;
             comp.docUT = d0.updateTime;
-            if (!changed && comp.players && t - (comp.pT || 0) < 20000) { applyComp(parseDoc(d0), comp.players); return; }
+            if (!changed && comp.players && t - (comp.pT || 0) < 60000) { applyComp(parseDoc(d0), comp.players); return; }
             comp.pT = t;
             return apiAny(cPath("/p?pageSize=50"), { method: "GET" }).then(function (r1) { return r1.ok ? r1.json() : {}; }).then(function (pd) {
                 if (!comp || comp.live || comp.code !== code1) return;
@@ -846,8 +846,8 @@
             if (!comp.watch && (!myP() || banned(comp.uid)) && prev.host) { var bn = banned(comp.uid); leaveComp(!bn); cMsg(bn ? "Yarışmadan çıkarıldın." : "Bağlantın koptuğu (sayfa kapandı ya da arka plana alındı) için odadan çıkarıldın. Bir sonraki turun hazırlık süresinde <b>Odana dön</b> ile geri dönebilirsin.", 1); return; }
             // sunucuda daha fazla süre varsa (ör. süre dolunca yazılan DNF) yerel kopyayı bırak
             var mp = myP(); if (comp.local && mp && timesOf(mp).length >= comp.local.t.length) comp.local = null;
-            // izleyici sayısı (ucuz sayım sorgusu) ve oda yöneticisi için bağlantı durumu: 30 sn'de bir
-            if (!comp.wT || Date.now() - comp.wT > 30000) {
+            // izleyici sayısı (ucuz sayım sorgusu) ve oda yöneticisi için bağlantı durumu: 60 sn'de bir (okuma kotası)
+            if (!comp.wT || Date.now() - comp.wT > 60000) {
                 comp.wT = Date.now();
                 countFresh(comp.code).then(function (n) {
                     if (!comp) return; n = Math.max(0, n - comp.players.length);
@@ -922,7 +922,7 @@
     }
     function startPoll() {
         clearInterval(compPollT);
-        compPollT = setInterval(function () { if (document.visibilityState === "visible") compPoll(); }, comp && comp.watch ? 6000 : 4000);
+        compPollT = setInterval(function () { if (document.visibilityState === "visible") compPoll(); }, comp && comp.watch ? 10000 : 6000);
     }
     // Son 75 sn'de kalp atışı yazan (açık) cihaz sayısı — tek okuma sayılan sayım sorgusu
     function countFresh(code) {
