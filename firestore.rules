@@ -181,7 +181,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(ck())
         && !('ok' in request.resource.data) && !('okBy' in request.resource.data) && !('okTs' in request.resource.data) && !('okNote' in request.resource.data)
         && request.resource.data.host == request.auth.uid
-        && request.resource.data.cap is int && request.resource.data.cap >= 8 && request.resource.data.cap <= 16
+        && request.resource.data.cap is int && request.resource.data.cap >= 8 && request.resource.data.cap <= 24
         && request.resource.data.ev in ['333', '222']
         && request.resource.data.name is string && request.resource.data.name.size() <= 40;
       // Sahip/admin her şeyi değiştirir (devretme ve moderatör atama dahil); moderatör yalnız tur alanlarını
@@ -194,7 +194,7 @@ service cloud.firestore {
         && request.resource.data.host is string && request.resource.data.host.size() > 0
         && (!('mods' in request.resource.data) || request.resource.data.mods.size() <= 600)
         && (!('ban' in request.resource.data) || request.resource.data.ban.size() <= 1500)
-        && request.resource.data.cap is int && request.resource.data.cap >= 8 && request.resource.data.cap <= 16
+        && request.resource.data.cap is int && request.resource.data.cap >= 8 && request.resource.data.cap <= 24
         && request.resource.data.R is string && request.resource.data.R.size() <= 200000
         && request.resource.data.scr is string && request.resource.data.scr.size() <= 1500;
       // Admin her zaman. Sonucu olan (en az bir tur bitmiş) oda onay için saklanır: yalnız admin siler.
