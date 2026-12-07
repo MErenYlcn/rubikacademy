@@ -253,7 +253,7 @@
     .ak-tab { padding: 9px 12px; font-size: 13.5px; }
 }
 </style>
-<link rel="stylesheet" href="/styles/oda.css?v=20261208c">
+<link rel="stylesheet" href="/styles/oda.css?v=20261209d">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
@@ -315,26 +315,28 @@
 </section>
 
 <section class="ok-gate-c box" id="dLobby">
-    <div class="dv-req" id="dReq">🧊 Düello yalnızca <b>Bluetooth akıllı küple</b> oynanır: önce yukarıdan küpünü bağla.</div>
+    <div class="dv-req ra-noico" id="dReq"><span class="dv-req-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg></span><span>Düello yalnızca <b>Bluetooth akıllı küple</b> oynanır. Önce yukarıdan küpünü bağla.</span></div>
     <div class="ok-lobby">
         <div>
-            <h2>➕ Oda kur</h2>
+            <h2>⚔️ Maç kur</h2>
             <label class="ok-lab">Maç türü</label>
             <div class="dv-modes" role="radiogroup" aria-label="Maç türü">
-                <label><input type="radio" name="dMode" value="1" checked><span><em>🔴🔵</em><b>1v1</b><small>Bire bir</small></span></label>
-                <label><input type="radio" name="dMode" value="2"><span><em>🔴🔴🔵🔵</em><b>2v2</b><small>2 kişilik takım</small></span></label>
-                <label><input type="radio" name="dMode" value="3"><span><em>🔴🔴🔴🔵🔵🔵</em><b>3v3</b><small>3 kişilik takım</small></span></label>
+                <label><input type="radio" name="dMode" value="1" checked><span><i class="dv-mvs ra-noico" aria-hidden="true"><i class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg></i><b>VS</b><i class="b"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg></i></i><b>1v1</b><small>Bire bir</small></span></label>
+                <label><input type="radio" name="dMode" value="2"><span><i class="dv-mvs ra-noico" aria-hidden="true"><i class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg></i><b>VS</b><i class="b"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg></i></i><b>2v2</b><small>2'ye 2 takım</small></span></label>
+                <label><input type="radio" name="dMode" value="3"><span><i class="dv-mvs ra-noico" aria-hidden="true"><i class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg></i><b>VS</b><i class="b"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21.5a8.2 8.2 0 0 1 16.4 0z"/></svg></i></i><b>3v3</b><small>3'e 3 takım</small></span></label>
             </div>
             <label class="ok-lab">Format</label>
             <div class="dv-fmt" role="radiogroup" aria-label="Maç formatı"><label><input type="radio" name="dFmt" value="3"><span>mo3<small>3 tur</small></span></label><label><input type="radio" name="dFmt" value="5" checked><span>ao5<small>5 tur</small></span></label><label><input type="radio" name="dFmt" value="12"><span>ao12<small>12 tur</small></span></label></div>
-            <button type="button" class="btn primary lg" id="dCreate" style="margin-top:16px;width:100%">⚔️ Oda kur</button>
+            <button type="button" class="btn primary lg" id="dCreate" style="margin-top:16px;width:100%">Maçı kur</button>
         </div>
-        <div>
-            <h2>🎟️ Odaya katıl</h2>
+        <div class="dv-joinc">
+            <h2>🎟️ Maça katıl</h2>
             <p class="muted" style="font-size:14px;line-height:1.6;margin-bottom:10px">Arkadaşının paylaştığı 5 haneli kodu yaz. Az kişili takıma otomatik oturursun; oda sahibi takımları değiştirebilir.</p>
             <div class="ok-code-in"><input id="dJoinIn" maxlength="5" placeholder="KOD" autocomplete="off" autocapitalize="characters" enterkeyhint="go"><button type="button" class="btn primary" id="dJoin">Katıl</button></div>
-            <div class="ok-how" style="margin-top:16px;font-size:13.5px">
-                <b>Takım süresi nasıl hesaplanır?</b><br>Örnek 2v2: Ali 10.00, Ayşe 14.00 çözerse takımın o turdaki süresi (10.00 + 14.00) / 2 = <b>12.00</b>. Takımdan biri DNF olursa takımın o turu DNF sayılır. Maç sonunda takım süreleriyle mo3 / ao5 / ao12 alınır.
+            <div class="dv-calc">
+                <b>Takım süresi nasıl hesaplanır?</b>
+                <div class="dv-calc-eq" dir="ltr"><span class="r">Ali 10.00</span><i>+</i><span class="r">Ayşe 14.00</span><i>÷ 2 =</i><span class="t">12.00</span></div>
+                <p>Takımdakilerin süreleri toplanıp kişi sayısına bölünür. Biri DNF olursa takımın o turu DNF sayılır. Maç sonunda takım süreleriyle mo3 / ao5 / ao12 alınır.</p>
             </div>
         </div>
     </div>
