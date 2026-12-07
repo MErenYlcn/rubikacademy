@@ -17,6 +17,7 @@
 
     function load() {
         var f = field(), box = $("rkList");
+        if (!cache[f]) try { var sv = JSON.parse(sessionStorage.getItem("rk-c:" + f) || "null"); if (sv && Date.now() - sv.t < 600000) cache[f] = sv.r; } catch (e) {}
         if (cache[f]) return render(cache[f]);
         box.innerHTML = '<div class="rk-empty"><span class="rk-spin"></span>Yükleniyor…</div>';
         var q = { structuredQuery: { from: [{ collectionId: "records" }],
@@ -30,7 +31,8 @@
                     var d = x.document, fl = d.fields || {}, g = function (k) { return fl[k] ? (fl[k].stringValue != null ? fl[k].stringValue : +fl[k].integerValue) : null; };
                     return { uid: d.name.split("/").pop(), name: g("name") || "Cuber", t: g(f), n: g("n") || 0, w: g("w") || 0 };
                 });
-                cache[f] = rows; if (field() === f) render(rows);
+                cache[f] = rows; try { sessionStorage.setItem("rk-c:" + f, JSON.stringify({ t: Date.now(), r: rows })); } catch (e) {} // 10 dk (okuma kotası)
+                if (field() === f) render(rows);
             })
             .catch(function () { if (field() === f) box.innerHTML = '<div class="rk-empty">Rekorlar yüklenemedi. <button type="button" class="rk-more" id="rkRetry">Tekrar dene</button></div>'; if ($("rkRetry")) $("rkRetry").onclick = load; });
     }

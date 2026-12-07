@@ -856,12 +856,16 @@
             // sunucuda daha fazla süre varsa (ör. süre dolunca yazılan DNF) yerel kopyayı bırak
             var mp = myP(); if (comp.local && mp && timesOf(mp).length >= comp.local.t.length) comp.local = null;
             // izleyici sayısı (ucuz sayım sorgusu) ve oda yöneticisi için bağlantı durumu: 60 sn'de bir (okuma kotası)
-            if (!comp.wT || Date.now() - comp.wT > 60000) {
-                comp.wT = Date.now();
+            // okuma kotası: oda yöneticisinin bağlantı kontrolü (kişi başı 1 okuma) 2 dk'da, izleyici sayımı 3 dk'da bir
+            if (!comp.cT || Date.now() - comp.cT > 180000) {
+                comp.cT = Date.now();
                 countFresh(comp.code).then(function (n) {
                     if (!comp) return; n = Math.max(0, n - comp.players.length);
                     comp.watchers = n; var w = $("cWatch"); if (w) w.innerHTML = ic("eye") + n + " kişi izliyor";
                 });
+            }
+            if (!comp.wT || Date.now() - comp.wT > 120000) {
+                comp.wT = Date.now();
                 if (isHost()) apiAny(cPath("/w?pageSize=60"), { method: "GET" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (wd) {
                     if (!comp) return; comp.seen = {};
                     (wd.documents || []).forEach(function (x) { comp.seen[x.name.split("/").pop()] = Date.parse(((x.fields || {}).ts || {}).timestampValue || "") || 0; });

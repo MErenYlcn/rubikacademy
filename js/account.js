@@ -425,8 +425,9 @@
     // Başka cihazda (ör. mobil uygulama) yeni kayıt var mı? Tek belge okur; varsa tam senkron yapar.
     // Önceden tam senkron 6 saatte bir olduğu için uygulamadaki çözümler siteye saatlerce geçmiyordu.
     var lastCheck = 0;
-    function checkRemote() {
-        if (!user || syncing || !synced1 || Date.now() - lastCheck < 45000) return;
+    // Başka cihazda değişiklik var mı (1 okuma): sayfa açık dururken 10 dk'da, sayfaya/uygulamaya dönünce en sık 2 dk'da bir
+    function checkRemote(gap) {
+        if (!user || syncing || !synced1 || Date.now() - lastCheck < (gap || 600000)) return;
         var meta = loadMeta(); if (meta.uid !== user.uid) return;
         lastCheck = Date.now();
         api("/users/" + user.uid + "/kv/" + STAMP_KEY, { method: "GET" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
@@ -531,7 +532,7 @@
         if (meta.uid === user.uid && !every("sync", 6 * 3600000)) {
             synced1 = true;
             try { document.dispatchEvent(new CustomEvent("account-synced", { detail: { applied: 0, quick: true } })); } catch (e) {}
-            checkRemote();
+            checkRemote(120000);
         } else fullSync();
         clearInterval(pushTimer);
         pushTimer = setInterval(function () { pushChanged(false); }, 20000);
@@ -539,7 +540,7 @@
     function stopSync() { clearInterval(pushTimer); synced1 = false; }
     document.addEventListener("visibilitychange", function () {
         if (document.visibilityState === "hidden") pushChanged(true);
-        else { checkRemote(); beat(); } // uygulama/sekme geri açılınca: diğer cihazdaki değişiklikleri al, çevrimiçi göster
+        else { checkRemote(120000); beat(); } // uygulama/sekme geri açılınca: diğer cihazdaki değişiklikleri al, çevrimiçi göster
     });
     window.addEventListener("pagehide", function () { pushChanged(true); });
 
@@ -957,8 +958,10 @@
     function setMemberCount(n, field) { if (!isAdmin()) return Promise.resolve(false); field = field || "members"; var f = {}; f[field] = { integerValue: String(n) }; return api("/config/site?updateMask.fieldPaths=" + field, { method: "PATCH", body: JSON.stringify({ fields: f }) }).then(function (r) { return r.ok; }, function () { return false; }); }
     function setMaintenance(on, msg) { if (!isAdmin()) return Promise.resolve(false); return api("/config/site?updateMask.fieldPaths=maintenance&updateMask.fieldPaths=msg", { method: "PATCH", body: JSON.stringify({ fields: { maintenance: { booleanValue: !!on }, msg: { stringValue: String(msg || "").slice(0, 300) } } }) }).then(function (r) { return r.ok; }); }
     // En yeni duyurular (sıralı ve sınırlı sorgu: tüm koleksiyonu okumaz)
-    function latestBroadcasts(n) {
+    // after (ms): yalnız bundan sonra oluşturulanlar — yeni duyuru yoksa sorgu tek okuma tutar
+    function latestBroadcasts(n, after) {
         var q = { structuredQuery: { from: [{ collectionId: "broadcasts" }], orderBy: [{ field: { fieldPath: "ts" }, direction: "DESCENDING" }], limit: n } };
+        if (after) q.structuredQuery.where = { fieldFilter: { field: { fieldPath: "ts" }, op: "GREATER_THAN", value: { timestampValue: new Date(after).toISOString() } } };
         return fetch(pubUrl(":runQuery"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) })
             .then(function (r) { return r.ok ? r.json() : []; })
             .then(function (a) { return (a || []).map(function (x) { return x.document; }).filter(Boolean); })
@@ -968,7 +971,7 @@
     function fetchNotes() {
         var out = [], seenB = 0; try { seenB = +(lsGet("ra-bcast-seen") || 0); } catch (e) {}
         // ücretsiz veritabanı kotası için: yalnız en yeni 8 duyuru, 30 dakikada bir
-        var pB = !every("bcast", 30 * 60000) ? Promise.resolve() : latestBroadcasts(8).then(function (docs) { docs.forEach(function (d) { var f = d.fields || {}, ts = effTs(f), txt = (f.text && f.text.stringValue) || ""; if (ts > seenB && ts <= Date.now() && txt) out.push({ id: "b:" + ts, text: txt, ts: ts }); }); });
+        var pB = !every("bcast", 30 * 60000) ? Promise.resolve() : latestBroadcasts(8, seenB ? seenB - 14 * 86400000 : Date.now() - 30 * 86400000).then(function (docs) { docs.forEach(function (d) { var f = d.fields || {}, ts = effTs(f), txt = (f.text && f.text.stringValue) || ""; if (ts > seenB && ts <= Date.now() && txt) out.push({ id: "b:" + ts, text: txt, ts: ts }); }); });
         var pN = user && every("notes", 30 * 60000) ? api("/users/" + user.uid + "/notifications?pageSize=20", { method: "GET" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
             var seen = {}; try { (JSON.parse(lsGet("ra-note-seen")) || []).forEach(function (x) { seen[x] = 1; }); } catch (e) {}
             ((d && d.documents) || []).forEach(function (x) { var id = x.name.split("/").pop(), f = x.fields || {}, txt = (f.text && f.text.stringValue) || "", ts = effTs(f); if (!seen[id] && txt && ts <= Date.now()) out.push({ id: "n:" + id, text: txt, ts: ts }); });

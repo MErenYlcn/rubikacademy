@@ -98,17 +98,13 @@
         duel = { code: c, doc: null, me: -1, seenRound: -1, shown: "", lastX: "" };
         try { history.replaceState(null, "", "?duel=" + c); } catch (e) {}
         $("dLobby").hidden = true; $("dRoom").hidden = false; $("dTableBox").hidden = false; msg(""); document.documentElement.classList.add("ok-inroom");
-        poll(); schedule();
-    }
-    function schedule() {
-        if (!duel) return;
-        clearTimeout(duel.pollT);
-        var ms = duel.doc && duel.doc.st === "run" ? 1500 : 2500;
-        duel.pollT = setTimeout(function () { if (document.visibilityState === "visible") poll(); schedule(); }, ms);
+        // canlı dinleme: maç belgesi yalnız değişince okunur (eskiden 1,5 sn'de bir okunuyordu)
+        var code = c;
+        duel.w = K.watch("/duels/" + c, function (d) { if (duel && duel.code === code) onDoc(d); }, 4000);
     }
     function leaveUi() {
         if (!duel) return;
-        clearTimeout(duel.pollT); clearTimeout(duel.advT); duel = null;
+        if (duel.w) duel.w.stop(); clearTimeout(duel.advT); duel = null;
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
         $("dLobby").hidden = false; $("dRoom").hidden = true; $("dTableBox").hidden = true; closeFinal(); document.documentElement.classList.remove("ok-inroom");
         if (window.AkilliKup) AkilliKup.setScramble("");
@@ -123,11 +119,10 @@
             leaveUi();
         });
     }
-    function poll() {
-        if (!duel) return;
-        var code = duel.code;
-        K.getDoc("/duels/" + code).then(function (d) {
-            if (!duel || duel.code !== code) return;
+    // yazdıktan sonra ayrıca okumaya gerek yok: değişiklik canlı dinlemeyle gelir (yalnız yedek yoklamadaysa hemen bak)
+    function poll() { if (duel && duel.w && duel.w.polling && duel.w.polling()) duel.w.refresh(); }
+    function onDoc(d) {
+        {
             if (!d) { leaveUi(); K.ask("Oda kapatıldı.", "Tamam"); return; }
             var was = duel.me;
             duel.doc = d; duel.me = mySlot(d);
@@ -136,7 +131,7 @@
             if (d.st !== "run" && duel.seenRound !== -1) { duel.seenRound = -1; if (window.AkilliKup) AkilliKup.setScramble(""); }
             hostTick(d);
             render(d);
-        }).catch(function () {});
+        }
     }
     // Oda sahibi: tur bitince 3 sn sonra sıradaki tura geçer; son tur bitince maçı bitirir
     function hostTick(d) {
@@ -221,7 +216,7 @@
         scrambling: function (p, n) { if (canSolve()) setX("karıştırıyor"); },
         ready: function () { if (canSolve()) setX("hazır ✓"); },
         start: function () { if (canSolve()) setX("çözüyor"); },
-        stage: function (t) { if (canSolve()) setX("çözüyor · " + t); },
+        stage: function () {}, // aşama (Cross/F2L/…) yazılmaz: her yazma maçtaki herkese 1 okuma
         done: function (ms) { if (canSolve()) submit(ms); },
         dnf: function (dnf, ms) { setDnf(dnf, ms); },
         conn: function (on) {
@@ -355,7 +350,6 @@
             $("dJoinIn").value = q.toUpperCase().slice(0, 5); pendingJoin = q.toUpperCase();
             setTimeout(function () { if (!duel && pendingJoin) { if (K.signedIn()) join(pendingJoin); else if (!(Account.isPending && Account.isPending())) msg("Düelloya katılmak için giriş yap ve küpünü bağla.", 1); } }, 1200);
         }
-        document.addEventListener("visibilitychange", function () { if (duel && document.visibilityState === "visible") poll(); });
     }
     // şimdilik yalnız tester rolündekiler (OdaKit.gate)
     function boot() { K.gate(init); }

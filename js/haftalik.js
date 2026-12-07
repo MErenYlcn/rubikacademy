@@ -9,7 +9,9 @@
     "use strict";
     var K = window.OdaKit, $ = K.$, esc = K.esc, fmt = K.fmt;
     var H = 3600000, D = 86400000, TR = 3 * H, N = 5, EV = "333";
-    var POLL_OPEN = 10000, HB_MS = 25000, LIVE_MS = 75000;
+    // okuma kotası: herkes tek belgeyi okur; canlı dinleme burada pahalı (her katılımcının her yazması tüm izleyicilere 1 okuma),
+    // o yüzden yavaş yoklama: izleyen başına 30 sn'de 1 okuma. "Buradayım" yazısı 90 sn'de bir.
+    var POLL_OPEN = 30000, HB_MS = 90000, LIVE_MS = 200000, lastPoll = 0, lastW = 0;
 
     /* ---------- takvim (Türkiye saati, UTC+3, yaz saati yok) ---------- */
     var weekend = HaftaTakvim.weekend, info = HaftaTakvim.info;
@@ -47,6 +49,7 @@
     /* ---------- yoklama ---------- */
     function load(w) { return K.getDoc("/weekly/" + w.id).catch(function () { return null; }); }
     function poll() {
+        lastPoll = Date.now();
         return load(cur).then(function (o) {
             doc = o || { L: {} };
             var me = K.uid(), e = me && doc.L && doc.L[me];
@@ -64,7 +67,7 @@
     function entry(s) { return { n: K.myName(), t: K.joinList(mine), s: s || "", z: new Date() }; }
     function writeMe(s) {
         if (!mine || !isOpen()) return Promise.resolve();
-        var f = {}; f["L." + K.uid()] = entry(s);
+        var f = {}; f["L." + K.uid()] = entry(s); lastW = Date.now();
         if (doc) { doc.L = doc.L || {}; doc.L[K.uid()] = entry(s); doc.L[K.uid()].z = Date.now(); }
         return K.patch("/weekly/" + cur.id, f).then(function (r) { if (!r.ok) K.toast(r.status === 403 ? "Yarışma kapalı ya da kaydedilemedi." : "Kaydedilemedi (" + r.status + ")"); }, function () { K.toast("Bağlantı hatası: süre kaydedilemedi, tekrar denenecek."); setTimeout(function () { writeMe(lastStatus); }, 4000); });
     }
@@ -82,7 +85,7 @@
             onDone: function (ms, pen) { addSolve({ ms: ms, pen: pen }); }
         });
         status(mine.length >= N ? "bitti" : "hazır");
-        clearInterval(hbT); hbT = setInterval(function () { if (document.visibilityState === "visible" && joined && mine.length < N) writeMe(lastStatus); }, HB_MS);
+        clearInterval(hbT); hbT = setInterval(function () { if (document.visibilityState === "visible" && joined && mine.length < N && Date.now() - lastW > HB_MS - 10000) writeMe(lastStatus); }, 30000);
         render();
         setTimeout(function () { $("wPlay").scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
     }
@@ -207,7 +210,7 @@
             if (o !== wasOpen) { wasOpen = o; joined = joined && o; if (!o) { prev = cur; prevDoc = doc; cur = weekend(Date.now()); } else { mine = null; poll(); } render(); }
         }, 1000);
         if (window.Account && Account.onChange) Account.onChange(function (u) { if (u && mine == null && isOpen()) poll(); renderHero(); });
-        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && isOpen()) { poll(); if (joined && mine && mine.length < N) writeMe(lastStatus); } });
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && isOpen()) { if (Date.now() - lastPoll > 15000) poll(); if (joined && mine && mine.length < N && Date.now() - lastW > 60000) writeMe(lastStatus); } });
     }
     // şimdilik yalnız tester rolündekiler (OdaKit.gate)
     function boot() { K.gate(init); }

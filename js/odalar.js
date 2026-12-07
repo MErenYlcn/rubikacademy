@@ -9,7 +9,7 @@
     var K = window.OdaKit, $ = K.$, esc = K.esc, fmt = K.fmt;
     // bulmaca görselleri antrenördekilerle aynı (js/puzzle-icons.js)
     function evIc(id) { return window.PuzzleIcon ? PuzzleIcon(id) : ""; }
-    var MINE_KEY = "oda-mine-v1", POLL_MS = 3500, HB_MS = 25000, LIVE_MS = 70000, MAX_ROWS = 200;
+    var MINE_KEY = "oda-mine-v1", HB_MS = 120000, LIVE_MS = 300000, MAX_ROWS = 200;
     var room = null; // { code, doc, list (benim süreler), pollT, hbT, busy }
     var timer = null, bt = null;
 
@@ -143,14 +143,16 @@
             onDone: function (ms) { document.documentElement.classList.remove("ok-running"); addSolve({ ms: ms, pen: "" }); },
             onDrop: function () { document.documentElement.classList.remove("ok-running"); addSolve({ ms: 0, pen: "dnf" }); K.toast("Bağlantı koptu: çözüm DNF sayıldı."); }
         });
-        poll(true);
-        clearInterval(room.pollT); room.pollT = setInterval(function () { if (document.visibilityState === "visible") poll(); }, POLL_MS);
-        clearInterval(room.hbT); room.hbT = setInterval(function () { if (document.visibilityState === "visible") writeMe(lastStatus); }, HB_MS);
+        // canlı dinleme: oda belgesi yalnız değişince okunur (eskiden 3,5 sn'de bir okunuyordu).
+        // "Buradayım" yazısı 2 dakikada bir: her yazma odadaki herkese 1 okuma olduğu için seyrek
+        var code0 = room.code, first = true;
+        room.w = K.watch("/rooms/" + code0, function (o) { if (room && room.code === code0) { onDoc(o, first); first = false; } }, 8000);
+        clearInterval(room.hbT); room.hbT = setInterval(function () { if (document.visibilityState === "visible" && Date.now() - (room.lastW || 0) > HB_MS - 10000) writeMe(lastStatus); }, 30000);
         window.scrollTo({ top: 0 });
     }
     function leave(stay) {
         if (!room) return;
-        clearInterval(room.pollT); clearInterval(room.hbT);
+        if (room.w) room.w.stop(); clearInterval(room.hbT);
         var code = room.code; room = null;
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
         $("rRoom").hidden = true; $("rLobby").hidden = false; $("okIntro").hidden = false;
@@ -160,11 +162,11 @@
         if (!stay) { renderMine(); loadList(); }
         return code;
     }
-    function poll(first) {
-        if (!room) return;
+    // yazdıktan sonra ayrıca okumaya gerek yok: değişiklik canlı dinlemeyle gelir (yalnız yedek yoklamadaysa hemen bak)
+    function poll() { if (room && room.w && room.w.polling()) room.w.refresh(); }
+    function onDoc(o, first) {
         var code = room.code;
-        K.getDoc("/rooms/" + code).then(function (o) {
-            if (!room || room.code !== code) return;
+        {
             if (!o) { leave(); forget(code); renderMine(); K.ask("Bu oda silinmiş.", "Tamam"); return; }
             var me = K.uid(), M = o.M || {};
             if (!M[me] && !room.busy) {
@@ -174,13 +176,13 @@
             room.doc = o;
             if (room.list == null) room.list = K.listOf(M[me] ? M[me].t : "");
             render();
-        }).catch(function () {});
+        }
     }
     function myEntry(s) { return { n: K.myName(), t: K.joinList(room.list), s: s || "", z: new Date() }; }
     function writeMe(s) {
         if (!room || !room.list) return Promise.resolve();
         var f = {}; f["M." + K.uid()] = myEntry(s); f.ts = new Date();
-        room.busy++;
+        room.busy++; room.lastW = Date.now();
         return K.patch("/rooms/" + room.code, f).then(function (r) { room && room.busy--; if (!r.ok && r.status === 403) K.toast("Kaydedilemedi: odadan çıkarılmış olabilirsin."); }, function () { room && room.busy--; K.toast("Bağlantı hatası, tekrar denenecek."); });
     }
     var lastStatus = "";
@@ -317,7 +319,7 @@
         if (q) {
             if (K.signedIn()) join(q); else { pending = q; setTimeout(function () { if (pending && !K.signedIn() && !(Account.isPending && Account.isPending())) msg("Odaya girmek için giriş yap.", 1); }, 1500); }
         }
-        document.addEventListener("visibilitychange", function () { if (room && document.visibilityState === "visible") { poll(); writeMe(lastStatus === "çözüyor" ? "" : lastStatus); } });
+        document.addEventListener("visibilitychange", function () { if (room && document.visibilityState === "visible") { writeMe(lastStatus === "çözüyor" ? "" : lastStatus); } });
     }
     // şimdilik yalnız tester rolündekiler (OdaKit.gate)
     function boot() { K.gate(init); }

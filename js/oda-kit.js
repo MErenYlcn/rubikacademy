@@ -165,6 +165,52 @@
         return api(path + "?" + q, { method: "PATCH", body: JSON.stringify({ fields: body }) });
     }
     function getDoc(path) { return api(path).then(function (r) { if (r.status === 404) return null; if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { return d ? parseDoc(d) : null; }); }
+    // Canlı dinleme (Firestore SDK): belge yalnız DEĞİŞİNCE okunur (yoklamada her bakış 1 okuma).
+    // cb(obj | null): null = belge silindi. SDK yüklenemezse ya da dinleme koparsa yavaş yoklamaya düşer.
+    // Bazı tarayıcılarda (iPhone Safari) dinleme hata vermeden donabiliyor: 90 sn'de bir ve sayfaya dönünce tek okumalık yedek kontrol.
+    function snapVal(v) {
+        if (v == null) return null;
+        if (typeof v.toMillis === "function") return v.toMillis();
+        if (Array.isArray(v)) return v.map(snapVal);
+        if (typeof v === "object") { var o = {}; Object.keys(v).forEach(function (k) { o[k] = snapVal(v[k]); }); return o; }
+        return v;
+    }
+    function watch(path, cb, fallbackMs) {
+        var stopped = false, unsub = null, pollT = 0, chkT = 0, last = 0, lastSig = "";
+        var parts = path.replace(/^\//, "").split("/");
+        function give(o, sig) { if (stopped) return; last = Date.now(); if (sig != null) lastSig = sig; cb(o); }
+        function getOnce() {
+            return getDoc(path).then(function (o) {
+                if (stopped) return;
+                var sig = o ? JSON.stringify(o, function (k, v) { return k === "_up" || k === "_id" ? undefined : v; }) : "null";
+                if (sig !== lastSig) give(o, sig); else last = Date.now();
+            }).catch(function () {});
+        }
+        function poll() { clearInterval(pollT); pollT = setInterval(function () { if (document.visibilityState === "visible") getOnce(); }, fallbackMs || 6000); }
+        function onVis() { if (!stopped && document.visibilityState === "visible" && Date.now() - last > 20000) getOnce(); }
+        document.addEventListener("visibilitychange", onVis);
+        chkT = setInterval(function () { if (!pollT && document.visibilityState === "visible" && Date.now() - last > 90000) getOnce(); }, 30000);
+        var A = window.Account, gotSnap = false;
+        getOnce(); // ilk çizim beklemesin (SDK yüklenmesi birkaç saniye sürebilir)
+        if (!(A && A.firestore)) poll();
+        else A.firestore().then(function (F) {
+            if (stopped) return;
+            // dinleme 12 sn içinde hiç veri getirmezse (ağ akışı engelli olabilir) yoklamaya geç; sonra gelirse yoklama durur
+            setTimeout(function () { if (!stopped && !gotSnap && !pollT) poll(); }, 12000);
+            unsub = F.fs.onSnapshot(F.fs.doc.apply(null, [F.db].concat(parts)), function (s) {
+                if (!s.exists() && s.metadata && s.metadata.fromCache) return; // bağlantı yokken "yok" sayma
+                gotSnap = true; if (pollT) { clearInterval(pollT); pollT = 0; }
+                var o = null;
+                if (s.exists()) { o = snapVal(s.data() || {}); o._id = s.id; }
+                give(o, o ? JSON.stringify(o, function (k, v) { return k === "_up" || k === "_id" ? undefined : v; }) : "null");
+            }, function () { unsub = null; gotSnap = false; if (!stopped) { getOnce(); poll(); } });
+        }, function () { if (!stopped) poll(); });
+        return {
+            stop: function () { stopped = true; clearInterval(pollT); clearInterval(chkT); document.removeEventListener("visibilitychange", onVis); if (unsub) try { unsub(); } catch (e) {} },
+            refresh: getOnce,
+            polling: function () { return !!pollT; }
+        };
+    }
     function code5() { var a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = ""; for (var i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
 
     /* ---------- timer ---------- */
@@ -313,7 +359,7 @@
         gate: gate,
         DNF: DNF, esc: esc, $: $, fmt: fmt, fmtR: fmtR, parseTok: parseTok, tok: tok, listOf: listOf, joinList: joinList, val: val, aoN: aoN, stats: stats, parseInput: parseInput,
         EVENTS: EVENTS, evInfo: evInfo, scramble: scramble, scrHtml: scrHtml, withSeed: withSeed, hash: hash,
-        api: api, patch: patch, getDoc: getDoc, enc: enc, dec: dec, parseDoc: parseDoc, fieldsOf: fieldsOf, signedIn: signedIn, uid: uid, myName: myName, code5: code5,
+        api: api, patch: patch, getDoc: getDoc, watch: watch, enc: enc, dec: dec, parseDoc: parseDoc, fieldsOf: fieldsOf, signedIn: signedIn, uid: uid, myName: myName, code5: code5,
         Timer: Timer, ask: ask, toast: toast, copy: copy, ago: ago
     };
 })();

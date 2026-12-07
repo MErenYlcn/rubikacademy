@@ -186,7 +186,10 @@
     function loadList() {
         // çekiliş listesi herkese açık: oturum anahtarı beklenmeden doğrudan okunur
         var url = ROOT + "/giveaways?pageSize=60&key=" + encodeURIComponent(cfg.apiKey);
-        return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { cacheSet("list", d); return d; }, function (e) {
+        // okuma kotası: liste (çekiliş başına 1 okuma) bu cihazda 3 dakika tekrar okunmaz; açılan çekilişin kendisi her zaman taze okunur
+        var c0 = cacheGet("list"), t0 = +(cacheGet("listT") || 0);
+        var get = c0 && c0.documents && Date.now() - t0 < 180000 ? Promise.resolve({ ok: true, json: function () { return c0; }, cached: true }) : fetch(url);
+        return get.then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) { if (d !== c0) { cacheSet("list", d); cacheSet("listT", Date.now()); } return d; }, function (e) {
             var c = cacheGet("list"); if (c) { S.stale = true; return c; }
             // veritabanı kotası dolduysa sitedeki yedek liste
             return backup().then(function (b) { if (b) { S.stale = true; return b; } throw e; });
