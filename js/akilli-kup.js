@@ -1877,7 +1877,6 @@
         if (!supported()) {
             $("akNoBt").hidden = false; $("akConnect").disabled = true;
             if (window.RA_BT_UPDATE) $("akNoBt").textContent = "Uygulaman Bluetooth'u desteklemeyen eski bir sürüm. Akıllı küp için Rubik Academy uygulamasını Play Store'dan güncelle.";
-            if (window.RABtHelp) RABtHelp($("akNoBt"));
         }
         $("akConnect").onclick = connect;
         $("akDisc").onclick = disconnect;
