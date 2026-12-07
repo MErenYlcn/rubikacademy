@@ -21,10 +21,11 @@
         var box = o.box, conn = null, sub = null, cube = null, known = false;
         var phase = "off", scr = "", moves = [], prefix = [], prog = 0, dev = [], t0 = 0, raf = 0, SOLVED = null;
         box.innerHTML = '<div class="obt"><span class="obt-ic" aria-hidden="true">📶</span><div class="obt-tx"><b>Akıllı küp</b><small class="obt-st">' +
-            (supported() ? "Bağlı değil" : "Bu tarayıcı Bluetooth desteklemiyor (Chrome / Edge kullan).") + '</small></div>' +
+            (supported() ? "Bağlı değil" : window.RA_BT_UPDATE ? "Uygulaman eski sürüm: Bluetooth için güncelle ya da Chrome'da aç." : "Bu tarayıcı Bluetooth desteklemiyor (Chrome / Edge kullan).") + '</small></div>' +
             '<button type="button" class="btn sm obt-reset" hidden title="Küpüm şu an çözülmüş">↺ Çözülmüş</button>' +
             '<button type="button" class="btn sm primary obt-go"' + (supported() ? "" : " disabled") + '>Bağla</button></div>';
         var st = box.querySelector(".obt-st"), go = box.querySelector(".obt-go"), rs = box.querySelector(".obt-reset");
+        if (!supported() && window.RABtHelp) RABtHelp(box);
         function state(t) { st.innerHTML = t; }
         function newCube() { if (!window.Cube) return null; var c = new Cube(); if (!SOLVED) SOLVED = c.asString(); return c; }
         function prepare() {

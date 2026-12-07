@@ -421,6 +421,7 @@
             el("btConnect").style.display = "none";
             bar.classList.add("has-msg");
             st.textContent = txt(window.RA_BT_UPDATE ? "bt_unsup_app" : isIOS() ? "bt_unsup_ios" : "bt_unsupported");
+            if (window.RABtHelp) RABtHelp(st);
             return;
         }
         if (connecting) bar.classList.add("has-msg");

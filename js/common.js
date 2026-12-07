@@ -42,6 +42,21 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
     // WebView'de Web Bluetooth yok: akıllı küp / akıllı timer için navigator.bluetooth'un kullanılan kısmını yerel köprüyle (Ble.java) taklit et
     // Eski uygulama sürümünde Bluetooth köprüsü yok: sayfalar "uygulamayı güncelle" desin
     if (!N.ble && !navigator.bluetooth) window.RA_BT_UPDATE = true;
+    // Eski sürümde iki çıkış: Play Store'dan güncelle ya da aynı sayfayı Chrome'da aç (Chrome Web Bluetooth destekler)
+    if (window.RA_BT_UPDATE) window.RABtHelp = function (box) {
+        if (!box || box.querySelector(".ra-bthelp")) return;
+        function open(u) { try { N.openExternal("x", u); } catch (e) { location.href = u; } }
+        var w = document.createElement("span"); w.className = "ra-bthelp";
+        w.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:10px";
+        var bs = "font:700 13px Inter,sans-serif;padding:8px 14px;border-radius:10px;border:0;cursor:pointer;";
+        var a = document.createElement("button"); a.type = "button"; a.textContent = "Uygulamayı güncelle";
+        a.style.cssText = bs + "background:#01875f;color:#fff";
+        a.onclick = function () { open("market://details?id=fun.rubikacademy.app"); };
+        var b = document.createElement("button"); b.type = "button"; b.textContent = "Chrome'da aç";
+        b.style.cssText = bs + "background:#4285f4;color:#fff";
+        b.onclick = function () { open("intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;end"); };
+        w.appendChild(a); w.appendChild(b); box.appendChild(w);
+    };
     if (N.ble && !navigator.bluetooth) (function () {
         function fail(n) { try { return new DOMException(n, /Error$/.test(n) ? n : "NetworkError"); } catch (e) { var x = new Error(n); x.name = n; return x; } }
         function ble(o) { return call("ble", o).then(function (r) { if (!r || r.err) { var e = fail(r ? r.err : "NetworkError"); e.code2 = r && r.err; throw e; } return r; }); }
