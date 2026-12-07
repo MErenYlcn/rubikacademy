@@ -46,6 +46,11 @@ import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
 
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.play.core.appupdate.AppUpdateManager;
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
+import com.google.android.play.core.appupdate.AppUpdateOptions;
+import com.google.android.play.core.install.model.AppUpdateType;
+import com.google.android.play.core.install.model.UpdateAvailability;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.messaging.FirebaseMessaging;
@@ -64,7 +69,7 @@ import java.util.List;
 public class MainActivity extends Activity {
     static final String HOST = "rubikacademy.fun";
     static final String HOME = "https://" + HOST + "/?source=app";
-    static final int RQ_FILE = 11, RQ_PERM = 12, RQ_NOTIF = 13, RQ_BLE = 14;
+    static final int RQ_FILE = 11, RQ_PERM = 12, RQ_NOTIF = 13, RQ_BLE = 14, RQ_UPDATE = 15;
 
     WebView web;
     FrameLayout root;
@@ -72,6 +77,8 @@ public class MainActivity extends Activity {
     PermissionRequest pendingPerm;
     String pendingPushId;
     Ble ble;
+    AppUpdateManager updater;
+    boolean updateAsked; // bu açılışta güncelleme bir kez sorulur; vazgeçilirse bir sonraki açılışta yine sorulur
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -119,6 +126,7 @@ public class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
         ble = new Ble(this);
         web.addJavascriptInterface(new Bridge(), "RAAppNative");
+        checkUpdate(false);
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -243,6 +251,29 @@ public class MainActivity extends Activity {
     }
 
     boolean has(String p) { return ContextCompat.checkSelfPermission(this, p) == PackageManager.PERMISSION_GRANTED; }
+
+    // Play Store'da yeni sürüm varsa tam ekran güncelleme ekranını aç (uygulama Play'den yüklendiyse çalışır)
+    void checkUpdate(boolean resumeOnly) {
+        try {
+            if (updater == null) updater = AppUpdateManagerFactory.create(this);
+            updater.getAppUpdateInfo().addOnSuccessListener(info -> {
+                int a = info.updateAvailability();
+                boolean resume = a == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS;
+                boolean fresh = a == UpdateAvailability.UPDATE_AVAILABLE && !resumeOnly && !updateAsked;
+                if ((resume || fresh) && info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)) {
+                    updateAsked = true;
+                    try { updater.startUpdateFlowForResult(info, this, AppUpdateOptions.defaultOptions(AppUpdateType.IMMEDIATE), RQ_UPDATE); }
+                    catch (Exception ignored) { }
+                }
+            });
+        } catch (Throwable ignored) { }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        checkUpdate(true); // güncelleme yarıda kaldıysa (uygulamadan çıkıldıysa) kaldığı yerden sürdür
+    }
 
     @Override
     protected void onDestroy() {
