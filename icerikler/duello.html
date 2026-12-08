@@ -93,6 +93,10 @@
 /* mini süre ekranı */
 .ak-mini { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 1900; opacity: 0; transition: opacity .2s; }
 .ak-mini.show { opacity: 1; pointer-events: auto; background: rgba(0,0,0,.35); }
+/* çözüm bitince süre kısa süre görünür, kendiliğinden kapanır; arkası tıklanabilir kalır, ✕ gerekmez */
+.ak-mini.show.done { pointer-events: none; background: transparent; }
+.ak-mini.show.done .ak-mini-box { pointer-events: auto; cursor: pointer; }
+.ak-mini.done .ak-x { display: none; }
 .ak-mini-box { position: relative; min-width: min(420px, 90vw); padding: 26px 22px 18px; border-radius: 26px; background: var(--surface); border: var(--card-bw) solid var(--card-border); box-shadow: var(--shadow-hover); text-align: center; transform: scale(.92); transition: transform .2s; touch-action: none; }
 .ak-mini.show .ak-mini-box { transform: none; }
 .ak-mini.run .ak-mini-dnf, .ak-mini.run .ak-x { display: none; }
@@ -418,7 +422,7 @@
 <script src="/js/oda-kit.js?v=20261214a"></script>
 <script>window.AK_PAGE = "duel";</script>
 <script src="/js/cube-view.js?v=20261212b"></script>
-<script src="/js/duello.js?v=20261212a"></script>
-<script src="/js/akilli-kup.js?v=20261213a"></script>
+<script src="/js/duello.js?v=20261214a"></script>
+<script src="/js/akilli-kup.js?v=20261214a"></script>
 </body>
 </html>

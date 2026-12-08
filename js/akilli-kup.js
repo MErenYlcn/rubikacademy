@@ -215,7 +215,7 @@
     function miniShow(state) {
         var m = $("akMini"); clearTimeout(miniT);
         m.className = "ak-mini show " + (state || "") + (tab === "comp" && comp && comp.mode !== "bt" ? " nobt" : "");
-        if (state === "done") miniT = setTimeout(miniHide, 2600);
+        if (state === "done") miniT = setTimeout(miniHide, 1800);
     }
     function miniHide() { clearTimeout(miniT); $("akMini").className = "ak-mini"; }
     /* ---------- son çözüm + DNF ---------- */
@@ -1899,6 +1899,8 @@
         $("akNew").onclick = function () { autoScr = false; setScramble(genScramble()); };
         $("akDnf").onclick = toggleDnf; $("akMiniDnf").onclick = toggleDnf;
         $("akMiniX").onclick = miniHide;
+        // bitmiş süreye dokununca kapanır (DNF düğmesi hariç)
+        $("akMini").addEventListener("click", function (e) { if (/\bdone\b/.test($("akMini").className) && !e.target.closest("button")) miniHide(); });
         Array.prototype.forEach.call(document.querySelectorAll(".ak-tab"), function (b) { b.onclick = function () { setTab(b.getAttribute("data-tab")); }; });
         $("akFinal").onclick = function (e) { if (e.target === $("akFinal")) closeFinal(); };
         var qs = new URLSearchParams(location.search), ev = qs.get("ev"), EV_PAGE = window.AK_PAGE === "ev";
@@ -1932,7 +1934,15 @@
     }
     // Ev yarışması sayfasında emojiler yerine RA ikonları
     if (window.RAIcons && $("akComp")) RAIcons.watch([$("cJoinCard"), $("akComp"), $("akFinal"), document.querySelector(".ev-how")]);
-    window.AkilliKup = { setScramble: setScramble, genScramble: genScramble, setTab: setTab, renderHint: function () { renderHint(); },
+    // çözümü bırak (pes et): karıştırırken, hazırken ya da çözerken DNF olarak biter
+    function giveUp(why) {
+        if (phase === "solving") stopTick();
+        phase = "done"; dev = [];
+        $("akTime").textContent = "DNF";
+        setLast(DNF, true, why || "Bırakıldı"); miniShow("done"); renderHint();
+        hook("done", DNF);
+    }
+    window.AkilliKup = { setScramble: setScramble, giveUp: giveUp, genScramble: genScramble, setTab: setTab, renderHint: function () { renderHint(); },
         state: function () { return { phase: phase, conn: !!conn, scr: scr, prog: prog, total: scrMoves.length }; }, comp: function () { return comp; }, refreshRole: function () { initCompRole(); return betaP; } }; // test/geliştirme için
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

@@ -226,7 +226,8 @@
         scrambling: function (p, n) { if (canSolve()) setX("karıştırıyor"); },
         ready: function () { if (canSolve()) setX("hazır ✓"); },
         start: function () { if (canSolve()) setX("çözüyor"); },
-        stage: function () {}, // aşama (Cross/F2L/…) yazılmaz: her yazma maçtaki herkese 1 okuma
+        // aşama (Cross/F2L/OLL/PLL): rakip çözümde nerede olduğunu görsün (çözüm başına birkaç yazma)
+        stage: function (s) { if (canSolve() && s) setX("çözüyor · " + s); },
         done: function (ms) { if (canSolve()) submit(ms); },
         dnf: function (dnf, ms) { setDnf(dnf, ms); },
         conn: function (on) {
@@ -260,11 +261,10 @@
         [0, 1].forEach(function (t) {
             var tp = ps.filter(function (p) { return p.team === t; }), tt = d.st === "run" ? teamTime(d, t, ri) : null;
             var teamWin = isOver && m.win === t;
-            var avg = t === 0 ? m.aa : m.ab, partial = (t === 0 ? m.ta : m.tb);
-            var soFar = avg != null ? fmt(avg) : partial.length ? fmt(partial.filter(function (x) { return x < DNF; }).reduce(function (a, b) { return a + b; }, 0) / Math.max(1, partial.filter(function (x) { return x < DNF; }).length)) : "-";
+            var avg = t === 0 ? m.aa : m.ab;
             var html = '<div class="dv-team-h"><b>' + TEAM[t].name + (d.mode > 1 ? " takım" : "") + '</b><span>' + (t === 0 ? m.wa : m.wb) + '</span></div>' +
                 '<div class="dv-tt"><small>' + (d.st === "run" && !isOver ? (d.mode > 1 ? "Bu tur takım süresi" : "Bu tur") : isOver ? "Maç " + m.f : "Takım") + '</small><b dir="ltr">' + (d.st === "run" && !isOver ? (tt == null ? "…" : fmt(tt)) : isOver ? fmt(avg) : (d.mode > 1 ? d.mode + " kişi" : "1 kişi")) + '</b>' +
-                (d.st === "run" && !isOver && partial.length ? '<small>ortalama: ' + soFar + '</small>' : '') + '</div>' +
+                '</div>' +
                 tp.map(function (p) {
                     if (!p.uid) return '<div class="dv-pl empty">' + (d.st === "lobby" ? "Boş koltuk · kodu paylaş" : "Boş") + '</div>';
                     var t2 = p.l[ri], acts = host && d.st === "lobby" ? '<button type="button" data-sw="' + p.s + '" title="Diğer takıma geçir">⇄ takım</button>' + (p.uid !== K.uid() ? '<button type="button" data-k="' + p.s + '" title="Odadan çıkar">✕</button>' : "") : "";
@@ -291,10 +291,19 @@
         } else {
             var waiting = filled(d).filter(function (p) { return p.l[ri] == null; }).map(function (p) { return p.name; });
             hint = roundDone(d, ri) ? "Tur bitti! Sıradaki tur birazdan başlıyor…" : "Herkes aynı karıştırmayı çözüyor. Bekleniyor: <b>" + esc(waiting.join(", ")) + "</b>";
-            if (host) btns = '<button type="button" class="btn sm" id="dToLobby">↩ Maçı bitir, lobiye dön</button>';
+            // çözümü istediği an bırakabilir: bu tur DNF sayılır
+            if (canSolve()) btns = '<button type="button" class="btn sm" id="dGiveUp">🏳️ DNF olarak bırak</button>';
+            if (host) btns += '<button type="button" class="btn sm" id="dToLobby">↩ Maçı bitir, lobiye dön</button>';
         }
         $("dHint").innerHTML = hint; $("dBtns").innerHTML = btns;
         if ($("dStart")) $("dStart").onclick = start;
+        if ($("dGiveUp")) $("dGiveUp").onclick = function () {
+            K.ask("Bu tur DNF olarak bırakılsın mı?", "DNF olarak bırak", true).then(function (ok) {
+                if (!ok || !canSolve()) return;
+                if (window.AkilliKup && AkilliKup.giveUp) AkilliKup.giveUp("Bırakıldı");
+                if (canSolve()) submit(DNF);
+            });
+        };
         if ($("dRematch")) $("dRematch").onclick = start;
         if ($("dToLobby")) $("dToLobby").onclick = function () { K.ask("Maç bitirilip lobiye dönülsün mü?", "Lobiye dön").then(function (ok) { if (ok) toLobby(); }); };
         if ($("dShowFin")) $("dShowFin").onclick = function () { showFinal(d); };
@@ -315,9 +324,10 @@
         }
         box.innerHTML = '<table class="ok-t"><thead><tr><th class="n">Tur</th>' + ps.map(function (p) { return '<th class="' + (p.s === duel.me ? "me" : "") + '" style="color:' + TEAM[p.team].col + '">' + esc(p.name.length > 9 ? p.name.slice(0, 8) + "…" : p.name) + '</th>'; }).join("") +
             (d.mode > 1 ? '<th style="color:' + TEAM[0].col + '">Kırmızı</th><th style="color:' + TEAM[1].col + '">Mavi</th>' : '') + '<th></th></tr></thead><tbody>' + rows.join("") + '</tbody></table>';
-        var mean = function (arr) { var v = arr.filter(function (x) { return x < DNF; }); return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null; };
+        // ortalama ancak format tamamlanınca (ör. ao12 için 12 tur) hesaplanır; öncesinde kaç tur oynandığı görünür
         var tile = function (l, v, col) { return '<div class="ok-stat"><span style="color:' + col + '">' + l + '</span><b dir="ltr">' + v + '</b></div>'; };
-        $("dSum").innerHTML = tile("Kırmızı " + m.f, m.aa != null ? fmt(m.aa) : fmt(mean(m.ta)) + (m.ta.length ? "*" : ""), TEAM[0].col) + tile("Skor", m.wa + " - " + m.wb, "var(--text-soft)") + tile("Mavi " + m.f, m.ab != null ? fmt(m.ab) : fmt(mean(m.tb)) + (m.tb.length ? "*" : ""), TEAM[1].col);
+        var av = function (x) { return x != null ? fmt(x) : m.played + "/" + n; };
+        $("dSum").innerHTML = tile("Kırmızı " + m.f, av(m.aa), TEAM[0].col) + tile("Skor", m.wa + " - " + m.wb, "var(--text-soft)") + tile("Mavi " + m.f, av(m.ab), TEAM[1].col);
     }
 
     /* ---------- maç sonu ---------- */
