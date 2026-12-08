@@ -482,6 +482,47 @@
         });
     }
 
+    /* ---------- e-posta listesiyle toplu rol (ör. form ile toplanan tester'lar) ---------- */
+    var GMAIL_DOMAINS = { "gmail.com": 1, "googlemail.com": 1 };
+    // Gmail'de nokta, +etiket ve büyük/küçük harf fark etmez: karşılaştırmayı buna göre yap
+    function normMail(e) {
+        var p = String(e || "").trim().toLowerCase().split("@");
+        if (p.length === 2 && GMAIL_DOMAINS[p[1]]) return p[0].split("+")[0].replace(/\./g, "") + "@g";
+        return p.join("@");
+    }
+    function bulkRoleByEmail() {
+        var go = $id("uMailRoleGo"), out = $id("uMailMsg"), miss = $id("uMailMiss"), role = $id("uMailRoleSel").value;
+        var seen = {}, emails = (($id("uMailList").value || "").toLowerCase().match(/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/g) || [])
+            .filter(function (e) { var k = normMail(e); if (seen[k]) return false; seen[k] = true; return true; });
+        miss.innerHTML = "";
+        if (!emails.length) { msg(out, "Listede e-posta bulunamadı.", "bad"); return; }
+        go.disabled = true; msg(out, "Kullanıcılar ve e-postalar yükleniyor…");
+        var usersP = _users.length ? Promise.resolve(_users) : renderUsers().then(function () { return _users; });
+        usersP.then(function (users) {
+            return Promise.all(users.map(function (u) {
+                if (u.email != null) return u;
+                return fetchMeta(u.uid).then(function (m) { u.email = (m && m.email) || ""; return u; });
+            }));
+        }).then(function (users) {
+            var byMail = {};
+            users.forEach(function (u) { if (u.email) { var k = normMail(u.email); (byMail[k] = byMail[k] || []).push(u); } });
+            var hits = [], notFound = [];
+            emails.forEach(function (e) { var l = byMail[normMail(e)]; if (l) hits = hits.concat(l); else notFound.push(e); });
+            if (notFound.length) miss.innerHTML = "<b>Bulunamayan " + notFound.length + " e-posta</b> (siteye henüz giriş yapmamış ya da başka hesapla girmiş olabilir):<br><span class=\"mono\">" + notFound.map(esc).join("<br>") + "</span>";
+            if (!hits.length) { go.disabled = false; msg(out, "Eşleşen hesap yok.", "bad"); return; }
+            if (!confirm(emails.length + " e-postadan " + hits.length + " hesap bulundu. Hepsine “" + role + "” rolü atansın mı?")) { go.disabled = false; msg(out, ""); return; }
+            msg(out, "Uygulanıyor…");
+            var done = 0, fail = 0;
+            return Promise.all(hits.map(function (u) {
+                return setRole(u.uid, role).then(function (ok) { if (ok) { done++; u.role = role; } else fail++; }, function () { fail++; });
+            })).then(function () {
+                go.disabled = false;
+                msg(out, done + " hesaba “" + role + "” atandı" + (fail ? " · " + fail + " başarısız" : "") + (notFound.length ? " · " + notFound.length + " bulunamadı" : "") + " ✓", fail ? "bad" : "ok");
+                if ($id("uPicker")) renderPicker();
+            });
+        }).catch(function () { go.disabled = false; msg(out, "Bir hata oldu, tekrar dene.", "bad"); });
+    }
+
     /* ---------- aktiflik grafiği (son 14 gün, son görülmeye göre) ---------- */
     function renderChart() {
         var box = $id("aChart"); if (!box) return;
@@ -1775,6 +1816,10 @@
             '<details class="u-more"><summary class="a-btn sm" title="Dışa aktar" aria-label="Dışa aktar">⬇</summary><div class="u-more-m"><button class="a-btn sm" id="uCsv" type="button">CSV</button><button class="a-btn sm" id="uJson" type="button">JSON</button></div></details></div>' +
             '<div class="u-meta"><span id="uShown"></span><button type="button" class="u-allsel" id="uAllSel" hidden>Görünenlerin hepsini seç</button></div></div>' +
             '<div class="bulk-bar" id="uBulk" hidden><b id="uSelCount">0</b> seçili · <select id="uBulkRole"><option value="">Rol ata…</option><option value="uye">Üye</option><option value="admin">Admin</option><option value="gelistirici">Geliştirici</option><option value="tester">Tester</option><option value="organizator">Organizatör</option></select> <button class="a-btn sm" id="uBulkRoleGo">Uygula</button> <button class="a-btn sm" id="uBulkNotify">Bildirim gönder</button> · <select id="uBulkPack"><option value="">Paket ata…</option></select> <button class="a-btn sm" id="uBulkPackGo">🎁 Ata</button><span class="a-msg" id="uBulkMsg" style="margin:0"></span></div>' +
+            '<details class="a-det" id="uMailRole"><summary>📋 E-posta listesiyle toplu rol ata</summary><p class="a-note">Google Form yanıtlarındaki e-posta sütununu kopyalayıp buraya yapıştır (satır, virgül ya da boşlukla ayrılmış; araya başka yazı karışsa da e-postalar ayıklanır). Siteye bu e-postayla giriş yapmış hesaplar bulunur. Üye başına 1 okuma harcar.</p>' +
+            '<textarea id="uMailList" rows="5" style="width:100%;box-sizing:border-box" placeholder="Her satıra bir e-posta"></textarea>' +
+            '<div class="a-ctrl" style="margin-top:6px"><select id="uMailRoleSel"><option value="tester">Tester</option><option value="uye">Üye</option><option value="gelistirici">Geliştirici</option><option value="organizator">Organizatör</option></select><button class="a-btn main" id="uMailRoleGo" type="button">Eşleştir ve ata</button></div>' +
+            '<div class="a-msg" id="uMailMsg"></div><div id="uMailMiss" class="a-note"></div></details>' +
             '<div id="aUsersList"></div></div>' +
             [["M", "📱 Mobil uygulama geri bildirimleri", "Android uygulamasının içinden /geri-bildirim sayfasıyla gönderilenler (kapalı test kullanıcıları dahil)."],
              ["W", "🌐 Web sitesi geri bildirimleri", "Tarayıcıdan (rubikacademy.fun) ya da ana ekrana eklenmiş siteden gönderilenler."]].map(function (x) {
@@ -1814,6 +1859,7 @@
         $id("uFilter").addEventListener("change", applyUserFilter);
         $id("uSort").addEventListener("change", applyUserFilter);
         $id("uSelMode").addEventListener("click", function () { setSelMode(!_selMode); });
+        $id("uMailRoleGo").addEventListener("click", bulkRoleByEmail);
         $id("uAllSel").addEventListener("click", function () { _users.filter(matchesFilter).forEach(function (u) { _selected[u.uid] = true; }); renderPicker(); });
         $id("bcReload").addEventListener("click", renderBroadcasts);
         $id("aDevLoad").addEventListener("click", renderDevices);
