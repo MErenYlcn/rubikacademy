@@ -849,6 +849,7 @@
             '<div class="a-ctrl" style="margin-top:10px"><a class="a-btn sm" href="/icerikler/ev-yarismasi?ev=' + esc(o.code) + '" target="_blank" rel="noopener">👁 Aç</a>' +
             (o.host ? '<a class="a-btn sm" href="/icerikler/profil?u=' + encodeURIComponent(o.host) + '" target="_blank" rel="noopener">👤 Oda sahibi</a>' : '') +
             '<button class="a-btn sm" data-rn="' + esc(o.code) + '">✏️ Adı değiştir</button>' +
+            (st === "live" && R.length ? '<button class="a-btn sm" data-cfin="' + esc(o.code) + '" title="Yarım kalan tur sayılmaz; son biten tur final olur">🏁 Yarışmayı bitir</button>' : '') +
             '<button class="a-btn danger sm" data-cd="' + esc(o.code) + '">🗑️ Sil</button></div></div></details>';
     }
     function redrawComp(box, o) {
@@ -905,6 +906,20 @@
                 compPatchAdmin(code, f).then(function (ok) {
                     if (!ok) { b.disabled = false; alert("Kaydedilemedi. Güncel Firebase kurallarını yayınladın mı?"); return; }
                     msg($id("aCompMsg"), (yes ? "✓ " + (o4.name || code) + " onaylandı. Yarışmacılar siteye bir sonraki girişlerinde rekorları güncellenir." : "✗ " + (o4.name || code) + " reddedildi."), "ok");
+                    renderComps();
+                });
+                return;
+            }
+            // takılı kalan canlı yarışmayı bitir: yarım tur atılır, son biten tur final (birincisi şampiyon), onaya düşer
+            if (b.hasAttribute("data-cfin")) {
+                var fc = b.getAttribute("data-cfin"), of = B[fc]; if (!of || !of._R.length) return;
+                var lastR = of._R[of._R.length - 1];
+                if (!confirm(fc + " yarışması bitirilsin mi?\n\n" + (lastR.f ? "Final" : "Tur " + lastR.n) + " son tur sayılır, birincisi şampiyon olur. Yarım kalan tur sayılmaz. Sonra onay bekleyenlere düşer.")) return;
+                var R2 = JSON.parse(JSON.stringify(of._R)); R2[R2.length - 1].f = 1;
+                b.disabled = true;
+                compPatchAdmin(fc, { st: "end", fin: 1, pa: 0, R: JSON.stringify(R2) }).then(function (ok) {
+                    b.disabled = false; if (!ok) { alert("Bitirilemedi (kuralları yayımladın mı?)."); return; }
+                    msg($id("aCompMsg"), "✓ " + fc + " bitirildi. Onay bekleyenler sekmesinden kontrol edip onayla.", "ok");
                     renderComps();
                 });
                 return;
