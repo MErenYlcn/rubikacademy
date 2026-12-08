@@ -307,7 +307,8 @@ service cloud.firestore {
     // Oda (/icerikler/odalar): herkes kurar; 2x2-5x5, Pyraminx, Skewb, Megaminx, FTO, Clock. 8-16 üye, sınırsız çözüm.
     //  Tek belge: M = { uid: { n: ad, t: "ms,ms,...", s: durum, z: son görülme } }. Üye yalnız kendi girdisini yazar.
     match /rooms/{code} {
-      function rk() { return ['name', 'ev', 'cap', 'host', 'hn', 'seed', 'M', 'ban', 'ts', 'pub', 'lock']; }
+      // mods: oda sahibinin atadığı moderatörler (virgüllü uid listesi)
+      function rk() { return ['name', 'ev', 'cap', 'host', 'hn', 'seed', 'M', 'ban', 'ts', 'pub', 'lock', 'mods']; }
       // c: üyenin son sohbet mesajları (JSON, en çok 20 mesaj)
       function rEntry(e) { return e.keys().hasOnly(['n', 't', 's', 'z', 'c']) && e.n is string && e.n.size() > 0 && e.n.size() <= 24
         && e.t is string && e.t.size() <= 40000 && e.s is string && e.s.size() <= 40 && e.z is timestamp
@@ -318,17 +319,29 @@ service cloud.firestore {
           && d.cap is int && d.cap >= 8 && d.cap <= 16 && d.M is map && d.M.size() <= d.cap
           && d.hn is string && d.hn.size() <= 24 && d.seed is string && d.seed.size() <= 24
           && (!('ban' in d) || (d.ban is string && d.ban.size() <= 1500))
-          && (!('lock' in d) || d.lock is bool); }
+          && (!('lock' in d) || d.lock is bool)
+          && (!('mods' in d) || (d.mods is string && d.mods.size() <= 600)); }
       // şifreli oda: odada olmayan biri ancak doğru şifreyle roomjoin bileti yazdıysa girebilir
       function rCanEnter() { return (me() in resource.data.M) || !resource.data.get('lock', false)
         || exists(/databases/$(database)/documents/roomjoin/$(code + '_' + me())); }
       function me() { return request.auth.uid; }
+      function rMod() { return resource.data.get('mods', '').split(',').hasAny([me()]); }
       allow get, list: if true;
       allow create: if betaTester() && code.matches('^[A-Z0-9]{5}$') && rBase()
         && request.resource.data.host == me() && request.resource.data.M.keys().hasOnly([me()])
         && rEntry(request.resource.data.M[me()]);
-      allow update: if betaTester() && rBase() && request.resource.data.host == resource.data.host
+      // sahiplik devri: yalnız sahip (ya da yönetici), odadaki bir üyeye
+      allow update: if betaTester() && rBase()
+        && (request.resource.data.host == resource.data.host
+          || ((me() == resource.data.host || isAdmin()) && request.resource.data.host in resource.data.M))
         && ((me() == resource.data.host || isAdmin())
+          // moderatör: üye çıkarır / banlar (yeni üye ekleyemez, sahibi çıkaramaz, başkasının kaydını değiştiremez)
+          || (rMod() && !suspended(me())
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['M', 'ts', 'ban'])
+            && request.resource.data.M.diff(resource.data.M).addedKeys().size() == 0
+            && request.resource.data.M.diff(resource.data.M).changedKeys().hasOnly([me()])
+            && !request.resource.data.M.diff(resource.data.M).removedKeys().hasAny([resource.data.host])
+            && (!(me() in request.resource.data.M) || rEntry(request.resource.data.M[me()])))
           || (!suspended(me())
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['M', 'ts'])
             && request.resource.data.M.diff(resource.data.M).affectedKeys().hasOnly([me()])

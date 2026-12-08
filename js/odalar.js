@@ -337,12 +337,29 @@
         m.querySelector("[data-x]").onclick = close; m.onclick = function (e) { if (e.target === m) close(); };
     }
     function isHost() { return !!(room && room.doc && (room.doc.host === K.uid() || (window.Account && Account.isAdmin && Account.isAdmin()))); }
+    function modsOf() { return String((room && room.doc && room.doc.mods) || "").split(",").filter(Boolean); }
+    function isMod(uid) { return modsOf().indexOf(uid || K.uid()) >= 0; }
+    // sahip: moderatör atar / kaldırır, sahipliği devreder (eski sahip moderatör olur)
+    function setMod(uid, on) {
+        var l = modsOf().filter(function (u) { return u !== uid && room.doc.M && room.doc.M[u]; }); if (on) l.push(uid);
+        K.patch("/rooms/" + room.code, { mods: l.join(","), ts: new Date() }).then(function (r) { if (!r.ok) K.toast("Kaydedilemedi (" + r.status + ")"); else K.toast(on ? "🛡️ Moderatör yapıldı" : "Moderatörlük kaldırıldı"); poll(); });
+    }
+    function makeHost(uid) {
+        var M = room.doc.M || {}, nm = M[uid] ? M[uid].n : "Bu üye";
+        K.ask("Oda sahipliği <b>" + esc(nm) + "</b>'e devredilsin mi? Sen moderatör olursun; geri almak için yeni sahibin sana devretmesi gerekir.", "Devret", true).then(function (ok) {
+            if (!ok || !room || !room.doc.M[uid]) return;
+            var old = room.doc.host, l = modsOf().filter(function (u) { return u !== uid && u !== old && room.doc.M[u]; });
+            if (old && room.doc.M[old]) l.push(old);
+            K.patch("/rooms/" + room.code, { host: uid, hn: String(nm).slice(0, 24), mods: l.join(","), ts: new Date() }).then(function (r) { if (!r.ok) K.toast("Devredilemedi (" + r.status + ")"); else K.toast("👑 Sahiplik devredildi"); poll(); });
+        });
+    }
     function kick(uid) {
         var M = room.doc.M || {}, nm = M[uid] ? M[uid].n : "Bu üye";
         K.ask("<b>" + esc(nm) + "</b> odadan çıkarılsın mı? Tekrar giremez.", "Çıkar", true).then(function (ok) {
             if (!ok || !room) return;
             var ban = String(room.doc.ban || "").split(",").filter(Boolean); if (ban.indexOf(uid) < 0) ban.push(uid);
             var f = { ban: ban.join(",").slice(0, 1500), ts: new Date() };
+            if (isHost() && isMod(uid)) f.mods = modsOf().filter(function (u) { return u !== uid; }).join(",");
             K.patch("/rooms/" + room.code, f, ["M." + uid]).then(function (r) { if (!r.ok) K.toast("Çıkarılamadı (" + r.status + ")"); poll(); });
         });
     }
@@ -419,14 +436,20 @@
         renderChat(mem);
         renderRank(mem);
         if (!$("rMems")) { renderTable(mem); return; } // üye listesi yalnız "Üyeler" penceresi açıkken
+        var canKick = host || isMod();
         $("rMems").innerHTML = mem.map(function (m, i) {
             var live = Date.now() - m.z < LIVE_MS || m.me, run = m.s === "çözüyor" && live;
             var sub = run ? "çözüyor…" : m.st.count ? m.st.count + " çözüm · en iyi " + fmt(m.st.best) : "henüz çözüm yok";
             return '<div class="ok-mem' + (m.me ? " me" : "") + '"><span class="ok-mem-r">' + (m.st.ao5 == null ? "–" : i + 1) + '</span>' +
-                '<div class="ok-mem-n"><b><span class="ok-dot' + (run ? " run" : live ? " on" : "") + '"></span>' + esc(m.n) + (m.uid === d.host ? ' <small title="Oda sahibi">👑</small>' : '') + (m.me ? ' <small>(sen)</small>' : '') + '</b><small>' + sub + '</small></div>' +
-                '<div class="ok-mem-a" dir="ltr">' + fmt(m.st.ao5) + '<small>ao5</small>' + (host && !m.me ? '<button type="button" class="ok-mem-x" data-k="' + esc(m.uid) + '" title="Odadan çıkar">✕</button>' : '') + '</div></div>';
+                '<div class="ok-mem-n"><b><span class="ok-dot' + (run ? " run" : live ? " on" : "") + '"></span>' + esc(m.n) + (m.uid === d.host ? ' <small title="Oda sahibi">👑</small>' : isMod(m.uid) ? ' <small title="Moderatör">🛡️</small>' : '') + (m.me ? ' <small>(sen)</small>' : '') + '</b><small>' + sub + '</small></div>' +
+                '<div class="ok-mem-a" dir="ltr">' + fmt(m.st.ao5) + '<small>ao5</small></div>' +
+                // sahip: moderatör yap / kaldır, sahip yap, çıkar · moderatör: sahip dışındakileri çıkarır
+                (!m.me && m.uid !== d.host && canKick ? '<div class="ok-mem-act">' + (host ? '<button type="button" data-md="' + esc(m.uid) + '" data-on="' + (isMod(m.uid) ? 0 : 1) + '">' + (isMod(m.uid) ? "🛡️ Moderatörlüğü al" : "🛡️ Moderatör yap") + '</button><button type="button" data-hs="' + esc(m.uid) + '">👑 Sahip yap</button>' : '') +
+                    '<button type="button" class="del" data-k="' + esc(m.uid) + '">✕ Çıkar</button></div>' : '') + '</div>';
         }).join("");
         Array.prototype.forEach.call($("rMems").querySelectorAll("[data-k]"), function (b) { b.onclick = function () { kick(b.getAttribute("data-k")); }; });
+        Array.prototype.forEach.call($("rMems").querySelectorAll("[data-md]"), function (b) { b.onclick = function () { setMod(b.getAttribute("data-md"), b.getAttribute("data-on") === "1"); }; });
+        Array.prototype.forEach.call($("rMems").querySelectorAll("[data-hs]"), function (b) { b.onclick = function () { makeHost(b.getAttribute("data-hs")); }; });
         renderTable(mem);
     }
     // sıralama: herkes görünür (çözümü olmasa da); bu turdaki durumu ve Ao5 / Ao12
@@ -439,7 +462,7 @@
             else if (r) cur = '<b class="ok-rk-t' + (r.pen === "dnf" ? " dnf" : "") + '" dir="ltr">' + K.fmtR(r) + '</b>';
             else cur = '<span class="ok-rk-s' + (run ? " run" : "") + '">' + (run ? "çözüyor…" : "sırada") + '</span>';
             return '<div class="ok-rk' + (m.me ? " me" : "") + (on ? "" : " off") + '"><span class="ok-rk-r">' + (m.st.count ? i + 1 : "–") + '</span>' +
-                '<span class="ok-dot' + (run ? " run" : on ? " on" : "") + '"></span><span class="ok-rk-n">' + esc(m.n) + (m.uid === room.doc.host ? ' <small title="Oda sahibi">👑</small>' : '') + (m.me ? ' <small>(sen)</small>' : '') + '</span>' +
+                '<span class="ok-dot' + (run ? " run" : on ? " on" : "") + '"></span><span class="ok-rk-n">' + esc(m.n) + (m.uid === room.doc.host ? ' <small title="Oda sahibi">👑</small>' : isMod(m.uid) ? ' <small title="Moderatör">🛡️</small>' : '') + (m.me ? ' <small>(sen)</small>' : '') + '</span>' +
                 '<span class="ok-rk-c">' + cur + '</span><span class="ok-rk-a" dir="ltr"><b>' + fmt(m.st.ao5) + '</b><small>ao12 ' + fmt(m.st.ao12) + '</small></span></div>';
         }).join("");
         var box = $("rRank"); if (box._h !== html) { box._h = html; box.innerHTML = html; }
