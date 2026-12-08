@@ -44,7 +44,7 @@
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
 
-<link rel="stylesheet" href="/styles/oda.css?v=20261212d">
+<link rel="stylesheet" href="/styles/oda.css?v=20261213a">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
@@ -130,17 +130,17 @@
 
 <section class="ok-gate-c ok-app" id="rRoom" hidden data-tab="t">
     <div class="ok-bar ok-hide-run">
-        <div class="ok-menu">
-            <button type="button" class="ok-ib" id="rMenuBtn" aria-label="Oda menüsü" aria-haspopup="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button type="button" class="ok-ib ok-back" id="rLeave" aria-label="Odadan çık" title="Odadan çık"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="ok-bar-t"><b id="rTitle">-</b><small id="rSub">-</small></div>
+        <span class="ok-pill" id="rCount">👥 0</span>
+        <div class="ok-menu end">
+            <button type="button" class="ok-ib" id="rMenuBtn" aria-label="Oda menüsü" aria-haspopup="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
             <div class="ok-dd" id="rMenu" hidden>
                 <button type="button" id="rCopy"><i>🔗</i>Oda bağlantısını kopyala</button>
                 <button type="button" id="rMemsBtn"><i>👥</i>Üyeler</button>
                 <button type="button" id="rDel" class="del" hidden><i>🗑</i>Odayı sil</button>
             </div>
         </div>
-        <div class="ok-bar-t"><b id="rTitle">-</b><small id="rSub">-</small></div>
-        <span class="ok-pill" id="rCount">👥 0</span>
-        <button type="button" class="ok-ib danger" id="rLeave">Çık</button>
     </div>
     <div class="ok-tabs ok-hide-run" role="tablist"><button type="button" data-tab="t" class="on">⏱️ Süreler</button><button type="button" data-tab="c">💬 Sohbet <span class="ok-badge" id="rChatN" hidden></span></button></div>
     <div class="ok-scrw"><div class="ok-scr-h"><span>Karıştırma <b id="rScrN">#1</b></span></div><div class="ok-scr" id="rScr" dir="ltr"></div></div>
@@ -175,6 +175,6 @@
 <script src="/js/oda-kit.js?v=20261210a"></script>
 <script src="/js/cube-view.js?v=20261212b"></script>
 <script src="/js/oda-bt.js?v=20261212a"></script>
-<script src="/js/odalar.js?v=20261212c"></script>
+<script src="/js/odalar.js?v=20261213a"></script>
 </body>
 </html>

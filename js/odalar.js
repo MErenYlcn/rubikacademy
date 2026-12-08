@@ -316,9 +316,9 @@
         // istatistikler
         var st = K.stats(room.list), lastV = last ? K.fmtR(last) : "-";
         // alt şerit: güncel / en iyi (single, ao5, ao12) + ortalama ve çözüm sayısı — tek bakışta, kaydırmadan
-        $("rStats").innerHTML = '<table class="ok-st2"><thead><tr><th></th><th>Single</th><th>Ao5</th><th>Ao12</th><th>Ort.</th></tr></thead><tbody>' +
-            '<tr><td>Güncel</td><td dir="ltr">' + lastV + '</td><td dir="ltr">' + fmt(st.ao5) + '</td><td dir="ltr">' + fmt(st.ao12) + '</td><td dir="ltr">' + fmt(st.mean) + '</td></tr>' +
-            '<tr><td>En iyi</td><td dir="ltr" class="b">' + fmt(st.best) + '</td><td dir="ltr" class="b">' + fmt(st.bestAo5) + '</td><td dir="ltr" class="b">' + fmt(st.bestAo12) + '</td><td>' + st.count + ' <small>çözüm</small></td></tr></tbody></table>';
+        var tile = function (lbl, cur, sub, best) { return '<div class="ok-tile"><span>' + lbl + '</span><b dir="ltr">' + cur + '</b><small>' + (best ? '<em>★</em><i dir="ltr">' + sub + '</i>' : sub) + '</small></div>'; };
+        $("rStats").innerHTML = '<div class="ok-tiles">' + tile("Son", lastV, fmt(st.best), 1) + tile("Ao5", fmt(st.ao5), fmt(st.bestAo5), 1) +
+            tile("Ao12", fmt(st.ao12), fmt(st.bestAo12), 1) + tile("Ort.", fmt(st.mean), st.count + " çözüm") + '</div>';
         // sıralama (son Ao5'e göre)
         var key = function (m) { return m.st.ao5 == null ? Infinity : m.st.ao5; };
         mem.sort(function (a, b) { var x = key(a), y = key(b); if (x !== y) return x - y; return b.st.count - a.st.count; });
