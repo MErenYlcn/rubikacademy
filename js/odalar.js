@@ -264,10 +264,11 @@
         if ($("rLast").querySelector("[data-del]")) $("rLast").querySelector("[data-del]").onclick = delLast;
         if (timer && last && timer.state === "idle" && !(bt && bt.connected())) timer.show(K.fmtR(last));
         // istatistikler
-        var st = K.stats(room.list);
-        var tile = function (l, v, hl) { return '<div class="ok-stat' + (hl ? " hl" : "") + '"><span>' + l + '</span><b dir="ltr">' + v + '</b></div>'; };
-        $("rStats").innerHTML = tile("Son Ao5", fmt(st.ao5), 1) + tile("Son Ao12", fmt(st.ao12)) + tile("En iyi", fmt(st.best)) +
-            tile("En iyi Ao5", fmt(st.bestAo5)) + tile("Ortalama", fmt(st.mean)) + tile("Çözüm", String(st.count));
+        var st = K.stats(room.list), lastV = last ? K.fmtR(last) : "-";
+        // alt şerit: güncel / en iyi (single, ao5, ao12) + ortalama ve çözüm sayısı — tek bakışta, kaydırmadan
+        $("rStats").innerHTML = '<table class="ok-st2"><thead><tr><th></th><th>Single</th><th>Ao5</th><th>Ao12</th><th>Ort.</th></tr></thead><tbody>' +
+            '<tr><td>Güncel</td><td dir="ltr">' + lastV + '</td><td dir="ltr">' + fmt(st.ao5) + '</td><td dir="ltr">' + fmt(st.ao12) + '</td><td dir="ltr">' + fmt(st.mean) + '</td></tr>' +
+            '<tr><td>En iyi</td><td dir="ltr" class="b">' + fmt(st.best) + '</td><td dir="ltr" class="b">' + fmt(st.bestAo5) + '</td><td dir="ltr" class="b">' + fmt(st.bestAo12) + '</td><td>' + st.count + ' <small>çözüm</small></td></tr></tbody></table>';
         // sıralama (son Ao5'e göre)
         var key = function (m) { return m.st.ao5 == null ? Infinity : m.st.ao5; };
         mem.sort(function (a, b) { var x = key(a), y = key(b); if (x !== y) return x - y; return b.st.count - a.st.count; });
@@ -310,7 +311,15 @@
         $("rLock").onchange = function () { $("rPwRow").hidden = !$("rLock").checked; if ($("rLock").checked) $("rPw").focus(); };
         $("rRefresh").onclick = loadList;
         $("rLeave").onclick = quit;
-        $("rDel").onclick = delRoom;
+        $("rDel").onclick = function () { menu(false); delRoom(); };
+        // oda ekranı: menü ve sekmeler (telefonda Süreler / Sıralama; geniş ekranda ikisi yan yana)
+        var menu = function (on) { $("rMenu").hidden = !on; $("rMenuBtn").setAttribute("aria-expanded", on ? "true" : "false"); };
+        $("rMenuBtn").onclick = function (e) { e.stopPropagation(); menu($("rMenu").hidden); };
+        document.addEventListener("click", function (e) { if (!$("rMenu").hidden && !e.target.closest("#rMenu")) menu(false); });
+        var tab = function (t) { $("rRoom").setAttribute("data-tab", t); Array.prototype.forEach.call(document.querySelectorAll("#rRoom .ok-tabs [data-tab]"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); }); };
+        Array.prototype.forEach.call(document.querySelectorAll("#rRoom .ok-tabs [data-tab]"), function (b) { b.onclick = function () { tab(b.getAttribute("data-tab")); }; });
+        $("rMemsBtn").onclick = function () { menu(false); tab("r"); };
+        $("rCopy").onclick = function () { menu(false); if (room) { K.copy(location.origin + "/icerikler/odalar?oda=" + room.code); } };
         $("rLoginBtn").onclick = function () { if (window.Account && Account.openLogin) Account.openLogin(); };
         var upd = function () { $("rLogin").hidden = K.signedIn(); };
         if (window.Account && Account.onChange) Account.onChange(function (u) { upd(); if (u && pending) { var c = pending; pending = null; join(c); } });

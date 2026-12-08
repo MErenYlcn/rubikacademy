@@ -253,7 +253,7 @@
     .ak-tab { padding: 9px 12px; font-size: 13.5px; }
 }
 </style>
-<link rel="stylesheet" href="/styles/oda.css?v=20261209d">
+<link rel="stylesheet" href="/styles/oda.css?v=20261212a">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
@@ -293,7 +293,7 @@
 </header>
 
 <div class="page">
-<div class="wrap">
+<div class="wrap dv-wrap">
 <nav class="nav-bar">
     <a href="/icerikler" class="back-btn" data-i18n="back_btn">← Geri Dön</a>
 </nav>
@@ -345,9 +345,10 @@
 </section>
 
 <section class="ok-gate-c box" id="dRoom" hidden>
-    <div class="ok-top">
-        <div class="ok-top-l"><small>ODA KODU</small><h2 class="mono" style="letter-spacing:4px;color:var(--primary)" id="dCode">-----</h2></div>
-        <div class="ok-top-r"><span class="ok-pill" id="dFmt">-</span><span class="ok-pill" id="dRound">-</span><button type="button" class="btn sm" id="dCopy">🔗 Bağlantı</button><button type="button" class="btn sm" id="dLeave">🚪 Çık</button></div>
+    <div class="ok-top ok-bar">
+        <div class="ok-bar-t"><b>⚔️ <span class="mono" id="dCode">-----</span></b><small><span id="dFmt">-</span> · <span id="dRound">-</span></small></div>
+        <button type="button" class="ok-ib" id="dCopy" title="Davet bağlantısını kopyala"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Davet</button>
+        <button type="button" class="ok-ib danger" id="dLeave">Çık</button>
     </div>
     <div class="dv-arena">
         <div class="dv-team a" id="dTeamA"></div>

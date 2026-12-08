@@ -323,3 +323,132 @@ html.ok-inroom .yr-nav { display: none !important; }
 .dv-calc-eq span.t { background: var(--ui-accent); color: var(--ui-accent-text); }
 .dv-calc-eq i { font-style: normal; font-weight: 900; color: var(--text-soft); }
 .dv-calc p { margin: 0; }
+
+/* =========================================================
+   Tam ekran oda / düello: odaya girince sayfa uygulama gibi tek ekran olur, aşağı kaymaz.
+   Üst şerit (menü · başlık · kişi · çık), karıştırma, kendi içinde kayan liste, altta büyük timer ve özet.
+========================================================= */
+html.ok-inroom, html.ok-inroom body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.ok-inroom .navbar, html.ok-inroom footer, html.ok-inroom .nav-bar, html.ok-inroom .intro, html.ok-inroom .bg-glow,
+html.ok-inroom .ok-how, html.ok-inroom .ra-tabbar, html.ok-inroom #okGate { display: none !important; }
+.ok-app { position: fixed; inset: 0; z-index: 950; display: flex; flex-direction: column; background: var(--background); padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.ok-app > :not(.ok-bar) { width: 100%; max-width: 1120px; margin-inline: auto; }
+/* üst şerit */
+.ok-bar { display: flex; align-items: center; gap: 8px; padding: 9px 10px; background: var(--ui-accent); color: var(--ui-accent-text); flex-shrink: 0; box-shadow: 0 6px 18px -12px rgba(0,0,0,.6); position: relative; z-index: 5; }
+.ok-bar-t { flex: 1; min-width: 0; line-height: 1.2; }
+.ok-bar-t b { display: block; font: 900 17px Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: inherit; }
+.ok-bar-t small { display: block; font: 700 12px Inter, sans-serif; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: none; letter-spacing: 0; }
+.ok-bar .ok-pill { background: rgba(255,255,255,.18); color: inherit; padding: 6px 10px; }
+.ok-ib { height: 40px; min-width: 40px; padding: 0 12px; border-radius: 11px; border: 0; background: rgba(255,255,255,.16); color: inherit; font: 800 14px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+.ok-ib:hover { background: rgba(255,255,255,.26); }
+.ok-ib.danger { background: #dc2626; color: #fff; }
+.ok-ib svg { display: block; }
+.ok-menu { position: relative; flex-shrink: 0; }
+.ok-dd { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; min-width: 240px; padding: 6px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 18px 50px -12px rgba(0,0,0,.55); z-index: 30; animation: okPop .15s ease; }
+.ok-dd button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 0; border-radius: 11px; background: none; color: var(--text); font: 700 15px Inter, sans-serif; text-align: start; cursor: pointer; }
+.ok-dd button i { font-style: normal; width: 22px; text-align: center; }
+.ok-dd button:hover { background: var(--surface-soft); }
+.ok-dd button.del { color: #dc2626; border-top: 1px solid var(--border); border-radius: 0 0 11px 11px; margin-top: 4px; }
+/* sekmeler */
+.ok-tabs { display: flex; flex-shrink: 0; border-bottom: 1px solid var(--border); }
+.ok-tabs button { flex: 1; padding: 12px 8px 10px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-soft); font: 800 14.5px Inter, sans-serif; cursor: pointer; }
+.ok-tabs button.on { color: var(--primary); border-bottom-color: var(--ui-accent); }
+/* karıştırma */
+.ok-scrw { flex-shrink: 0; padding: 10px 14px 8px; text-align: center; background: color-mix(in srgb, var(--surface-soft) 70%, transparent); border-bottom: 1px solid var(--border); }
+.ok-app .ok-scr-h { justify-content: center; margin: 0 0 2px; font-size: 11.5px; letter-spacing: .4px; text-transform: uppercase; }
+.ok-app .ok-scr { background: none; padding: 0; min-height: 0; border-radius: 0; font-size: clamp(15px, 4.4vw, 21px); line-height: 1.55; max-height: 26vh; overflow: auto; }
+.ok-app .ok-scr.long { font-size: clamp(13px, 3.6vw, 17px); }
+.ok-app .ok-scr.minx { font-size: clamp(11.5px, 3.1vw, 15px); }
+.ok-app .ok-bt { flex-shrink: 0; margin: 8px auto 0; padding: 0 10px; }
+.ok-app .obt { padding: 6px 10px; }
+/* liste alanı: kalan yüksekliği alır, yalnız kendi içinde kayar */
+.ok-panel { flex: 1 1 0; min-height: 0; display: flex; gap: 12px; padding: 10px 10px 8px; }
+.ok-pane { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.ok-pane > .ok-scroll, .ok-pane > .ok-mems { flex: 1; min-height: 0; max-height: none; overflow: auto; overscroll-behavior: contain; }
+.ok-pane > .ok-mems { align-content: start; }
+.ok-ph { display: none; }
+.ok-app[data-tab="t"] .ok-pane[data-pane="r"], .ok-app[data-tab="r"] .ok-pane[data-pane="t"] { display: none; }
+@media (min-width: 900px) {
+    .ok-app .ok-tabs { display: none; }
+    .ok-app .ok-pane { display: flex !important; }
+    .ok-ph { display: block; font-size: 14px; margin: 0 0 8px; color: var(--text); }
+}
+/* alt bölüm: büyük timer + son çözüm + özet */
+.ok-dock { flex-shrink: 0; display: grid; gap: 6px; padding: 4px 10px 10px; border-top: 1px solid var(--border); background: var(--surface); }
+.ok-app .ok-tm { border: 0; background: none; border-radius: 18px; padding: 6px 8px 2px; min-height: clamp(104px, 16vh, 200px); align-content: center; }
+.ok-app .ok-tm-t { font-size: clamp(60px, 17vw, 108px); }
+.ok-app .ok-tm.run { background: var(--ui-accent-soft); }
+.ok-app .ok-tm-h { font-size: 12.5px; min-height: 16px; }
+.ok-app .ok-tm-opts { margin-top: 2px; font-size: 12.5px; gap: 14px; }
+.ok-app .ok-man { padding: 8px; }
+.ok-app .ok-last { min-height: 0; gap: 6px; font-size: 12.5px; }
+.ok-app .ok-last b { font-size: 16px; }
+.ok-app .ok-last button { padding: 4px 9px; }
+.ok-app .ok-stats { display: block; }
+table.ok-st2 { width: 100%; border-collapse: collapse; }
+.ok-st2 th { font: 900 11.5px Inter, sans-serif; letter-spacing: .4px; text-transform: uppercase; color: var(--primary); padding: 2px 4px 4px; text-align: center; }
+.ok-st2 td { font: 800 15px "JetBrains Mono", monospace; color: var(--text); padding: 3px 4px; text-align: center; white-space: nowrap; }
+.ok-st2 td:first-child { font: 800 13px Inter, sans-serif; color: var(--text-soft); text-align: start; }
+.ok-st2 td.b { color: #16a34a; }
+.ok-st2 small { font: 700 11px Inter, sans-serif; color: var(--text-soft); }
+html.ok-running .ok-app .ok-panel { visibility: hidden; }
+@media (max-height: 640px) { .ok-app .ok-tm { min-height: 96px; } .ok-app .ok-tm-t { font-size: clamp(52px, 15vw, 80px); } }
+
+/* düello: maç ekranı tek ekran (şerit · küp · takımlar · karıştırma · turlar) */
+.ok-top.ok-bar { margin: 0; flex-wrap: nowrap; }
+.ok-bar-t .mono { letter-spacing: 3px; }
+html.ok-inroom .dv-wrap { position: fixed; inset: 0; z-index: 950; display: flex; flex-direction: column; max-width: none; margin: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); background: var(--background); overflow-y: auto; overscroll-behavior: contain; }
+html.ok-inroom .dv-wrap > *, html.ok-inroom #dRoom > * { width: calc(100% - 20px); max-width: 1120px; margin: 8px auto 0; flex-shrink: 0; }
+html.ok-inroom .dv-wrap > #akAnalysisExtra { display: none !important; }
+html.ok-inroom .dv-wrap > .ak-mini, html.ok-inroom .dv-wrap > .ak-modal { width: auto; margin: 0; }
+html.ok-inroom #dRoom { display: contents; }
+html.ok-inroom #dRoom > .ok-bar { order: -2; width: 100%; max-width: none; margin: 0; }
+html.ok-inroom #akConnBox { order: -1; padding: 8px 12px; border-radius: 16px; box-shadow: none; margin-top: 8px; }
+html.ok-inroom #akConnBox .ak-conn { gap: 10px; flex-wrap: nowrap; }
+html.ok-inroom #akConnBox .ak-conn-ic { width: 34px; height: 34px; border-radius: 10px; font-size: 18px; }
+html.ok-inroom #akConnBox .ak-conn-tx { min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+html.ok-inroom #akConnBox .ak-conn-tx b { margin: 0; font-size: 14px; }
+html.ok-inroom #akConnBox .btn { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+html.ok-inroom .dv-arena { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; }
+html.ok-inroom .dv-team { padding: 9px; gap: 6px; border-radius: 18px; }
+html.ok-inroom .dv-team-h b { font-size: 12.5px; }
+html.ok-inroom .dv-team-h span { font-size: 24px; line-height: 1; }
+html.ok-inroom .dv-tt { padding: 5px 4px; border-radius: 12px; }
+html.ok-inroom .dv-tt small { font-size: 10px; }
+html.ok-inroom .dv-tt b { font-size: clamp(20px, 5.6vw, 30px); }
+html.ok-inroom .dv-pl { padding: 6px 8px; border-radius: 12px; gap: 2px 6px; }
+html.ok-inroom .dv-pl-n { font-size: 13px; }
+html.ok-inroom .dv-pl-t { font-size: 14.5px; }
+html.ok-inroom .dv-pl-s { font-size: 11px; }
+html.ok-inroom .dv-vs { min-width: 0; grid-auto-flow: row; }
+html.ok-inroom .dv-vs i { width: 36px; height: 36px; font-size: 13px; }
+html.ok-inroom .dv-vs small { display: none; }
+html.ok-inroom .dv-rounds { margin: 8px auto 0; }
+html.ok-inroom .dv-rounds span { width: 26px; height: 26px; border-radius: 8px; font-size: 11px; }
+html.ok-inroom .dv-rounds:empty { display: none; }
+html.ok-inroom .dv-ctl { margin: 6px auto 0; gap: 8px; }
+html.ok-inroom .dv-ctl p { font-size: 13px; min-width: 0; }
+html.ok-inroom #akSolve { padding: 10px 12px; border-radius: 18px; }
+html.ok-inroom #akSolve .ak-scr { font-size: clamp(15px, 4.3vw, 20px); line-height: 1.55; margin: 0 0 4px; }
+html.ok-inroom #akSolve .ak-hint { font-size: 13px; min-height: 0; }
+html.ok-inroom #akSolve .ak-last { margin: 6px 0 2px; }
+html.ok-inroom #akSolve .ak-last b { font-size: 20px; }
+html.ok-inroom #akSolve .ak-actions:not(:has(> :not([hidden]))) { display: none; }
+html.ok-inroom #akSolve .ak-actions .btn { padding: 7px 12px; font-size: 13px; }
+html.ok-inroom #dTableBox { flex: 1 1 0; min-height: 150px; display: flex; flex-direction: column; padding: 10px 12px; border-radius: 18px; margin-bottom: 10px; }
+html.ok-inroom #dTableBox h2 { font-size: 15px; margin: 0 0 8px; }
+html.ok-inroom #dTableBox .ok-stats { margin-bottom: 8px !important; gap: 6px; }
+html.ok-inroom #dTableBox .ok-stat { padding: 6px; }
+html.ok-inroom #dTableBox .ok-stat b { font-size: 16px; }
+html.ok-inroom #dTableBox .ok-scroll { flex: 1; min-height: 60px; max-height: none; }
+@media (min-width: 900px) {
+    html.ok-inroom .dv-wrap { display: grid; grid-template-columns: minmax(10px, 1fr) minmax(0, 610px) minmax(0, 490px) minmax(10px, 1fr); grid-template-rows: auto auto auto auto auto minmax(0, 1fr); column-gap: 14px; align-content: stretch; }
+    html.ok-inroom .dv-wrap > *, html.ok-inroom #dRoom > * { width: auto; max-width: none; margin: 8px 0 0; grid-column: 2; }
+    html.ok-inroom #dRoom > .ok-bar { grid-column: 1 / -1; grid-row: 1; margin: 0; }
+    html.ok-inroom #akConnBox { grid-column: 2 / 4; grid-row: 2; }
+    html.ok-inroom .dv-arena { grid-row: 3; }
+    html.ok-inroom .dv-rounds { grid-row: 4; justify-content: center; }
+    html.ok-inroom .dv-ctl { grid-row: 5; }
+    html.ok-inroom #akSolve { grid-column: 3; grid-row: 3 / span 3; align-self: start; padding: 18px; }
+    html.ok-inroom #dTableBox { grid-column: 2 / 4; grid-row: 6; min-height: 0; }
+}
