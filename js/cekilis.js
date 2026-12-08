@@ -282,9 +282,11 @@
     function winEdHtml(g, p) {
         if (!isOwner() || p === "open") return "";
         return '<details class="gw-madd gw-wed" id="gwWEd"><summary>✍️ Kazananı elle düzenle</summary><p class="gw-note">Yanlış kişi görünüyorsa katılımcılardan doğru kişiyi seç. Onaylanmış sayılır; çark yeniden dönmez, kazanana bildirim gider. Yalnız sen görürsün.</p>' +
+            // çok kazananlı: hangi sıradaki kazananın değişeceği seçilir (boş sıra = yeni kazanan eklenir)
+            (nwOf(g) > 1 ? (function () { var l = winList(g), o = l.map(function (x, i) { return '<option value="' + i + '"' + (i === l.length - 1 ? ' selected' : '') + '>' + (i + 1) + '. kazanan — ' + esc(x.name) + '</option>'; }); if (l.length < nwOf(g)) o.push('<option value="' + l.length + '"' + (l.length ? '' : ' selected') + '>' + (l.length + 1) + '. kazanan — (yeni ekle)</option>'); return '<label class="gw-f"><span>Kaçıncı kazanan</span><select id="gwWSlot">' + o.join("") + '</select></label>'; })() : '') +
             '<div class="gw-maddr"><select id="gwWSel" aria-label="Kazanan"><option value="">Katılımcılar yükleniyor…</option></select></div>' +
             // çekiliş başka yerde / veritabanı kapalıyken yapıldıysa gerçek çekiliş saati girilir (boş = şimdi)
-            '<label class="gw-f" style="margin-top:8px"><span>Çekiliş saati</span><input type="datetime-local" id="gwWAt" value="' + (function () { var t = g.wAt || Date.now(), d = new Date(t); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); })() + '"></label>' +
+            (nwOf(g) > 1 ? '' : '<label class="gw-f" style="margin-top:8px"><span>Çekiliş saati</span><input type="datetime-local" id="gwWAt" value="' + (function () { var t = g.wAt || Date.now(), d = new Date(t); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); })() + '"></label>') +
             '<div class="gw-maddr"><button type="button" class="btn sm primary" id="gwWBtn" disabled>Kazanan yap</button></div><p class="gw-msg" id="gwWMsg"></p></details>';
     }
     function bindWinEd(g) {
@@ -293,13 +295,29 @@
             if (!d.open || d._ld) return; d._ld = 1;
             listEntries(g.id).then(function (l) {
                 l = l.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "tr"); });
-                $("gwWSel").innerHTML = '<option value="">Kişi seç…</option>' + l.map(function (x) { return '<option value="' + esc(x.uid) + '"' + (x.uid === g.w ? ' selected' : '') + '>' + esc(x.name) + (x.uid === g.w ? ' (şu anki kazanan)' : '') + '</option>'; }).join("");
-                S.wedList = l; $("gwWBtn").disabled = false;
+                var gg = S.g || g, wl = winList(gg), pos = {}; wl.forEach(function (y, i) { pos[y.uid] = i + 1; });
+                $("gwWSel").innerHTML = '<option value="">Kişi seç…</option>' + l.map(function (x) { return '<option value="' + esc(x.uid) + '">' + esc(x.name) + (pos[x.uid] ? (nwOf(gg) > 1 ? ' (' + pos[x.uid] + '. kazanan)' : ' (şu anki kazanan)') : '') + '</option>'; }).join("");
+                S.wedList = l; $("gwWBtn").disabled = false; slotSel();
             }, function () { $("gwWMsg").textContent = "Katılımcılar yüklenemedi."; });
         });
+        // sıra seçilince o sıradaki kazanan seçili gelir
+        var slotSel = function () { var gg = S.g || g, l = winList(gg), sl = $("gwWSlot"), sel = $("gwWSel"); if (!sel) return; var y = sl ? l[+sl.value] : l[l.length - 1]; sel.value = y ? y.uid : ""; };
+        if ($("gwWSlot")) $("gwWSlot").onchange = slotSel;
         $("gwWBtn").onclick = function () {
             var uid = $("gwWSel").value, x = (S.wedList || []).filter(function (y) { return y.uid === uid; })[0], m = $("gwWMsg"), b = this;
             if (!x) { m.textContent = "Bir kişi seç."; m.className = "gw-msg bad"; return; }
+            if ($("gwWSlot")) {
+                var gg = S.g || g, l = winList(gg), i = +$("gwWSlot").value, dup = -1;
+                l.forEach(function (y, k) { if (y.uid === x.uid && k !== i) dup = k; });
+                if (dup >= 0) { m.textContent = x.name + " zaten " + (dup + 1) + ". kazanan. Önce onu değiştir ya da kaldır."; m.className = "gw-msg bad"; return; }
+                if (l[i] && l[i].uid === x.uid) { m.textContent = x.name + " zaten " + (i + 1) + ". kazanan."; m.className = "gw-msg bad"; return; }
+                if (!confirm((i + 1) + ". kazanan “" + x.name + "” olarak kaydedilsin mi?" + (l[i] ? "\n(" + l[i].name + " kazananlardan çıkar)" : ""))) return;
+                var xs = xList(gg).filter(function (q) { return q.uid !== x.uid; });
+                if (i < l.length) l[i] = { uid: x.uid, name: x.name }; else l.push({ uid: x.uid, name: x.name });
+                b.disabled = true; m.textContent = ""; m.className = "gw-msg";
+                saveWins(gg, l, xs, x).then(function () { b.disabled = false; });
+                return;
+            }
             if (!confirm("Kazanan “" + x.name + "” olarak kaydedilsin mi?\nÇekiliş saati: " + ($("gwWAt") && $("gwWAt").value ? new Date($("gwWAt").value).toLocaleString("tr-TR") : "şimdi"))) return;
             b.disabled = true;
             var at = $("gwWAt") && $("gwWAt").value ? new Date($("gwWAt").value).getTime() : Date.now();
@@ -802,6 +820,33 @@
         };
         fix();
     }
+    // sayfa kendiliğinden yeniden çizilince: sonradan yüklenen kutular (katılımcılar, kontrol, önceki kazananlar,
+    // teslimat bilgileri) eski içerikleriyle kalır, açık bölümler açık, seçimler ve yazılanlar yerinde kalır
+    var KEEP = ["gwPplList", "gwPg", "gwClaimPrev", "gwClaim", "gwChk", "gwMRes"];
+    function dKey(d) { if (d.id) return "#" + d.id; var all = document.querySelectorAll("#gwOne details." + (d.className || "x").split(" ")[0]); return d.className + ":" + Array.prototype.indexOf.call(all, d); }
+    function keepUi() {
+        var k = { n: {}, open: {}, v: {}, opts: {}, act: document.activeElement && document.activeElement.id };
+        KEEP.forEach(function (id) { var e = $(id); if (e && e.childNodes.length) k.n[id] = Array.prototype.slice.call(e.childNodes); });
+        Array.prototype.forEach.call(document.querySelectorAll("#gwOne details"), function (d) { if (d.open && !d.closest("#" + KEEP.join(",#"))) k.open[dKey(d)] = 1; });
+        Array.prototype.forEach.call(document.querySelectorAll("#gwOne input[id], #gwOne select[id], #gwOne textarea[id]"), function (e) {
+            if (e.closest("#" + KEEP.join(",#"))) return;
+            if (e.tagName === "SELECT" && e.options.length > 1) k.opts[e.id] = e.innerHTML;
+            k.v[e.id] = e.type === "checkbox" ? e.checked : e.value;
+        });
+        k.wedLd = $("gwWEd") && $("gwWEd")._ld;
+        return k;
+    }
+    function restoreUi(k, after) {
+        if (!after) {
+            Object.keys(k.n).forEach(function (id) { var e = $(id); if (!e) return; e.textContent = ""; k.n[id].forEach(function (c) { e.appendChild(c); }); });
+            return;
+        }
+        Object.keys(k.n).forEach(function (id) { var e = $(id); if (e && !e.childNodes.length) k.n[id].forEach(function (c) { e.appendChild(c); }); });
+        var wd = $("gwWEd"); if (wd && k.wedLd && k.opts.gwWSel) { wd._ld = 1; $("gwWSel").innerHTML = k.opts.gwWSel; if ($("gwWBtn")) $("gwWBtn").disabled = false; }
+        Object.keys(k.v).forEach(function (id) { var e = $(id); if (!e) return; if (e.type === "checkbox") e.checked = k.v[id]; else if (e.type !== "file") { var had = e.value; e.value = k.v[id]; if (e.tagName === "SELECT" && e.value !== k.v[id]) e.value = had; } });
+        Array.prototype.forEach.call(document.querySelectorAll("#gwOne details"), function (d) { if (k.open[dKey(d)]) d.open = true; });
+        if (k.act && $(k.act) && document.activeElement !== $(k.act)) try { $(k.act).focus({ preventScroll: true }); } catch (e) {}
+    }
     function renderOne() {
         var g = S.g; if (!g) return;
         var p = phase(g), u = me(), now = Date.now(), iWon = u && g.w === u.uid, iWonB = u && wonBefore(g, u.uid);
@@ -819,6 +864,7 @@
         var one = $("gwOne"), again = S.rendered === g.id, anc = again ? scrollAnchor() : null;
         if (again) { one.style.minHeight = one.offsetHeight + "px"; clearTimeout(S.mhT); S.mhT = setTimeout(function () { one.style.minHeight = ""; }, 4000); }
         S.rendered = g.id;
+        var kept = again ? keepUi() : null;
         $("gwOne").innerHTML = '<button type="button" class="gw-back" id="gwBack">← Tüm çekilişler</button>' +
             '<div class="gw-detail"><div class="gw-hero">' + orgHtml(g, true) +
             '<div class="gw-imgw"><img class="gw-himg" src="' + esc(imgOf(g)) + '" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'/img/cekilis/kup.svg\'"><div class="gw-tags">' + badges(g) + '</div></div>' +
@@ -841,7 +887,10 @@
         if ($("gwEdit")) $("gwEdit").onclick = editProofs;
         if ($("gwClaimOpen")) $("gwClaimOpen").onclick = function () { winModal(g); };
         if ($("gwAddr")) $("gwAddr").onclick = function () { addrModal(g); };
-        if (S.mgr) renderMgrOne(); else bindDraw(g);
+        if (kept) restoreUi(kept);
+        S.reuse = kept;
+        try { if (S.mgr) renderMgrOne(); else bindDraw(g); } finally { S.reuse = null; }
+        if (kept) restoreUi(kept, true);
         bindWins(g);
         if (anc) keepAnchor(anc);
         loadPeople();
@@ -1185,6 +1234,7 @@
                 '<div class="gw-maddr"><input id="gwMName" maxlength="200" placeholder="Ad veya profil bağlantısı" required><label class="gw-mx2"><input type="checkbox" id="gwMX2"> ×2 şans</label><button type="submit" class="btn sm primary" id="gwMBtn">Ara</button></div><div class="gw-mres" id="gwMRes"></div><p class="gw-msg" id="gwMMsg"></p></form>' : '') +
             winEdHtml(g, p) +
             '<div id="gwClaimPrev"></div><div id="gwClaim"></div><div class="gw-chk" id="gwChk"><h4>🔍 Katılımcı kontrolü</h4><p class="gw-note">Yükleniyor…</p></div>';
+        if (S.reuse) restoreUi(S.reuse); // yeniden çizim: yüklenmiş kutular eski içerikleriyle kalır
         if ($("gwMAdd")) $("gwMAdd").onsubmit = function (e) { e.preventDefault(); findPerson(g); };
         bindWinEd(g);
         $("gwPin").onclick = function () {
@@ -1264,7 +1314,8 @@
             .filter(function (x) { return x[1] != null && x[1] !== ""; });
     }
     function loadPrevClaims(g) {
-        var box = $("gwClaimPrev"), pw = prevW(g); if (!box || !pw.length) return;
+        var box = $("gwClaimPrev"), pw = prevW(g); if (!box) return; if (!pw.length) { box.textContent = ""; return; }
+        var key = g.id + "|" + g.wu + "|" + g.wl; if (S.reuse && S.pcKey === key && box.childNodes.length) return; S.pcKey = key;
         Promise.all(pw.map(function (x) { return isM(x.uid) || !needInfo(g) ? Promise.resolve(null) : req("/giveaways/" + g.id + "/claim/" + x.uid).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; }); })).then(function (ds) {
             var b = $("gwClaimPrev"); if (!b) return;
             b.innerHTML = '<h4>🏆 Önceki kazananlar</h4>' + pw.map(function (x, i) {
@@ -1427,7 +1478,7 @@
         var cached = S.chkFor === g.id && S.chk && S.entries;
         // elde bu çekilişin güncel listesi varsa (sayı değişmemiş) yeniden okuma; yalnız eksik kişileri tamamla
         var useList = cached && !force && S.entriesFor === g.id && S.entries.length === S.count;
-        if (useList) { paintCheck(); if (S.entries.every(function (x) { return S.chk[x.uid]; })) return; }
+        if (useList) { if (!(S.reuse && box.querySelector(".gw-plist"))) paintCheck(); if (S.entries.every(function (x) { return S.chk[x.uid]; })) return; }
         if (force || !cached) { S.chk = {}; S.chkFor = g.id; pfTok++; }
         if (S.chkBusy === g.id) return; S.chkBusy = g.id;
         Promise.all([useList ? S.entries : listEntries(g.id), useList ? (S.rev || {}) : listRev(g.id), useList && S.bans ? S.bans : listBans()]).then(function (res) {
@@ -2215,7 +2266,7 @@
     function pollNow(light, waitClaim) {
         var g = S.g; if (!g) return;
         clearTimeout(S.pollT);
-        var sig = function () { return JSON.stringify([S.g, S.joined, S.count]); }, before = sig();
+        var sig = function () { var o = {}; Object.keys(S.g || {}).forEach(function (k) { if (k !== "_ut") o[k] = S.g[k]; }); return JSON.stringify([o, S.joined, S.count]); }, before = sig();
         fetchOne(g.id, light).then(function () {
             if (!S.g) return;
             try { if (sig() !== before) renderOne(); else if (waitClaim && S.g.st === "claimed" && $("gwClaim")) loadClaim(S.g); autoMgr(); }
@@ -2239,7 +2290,7 @@
         Array.prototype.forEach.call(document.querySelectorAll("[data-ago]"), function (el) { var v = left(tn - +el.getAttribute("data-ago")); if (el.textContent !== v) el.textContent = v; });
         // geri sayımlar
         if (S.g && !$("gwOne").hidden) {
-            var g = S.g, ch = $("gwOne").querySelector(".gw-chip"); if (ch) ch.outerHTML = stLabel(g);
+            var g = S.g, ch = $("gwOne").querySelector(".gw-chip"), nl = stLabel(g); if (ch && ch.outerHTML !== nl) ch.outerHTML = nl;
             var p = phase(g); if (p !== S.lastP) { S.lastP = p; renderOne(); autoMgr(); }
         } else if (!$("gwListWrap").hidden) {
             Array.prototype.forEach.call(document.querySelectorAll("#gwList .gw-card"), function (a) {
