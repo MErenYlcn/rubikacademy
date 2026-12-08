@@ -2,4 +2,14 @@
 <resources>
     <color name="bg">#F4F4F2</color>
     <color name="accent">#111111</color>
+    <!-- widget'lar (koyu tema: values-night) -->
+    <color name="w_bg">#FAFFFFFF</color>
+    <color name="w_card">#EEF0F5</color>
+    <color name="w_text">#16171D</color>
+    <color name="w_soft">#5F6577</color>
+    <color name="w_accent">#4F7DF3</color>
+    <color name="w_accent_text">#FFFFFF</color>
+    <color name="w_ok">#16A34A</color>
+    <color name="w_bad">#DC2626</color>
+    <color name="w_purple">#7C3AED</color>
 </resources>

@@ -74,6 +74,17 @@ final class WidgetNet {
         return m + " dk";
     }
 
+    /** Geri sayım bitince widget'ı yeniden çizdirir (yaklaşık zamanlı alarm, ek izin gerekmez) */
+    static void wakeAt(Context c, Class<?> cls, int[] ids, long atMs, int req) {
+        try {
+            Intent in = new Intent(c, cls).setAction(android.appwidget.AppWidgetManager.ACTION_APPWIDGET_UPDATE)
+                .putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
+            PendingIntent pi = PendingIntent.getBroadcast(c, req, in, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            android.app.AlarmManager am = (android.app.AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+            if (am != null) am.set(android.app.AlarmManager.RTC, atMs, pi);
+        } catch (Exception ignored) {}
+    }
+
     /** Uygulamada bir sayfa açan dokunuş */
     static PendingIntent open(Context c, String path, int req) {
         Intent in = new Intent(Intent.ACTION_VIEW, Uri.parse("https://" + MainActivity.HOST + path), c, MainActivity.class);

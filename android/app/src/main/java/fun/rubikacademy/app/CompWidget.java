@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.view.View;
 import android.widget.RemoteViews;
 
 import org.json.JSONArray;
@@ -47,7 +48,7 @@ public class CompWidget extends AppWidgetProvider {
         if (d == null) {
             v.setTextViewText(R.id.c_state, "Ev yarışması");
             v.setTextViewText(R.id.c_name, "Bağlantı yok, sonra tekrar denenecek");
-            v.setTextViewText(R.id.c_code, "");
+            v.setViewVisibility(R.id.c_code, View.GONE);
         } else if (!d.has("name")) {
             v.setTextViewText(R.id.c_state, "⚪ Şu an yarışma yok");
             v.setTextViewText(R.id.c_name, "Yarışma açılınca burada görünür");
@@ -59,6 +60,7 @@ public class CompWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.c_code, code);
             path = "/icerikler/ev-yarismasi?ev=" + code;
         }
+        if (d != null) v.setViewVisibility(R.id.c_code, View.VISIBLE);
         v.setOnClickPendingIntent(R.id.c_root, WidgetNet.open(c, path, 220));
         for (int id : ids) m.updateAppWidget(id, v);
     }

@@ -36,13 +36,14 @@ public class TimerWidget extends AppWidgetProvider {
         if (!ACT_TOGGLE.equals(a) && !ACT_RESET.equals(a)) return;
         SharedPreferences p = c.getSharedPreferences(P, Context.MODE_PRIVATE);
         long now = SystemClock.elapsedRealtime();
-        if (ACT_RESET.equals(a)) p.edit().clear().apply();
+        if (ACT_RESET.equals(a)) p.edit().clear().putString("scr", ScrambleWidget.gen(0)).apply();
         else if (p.getBoolean("run", false)) {
             long t = now - p.getLong("start", now);
             JSONArray l = times(p);
             l.put(t);
             while (l.length() > 50) l.remove(0);
-            p.edit().putBoolean("run", false).putLong("last", t).putString("times", l.toString()).apply();
+            // her çözümden sonra yeni karıştırma
+            p.edit().putBoolean("run", false).putLong("last", t).putString("times", l.toString()).putString("scr", ScrambleWidget.gen(0)).apply();
         } else p.edit().putBoolean("run", true).putLong("start", now).apply();
         render(c);
     }
@@ -55,12 +56,21 @@ public class TimerWidget extends AppWidgetProvider {
         if (s < 60) return String.format(Locale.US, "%.2f", s);
         long m = (long) (s / 60); return String.format(Locale.US, "%d:%05.2f", m, s - m * 60);
     }
-    static String ao5(JSONArray l) {
-        if (l.length() < 5) return "-";
+    static String ao5(JSONArray l) { return aoN(l, 5); }
+    /** Son n sürenin ortalaması: en iyi ve en kötü (n/20, en az 1) atılır */
+    static String aoN(JSONArray l, int n) {
+        if (l.length() < n) return "-";
         List<Long> x = new ArrayList<>();
-        for (int i = l.length() - 5; i < l.length(); i++) x.add(l.optLong(i));
+        for (int i = l.length() - n; i < l.length(); i++) x.add(l.optLong(i));
         Collections.sort(x);
-        return fmt((x.get(1) + x.get(2) + x.get(3)) / 3);
+        int cut = Math.max(1, (int) Math.ceil(n * 0.05)); long sum = 0;
+        for (int i = cut; i < n - cut; i++) sum += x.get(i);
+        return fmt(sum / (n - 2 * cut));
+    }
+    static String best(JSONArray l) {
+        if (l.length() == 0) return "-";
+        long b = Long.MAX_VALUE; for (int i = 0; i < l.length(); i++) b = Math.min(b, l.optLong(i));
+        return fmt(b);
     }
     static PendingIntent act(Context c, String a, int req) {
         Intent in = new Intent(c, TimerWidget.class).setAction(a);
@@ -82,7 +92,11 @@ public class TimerWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.t_time, l.length() > 0 ? fmt(p.getLong("last", 0)) : "0.00");
             v.setTextViewText(R.id.t_hint, "Başlatmak için dokun");
         }
-        v.setTextViewText(R.id.t_stats, "Ao5 " + ao5(l) + "  ·  " + l.length() + " çözüm");
+        String scr = p.getString("scr", "");
+        if (scr.isEmpty()) { scr = ScrambleWidget.gen(0); p.edit().putString("scr", scr).apply(); }
+        v.setTextViewText(R.id.t_scr, run ? "" : scr);
+        v.setTextViewText(R.id.t_stats, l.length() == 0 ? "Henüz çözüm yok" :
+            "Ao5 " + ao5(l) + "  ·  Ao12 " + aoN(l, 12) + "  ·  ★ " + best(l) + "  ·  " + l.length());
         v.setOnClickPendingIntent(R.id.t_tap, act(c, ACT_TOGGLE, 301));
         v.setOnClickPendingIntent(R.id.t_reset, act(c, ACT_RESET, 302));
         Intent ex = new Intent(c, TimerExportActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

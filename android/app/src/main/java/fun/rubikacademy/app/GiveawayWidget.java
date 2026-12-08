@@ -45,18 +45,31 @@ public class GiveawayWidget extends AppWidgetProvider {
         if (d == null) {
             v.setTextViewText(R.id.g_title, "Çekiliş");
             v.setTextViewText(R.id.g_prize, "Bağlantı yok, sonra tekrar denenecek");
-            v.setViewVisibility(R.id.g_left, View.GONE);
+            v.setViewVisibility(R.id.g_box, View.GONE);
         } else if (!d.has("name")) {
             v.setTextViewText(R.id.g_title, "Şu an çekiliş yok");
             v.setTextViewText(R.id.g_prize, "Yeni çekiliş açılınca burada görünür");
-            v.setViewVisibility(R.id.g_left, View.GONE);
+            v.setViewVisibility(R.id.g_box, View.GONE);
         } else {
             long now = System.currentTimeMillis(), draw = WidgetNet.time(d, "drawAt"), close = WidgetNet.time(d, "closeAt");
             String prize = WidgetNet.str(d, "prize"), title = WidgetNet.str(d, "title");
             v.setTextViewText(R.id.g_title, title.isEmpty() ? "Çekiliş" : title);
             v.setTextViewText(R.id.g_prize, prize.isEmpty() || prize.equals(title) ? "🎁 Katıl, kazan!" : "🎁 " + prize);
-            v.setViewVisibility(R.id.g_left, View.VISIBLE);
-            v.setTextViewText(R.id.g_left, close > now && close < draw ? "Kayıtların kapanmasına " + WidgetNet.left(close - now) : "Çekilişe " + WidgetNet.left(draw - now));
+            v.setViewVisibility(R.id.g_box, View.VISIBLE);
+            boolean reg = close > now && close < draw;
+            long left = (reg ? close : draw) - now;
+            v.setTextViewText(R.id.g_lbl, reg ? "Kayıt kapanışı" : "Çekilişe");
+            if (left > 0 && left < 86400000L) {
+                // son 24 saat: canlı geri sayım
+                v.setViewVisibility(R.id.g_cd, View.VISIBLE); v.setViewVisibility(R.id.g_left, View.GONE);
+                v.setChronometer(R.id.g_cd, android.os.SystemClock.elapsedRealtime() + left, null, true);
+                v.setChronometerCountDown(R.id.g_cd, true);
+                WidgetNet.wakeAt(c, GiveawayWidget.class, ids, now + left + 5000, 211);
+            } else {
+                v.setChronometer(R.id.g_cd, android.os.SystemClock.elapsedRealtime(), null, false);
+                v.setViewVisibility(R.id.g_cd, View.GONE); v.setViewVisibility(R.id.g_left, View.VISIBLE);
+                v.setTextViewText(R.id.g_left, WidgetNet.left(Math.max(0, left)));
+            }
             path = "/icerikler/cekilis?id=" + WidgetNet.id(d);
         }
         v.setOnClickPendingIntent(R.id.g_root, WidgetNet.open(c, path, 210));

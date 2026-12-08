@@ -2,13 +2,20 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/g_root"
     android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal"
     android:gravity="center_vertical" android:padding="12dp" android:background="@drawable/widget_bg">
-    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/sc_gift" android:contentDescription="@string/sc_gift" />
-    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+    <ImageView android:layout_width="42dp" android:layout_height="42dp" android:src="@drawable/sc_gift" android:contentDescription="@string/sc_gift" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="11dp" android:orientation="vertical">
         <TextView android:id="@+id/g_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sc_gift"
-            android:textColor="#17171F" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+            android:textColor="@color/w_text" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
         <TextView android:id="@+id/g_prize" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="…"
-            android:textColor="#5B6176" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
-        <TextView android:id="@+id/g_left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp"
-            android:textColor="#7C3AED" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
+            android:textColor="@color/w_soft" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/g_box" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/w_card"
+        android:orientation="vertical" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="6dp" android:paddingBottom="6dp">
+        <TextView android:id="@+id/g_lbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Çekilişe"
+            android:textColor="@color/w_soft" android:textSize="10sp" android:textStyle="bold" />
+        <Chronometer android:id="@+id/g_cd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"
+            android:textColor="@color/w_purple" android:textSize="14sp" android:textStyle="bold" android:fontFamily="monospace" />
+        <TextView android:id="@+id/g_left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-"
+            android:textColor="@color/w_purple" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" />
     </LinearLayout>
 </LinearLayout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:padding="12dp" android:background="@drawable/widget_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/sc_alg" android:contentDescription="@string/w_alg" />
+        <TextView android:id="@+id/a_head" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="7dp" android:text="GÜNÜN ALGORİTMASI"
+            android:textColor="@color/w_soft" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.06" android:maxLines="1" />
+        <TextView android:id="@+id/a_set" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/w_chip"
+            android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="PLL"
+            android:textColor="@color/w_text" android:textSize="11.5sp" android:textStyle="bold" />
+        <TextView android:id="@+id/a_next" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:background="@drawable/w_btn"
+            android:paddingStart="11dp" android:paddingEnd="11dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="Sonraki ›"
+            android:textColor="@color/w_accent_text" android:textSize="11.5sp" android:textStyle="bold" />
+    </LinearLayout>
+    <ImageView android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="8dp" android:src="@drawable/w_stripe" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    <LinearLayout android:id="@+id/a_body" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingTop="8dp">
+        <ImageView android:id="@+id/a_img" android:layout_width="68dp" android:layout_height="68dp" android:scaleType="fitCenter" android:contentDescription="@string/w_alg" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
+            <TextView android:id="@+id/a_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="…"
+                android:textColor="@color/w_text" android:textSize="16sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+            <TextView android:id="@+id/a_alg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"
+                android:textColor="@color/w_text" android:textSize="13sp" android:fontFamily="monospace" android:maxLines="3" android:ellipsize="end" />
+            <TextView android:id="@+id/a_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Dokun: sayfasında çalış ›"
+                android:textColor="@color/w_accent" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
