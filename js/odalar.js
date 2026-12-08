@@ -455,6 +455,7 @@
     }
     // sıralama: herkes görünür (çözümü olmasa da); bu turdaki durumu ve Ao5 / Ao12
     function renderRank(mem) {
+        if (!$("rRank")) return; // oda içinde sıralama gösterilmiyor
         var live = function (m) { return m.me || Date.now() - m.z < LIVE_MS; };
         var lv = mem.filter(live), ri = lv.length ? Math.min.apply(null, lv.map(function (m) { return m.list.length; })) : 0;
         var html = '<div class="ok-rk-h"><b>' + (ri + 1) + '. tur</b><span>' + lv.filter(function (m) { return m.list.length > ri; }).length + ' / ' + lv.length + ' bitirdi</span></div>' + mem.map(function (m, i) {
@@ -466,7 +467,7 @@
                 '<span class="ok-dot' + (run ? " run" : on ? " on" : "") + '"></span><span class="ok-rk-n">' + esc(m.n) + (m.uid === room.doc.host ? ' <small title="Oda sahibi">👑</small>' : isMod(m.uid) ? ' <small title="Moderatör">🛡️</small>' : '') + (m.me ? ' <small>(sen)</small>' : '') + '</span>' +
                 '<span class="ok-rk-c">' + cur + '</span><span class="ok-rk-a" dir="ltr"><b>' + fmt(m.st.ao5) + '</b><small>ao12 ' + fmt(m.st.ao12) + '</small></span></div>';
         }).join("");
-        var box = $("rRank"); if (box._h !== html) { box._h = html; box.innerHTML = html; }
+        var box = $("rRank"); if (!box) return; if (box._h !== html) { box._h = html; box.innerHTML = html; }
     }
     // turlar: her tur bir satır, herkesin süresi yan yana (sığmazsa alt satıra geçer; yana kaydırma yok)
     function renderTable(mem) {

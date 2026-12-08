@@ -44,7 +44,7 @@
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
 
-<link rel="stylesheet" href="/styles/oda.css?v=20261214d">
+<link rel="stylesheet" href="/styles/oda.css?v=20261214e">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
@@ -124,7 +124,7 @@
         <li>Herkes aynı turu bitirmeden sıradaki karıştırmaya geçilmez: odada <b>tur tur</b> yarışırsınız.</li>
         <li>Süre girme yöntemini odadaki <b>⚙️ Ayarlar</b>'dan seçersin: <b>dokunarak</b> (boşluk tuşu), <b>elle gir</b> ya da 3x3 odalarında <b>akıllı küp</b> (Bluetooth). İstersen 15 sn WCA incelemesi aç. Girdiğin süreleri sonradan düzenleyebilirsin (akıllı küple yapılanlar hariç).</li>
         <li>Odaya listeden girilir. <b>Şifreli oda</b> kurarsan şifreyi arkadaşlarına sen verirsin; şifreyi bilmeyen giremez.</li>
-        <li>Odada <b>sohbet</b> edebilirsin; sıralamada herkes, çözümü olmasa da görünür; Ao5 ve Ao12 yanında yazar.</li>
+        <li>Odada <b>sohbet</b> edebilirsin; tur tur herkesin süresi alt alta görünür.</li>
     </ul>
 </section>
 </div>
@@ -144,11 +144,11 @@
             </div>
         </div>
     </div>
-    <div class="ok-tabs ok-hide-run" role="tablist"><button type="button" data-tab="t" class="on">🏆 Sıralama</button><button type="button" data-tab="h">⏱️ Turlar</button><button type="button" data-tab="c">💬 Sohbet <span class="ok-badge" id="rChatN" hidden></span></button></div>
+    <div class="ok-tabs ok-hide-run" role="tablist"><button type="button" data-tab="t" class="on">⏱️ Süreler</button><button type="button" data-tab="c">💬 Sohbet <span class="ok-badge" id="rChatN" hidden></span></button></div>
     <div class="ok-scrw"><div class="ok-scr-h"><span>Karıştırma <b id="rScrN">#1</b></span></div><div class="ok-scr" id="rScr" dir="ltr"></div></div>
     <div class="ok-bt" id="rBt" hidden></div>
     <div class="ok-panel ok-hide-run">
-        <div class="ok-pane" data-pane="t"><div class="ok-rank" id="rRank"></div><h3 class="ok-ph ok-rdh">⏱️ Turlar <small class="muted">· en yeni üstte · sürene dokunarak düzenle</small></h3><div class="ok-scroll ok-rds" id="rTable"></div></div>
+        <div class="ok-pane" data-pane="t"><h3 class="ok-ph ok-rdh">⏱️ Turlar <small class="muted">· en yeni üstte · sürene dokunarak düzenle</small></h3><div class="ok-scroll ok-rds" id="rTable"></div></div>
         <div class="ok-pane ok-chat" data-pane="c"><h3 class="ok-ph">💬 Sohbet</h3><div class="ok-msgs" id="rChat" aria-live="polite"></div><form class="ok-chatf" id="rChatF" autocomplete="off"><input id="rChatIn" maxlength="200" placeholder="Mesaj yaz…" enterkeyhint="send" aria-label="Mesaj"><button type="submit" class="btn primary" id="rChatGo">Gönder</button></form></div>
     </div>
     <div class="ok-dock">
@@ -177,6 +177,6 @@
 <script src="/js/oda-kit.js?v=20261214b"></script>
 <script src="/js/cube-view.js?v=20261212b"></script>
 <script src="/js/oda-bt.js?v=20261214b"></script>
-<script src="/js/odalar.js?v=20261214d"></script>
+<script src="/js/odalar.js?v=20261214e"></script>
 </body>
 </html>

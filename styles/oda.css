@@ -578,14 +578,6 @@ button.ok-chip:hover { border-color: var(--ui-accent); }
 .ok-edp button.on { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; }
 .ok-ede { min-height: 0; margin: 6px 0 0 !important; color: #dc2626 !important; font-size: 13px !important; }
 .ok-ede:empty { display: none; }
-/* telefonda: Sıralama / Turlar / Sohbet ayrı sekme; geniş ekranda sıralama ve turlar sol sütunda alt alta */
-#rRoom[data-tab="h"] .ok-pane[data-pane="c"] { display: none; }
-@media (max-width: 899.98px) {
-    #rRoom[data-tab="t"] .ok-rds { display: none; }
-    #rRoom[data-tab="t"] .ok-rank { flex: 1; max-height: none; margin-bottom: 0; }
-    #rRoom[data-tab="h"] .ok-rank { display: none; }
-    #rRoom .ok-rk { padding: 6px 10px; }
-}
 /* üyeler penceresi: sahip / moderatör işlemleri */
 .ok-mem-act { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
 .ok-mem-act button { padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 800 12px Inter, sans-serif; cursor: pointer; }
