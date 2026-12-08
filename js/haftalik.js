@@ -124,7 +124,8 @@
             var e = L[u], list = u === me && mine && o === doc ? mine : K.listOf(e.t), st = K.stats(list);
             return { uid: u, n: e.n || "?", list: list, a: list.length >= N ? K.aoN(list.map(K.val), N) : null, b: st.best, s: e.s || "", z: e.z || 0, me: u === me };
         }).sort(function (x, y) {
-            var ax = x.a == null ? Infinity : x.a, ay = y.a == null ? Infinity : y.a;
+            // ortalamalar salise hassasiyetinde karşılaştırılır: eşitse daha iyi single üstte
+            var ax = x.a == null ? Infinity : Math.round(x.a / 10), ay = y.a == null ? Infinity : Math.round(y.a / 10);
             if (ax !== ay) return ax - ay;
             if (x.list.length !== y.list.length) return y.list.length - x.list.length;
             return (x.b == null ? Infinity : x.b) - (y.b == null ? Infinity : y.b);

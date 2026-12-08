@@ -665,7 +665,7 @@
         var n = r.s || 5;
         (r.rows || []).forEach(function (x) { x.a = (x.t || []).length >= n ? avgN(x.t, n) : null; });
         r.rows.sort(function (x, y) {
-            var ax = x.a == null ? Infinity : x.a, ay = y.a == null ? Infinity : y.a; if (ax !== ay) return ax - ay;
+            var ax = x.a == null ? Infinity : Math.round(x.a / 10), ay = y.a == null ? Infinity : Math.round(y.a / 10); if (ax !== ay) return ax - ay; // salise eşitse single
             var bx = Math.min.apply(null, (x.t || []).concat([Infinity])), by = Math.min.apply(null, (y.t || []).concat([Infinity])); return bx - by;
         });
     }

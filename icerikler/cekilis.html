@@ -102,6 +102,8 @@
 .gw-elist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-height: 260px; overflow: auto; }
 .gw-elist span { padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 13px; font-weight: 700; }
 .gw-claim { display: grid; gap: 6px; margin: 8px 0; }
+.gw-pclaim { margin: 6px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+.gw-pclaim summary { cursor: pointer; font-size: 14px; }
 .gw-claim div { display: flex; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
 .gw-claim span { min-width: 90px; color: var(--text-soft); font-weight: 750; font-size: 13px; }
 .gw-claim b { font-weight: 750; word-break: break-word; }
@@ -245,6 +247,7 @@
 .gw-orgt small { color: var(--text-soft); font-size: 12px; font-weight: 650; }
 .gw-cstats, .gw-dstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0 2px; }
 .gw-dstats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0 8px; }
+.gw-dstats:has(> div:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* çok kazananlı: 4 kutu 2×2 */
 .gw-cstats > div, .gw-dstats > div { padding: 8px 6px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); text-align: center; min-width: 0; }
 .gw-cstats span, .gw-dstats span { display: block; font: 700 11px Inter, sans-serif; color: var(--text-soft); }
 .gw-cstats b, .gw-dstats b { display: block; font: 800 14px Inter, sans-serif !important; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -738,6 +741,6 @@ html.gw-embed body > *:not(#gwModal) { visibility: hidden !important; }
 <script src="/js/common.js?v=20261208c"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
 <script src="/js/account.js?v=20261210a"></script>
-<script src="/js/cekilis.js?v=20261210a"></script>
+<script src="/js/cekilis.js?v=20261211a"></script>
 </body>
 </html>

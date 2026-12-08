@@ -101,9 +101,12 @@ service cloud.firestore {
         // Admin gönderir; çekiliş yöneticisi kazanana yazar; kazanan da bilgilerini gönderince çekilişi kurana
         // (belge adı = çekiliş kodu) tek bir bildirim yazabilir
         allow create: if (isAdmin() || gwMgr()
-            || (exists(/databases/$(database)/documents/giveaways/$(nid))
-                && get(/databases/$(database)/documents/giveaways/$(nid)).data.w == request.auth.uid
-                && get(/databases/$(database)/documents/giveaways/$(nid)).data.host == uid))
+            // çok kazananlı çekilişte her kazanan kendi bildirimini yazar: belge adı "kod_kazananUid"
+            || ((nid.split('_')[0] == nid || nid == nid.split('_')[0] + '_' + request.auth.uid)
+                && exists(/databases/$(database)/documents/giveaways/$(nid.split('_')[0]))
+                && (get(/databases/$(database)/documents/giveaways/$(nid.split('_')[0])).data.w == request.auth.uid
+                    || request.auth.uid in get(/databases/$(database)/documents/giveaways/$(nid.split('_')[0])).data.get('wu', '').split(','))
+                && get(/databases/$(database)/documents/giveaways/$(nid.split('_')[0])).data.host == uid))
           && request.resource.data.keys().hasOnly(['text', 'ts', 'at', 'pushed'])
           && request.resource.data.text is string && request.resource.data.text.size() <= 500;
         allow update, delete: if (request.auth != null && request.auth.uid == uid) || isAdmin();
@@ -484,7 +487,7 @@ service cloud.firestore {
     }
 
     match /giveaways/{gid} {
-      function gk() { return ['title', 'prize', 'desc', 'img', 'drawAt', 'closeAt', 'host', 'hName', 'st', 'w', 'wName', 'wAt', 'claimBy', 'cAt', 'x', 'n', 'ts', 'mode', 'test', 'yt', 'ytUrl', 'pin', 'onlyOk', 'wa', 'waUrl', 'wn', 'man', 'ask', 'askQ']; }
+      function gk() { return ['title', 'prize', 'desc', 'img', 'drawAt', 'closeAt', 'host', 'hName', 'st', 'w', 'wName', 'wAt', 'claimBy', 'cAt', 'x', 'n', 'ts', 'mode', 'test', 'yt', 'ytUrl', 'pin', 'onlyOk', 'wa', 'waUrl', 'wn', 'man', 'ask', 'askQ', 'nw', 'wu', 'wl']; }
       allow read: if true;
       allow create: if gwMgr() && gid.matches('^[A-Za-z0-9]{6,24}$')
         && request.resource.data.keys().hasOnly(gk())
@@ -497,6 +500,8 @@ service cloud.firestore {
         && request.resource.data.drawAt is timestamp && request.resource.data.drawAt > request.time
         && (!('mode' in request.resource.data) || request.resource.data.mode in ['cark', 'mini', 'rastgele'])
         && (!('test' in request.resource.data) || request.resource.data.test is bool)
+        // kazanan sayısı (sırayla çekilir); wu / wl: onaylamış önceki kazananlar
+        && (!('nw' in request.resource.data) || (request.resource.data.nw is int && request.resource.data.nw >= 1 && request.resource.data.nw <= 20))
         // katılım şartı: YouTube kanalına abonelik görseli (yt = kanal adı, ytUrl = kanal bağlantısı)
         && (!('yt' in request.resource.data) || (request.resource.data.yt is string && request.resource.data.yt.size() <= 120))
         && (!('ytUrl' in request.resource.data) || (request.resource.data.ytUrl is string && request.resource.data.ytUrl.size() <= 400))
@@ -589,7 +594,7 @@ service cloud.firestore {
         function d() { return request.resource.data; }
         allow read: if gwMgr() || (request.auth != null && request.auth.uid == uid);
         allow create, update: if request.auth != null && request.auth.uid == uid
-          && gw().w == uid && gw().st == 'claimed'
+          && ((gw().w == uid && gw().st == 'claimed') || uid in gw().get('wu', '').split(','))
           && d().keys().hasOnly(['name', 'phone', 'email', 'city', 'district', 'address', 'zip', 'note', 'extra', 'ts'])
           && (!('name' in d()) || (d().name is string && d().name.size() <= 80))
           && (!('phone' in d()) || (d().phone is string && d().phone.size() <= 25))

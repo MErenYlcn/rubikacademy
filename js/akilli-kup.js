@@ -1348,7 +1348,8 @@
             var best = t.length ? Math.min.apply(null, t) : null;
             return { uid: p.uid, n: p.name, m: p.mode, t: t, a: t.length >= NS() ? avgOf(t, NS()) : null, b: best };
         }).sort(function (x, y) {
-            var ax = x.a == null ? Infinity : x.a, ay = y.a == null ? Infinity : y.a;
+            // ortalamalar ekranda göründüğü gibi (salise) karşılaştırılır: eşitse daha iyi single üstte
+            var ax = x.a == null ? Infinity : Math.round(x.a / 10), ay = y.a == null ? Infinity : Math.round(y.a / 10);
             if (ax !== ay) return ax - ay;
             if (y.t.length !== x.t.length) return y.t.length - x.t.length;
             return (x.b == null ? Infinity : x.b) - (y.b == null ? Infinity : y.b);
