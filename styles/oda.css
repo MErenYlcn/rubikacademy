@@ -591,3 +591,5 @@ button.ok-chip:hover { border-color: var(--ui-accent); }
 .ok-mem-act button { padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 800 12px Inter, sans-serif; cursor: pointer; }
 .ok-mem-act button:hover { border-color: var(--ui-accent); }
 .ok-mem-act button.del { color: #dc2626; }
+.ok-mem.nr { grid-template-columns: minmax(0, 1fr); }
+.ok-mem.nr .ok-mem-act { grid-column: 1; }

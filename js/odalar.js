@@ -437,12 +437,13 @@
         renderRank(mem);
         if (!$("rMems")) { renderTable(mem); return; } // üye listesi yalnız "Üyeler" penceresi açıkken
         var canKick = host || isMod();
-        $("rMems").innerHTML = mem.map(function (m, i) {
+        // üyeler penceresi: sıralama / istatistik yok; yalnız kişi, rolü, durumu ve işlemler (sahip önce, sonra moderatörler)
+        var rank = function (m) { return m.uid === d.host ? 0 : isMod(m.uid) ? 1 : 2; };
+        $("rMems").innerHTML = mem.slice().sort(function (a, b) { return rank(a) - rank(b) || a.n.localeCompare(b.n, "tr"); }).map(function (m) {
             var live = Date.now() - m.z < LIVE_MS || m.me, run = m.s === "çözüyor" && live;
-            var sub = run ? "çözüyor…" : m.st.count ? m.st.count + " çözüm · en iyi " + fmt(m.st.best) : "henüz çözüm yok";
-            return '<div class="ok-mem' + (m.me ? " me" : "") + '"><span class="ok-mem-r">' + (m.st.ao5 == null ? "–" : i + 1) + '</span>' +
+            var sub = (m.uid === d.host ? "Oda sahibi" : isMod(m.uid) ? "Moderatör" : "Üye") + " · " + (run ? "çözüyor…" : live ? "çevrimiçi" : "çevrimdışı");
+            return '<div class="ok-mem nr' + (m.me ? " me" : "") + '">' +
                 '<div class="ok-mem-n"><b><span class="ok-dot' + (run ? " run" : live ? " on" : "") + '"></span>' + esc(m.n) + (m.uid === d.host ? ' <small title="Oda sahibi">👑</small>' : isMod(m.uid) ? ' <small title="Moderatör">🛡️</small>' : '') + (m.me ? ' <small>(sen)</small>' : '') + '</b><small>' + sub + '</small></div>' +
-                '<div class="ok-mem-a" dir="ltr">' + fmt(m.st.ao5) + '<small>ao5</small></div>' +
                 // sahip: moderatör yap / kaldır, sahip yap, çıkar · moderatör: sahip dışındakileri çıkarır
                 (!m.me && m.uid !== d.host && canKick ? '<div class="ok-mem-act">' + (host ? '<button type="button" data-md="' + esc(m.uid) + '" data-on="' + (isMod(m.uid) ? 0 : 1) + '">' + (isMod(m.uid) ? "🛡️ Moderatörlüğü al" : "🛡️ Moderatör yap") + '</button><button type="button" data-hs="' + esc(m.uid) + '">👑 Sahip yap</button>' : '') +
                     '<button type="button" class="del" data-k="' + esc(m.uid) + '">✕ Çıkar</button></div>' : '') + '</div>';
