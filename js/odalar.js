@@ -119,7 +119,7 @@
 
     /* ---------- oda ---------- */
     function enter(code) {
-        room = { code: code, doc: null, list: null, busy: 0 };
+        room = { code: code, doc: null, list: null, chat: null, busy: 0 };
         try { history.replaceState(null, "", "?oda=" + code); } catch (e) {}
         $("rLobby").hidden = true; $("okIntro").hidden = true; $("rRoom").hidden = false; msg("");
         document.documentElement.classList.add("ok-inroom");
@@ -155,7 +155,7 @@
         if (room.w) room.w.stop(); clearInterval(room.hbT);
         var code = room.code; room = null;
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
-        $("rRoom").hidden = true; $("rLobby").hidden = false; $("okIntro").hidden = false;
+        $("rRoom").hidden = true; $("rLobby").hidden = false; $("okIntro").hidden = false; if ($("rMemsM")) $("rMemsM").remove(); $("rChat").removeAttribute("data-k");
         document.documentElement.classList.remove("ok-inroom");
         if (bt && bt.connected()) bt.destroy();
         document.documentElement.classList.remove("ok-running");
@@ -175,10 +175,52 @@
             }
             room.doc = o;
             if (room.list == null) room.list = K.listOf(M[me] ? M[me].t : "");
+            if (room.chat == null) room.chat = chatOf(M[me] && M[me].c);
+            if (first && timer && timer.refresh) timer.refresh(); // "Oda yükleniyor…" ipucu kalmasın
             render();
         }
     }
-    function myEntry(s) { return { n: K.myName(), t: K.joinList(room.list), s: s || "", z: new Date() }; }
+    function myEntry(s) { var e = { n: K.myName(), t: K.joinList(room.list), s: s || "", z: new Date() }; if (room.chat && room.chat.length) e.c = JSON.stringify(room.chat); return e; }
+
+    /* ---------- sohbet: her üyenin son mesajları kendi kaydında (M.<uid>.c) durur, oda belgesiyle birlikte gelir;
+       ayrı dinleyici / ek okuma yok. Herkes yalnız kendi kaydını yazar, çakışma olmaz ---------- */
+    var CHAT_KEEP = 20, CHAT_MAX = 200;
+    function chatOf(c) { try { var a = JSON.parse(c || "[]"); return Array.isArray(a) ? a.filter(function (x) { return Array.isArray(x) && x.length === 2; }) : []; } catch (e) { return []; } }
+    function sendChat(text) {
+        if (!room || !room.list || !room.chat) return;
+        text = String(text || "").replace(/\s+/g, " ").trim().slice(0, CHAT_MAX); if (!text) return;
+        var now = Date.now(); if (now - (room.chatT || 0) < 1200) { K.toast("Biraz yavaş 🙂"); return false; }
+        room.chatT = now;
+        room.chat.push([now, text]); room.chat = room.chat.slice(-CHAT_KEEP);
+        while (JSON.stringify(room.chat).length > 5800) room.chat.shift();
+        if (room.doc && room.doc.M) room.doc.M[K.uid()] = myEntry(lastStatus);
+        room.chatSeen = now; render(); writeMe(lastStatus);
+        return true;
+    }
+    function chatVisible() { var p = document.querySelector('#rRoom .ok-pane[data-pane="c"]'); return !!(p && p.offsetParent !== null); }
+    function renderChat(mem) {
+        var all = [], me = K.uid();
+        mem.forEach(function (m) { (m.me ? room.chat || [] : chatOf(m.c)).forEach(function (x) { all.push({ t: +x[0] || 0, x: String(x[1] || ""), n: m.n, u: m.uid, me: m.me }); }); });
+        all.sort(function (a, b) { return a.t - b.t; }); all = all.slice(-120);
+        var box = $("rChat"), key = all.length + ":" + (all.length ? all[all.length - 1].t + all[all.length - 1].u : "");
+        if (box.getAttribute("data-k") !== key) {
+            var near = box.scrollHeight - box.scrollTop - box.clientHeight < 60 || !box.getAttribute("data-k");
+            box.setAttribute("data-k", key);
+            var col = function (u) { var h = 0; for (var i = 0; i < u.length; i++) h = (h * 31 + u.charCodeAt(i)) % 360; return "hsl(" + h + " 70% 60%)"; };
+            var hm = function (t) { var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
+            box.innerHTML = all.length ? all.map(function (m, i) {
+                var cont = i && all[i - 1].u === m.u && m.t - all[i - 1].t < 180000;
+                return '<div class="ok-cm' + (m.me ? " me" : "") + (cont ? " cont" : "") + '">' + (cont || m.me ? "" : '<b style="color:' + col(m.u) + '">' + esc(m.n) + (m.u === room.doc.host ? " 👑" : "") + '</b>') +
+                    '<p>' + esc(m.x) + '<small>' + hm(m.t) + '</small></p></div>';
+            }).join("") : '<p class="ok-cempty">Henüz mesaj yok. İlk mesajı sen yaz 👋</p>';
+            if (near) box.scrollTop = box.scrollHeight;
+        }
+        // okunmamış rozeti (sohbet açık değilken gelen başkalarının mesajları)
+        if (room.chatSeen == null) room.chatSeen = all.length ? all[all.length - 1].t : 0;
+        if (chatVisible()) room.chatSeen = Math.max(room.chatSeen, all.length ? all[all.length - 1].t : 0);
+        var un = all.filter(function (m) { return !m.me && m.t > room.chatSeen; }).length, b = $("rChatN");
+        b.hidden = !un; b.textContent = un > 9 ? "9+" : String(un);
+    }
     function writeMe(s) {
         if (!room || !room.list) return Promise.resolve();
         var f = {}; f["M." + K.uid()] = myEntry(s); f.ts = new Date();
@@ -242,7 +284,7 @@
         var M = (room.doc && room.doc.M) || {}, me = K.uid();
         return Object.keys(M).map(function (u) {
             var e = M[u], list = u === me ? room.list : K.listOf(e.t), st = K.stats(list);
-            return { uid: u, n: e.n || "?", list: list, st: st, s: e.s || "", z: e.z || 0, me: u === me };
+            return { uid: u, n: e.n || "?", list: list, st: st, s: e.s || "", z: e.z || 0, me: u === me, c: e.c || "" };
         });
     }
     function render() {
@@ -273,6 +315,8 @@
         var key = function (m) { return m.st.ao5 == null ? Infinity : m.st.ao5; };
         mem.sort(function (a, b) { var x = key(a), y = key(b); if (x !== y) return x - y; return b.st.count - a.st.count; });
         var host = isHost();
+        renderChat(mem);
+        if (!$("rMems")) { renderTable(mem); return; } // üye listesi yalnız "Üyeler" penceresi açıkken
         $("rMems").innerHTML = mem.map(function (m, i) {
             var live = Date.now() - m.z < LIVE_MS || m.me, run = m.s === "çözüyor" && live;
             var sub = run ? "çözüyor…" : m.st.count ? m.st.count + " çözüm · en iyi " + fmt(m.st.best) : "henüz çözüm yok";
@@ -303,6 +347,17 @@
         var box = $("rTable"); if (box.getAttribute("data-h") !== String(html.length) + max) { box.setAttribute("data-h", String(html.length) + max); box.innerHTML = html; }
     }
 
+    // Üyeler penceresi: kim odada, kim çevrimiçi; oda sahibi buradan çıkarır
+    function showMembers() {
+        if (!room || !room.doc) return;
+        var m = document.createElement("div"); m.className = "ok-modal"; m.id = "rMemsM";
+        m.innerHTML = '<div class="ok-modal-b ok-memsm"><h3>👥 Üyeler</h3><div class="ok-mems" id="rMems"></div><div class="ok-modal-a"><button type="button" class="btn" data-x>Kapat</button></div></div>';
+        document.body.appendChild(m);
+        var close = function () { m.remove(); };
+        m.querySelector("[data-x]").onclick = close; m.onclick = function (e) { if (e.target === m) close(); };
+        render();
+    }
+
     /* ---------- başlat ---------- */
     function init() {
         renderEvs(); renderMine();
@@ -318,7 +373,9 @@
         document.addEventListener("click", function (e) { if (!$("rMenu").hidden && !e.target.closest("#rMenu")) menu(false); });
         var tab = function (t) { $("rRoom").setAttribute("data-tab", t); Array.prototype.forEach.call(document.querySelectorAll("#rRoom .ok-tabs [data-tab]"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); }); };
         Array.prototype.forEach.call(document.querySelectorAll("#rRoom .ok-tabs [data-tab]"), function (b) { b.onclick = function () { tab(b.getAttribute("data-tab")); }; });
-        $("rMemsBtn").onclick = function () { menu(false); tab("r"); };
+        $("rMemsBtn").onclick = function () { menu(false); showMembers(); };
+        $("rChatF").onsubmit = function (e) { e.preventDefault(); if (sendChat($("rChatIn").value) !== false) $("rChatIn").value = ""; };
+        var tab0 = tab; tab = function (t) { tab0(t); if (t === "c" && room && room.doc) { render(); var c = $("rChat"); c.scrollTop = c.scrollHeight; } };
         $("rCopy").onclick = function () { menu(false); if (room) { K.copy(location.origin + "/icerikler/odalar?oda=" + room.code); } };
         $("rLoginBtn").onclick = function () { if (window.Account && Account.openLogin) Account.openLogin(); };
         var upd = function () { $("rLogin").hidden = K.signedIn(); };

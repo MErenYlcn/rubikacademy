@@ -308,8 +308,10 @@ service cloud.firestore {
     //  Tek belge: M = { uid: { n: ad, t: "ms,ms,...", s: durum, z: son görülme } }. Üye yalnız kendi girdisini yazar.
     match /rooms/{code} {
       function rk() { return ['name', 'ev', 'cap', 'host', 'hn', 'seed', 'M', 'ban', 'ts', 'pub', 'lock']; }
-      function rEntry(e) { return e.keys().hasOnly(['n', 't', 's', 'z']) && e.n is string && e.n.size() > 0 && e.n.size() <= 24
-        && e.t is string && e.t.size() <= 40000 && e.s is string && e.s.size() <= 40 && e.z is timestamp; }
+      // c: üyenin son sohbet mesajları (JSON, en çok 20 mesaj)
+      function rEntry(e) { return e.keys().hasOnly(['n', 't', 's', 'z', 'c']) && e.n is string && e.n.size() > 0 && e.n.size() <= 24
+        && e.t is string && e.t.size() <= 40000 && e.s is string && e.s.size() <= 40 && e.z is timestamp
+        && (!('c' in e) || (e.c is string && e.c.size() <= 6000)); }
       function rBase() { let d = request.resource.data;
         return d.keys().hasOnly(rk()) && d.name is string && d.name.size() > 0 && d.name.size() <= 40
           && d.ev in ['222', '333', '444', '555', 'pyram', 'skewb', 'minx', 'fto', 'clock']

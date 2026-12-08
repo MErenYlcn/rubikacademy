@@ -367,7 +367,7 @@ html.ok-inroom .ok-how, html.ok-inroom .ra-tabbar, html.ok-inroom #okGate { disp
 .ok-pane > .ok-scroll, .ok-pane > .ok-mems { flex: 1; min-height: 0; max-height: none; overflow: auto; overscroll-behavior: contain; }
 .ok-pane > .ok-mems { align-content: start; }
 .ok-ph { display: none; }
-.ok-app[data-tab="t"] .ok-pane[data-pane="r"], .ok-app[data-tab="r"] .ok-pane[data-pane="t"] { display: none; }
+.ok-app[data-tab="t"] .ok-pane[data-pane="c"], .ok-app[data-tab="c"] .ok-pane[data-pane="t"] { display: none; }
 @media (min-width: 900px) {
     .ok-app .ok-tabs { display: none; }
     .ok-app .ok-pane { display: flex !important; }
@@ -452,3 +452,24 @@ html.ok-inroom #dTableBox .ok-scroll { flex: 1; min-height: 60px; max-height: no
     html.ok-inroom #akSolve { grid-column: 3; grid-row: 3 / span 3; align-self: start; padding: 18px; }
     html.ok-inroom #dTableBox { grid-column: 2 / 4; grid-row: 6; min-height: 0; }
 }
+
+/* oda sohbeti */
+.ok-badge { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; margin-inline-start: 4px; border-radius: 999px; background: #ef4444; color: #fff; font: 900 11px Inter, sans-serif; vertical-align: 1px; }
+.ok-chat { gap: 8px; }
+.ok-msgs { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 3px; padding: 10px; border-radius: 16px; background: var(--surface-soft); border: 1px solid var(--border); }
+.ok-cempty { margin: auto; color: var(--text-soft); font-size: 14px; font-style: italic; text-align: center; }
+.ok-cm { max-width: 82%; align-self: flex-start; margin-top: 6px; }
+.ok-cm.cont { margin-top: 0; }
+.ok-cm b { display: block; font: 800 12px Inter, sans-serif; margin: 0 0 2px 10px; }
+.ok-cm p { margin: 0; padding: 7px 11px 6px; border-radius: 16px 16px 16px 5px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 14.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.ok-cm.cont p { border-top-left-radius: 5px; }
+.ok-cm small { display: inline-block; margin-inline-start: 8px; font-size: 10.5px; font-weight: 700; color: var(--text-soft); vertical-align: -1px; }
+.ok-cm.me { align-self: flex-end; }
+.ok-cm.me p { background: var(--ui-accent); color: var(--ui-accent-text); border-color: transparent; border-radius: 16px 16px 5px 16px; }
+.ok-cm.me small { color: inherit; opacity: .75; }
+.ok-chatf { display: flex; gap: 8px; flex-shrink: 0; }
+.ok-chatf input { flex: 1; min-width: 0; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 15px Inter, sans-serif; }
+.ok-chatf input:focus { outline: 2px solid var(--ui-accent); outline-offset: -1px; }
+.ok-memsm { text-align: start; }
+.ok-memsm h3 { text-align: center; }
+.ok-memsm .ok-mems { max-height: 60vh; overflow: auto; }
