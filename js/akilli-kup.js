@@ -354,9 +354,11 @@
                 else if (ev.type === "FACELETS") {
                     // ilk bağlanışta ve karıştırırken (kaybolan hamle sonrası) küpün gerçek durumu modelin yerine geçer
                     if ((!modelKnown || phase === "scrambling") && ev.facelets && ev.facelets.length === 54) {
-                        // model karıştırmayla zaten uyuşuyorsa geç gelen (eski) durum yazılmaz
-                        try { var c2 = Cube.fromString(ev.facelets), okNow = modelKnown && cube && prefix.lastIndexOf(cube.asString()) >= 0;
-                            if (!okNow && (!cube || c2.asString() !== cube.asString())) { cube = c2; dev = []; } modelKnown = true; emitSync(); } catch (e) {}
+                        // küpün bildirdiği durum yalnız karıştırmanın bir adımına uyuyorsa alınır (kaybolan hamleyi onarır);
+                        // küpün hafızası kaymışsa (çözülü küp "karışık" görünür) model bozulmasın
+                        try { var c2 = Cube.fromString(ev.facelets), fs = c2.asString(), okNow = modelKnown && cube && prefix.lastIndexOf(cube.asString()) >= 0;
+                            if (!modelKnown || (!okNow && prefix.lastIndexOf(fs) >= 0)) { if (!cube || fs !== cube.asString()) { cube = c2; dev = []; } }
+                            modelKnown = true; emitSync(); } catch (e) {}
                         if (phase === "scrambling" || phase === "idle") { phase = "scrambling"; syncProgress(); renderScramble(); renderHint(); }
                     }
                 } else if (ev.type === "GYRO") hook("gyro", ev.quaternion);
@@ -404,7 +406,11 @@
     }
     function disconnect() { var c = conn; dropConn(); if (c) c.disconnect().catch(function () {}); }
     // Kullanıcı "küpüm çözülmüş" derse modeli sıfırla (küp durumu bildiremiyorsa)
-    function resetModel() { cube = new Cube(); modelKnown = true; if (phase !== "solving") { phase = "scrambling"; syncProgress(); } else emitSync(); renderScramble(); renderHint(); }
+    function resetModel() {
+        cube = new Cube(); modelKnown = true; dev = [];
+        // küpün kendi hafızasını da çözülmüş yap: yoksa küp yanlış durum bildirmeye devam eder
+        if (conn) try { conn.sendCommand({ type: "REQUEST_RESET" }).catch(function () {}); } catch (e) {}
+        if (phase !== "solving") { phase = "scrambling"; syncProgress(); } else emitSync(); renderScramble(); renderHint(); }
 
     /* ---------- Firestore REST ---------- */
     var cfg = window.RA_FIREBASE || {};

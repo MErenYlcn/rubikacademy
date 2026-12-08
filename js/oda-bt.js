@@ -63,7 +63,7 @@
             else if (phase === "ready") h = "✅ Karıştırma tamam. <b>İlk hamlende süre başlar.</b>";
             else if (!known && prog === 0 && !dev.length) h = "Küpü çözülmüş tut (beyaz üst, yeşil ön) ve karıştırmayı uygula. Küp çözülmüş ama sayaç ilerlemiyorsa <b>↺ Çözülmüş</b>'e bas.";
             else if (dev.length) h = "⚠️ Yanlış hamle, geri al: <b dir=\"ltr\">" + esc(simplify(dev.slice().reverse().map(inv)).join(" ")) + "</b>";
-            else if (cube && prefix.lastIndexOf(cube.asString()) < 0) h = "⚠️ Küp karıştırmayla uyuşmuyor. Küpü çözülmüş yap ve <b>↺ Çözülmüş</b>'e bas.";
+            else if (cube && prefix.lastIndexOf(cube.asString()) < 0) h = "⚠️ Küp karıştırmayla uyuşmuyor. Küpü çözülmüş hale getir ve <b>↺ Çözülmüş</b>'e bas.";
             else h = "Karıştırmayı küpte uygula (" + prog + " / " + moves.length + ")";
             o.timer.external(h);
         }
@@ -117,9 +117,11 @@
                     if (ev.type === "MOVE") onMove(ev.face, ev.direction);
                     else if (ev.type === "FACELETS" && ev.facelets && ev.facelets.length === 54 && (!known || phase !== "run")) {
                         // ilk bağlanışta ve karıştırırken küpün gerçek durumu modelin yerine geçer
-                        // model karıştırmayla zaten uyuşuyorsa geç gelen (eski) durum yazılmaz
-                        try { var c2 = Cube.fromString(ev.facelets), okNow = known && cube && prefix.lastIndexOf(cube.asString()) >= 0;
-                            if (!okNow && (!cube || c2.asString() !== cube.asString())) { cube = c2; dev = []; } known = true; } catch (e) {}
+                        // küpün bildirdiği durum yalnız karıştırmanın bir adımına uyuyorsa alınır (kaybolan hamleyi onarır).
+                        // Küpün kendi hafızası kaymış olabilir (fiziksel küp çözülü ama küp "karışık" sanıyor): o durum modeli bozmasın
+                        try { var c2 = Cube.fromString(ev.facelets), fs = c2.asString(), okNow = known && cube && prefix.lastIndexOf(cube.asString()) >= 0;
+                            if (!known || (!okNow && prefix.lastIndexOf(fs) >= 0)) { if (!cube || fs !== cube.asString()) { cube = c2; dev = []; } }
+                            known = true; } catch (e) {}
                         if (phase !== "run") { sync(); render(); }
                     } else if (ev.type === "GYRO") { if (o.onGyro) o.onGyro(ev.quaternion); }
                     else if (ev.type === "DISCONNECT") drop();
@@ -146,7 +148,13 @@
             var el = o.scrEl && o.scrEl(); if (el && o.redrawScramble) o.redrawScramble();
         }
         go.onclick = function () { if (conn) { var c = conn; drop(); c.disconnect().catch(function () {}); } else connect(); };
-        rs.onclick = function () { cube = newCube(); known = true; if (phase !== "run") { sync(); render(); } };
+        // "Çözülmüş": model sıfırlanır ve küpün kendi hafızası da çözülmüş yapılır (yoksa küp yanlış durum bildirmeye devam eder)
+        rs.onclick = function () {
+            cube = newCube(); known = true; dev = [];
+            if (conn) try { conn.sendCommand({ type: "REQUEST_RESET" }).catch(function () {}); } catch (e) {}
+            if (o.onCubeSync) o.onCubeSync("");
+            if (phase !== "run") { sync(); render(); }
+        };
         return {
             connected: function () { return !!conn; },
             running: function () { return phase === "run"; },
