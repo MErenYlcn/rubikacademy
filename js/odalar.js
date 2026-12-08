@@ -469,23 +469,26 @@
         }).join("");
         var box = $("rRank"); if (!box) return; if (box._h !== html) { box._h = html; box.innerHTML = html; }
     }
-    // turlar: her tur bir satır, herkesin süresi yan yana (sığmazsa alt satıra geçer; yana kaydırma yok)
+    // süre tablosu: her kişi bir sütun (çözümü olmasa da), her çözüm bir satır (en yeni üstte); kendi süreni dokunarak düzenle
     function renderTable(mem) {
-        var cols = mem.slice().sort(function (a, b) { return (b.me ? 1 : 0) - (a.me ? 1 : 0) || a.n.localeCompare(b.n, "tr"); });
+        var cols = mem.slice().sort(function (a, b) { return (b.me ? 1 : 0) - (a.me ? 1 : 0); });
         var max = Math.max.apply(null, cols.map(function (m) { return m.list.length; }).concat([0]));
-        var box = $("rTable");
-        if (!max) { var e = '<p class="ok-empty" style="padding:12px">Henüz süre yok. İlk turu başlat!</p>'; if (box._h !== e) { box._h = e; box.innerHTML = e; } return; }
+        var bestOf = cols.map(function (m) { var v = m.list.map(K.val).filter(function (x) { return x != null && x !== K.DNF; }); return v.length ? Math.min.apply(null, v) : null; });
         var rows = [], from = Math.max(0, max - MAX_ROWS);
         for (var i = max - 1; i >= from; i--) {
-            var vs = cols.map(function (m) { return K.val(m.list[i]); }).filter(function (v) { return v != null && v !== K.DNF; }), best = vs.length ? Math.min.apply(null, vs) : null;
-            rows.push('<div class="ok-rd"><span class="ok-rd-n">' + (i + 1) + '</span><div class="ok-chips">' + cols.map(function (m) {
-                var r = m.list[i]; if (!r && !(m.me || Date.now() - m.z < LIVE_MS)) return "";
-                var ed = m.me && r && !r.bt && r.pen !== "skip";
-                var cls = "ok-chip" + (m.me ? " me" : "") + (!r ? " pend" : r.pen === "dnf" ? " dnf" : best != null && K.val(r) === best && vs.length > 1 ? " best" : "") + (ed ? " ed" : "");
-                return '<' + (ed ? 'button type="button" data-ed="' + i + '" title="Süreyi düzenle"' : 'span') + ' class="' + cls + '"><i>' + esc(m.me ? "Sen" : m.n.length > 10 ? m.n.slice(0, 9) + "…" : m.n) + '</i><b dir="ltr">' + (r ? K.fmtR(r) : "…") + (r && r.bt ? '<small title="Akıllı küp">📶</small>' : '') + '</b></' + (ed ? 'button' : 'span') + '>';
-            }).join("") + '</div></div>');
+            rows.push('<tr><td class="n">' + (i + 1) + '</td>' + cols.map(function (m, ci) {
+                var r = m.list[i]; if (!r) return '<td class="' + (m.me ? "me" : "") + '">·</td>';
+                var v = K.val(r), ed = m.me && !r.bt && r.pen !== "skip";
+                return '<td class="' + (m.me ? "me " : "") + (r.pen === "dnf" ? "dnf" : r.pen === "skip" ? "worst" : v === bestOf[ci] ? "best" : "") + (ed ? " ed" : "") + '" dir="ltr"' + (ed ? ' data-ed="' + i + '" title="Süreyi düzenle"' : '') + '>' + K.fmtR(r) + (r.bt ? '<small title="Akıllı küp">📶</small>' : '') + '</td>';
+            }).join("") + '</tr>');
         }
-        var html = rows.join("") + (from ? '<p class="ok-empty" style="padding:8px 12px">Son ' + MAX_ROWS + ' tur gösteriliyor.</p>' : '');
+        var host = room.doc.host;
+        var html = '<table class="ok-t"><thead><tr><th class="n">#</th>' + cols.map(function (m) { var on = m.me || Date.now() - m.z < LIVE_MS; return '<th class="' + (m.me ? "me" : "") + (on ? "" : " off") + '" title="' + esc(m.n) + (on ? "" : " · çevrimdışı") + '">' + esc(m.n.length > 10 ? m.n.slice(0, 9) + "…" : m.n) + (m.uid === host ? ' <small>👑</small>' : isMod(m.uid) ? ' <small>🛡️</small>' : '') + '</th>'; }).join("") + '</tr>' +
+            '<tr><th class="n">ao5</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.ao5) + '</th>'; }).join("") + '</tr>' +
+            '<tr><th class="n">ao12</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.ao12) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.join("") + '</tbody></table>' +
+            (!max ? '<p class="ok-empty" style="padding:12px">Henüz süre yok. İlk çözümü yap!</p>' : '') +
+            (from ? '<p class="ok-empty" style="padding:8px 12px">Son ' + MAX_ROWS + ' çözüm gösteriliyor.</p>' : '');
+        var box = $("rTable");
         if (box._h !== html) { box._h = html; box.innerHTML = html; Array.prototype.forEach.call(box.querySelectorAll("[data-ed]"), function (b) { b.onclick = function () { editSolve(+b.getAttribute("data-ed")); }; }); }
     }
 
