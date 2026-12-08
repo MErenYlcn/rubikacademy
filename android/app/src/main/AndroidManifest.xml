@@ -79,14 +79,6 @@
         <!-- Timer widget'ındaki süreleri JSON olarak paylaşır (görünmez) -->
         <activity android:name=".TimerExportActivity" android:exported="false" android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-        <receiver android:name=".ScrambleWidget" android:exported="false" android:label="@string/w_scr">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="fun.rubikacademy.app.SCR_NEW" />
-                <action android:name="fun.rubikacademy.app.SCR_EV" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_scramble_info" />
-        </receiver>
         <receiver android:name=".WeeklyWidget" android:exported="false" android:label="@string/w_week">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

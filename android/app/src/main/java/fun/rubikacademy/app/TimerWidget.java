@@ -36,14 +36,14 @@ public class TimerWidget extends AppWidgetProvider {
         if (!ACT_TOGGLE.equals(a) && !ACT_RESET.equals(a)) return;
         SharedPreferences p = c.getSharedPreferences(P, Context.MODE_PRIVATE);
         long now = SystemClock.elapsedRealtime();
-        if (ACT_RESET.equals(a)) p.edit().clear().putString("scr", ScrambleWidget.gen(0)).apply();
+        if (ACT_RESET.equals(a)) p.edit().clear().putString("scr", Scrambles.cube3()).apply();
         else if (p.getBoolean("run", false)) {
             long t = now - p.getLong("start", now);
             JSONArray l = times(p);
             l.put(t);
             while (l.length() > 50) l.remove(0);
             // her çözümden sonra yeni karıştırma
-            p.edit().putBoolean("run", false).putLong("last", t).putString("times", l.toString()).putString("scr", ScrambleWidget.gen(0)).apply();
+            p.edit().putBoolean("run", false).putLong("last", t).putString("times", l.toString()).putString("scr", Scrambles.cube3()).apply();
         } else p.edit().putBoolean("run", true).putLong("start", now).apply();
         render(c);
     }
@@ -93,7 +93,7 @@ public class TimerWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.t_hint, "Başlatmak için dokun");
         }
         String scr = p.getString("scr", "");
-        if (scr.isEmpty()) { scr = ScrambleWidget.gen(0); p.edit().putString("scr", scr).apply(); }
+        if (scr.isEmpty()) { scr = Scrambles.cube3(); p.edit().putString("scr", scr).apply(); }
         v.setTextViewText(R.id.t_scr, run ? "" : scr);
         v.setTextViewText(R.id.t_stats, l.length() == 0 ? "Henüz çözüm yok" :
             "Ao5 " + ao5(l) + "  ·  Ao12 " + aoN(l, 12) + "  ·  ★ " + best(l) + "  ·  " + l.length());

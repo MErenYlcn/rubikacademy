@@ -17,8 +17,6 @@
     <string name="w_comp_desc">Açık ev yarışması ve kodu (30 dakikada bir güncellenir)</string>
     <string name="w_timer">Mini timer</string>
     <string name="w_timer_desc">Dokun başlat, dokun durdur. Süreler kaydedilmez; istersen JSON olarak paylaş</string>
-    <string name="w_scr">Karıştırma</string>
-    <string name="w_scr_desc">3x3, 2x2, 4x4, Pyraminx ve Skewb için karıştırma (internetsiz)</string>
     <string name="w_week">Haftalık yarışma</string>
     <string name="w_week_desc">Hafta sonu yarışmasının adı ve açılışa / kapanışa kalan süre (internetsiz)</string>
     <string name="w_alg">Günün algoritması</string>
