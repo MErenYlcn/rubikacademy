@@ -715,7 +715,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <section class="intro">
     <div class="badge"><i></i><span>CANLI YAYIN YARIŞMASI</span></div>
     <h1>Ev <span>Yarışması</span></h1>
-    <p><b>Ev yarışması</b>, herkesin evinden katılabildiği canlı küp yarışmasıdır. Organizatör bir yarışma açar ve kodu paylaşır; izleyiciler kodla katılır, aynı karıştırmaları evde kendi küpleriyle çözer ve sürelerini yazar. Her tur 5 çözüm (<b>Ao5</b>) ya da 12 çözüm (<b>Ao12</b>) olabilir; tur bitince sıralama ekrana gelir ve paylaşılabilir, ardından yeni tur ya da final başlar.</p>
+    <p>Yayındaki kodla katıl, aynı karıştırmaları evde çöz, sıralamada yerini gör.</p>
 </section>
 
 <section class="box c-joincard" id="cJoinCard">
@@ -727,14 +727,6 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
     <div class="ak-msg" id="cMsg"></div>
     <div class="c-beta" id="cBeta"></div>
     <div class="c-openwrap" id="cOpenWrap" hidden><h3>🟢 Katılmaya açık</h3><div id="cOpen"></div></div>
-</section>
-<section class="box ev-how">
-    <h2>Nasıl katılırım?</h2>
-    <ol>
-        <li><b>Giriş yap</b>, yayındaki <b>5 haneli kodu</b> yaz.</li>
-        <li>Karıştırmayı <b>beyaz üstte, yeşil önde</b> uygula ve kendi timer'ınla çöz.</li>
-        <li>Süreni <b>noktasız</b> yaz (1943 = 19.43) ve <b>✓</b>'ye bas. 5 çözüm sonunda sıralama çıkar.</li>
-    </ol>
 </section>
 
 <!-- REKOR TABLOSU (eski /icerikler/rekorlar sayfası buraya taşındı; veri: js/rekorlar.js) -->
@@ -751,7 +743,6 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
         </div>
     </div>
     <div id="rkList"><div class="rk-empty">&nbsp;</div></div>
-    <p class="rk-note">Onaylanan ev yarışması turlarından gelir: en iyi tekil ve tur ortalamaları. Turlar bitince rekorların kendiliğinden eklenir.</p>
 </section>
 
 <section class="box" id="akConnBox" hidden>
@@ -887,10 +878,6 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
     <section class="box">
         <h2>🕘 Geçmiş</h2>
         <div id="akHist"></div>
-    </section>
-    <section class="box">
-        <h2>Nasıl çalışır?</h2>
-        <p style="color:var(--text-soft);line-height:1.7;font-size:15px">Küp her hamleni bildirir; site küpün durumunu takip eder. Karıştırmayı <b>beyaz üstte, yeşil önde</b> tutarak uygula; yanlış hamle yaparsan geri alman gereken hamleler gösterilir. Karıştırma bitince <b>ilk hamlende süre başlar</b>, küp çözülünce durur. Çözüm sırasında cross'un, her F2L çiftinin, OLL'nin ve PLL'nin bittiği an otomatik algılanır; her aşamanın süresi, hamle sayısı ve hızı (TPS) çıkarılır. Cross hangi renkte olursa olsun çalışır.</p>
     </section>
 </div>
 
