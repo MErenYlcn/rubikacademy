@@ -317,7 +317,7 @@
     function openOne(id, noPush) {
         if (!noPush) try { history.pushState(null, "", "/icerikler/cekilis?id=" + encodeURIComponent(id)); } catch (e) {}
         $("gwListWrap").hidden = true; $("gwOne").hidden = false; $("gwOne").innerHTML = '<p class="gw-empty">Yükleniyor…</p>';
-        S.g = null; S.entries = null; S.pplSeen = 0;
+        S.g = null; S.entries = null; S.pplSeen = 0; S.rendered = "";
         fetchOne(id).then(function () { if (!S.g) { $("gwOne").innerHTML = '<p class="gw-empty">Çekiliş bulunamadı. <a href="/icerikler/cekilis">Tüm çekilişler</a></p>'; return; } renderOne(); schedule(); });
         try { window.scrollTo(0, 0); } catch (e) {}
     }
@@ -697,12 +697,110 @@
 
     function dtS(ms) { try { return new Date(ms).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
     function winsHtml(g) {
-        var p = phase(g), past = skipNames(g);
-        var pw = prevW(g).map(function (x, i) { return '<div class="gw-winr ok"><span class="gw-wava">' + esc(initials(x.name)) + '</span><div><b>' + (nwOf(g) > 1 ? (i + 1) + '. ' : '') + esc(x.name) + '</b><small>✅ Ödülü onayladı</small></div></div>'; }).join("");
+        var p = phase(g), past = skipNames(g), mg = S.mgr;
+        var tools = function (i) { return mg ? '<div class="gw-wact"><button type="button" data-wch="' + i + '" title="Başka biriyle değiştir">✏️<span>Değiştir</span></button><button type="button" data-wdel="' + i + '" title="Kazananlardan çıkar">🗑<span>Kaldır</span></button></div>' : ''; };
+        var pw = prevW(g).map(function (x, i) { return '<div class="gw-winr ok"><span class="gw-wava">' + esc(initials(x.name)) + '</span><div><b>' + (nwOf(g) > 1 ? (i + 1) + '. ' : '') + esc(x.name) + '</b><small>✅ Ödülü onayladı</small></div>' + tools(i) + '</div>'; }).join("");
         var win = g.w && (p === "drawn" || p === "claimed" || p === "expired") ? '<div class="gw-winr' + (p === "claimed" ? " ok" : "") + '"><span class="gw-wava">' + esc(initials(g.wName)) + '</span><div><b>' + (nwOf(g) > 1 ? wIdx(g) + '. ' : '') + esc(g.wName) + '</b><small>' +
-            (p === "claimed" ? "✅ Ödülü onayladı" : p === "drawn" ? "⏳ Onay bekleniyor (<span data-left=\"" + g.claimBy + "\">" + left(g.claimBy - Date.now()) + "</span>)" : "⌛ Onay süresi doldu") + '</small></div></div>' : '';
+            (p === "claimed" ? "✅ Ödülü onayladı" : p === "drawn" ? "⏳ Onay bekleniyor (<span data-left=\"" + g.claimBy + "\">" + left(g.claimBy - Date.now()) + "</span>)" : "⌛ Onay süresi doldu") + '</small></div>' + tools(prevW(g).length) + '</div>' : '';
         if (!win && p !== "empty") return '<div class="gw-winfo">ℹ️ Bu çekiliş henüz sonuçlanmadı. Çekiliş yapılınca ' + (nwOf(g) > 1 ? nwOf(g) + ' kazanan sırayla' : 'kazanan') + ' burada görünür.</div>';
-        return pw + (win || '<div class="gw-winfo">Çekilebilecek katılımcı kalmadı.</div>') + (moreLeft(g) ? '<div class="gw-winfo">🎁 ' + (nwOf(g) - wIdx(g)) + ' kazanan daha çekilecek.</div>' : '') + (past.length ? '<p class="gw-note">Onaylamayan: ' + past.map(esc).join(", ") + '</p>' : '');
+        return pw + (win || '<div class="gw-winfo">Çekilebilecek katılımcı kalmadı.</div>') + (moreLeft(g) ? '<div class="gw-winfo">🎁 ' + (nwOf(g) - wIdx(g)) + ' kazanan daha çekilecek.</div>' : '') + (past.length ? (mg ? '<div class="gw-xl"><p class="gw-note">Onaylamayan / iptal edilenler <small>(tekrar çekilmezler)</small></p>' + past.map(function (n, k) { return '<div class="gw-xr"><b>' + esc(n) + '</b><button type="button" data-xwin="' + k + '">🏆 Kazanan yap</button><button type="button" data-xdel="' + k + '">🗑 Listeden sil</button></div>'; }).join("") + '</div>'
+                : '<p class="gw-note">Onaylamayan: ' + past.map(esc).join(", ") + '</p>') : '');
+    }
+    // Yönetici: kazanan listesi (önceki kazananlar + şu anki) ve "onaylamayan" listesi (x) elle düzenlenir
+    function winList(g) { var l = prevW(g); if (g.w && (g.st === "drawn" || g.st === "claimed")) l = l.concat([{ uid: g.w, name: g.wName || "?", cur: 1 }]); return l; }
+    function xList(g) { return String(g.x || "").split(",").filter(Boolean).map(function (x) { var a = x.split("|"); return { uid: a[0], name: a[1] || "?" }; }); }
+    function clean(n) { return String(n || "?").replace(/[|,]/g, " ").slice(0, 24); }
+    // list: yeni kazanan sırası; keepCur: son kişi şu anki kazanansa durumu (onay bekleniyor vb.) korunur
+    function saveWins(g, list, x, notify) {
+        var o = {}, last = list[list.length - 1];
+        o.wu = list.slice(0, -1).map(function (y) { return y.uid; }).join(",");
+        o.wl = list.slice(0, -1).map(function (y) { return clean(y.name); }).join("|");
+        if (!last) { o.st = "open"; o.w = ""; o.wName = ""; }
+        else if (!(last.uid === g.w && last.cur)) { var t = Date.now(); o.w = last.uid; o.wName = clean(last.name); o.st = "claimed"; o.cAt = t; o.claimBy = t; if (!g.wAt) o.wAt = t; o.man = true; }
+        if (x) o.x = x.map(function (y) { return y.uid + "|" + clean(y.name); }).join(",").slice(0, 20000);
+        S.busy = true;
+        return patch("/giveaways/" + g.id, o).then(function (r) {
+            S.busy = false;
+            if (!r.ok) throw new Error(r.status);
+            if (notify && !isM(notify.uid)) patch("/users/" + notify.uid + "/notifications/" + newId(), { text: "🎉 Tebrikler! “" + g.title + "” çekilişinin kazananlarından birisin. Ödül için çekiliş sayfasını aç: rubikacademy.fun/icerikler/cekilis?id=" + g.id, ts: Date.now(), pushed: false }).catch(function () {});
+            return fetchOne(g.id).then(function () { renderOne(); msg("Kazananlar güncellendi ✓"); });
+        }, function (e) { S.busy = false; throw e; }).catch(function () { alert("Kaydedilemedi, tekrar dene."); });
+    }
+    function bindWins(g) {
+        if (!S.mgr) return;
+        var root = document.querySelector(".gw-wins"); if (!root) return;
+        Array.prototype.forEach.call(root.querySelectorAll("[data-wdel]"), function (b) {
+            b.onclick = function () {
+                var l = winList(g), i = +b.getAttribute("data-wdel"), y = l[i]; if (!y) return;
+                askBox("🗑 " + y.name + " kazananlardan çıkarılsın mı?", '<p>Yerine yeni kişi çekmek için sonra <b>' + (nwOf(g) > 1 ? 'Sıradaki kazananı çek' : 'Şimdi çek') + '</b>e basabilirsin.</p><label class="gw-chkf"><input type="checkbox" id="gwNoRe" checked> Tekrar çekilmesin (onaylamayanlar listesine eklensin)</label>', "Çıkar", true).then(function (ok) {
+                    if (!ok) return;
+                    var noRe = $("gwNoRe") && $("gwNoRe").checked, x = xList(g);
+                    l.splice(i, 1); if (noRe && !x.some(function (z) { return z.uid === y.uid; })) x.push(y);
+                    // şu anki kazanan çıkarıldıysa sıradaki önceki kazanan "şu anki" olur (onaylı)
+                    l.forEach(function (z) { if (z.uid !== g.w) delete z.cur; });
+                    saveWins(g, l, x);
+                });
+            };
+        });
+        Array.prototype.forEach.call(root.querySelectorAll("[data-wch]"), function (b) {
+            b.onclick = function () {
+                var l = winList(g), i = +b.getAttribute("data-wch"), y = l[i]; if (!y) return;
+                modal('<h3>✏️ ' + esc(y.name) + ' yerine kim kazansın?</h3><p class="gw-note">Seçtiğin kişi onaylanmış sayılır, çark dönmez ve kişiye bildirim gider.</p><div class="gw-maddr"><select id="gwChSel" aria-label="Yeni kazanan"><option value="">Katılımcılar yükleniyor…</option></select></div>' +
+                    '<label class="gw-chkf"><input type="checkbox" id="gwChRe"> ' + esc(y.name) + ' tekrar çekilmesin</label><div class="gw-act"><button type="button" class="btn primary" id="gwChOk" disabled>Kaydet</button><button type="button" class="btn" id="gwChX">Vazgeç</button></div>');
+                $("gwChX").onclick = closeModal;
+                var have = {}; l.forEach(function (z) { have[z.uid] = 1; });
+                listEntries(g.id).then(function (es) {
+                    es = es.filter(function (z) { return !have[z.uid]; }).sort(function (a, c) { return String(a.name).localeCompare(String(c.name), "tr"); });
+                    $("gwChSel").innerHTML = '<option value="">Kişi seç…</option>' + es.map(function (z) { return '<option value="' + esc(z.uid) + '">' + esc(z.name) + '</option>'; }).join("");
+                    $("gwChOk").disabled = false;
+                    $("gwChOk").onclick = function () {
+                        var z = es.filter(function (q) { return q.uid === $("gwChSel").value; })[0]; if (!z) return;
+                        var x = xList(g).filter(function (q) { return q.uid !== z.uid; });
+                        if ($("gwChRe").checked && !x.some(function (q) { return q.uid === y.uid; })) x.push(y);
+                        l[i] = { uid: z.uid, name: z.name }; closeModal(); saveWins(g, l, x, z);
+                    };
+                }, function () { $("gwChSel").innerHTML = '<option value="">Katılımcılar yüklenemedi</option>'; });
+            };
+        });
+        Array.prototype.forEach.call(root.querySelectorAll("[data-xdel]"), function (b) {
+            b.onclick = function () {
+                var x = xList(g), k = +b.getAttribute("data-xdel"), y = x[k]; if (!y) return;
+                if (!confirm(y.name + " onaylamayanlar listesinden silinsin mi? Sonraki çekilişlerde yeniden çekilebilir.")) return;
+                x.splice(k, 1); saveWins(g, winList(g), x);
+            };
+        });
+        Array.prototype.forEach.call(root.querySelectorAll("[data-xwin]"), function (b) {
+            b.onclick = function () {
+                var x = xList(g), k = +b.getAttribute("data-xwin"), y = x[k], l = winList(g), p = phase(g); if (!y) return;
+                // şu anki kazanan henüz onaylamadıysa onun yerine geçer; onaylıysa ve yer varsa sıraya eklenir
+                var replace = l.length && l[l.length - 1].cur && (p === "drawn" || p === "expired");
+                if (!replace && l.length >= nwOf(g)) { alert("Kazanan sayısı dolu (" + nwOf(g) + "). Önce bir kazananı kaldır ya da Düzenle'den kazanan sayısını artır."); return; }
+                askBox("🏆 " + y.name + " kazanan yapılsın mı?", '<p>' + (replace ? esc(g.wName) + " yerine geçer (o henüz onaylamadı ve onaylamayanlara eklenir)." : "Kazananlar listesine eklenir.") + ' Onaylanmış sayılır, kişiye bildirim gider.</p>', "Kazanan yap").then(function (ok) {
+                    if (!ok) return;
+                    x.splice(k, 1);
+                    if (replace) { var old = l.pop(); if (!x.some(function (q) { return q.uid === old.uid; })) x.push({ uid: old.uid, name: old.name }); }
+                    l.push({ uid: y.uid, name: y.name }); saveWins(g, l, x, y);
+                });
+            };
+        });
+    }
+    // yenilenen sayfada ekranın üstündeki bölümü bul; çizimden ve sonradan yüklenen listelerden sonra aynı yere hizala
+    var ANCH = ["#gwChk", "#gwClaim", "#gwClaimPrev", "#gwMgrOne", ".gw-wins", ".gw-ppl", ".gw-hbody", ".gw-detail"];
+    function scrollAnchor() {
+        var best = null;
+        // ekranın üst kenarına en yakın bölüm (görünür olan ya da hemen üstteki)
+        ANCH.forEach(function (sel) { var e = document.querySelector(sel); if (!e) return; var t = e.getBoundingClientRect().top; if (t < window.innerHeight * 0.6 && (!best || Math.abs(t) < Math.abs(best.top))) best = { sel: sel, top: t }; });
+        return best;
+    }
+    function keepAnchor(a) {
+        clearTimeout(S.ancT); var n = 0, exp = null;
+        var fix = function () {
+            if (exp != null && Math.abs(window.scrollY - exp) > 3) return; // kullanıcı kendisi kaydırdı: karışma
+            var e = document.querySelector(a.sel); if (e) { var d = e.getBoundingClientRect().top - a.top; if (Math.abs(d) > 2) window.scrollTo({ top: window.scrollY + d, behavior: "instant" }); }
+            exp = window.scrollY;
+            if (++n < 8) S.ancT = setTimeout(fix, n < 3 ? 120 : 400);
+        };
+        fix();
     }
     function renderOne() {
         var g = S.g; if (!g) return;
@@ -717,6 +815,10 @@
         else if (p === "claimed") act = iWon ? (needInfo(g) ? '<button type="button" class="btn primary" id="gwAddr">' + (askL(g).indexOf("address") >= 0 ? "📦 Teslimat bilgilerim" : "📝 Bilgilerim") + '</button>' : '<div class="gw-in">✅ Onayladın. Çekilişi düzenleyen kişi ödülün için seninle iletişime geçecek.</div>') : '';
         // önceki kazanan (çok kazananlı çekiliş): sıradaki kişi çekilirken de kendi bilgilerini gönderebilir
         if (iWonB) act = '<div class="gw-in">🏆 Bu çekilişi kazandın ve onayladın.</div>' + (needInfo(g) ? '<button type="button" class="btn primary" id="gwAddr">' + (askL(g).indexOf("address") >= 0 ? "📦 Teslimat bilgilerim" : "📝 Bilgilerim") + '</button>' : '');
+        // sayfa kendiliğinden yenilenince (yoklama) bulunduğun yer kaymasın: eski yükseklik ve kaydırma korunur
+        var one = $("gwOne"), again = S.rendered === g.id, anc = again ? scrollAnchor() : null;
+        if (again) { one.style.minHeight = one.offsetHeight + "px"; clearTimeout(S.mhT); S.mhT = setTimeout(function () { one.style.minHeight = ""; }, 4000); }
+        S.rendered = g.id;
         $("gwOne").innerHTML = '<button type="button" class="gw-back" id="gwBack">← Tüm çekilişler</button>' +
             '<div class="gw-detail"><div class="gw-hero">' + orgHtml(g, true) +
             '<div class="gw-imgw"><img class="gw-himg" src="' + esc(imgOf(g)) + '" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'/img/cekilis/kup.svg\'"><div class="gw-tags">' + badges(g) + '</div></div>' +
@@ -740,6 +842,8 @@
         if ($("gwClaimOpen")) $("gwClaimOpen").onclick = function () { winModal(g); };
         if ($("gwAddr")) $("gwAddr").onclick = function () { addrModal(g); };
         if (S.mgr) renderMgrOne(); else bindDraw(g);
+        bindWins(g);
+        if (anc) keepAnchor(anc);
         loadPeople();
         // kazandıysan ve süre varsa onay penceresini kendiliğinden aç
         if (iWon && p === "drawn" && !S.winShown) { S.winShown = g.w + g.wAt; winModal(g); }
@@ -1076,7 +1180,7 @@
             '<button type="button" class="gwm-a" id="gwLink"><i>🔗</i><span>Bağlantıyı kopyala<small>Paylaşmak için</small></span></button>' +
             '<button type="button" class="gwm-a del" id="gwDel"><i>🗑</i><span>Çekilişi sil<small>Geri alınamaz</small></span></button></div>' +
             '<details class="gwm-help"><summary>Nasıl çalışır?</summary><p>Kayıtlar kapanınca <b>Şimdi çek</b>e dokun; herkes çarkı aynı anda görür. Kazanan 2 dakika içinde onaylamazsa sıradaki kişi kendiliğinden çekilmez: <b>Sıradaki kişiyi çek</b>e sen dokunursun. Sabitlenen çekiliş listede en üstte durur, katılımcılar bunu görmez. Görselleri incele: <b>yalnız onayladığın kişiler çekilir</b>; reddedilen ve bekleyenler çekilmez. WhatsApp bonusu: onaylanan her topluluk çarkta +1 sayılır (bir topluluk 2×, iki topluluk 3×).</p></details>' +
-            (skipNames(g).length ? '<p class="gw-note">Onaylamayan / iptal edilenler: <b>' + skipNames(g).map(esc).join(" → ") + '</b></p>' : '') +
+            (skipNames(g).length ? '<p class="gw-note">Onaylamayan / iptal edilenler: <b>' + skipNames(g).map(esc).join(" → ") + '</b> · düzenlemek için yukarıdaki <b>Kazananlar</b> bölümüne bak</p>' : '') +
             (isOwner() && (p === "open" || p === "closed" || p === "drawing") ? '<form class="gw-madd" id="gwMAdd" autocomplete="off"><h4>✋ Elle katılımcı ekle</h4><p class="gw-note">Hesabı olan birini adıyla ya da profil bağlantısıyla bul, ya da hesabı olmayan birini adıyla ekle. Onaylı sayılır, görsel istenmez. Yalnız sen görürsün.</p>' +
                 '<div class="gw-maddr"><input id="gwMName" maxlength="200" placeholder="Ad veya profil bağlantısı" required><label class="gw-mx2"><input type="checkbox" id="gwMX2"> ×2 şans</label><button type="submit" class="btn sm primary" id="gwMBtn">Ara</button></div><div class="gw-mres" id="gwMRes"></div><p class="gw-msg" id="gwMMsg"></p></form>' : '') +
             winEdHtml(g, p) +
