@@ -809,6 +809,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
                                 <button type="button" data-in="magnet" role="menuitemradio">🧲 <span>Mıknatıs timer<small>Küpü telefona koy, kaldırınca başlar</small></span></button>
                                 <button type="button" data-in="stackmat" role="menuitemradio">⏱️ <span>Kablolu timer<small>Veri çıkışı olan her timer (SpeedStacks, MoYu, YJ…): ses kablosuyla, süre otomatik</small></span></button>
                                 <button type="button" data-in="gan" role="menuitemradio">📶 <span>Akıllı timer (Bluetooth)<small>GAN Smart Timer, GAN Halo: süre otomatik</small></span></button>
+                                <button type="button" data-in="cube" role="menuitemradio">🧊 <span>Akıllı küp (Bluetooth)<small>3x3 · ilk hamlede başlar, çözülünce durur · +0.25 sn kaldırma payı</small></span></button>
                             </div>
                         </div>
                         <div id="cManual">
@@ -824,6 +825,15 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
                                 <button type="button" class="btn primary sm" id="cHwGo" hidden>Bağlan</button>
                             </div>
                             <div class="c-mag-h" id="cHwHelp"></div>
+                        </div>
+                        <div class="c-mag" id="cCube" hidden>
+                            <div class="c-mag-box wait" id="cCubeBox" aria-live="polite">
+                                <div class="c-hw-name" id="cCubeName">🧊 Akıllı küp</div>
+                                <div class="c-mag-t" id="cCubeT">0.00</div>
+                                <div class="c-mag-s" id="cCubeS">Bağlı değil</div>
+                                <button type="button" class="btn primary sm" id="cCubeGo">🔗 Küpü bağla</button>
+                                <button type="button" class="btn sm" id="cCubeOff" hidden>Bağlantıyı kes</button>
+                            </div>
                         </div>
                         <div class="c-mag" id="cMag" hidden>
                             <div class="c-mag-box white" id="cMagBox" aria-live="polite">
@@ -921,7 +931,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <script src="/js/comp-share.js?v=20270141"></script>
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
-<script src="/js/akilli-kup.js?v=20261215a"></script>
+<script src="/js/akilli-kup.js?v=20261215b"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
 <script>
 /* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */

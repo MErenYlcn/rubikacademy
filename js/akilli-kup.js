@@ -128,10 +128,11 @@
         else if (phase === "done") h = tab === "comp" ? "Kaydedildi ✓" : tab === "duel" ? "Bitti! Süren takımına gönderildi." : "Bitti! Yeni karıştırma için butona bas.";
         if (phase === "scrambling" && autoScr && !prog && !dev.length) h = "✅ Bitti! Yeni karıştırma hazır, uygula.";
         else if (phase === "holding") h = "Bırakınca süre başlar…";
-        else if (tab === "comp" && comp) h = compHint();
+        else if (tab === "comp" && comp && !(conn && cubeMode() && (compCanSolve() || phase === "solving"))) h = compHint();
         else if (!h) h = conn ? "" : "🔗 Başlamak için akıllı küpünü bağla.";
         if (tab === "duel") { var dh = hook("hint", phase, h); if (typeof dh === "string") h = dh; }
         $("akHint").innerHTML = h;
+        if (tab === "comp") cubePaint(h);
         var sv = $("akSolve"); if (sv) sv.hidden = tab === "comp"; // yarışmada süre girişi oda içinde
     }
 
@@ -140,7 +141,17 @@
         var m = FACES[face] + (dir === 0 ? "" : "'");
         if (!cube) cube = new Cube();
         cube.move(m); hook("move", m);
-        if (tab === "comp" && (!comp || comp.mode !== "bt" || !compCanSolve())) return;
+        if (tab === "comp" && (!comp || comp.mode !== "bt")) return;
+        // sıradakini beklerken de karıştırma takip edilir (ilerleme görünür); yalnız süre başlamaz
+        if (tab === "comp" && !compCanSolve()) {
+            if (phase === "scrambling" || phase === "ready" || phase === "done") {
+                var kw = prefix.lastIndexOf(cube.asString());
+                if (kw >= 0) { prog = kw; dev = []; } else if (phase !== "done") { dev = simplify(dev.concat([m])); resyncFacelets(); }
+                if (phase !== "done" || kw >= 0) phase = prog === scrMoves.length && scrMoves.length ? "ready" : "scrambling";
+                renderScramble(); renderHint();
+            }
+            return;
+        }
         if (tab === "duel" && !hook("canSolve")) return;
         if (phase === "scrambling") {
             var s = cube.asString(), k = prefix.lastIndexOf(s);
@@ -180,8 +191,10 @@
         var p = st.pairs.filter(function (x) { return x != null; }).length;
         hook("stage", st.oll != null ? "PLL" : p ? "F2L " + p + "/4" : st.cross != null ? "F2L" : "Cross");
     }
+    // Ev yarışmasında akıllı küple süre ilk hamlede başlar: timer'daki gibi küpü kaldırma payı eklenir
+    var PICKUP_MS = 250;
     function finishSolve() {
-        var t = now() - t0;
+        var t = now() - t0 + (tab === "comp" ? PICKUP_MS : 0);
         stopTick(); phase = "done";
         $("akTime").textContent = fmt(t);
         if (st.face) { for (var k = 0; k < 4; k++) if (st.pairs[k] == null) { st.pairs[k] = t; st.pairIdx[k] = moves.length; } if (st.oll == null) { st.oll = t; st.ollIdx = moves.length; } }
@@ -245,7 +258,7 @@
         else if (last.ctx === "d") hook("dnf", last.dnf, last.ms);
         renderLast();
     }
-    function startTick() { stopTick(); tick = setInterval(function () { $("akTime").textContent = fmt(now() - t0); }, 37); }
+    function startTick() { stopTick(); tick = setInterval(function () { var x = fmt(now() - t0); $("akTime").textContent = x; var ct = $("cCubeT"); if (ct && !ct.closest("[hidden]")) ct.textContent = x; }, 37); }
     function stopTick() { clearInterval(tick); tick = 0; }
 
     var STAGE_COL = ["#ef4444", "#f59e0b", "#eab308", "#84cc16", "#22c55e", "#3b82f6", "#8b5cf6"];
@@ -788,7 +801,7 @@
             if (comp.watch) return null;
             if (banned(uid)) throw new Error("Bu yarışmadan çıkarıldın.");
             if (!mine && comp.players.length >= comp.doc.cap) throw new Error("Yarışma dolu (" + comp.doc.cap + " kişi)");
-            comp.mode = "manual"; // yarışmada süre yalnızca elle yazılır
+            comp.mode = baseMode();
             if (!mine && comp.doc.st === "run") throw new Error("Tur sürüyor: çözümler sırasında katılım kapalı. Bir sonraki turun hazırlık süresinde girebilirsin; şimdilik 👁 İzle ile takip edebilirsin.");
             return mine ? null : mePatch({ name: myName(), mode: comp.mode, t: "", rnd: 0 }).then(function (r) { if (!r.ok) throw new Error(r.status); });
         }).then(function () {
@@ -912,7 +925,7 @@
             }
             if (!comp.live || comp.chatPoll) { comp.pn = (comp.pn || 0) + 1; if (comp.pn % 2 === 1) chatLoad(); else renderChat(); }
             chatUi();
-            comp.mode = "manual";
+            comp.mode = baseMode();
             // tur ya da durum değişti: sıradaki karıştırmayı göster
             if (prev.round !== d.round || prev.st !== d.st) {
                 comp.local = null; comp.orig = {}; comp.editIdx = null; nextScramble(true);
@@ -991,9 +1004,11 @@
         tt.push(Date.now());
         comp.local = { rnd: comp.doc.round, t: t, tt: tt };
         // giriş yöntemi sayacı (admin istatistiği): mıknatıs timer mı, elle mi
-        try { var cst = JSON.parse(localStorage.getItem(STATS_KEY) || "{}") || {}; cst.inp = cst.inp || {}; var ik = comp.mode === "timer" ? "mag" : "man"; cst.inp[ik] = (cst.inp[ik] || 0) + 1; localStorage.setItem(STATS_KEY, JSON.stringify(cst)); } catch (e) {}
+        try { var cst = JSON.parse(localStorage.getItem(STATS_KEY) || "{}") || {}; cst.inp = cst.inp || {}; var ik = comp.mode === "timer" ? "mag" : comp.mode === "bt" ? "bt" : "man"; cst.inp[ik] = (cst.inp[ik] || 0) + 1; localStorage.setItem(STATS_KEY, JSON.stringify(cst)); } catch (e) {}
         mePatch({ name: myName(), mode: comp.mode, t: t.join(","), tt: tt.join(","), rnd: comp.doc.round }).then(compPoll);
         renderComp();
+        // akıllı küp: sıradaki karıştırma takibe alınır (son süre ekranda kalır)
+        if (comp.mode === "bt") { var nl = scrList()[t.length]; if (nl && t.length < NS()) setScramble(nl, true); }
     }
     function compSetDnf(i, on) {
         var t = myTimes(); if (i < 0 || i >= t.length) return;
@@ -1013,7 +1028,7 @@
         if (!comp) return;
         var can = compCanSolve();
         $("akPad").hidden = !(tab === "comp" && comp.mode === "timer" && can);
-        $("cType").hidden = !(tab === "comp" && (can || comp.editIdx != null || mag.on || !!hwKind()));
+        $("cType").hidden = !(tab === "comp" && (can || comp.editIdx != null || mag.on || !!hwKind() || cubeMode()));
         magBind();
         if (window.HwTimer && !hw.auto && !$("cType").hidden) { hw.auto = true; hwInit(); HwTimer.auto(); }
         // mıknatıs seçiliyse odaya girince sensörü başlatmayı dene (iPhone dokunuş ister: kutuda "dokun" yazar)
@@ -1090,7 +1105,24 @@
         }
     }
     // Süre giriş yöntemi: "manual" (elle) ya da "magnet" (mıknatıs timer); ⚙️ menüsünden seçilir, cihazda hatırlanır
-    function inPref() { try { var v = localStorage.getItem("ra-ev-input"); return v === "magnet" || v === "stackmat" || v === "gan" ? v : "manual"; } catch (e) { return "manual"; } }
+    function inPref() { try { var v = localStorage.getItem("ra-ev-input"); return v === "magnet" || v === "stackmat" || v === "gan" || v === "cube" ? v : "manual"; } catch (e) { return "manual"; } }
+    // akıllı küp (Bluetooth) yalnız 3x3 yarışmada
+    function cubeMode() { return inPref() === "cube" && !!(comp && comp.doc && comp.doc.ev !== "222"); }
+    function baseMode() { return cubeMode() ? "bt" : "manual"; }
+    function cubePaint(h) {
+        var box = $("cCubeBox"); if (!box) return;
+        if (!conn) {
+            box.className = "c-mag-box wait"; $("cCubeT").textContent = "0.00"; $("cCubeName").textContent = "🧊 Akıllı küp";
+            $("cCubeS").innerHTML = supported() ? "Bağlı değil" : "Bu tarayıcı Bluetooth desteklemiyor (Chrome / Edge kullan).";
+            $("cCubeGo").hidden = !supported(); $("cCubeOff").hidden = true; return;
+        }
+        $("cCubeGo").hidden = true; $("cCubeOff").hidden = false;
+        $("cCubeName").textContent = "🧊 " + ((conn && conn.deviceName) || "Akıllı küp");
+        var can = compCanSolve();
+        box.className = "c-mag-box " + (phase === "solving" ? "running" : !can ? "wait" : phase === "ready" ? "green" : "white");
+        if (phase !== "solving") $("cCubeT").textContent = $("akTime").textContent;
+        $("cCubeS").innerHTML = !can && phase !== "solving" ? (phase === "done" ? "Kaydedildi ✓ · sıradaki karıştırmayı bekle" : "Sıradaki karıştırmayı bekle") : (h || "");
+    }
     function setPref(v) { try { localStorage.setItem("ra-ev-input", v); } catch (e) {} }
     /* --- donanım timer (kablolu Stackmat / GAN akıllı timer): js/hw-timer.js --- */
     var hw = { bound: false, auto: false, st: {}, saved: 0 };
@@ -1159,8 +1191,12 @@
     function applyInput() {
         if (!$("cMag")) return;
         var editing = !!(comp && comp.editIdx != null);
-        var magMode = inPref() === "magnet" && !editing, hwMode = !!hwKind() && !editing;
-        $("cMag").hidden = !magMode; $("cManual").hidden = magMode || hwMode;
+        var magMode = inPref() === "magnet" && !editing, hwMode = !!hwKind() && !editing, cbMode = cubeMode() && !editing;
+        $("cMag").hidden = !magMode; $("cManual").hidden = magMode || hwMode || cbMode;
+        if ($("cCube")) $("cCube").hidden = !cbMode;
+        if (comp && phase !== "solving") { var bm = baseMode(); if (comp.mode !== bm && (bm === "bt" || comp.mode === "bt")) comp.mode = bm; }
+        if (cbMode) cubePaint($("akHint").innerHTML);
+        Array.prototype.forEach.call(document.querySelectorAll('#cInMenu [data-in="cube"]'), function (b) { b.hidden = !!(comp && comp.doc && comp.doc.ev === "222"); });
         if ($("cHw")) { $("cHw").hidden = !hwMode; if (hwMode) { hwInit(); if (hwKind() === "stackmat" && !HwTimer.listening()) HwTimer.connect("stackmat").then(hwPaint); hwPaint(); } }
         Array.prototype.forEach.call(document.querySelectorAll("#cInMenu [data-in]"), function (b) { var on = b.getAttribute("data-in") === inPref(); b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); });
         if (!magMode && mag.on && inPref() !== "magnet") magToggle(false);
@@ -1178,7 +1214,7 @@
                 menu.hidden = true; $("cInBtn").setAttribute("aria-expanded", "false");
                 if (window.HwTimer && v !== "stackmat") HwTimer.stop("stackmat"); // mikrofonu boşuna açık tutma
                 if (v === "magnet") magToggle(true); // dokunuşla başlat (iPhone izni)
-                applyInput();
+                applyInput(); if (comp && comp.doc) nextScramble(true);
             };
         });
         // Süre yalnız mıknatıs/titreşimle başlar ve durur: kutuya dokunmak bir şey yapmaz
@@ -1909,6 +1945,7 @@
             if (window.RA_BT_UPDATE) $("akNoBt").textContent = "Uygulaman Bluetooth'u desteklemeyen eski bir sürüm. Akıllı küp için Rubik Academy uygulamasını Play Store'dan güncelle.";
         }
         $("akConnect").onclick = connect;
+        if ($("cCubeGo")) { $("cCubeGo").onclick = connect; $("cCubeOff").onclick = disconnect; }
         $("akDisc").onclick = disconnect;
         $("akReset").onclick = resetModel;
         $("akNew").onclick = function () { autoScr = false; setScramble(genScramble()); };
