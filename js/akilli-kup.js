@@ -871,7 +871,7 @@
                 comp.cT = Date.now();
                 countFresh(comp.code).then(function (n) {
                     if (!comp) return; n = Math.max(0, n - comp.players.length);
-                    comp.watchers = n; var w = $("cWatch"); if (w) w.innerHTML = ic("eye") + n + " kişi izliyor";
+                    comp.watchers = n; var w = $("cWatch"); if (w) { w.innerHTML = ic("eye") + n; w.title = n + " kişi izliyor"; }
                 });
             }
             if (!comp.wT || Date.now() - comp.wT > 120000) {

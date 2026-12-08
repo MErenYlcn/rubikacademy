@@ -599,6 +599,71 @@ html.c-stream .c-strip { display: grid; grid-template-columns: minmax(180px, 260
 html.c-stream .c-strip-x { display: block; position: fixed; top: 10px; right: 10px; z-index: 950; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, .15); background: rgba(255, 255, 255, .85); color: #111; font: 800 12.5px Inter, sans-serif; cursor: pointer; opacity: .35; }
 html.c-stream .c-strip-x:hover { opacity: 1; }
 @media (max-width: 640px) { html.c-stream .c-strip { grid-template-columns: 1fr; gap: 6px; } .c-strip-me b { font-size: 17px; } }
+
+/* =========================================================
+   Yarışma odası: tam ekran uygulama görünümü (sayfa kaymaz).
+   Üst şerit · sekmeler (Yarış / Sıralama / Sohbet) · her bölüm kendi içinde kayar.
+   Bilgisayarda üç sütun: solda sıralama, ortada yarış, sağda sohbet. Yayın modunda (c-stream) devre dışı.
+========================================================= */
+.ev-bar, .ev-tabs, .ev-ph { display: none; }
+html.ev-inroom:not(.c-stream), html.ev-inroom:not(.c-stream) body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.ev-inroom:not(.c-stream) .navbar, html.ev-inroom:not(.c-stream) footer, html.ev-inroom:not(.c-stream) .ra-tabbar, html.ev-inroom:not(.c-stream) .bg-glow { display: none !important; }
+html.ev-inroom:not(.c-stream) #cRoom { position: fixed; inset: 0; z-index: 950; display: flex; flex-direction: column; background: var(--background); padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+html.ev-inroom:not(.c-stream) #cRoom > .ev-bar { display: flex; }
+html.ev-inroom:not(.c-stream) #cRoom > .ev-tabs { display: flex; }
+.ev-bar { align-items: center; gap: 10px; padding: 8px 12px 10px; background: var(--surface); color: var(--text); flex-shrink: 0; position: relative; z-index: 5; }
+.ev-bar::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: linear-gradient(90deg, #e53935 0 16.66%, #fb8c00 0 33.33%, #fdd835 0 50%, #43a047 0 66.66%, #1e88e5 0 83.33%, #eceff1 0); opacity: .9; }
+.ev-bar-t { flex: 1; min-width: 0; line-height: 1.2; }
+.ev-bar-t b { display: block; font: 900 17px Inter, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-bar-t small { display: block; font: 700 12px Inter, sans-serif; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-bar-t .mono { letter-spacing: 2px; color: var(--primary); }
+.ev-pill { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 6px 10px; border-radius: 999px; background: var(--surface-soft); color: var(--text-soft); font: 800 12px Inter, sans-serif; white-space: nowrap; max-width: 34vw; overflow: hidden; }
+.ev-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+.ev-ib { height: 40px; min-width: 40px; padding: 0; border-radius: 50px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: background .15s, border-color .15s, color .15s; }
+.ev-ib:hover { border-color: var(--ui-accent); }
+.ev-back:hover { background: #dc2626; border-color: #dc2626; color: #fff; }
+.ev-menu { position: relative; flex-shrink: 0; }
+.ev-dd { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; min-width: 230px; padding: 6px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 18px 50px -12px rgba(0,0,0,.55); z-index: 30; }
+.ev-dd button { display: block; width: 100%; padding: 12px; border: 0; border-radius: 11px; background: none; color: var(--text); font: 700 15px Inter, sans-serif; text-align: start; cursor: pointer; }
+.ev-dd button:hover { background: var(--surface-soft); }
+.ev-tabs { flex-shrink: 0; gap: 4px; margin: 10px 12px 0; padding: 4px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border); }
+.ev-tabs button { flex: 1; padding: 8px 4px; border: 0; border-radius: 999px; background: none; color: var(--text-soft); font: 800 13.5px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+.ev-tabs button.on { background: var(--ui-accent); color: var(--ui-accent-text); }
+.ev-badge { display: inline-block; min-width: 18px; padding: 1px 5px; margin-inline-start: 4px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 11px; line-height: 16px; }
+.ev-badge[hidden] { display: none; }
+html.ev-inroom:not(.c-stream) #cRoom > .c-watch-badge { flex-shrink: 0; margin: 10px 12px 0; padding: 7px 10px; font-size: 12.5px; }
+html.ev-inroom:not(.c-stream) #cRoom > .c-room { flex: 1 1 0; min-height: 0; display: flex; gap: 12px; padding: 10px 12px 12px; width: 100%; max-width: 1180px; margin: 0 auto; box-sizing: border-box; }
+html.ev-inroom:not(.c-stream) .ev-pane { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain; }
+html.ev-inroom:not(.c-stream) #cRoom[data-tab="p"] .ev-pane:not([data-pane="p"]), html.ev-inroom:not(.c-stream) #cRoom[data-tab="r"] .ev-pane:not([data-pane="r"]), html.ev-inroom:not(.c-stream) #cRoom[data-tab="c"] .ev-pane:not([data-pane="c"]) { display: none; }
+/* yarış bölümü: karıştırma kartı yanında küçük açılım; giriş ortada */
+html.ev-inroom:not(.c-stream) .ev-pane[data-pane="p"] { justify-content: flex-start; }
+html.ev-inroom:not(.c-stream) .c-scrcard { flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; flex-shrink: 0; }
+html.ev-inroom:not(.c-stream) .c-scr-l { flex: 1; min-width: 0; }
+html.ev-inroom:not(.c-stream) .c-scrbig { font-size: clamp(15px, 4.2vw, 22px) !important; line-height: 1.5 !important; }
+html.ev-inroom:not(.c-stream) .c-netg { grid-template-columns: repeat(4, 22px); grid-template-rows: repeat(3, 22px); gap: 2px; }
+html.ev-inroom:not(.c-stream) .c-play { display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto; justify-content: center; }
+html.ev-inroom:not(.c-stream) .c-org { margin-top: 0; flex-shrink: 0; }
+html.ev-inroom:not(.c-stream) .ak-room-foot { margin-top: 0; flex-shrink: 0; }
+html.ev-inroom:not(.c-stream) .ak-room-foot p { margin: 0; font-size: 13px; color: var(--text-soft); }
+/* sıralama ve sohbet bölümleri kalan yüksekliği doldurur */
+html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"] .c-rescard { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+html.ev-inroom:not(.c-stream) .c-rescard .c-table { flex: 1 1 auto; max-height: none; min-height: 0; }
+html.ev-inroom:not(.c-stream) .ev-pane[data-pane="c"] .c-chat { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+html.ev-inroom:not(.c-stream) .c-chat-list { flex: 1 1 auto; max-height: none; min-height: 0; }
+html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-stream) .ev-pane[data-pane="c"] { overflow: hidden; }
+@media (min-width: 1000px) {
+    html.ev-inroom:not(.c-stream) #cRoom > .ev-tabs { display: none; }
+    html.ev-inroom:not(.c-stream) .ev-pane { display: flex !important; }
+    html.ev-inroom:not(.c-stream) #cRoom > .c-room { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(380px, 1fr) minmax(280px, .8fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; gap: 16px; padding: 16px 20px 18px; max-width: 1560px; }
+    html.ev-inroom:not(.c-stream) .ev-pane[data-pane="p"] { grid-column: 2; grid-row: 1; padding: 4px; }
+    html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"] { grid-column: 1; grid-row: 1; }
+    html.ev-inroom:not(.c-stream) .ev-pane[data-pane="c"] { grid-column: 3; grid-row: 1; }
+    html.ev-inroom:not(.c-stream) .ev-ph { display: block; margin: 0; font-size: 14px; color: var(--text); flex-shrink: 0; }
+    html.ev-inroom:not(.c-stream) .c-scrcard { flex-direction: column; text-align: center; }
+    html.ev-inroom:not(.c-stream) .c-scrbig { font-size: clamp(17px, 1.5vw, 24px) !important; }
+    html.ev-inroom:not(.c-stream) .c-netg { grid-template-columns: repeat(4, 28px); grid-template-rows: repeat(3, 28px); }
+    html.ev-inroom:not(.c-stream) .ev-pill { max-width: none; }
+}
 </style>
 
 <!-- Google tag (gtag.js) -->
@@ -717,13 +782,24 @@ html.c-stream .c-strip-x:hover { opacity: 1; }
                 <button type="button" class="btn primary" id="cCreate">➕ Yarışma oluştur</button></div>
         </div>
     </div>
-    <div id="cRoom" hidden>
-        <div class="ak-room-top">
-            <div><small>EV YARIŞMASI · <span id="cCode" class="mono">-----</span></small><h2 id="cTitle" style="margin:2px 0 0">-</h2></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="ak-pill live" id="cWatch">👁 0 kişi izliyor</span><span class="ak-pill" id="cRound">Lobi</span><button type="button" class="btn sm c-refresh" id="cRoomRefresh" title="Odayı yenile">🔄 Yenile</button><button type="button" class="btn sm" id="cStream" title="Kendi süren büyük, altta diğerlerinin süreleri: ekran paylaşımı / yayın için">📺 Yayın modu</button><button type="button" class="btn sm" id="cCopy">🔗 Davet bağlantısı</button><button type="button" class="btn sm" id="cLeave">🚪 Çık</button></div>
+    <div id="cRoom" hidden data-tab="p">
+        <div class="ev-bar">
+            <button type="button" class="ev-ib ev-back" id="cLeave" aria-label="Yarışmadan çık" title="Yarışmadan çık"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div class="ev-bar-t"><b id="cTitle">-</b><small><span id="cCode" class="mono">-----</span> · <span id="cRound">Lobi</span></small></div>
+            <span class="ev-pill" id="cWatch">👁 0</span>
+            <div class="ev-menu">
+                <button type="button" class="ev-ib" id="cMenuBtn" aria-label="Yarışma menüsü" aria-haspopup="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+                <div class="ev-dd" id="cMenu" hidden>
+                    <button type="button" id="cCopy">🔗 Davet bağlantısı</button>
+                    <button type="button" class="c-refresh" id="cRoomRefresh">🔄 Yenile</button>
+                    <button type="button" id="cStream" title="Kendi süren büyük, altta diğerlerinin süreleri: ekran paylaşımı / yayın için">📺 Yayın modu</button>
+                </div>
+            </div>
         </div>
         <div class="c-watch-badge" id="cWatchBadge" hidden>👁 <b>İzleyici modu</b> · yarışmayı canlı izliyorsun. Katılmak için kodla gir.</div>
+        <div class="ev-tabs" role="tablist"><button type="button" data-tab="p" class="on">⏱️ Yarış</button><button type="button" data-tab="r">📋 Sıralama</button><button type="button" data-tab="c">💬 Sohbet <span class="ev-badge" id="cChatN" hidden></span></button></div>
         <div class="c-room">
+            <div class="ev-pane" data-pane="p">
             <div class="c-card c-scrcard">
                 <div class="c-scr-l"><div class="c-scr-head" id="cScrHead"></div><div class="c-scrbig" id="cScrBig" dir="ltr"></div></div>
                 <div class="c-net" id="cNet"></div>
@@ -770,9 +846,15 @@ html.c-stream .c-strip-x:hover { opacity: 1; }
                 </div>
                 <div id="cMine" hidden></div>
             </div>
-            <div class="c-side">
                 <div class="c-card c-scrs" id="cScrs" hidden></div>
                 <div class="c-org" id="cOrg" hidden><b id="cOrgWho">👑 Oda sahibi:</b><label class="c-finfmt c-orgfmt" id="cFmtWrap">Tur formatı <select id="cFmt"><option value="5">Ao5 (5 çözüm)</option><option value="12">Ao12 (12 çözüm)</option></select></label><button type="button" class="btn primary sm" id="cStart">▶ Turu başlat</button><button type="button" class="btn sm" id="cStartFin">🏆 Doğrudan final</button><button type="button" class="btn sm" id="cEnd">⏹ Turu şimdi bitir</button><button type="button" class="btn sm" id="cFinish" hidden>🏁 Yarışmayı bitir</button><button type="button" class="btn sm" id="cCloseRoom" hidden>🗑 Odayı kapat</button></div>
+                <div class="ak-room-foot"><p id="cHint"></p><button type="button" class="btn" id="cShowRes" hidden>🏁 Sonuçlar</button></div>
+            </div>
+            <div class="ev-pane" data-pane="r">
+                <h3 class="ev-ph">📋 Sıralama</h3>
+                <div class="c-card c-rescard"><div class="c-table" id="cTable"></div><div class="small c-out" id="cOut"></div></div>
+            </div>
+            <div class="ev-pane" data-pane="c">
                 <div class="c-card c-chat">
                     <div class="c-card-h">💬 Sohbet</div>
                     <div class="c-chat-list" id="cChatList" aria-live="polite"></div>
@@ -780,9 +862,7 @@ html.c-stream .c-strip-x:hover { opacity: 1; }
                     <p class="c-chat-login" id="cChatLogin" hidden>Yazmak için <button type="button" class="c-linkbtn" id="cChatLoginBtn">giriş yap</button>.</p>
                     <div class="ak-msg" id="cChatErr"></div>
                 </div>
-                <div class="ak-room-foot"><p id="cHint"></p><button type="button" class="btn" id="cShowRes" hidden>🏁 Sonuçlar</button></div>
             </div>
-            <div class="c-card c-rescard"><div class="c-table" id="cTable"></div><div class="small c-out" id="cOut"></div></div>
         </div>
     </div>
 </section>
@@ -852,7 +932,36 @@ html.c-stream .c-strip-x:hover { opacity: 1; }
 <script src="/js/comp-share.js?v=20270141"></script>
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
-<script src="/js/akilli-kup.js?v=20261212a"></script>
+<script src="/js/akilli-kup.js?v=20261213a"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
+<script>
+/* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */
+(function () {
+    var room = document.getElementById("cRoom"), root = document.documentElement;
+    if (!room) return;
+    function sync() { var on = !room.hidden; root.classList.toggle("ev-inroom", on); if (!on) menu(false); }
+    new MutationObserver(sync).observe(room, { attributes: true, attributeFilter: ["hidden"] }); sync();
+    var tabs = room.querySelectorAll(".ev-tabs [data-tab]"), badge = document.getElementById("cChatN"), list = document.getElementById("cChatList"), seen = 0;
+    function others() { return list ? list.querySelectorAll(".c-cm:not(.me)").length : 0; }
+    function chatVisible() { return room.getAttribute("data-tab") === "c" || matchMedia("(min-width: 1000px)").matches; }
+    function setTab(t) {
+        room.setAttribute("data-tab", t);
+        Array.prototype.forEach.call(tabs, function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); b.setAttribute("aria-selected", b.getAttribute("data-tab") === t ? "true" : "false"); });
+        if (t === "c") { seen = others(); badge.hidden = true; if (list) list.scrollTop = list.scrollHeight; }
+    }
+    Array.prototype.forEach.call(tabs, function (b) { b.onclick = function () { setTab(b.getAttribute("data-tab")); }; });
+    if (list) new MutationObserver(function () {
+        var n = others();
+        if (chatVisible() || !root.classList.contains("ev-inroom")) { seen = n; badge.hidden = true; return; }
+        if (n < seen) seen = n;
+        badge.hidden = n - seen <= 0; badge.textContent = n - seen > 9 ? "9+" : String(n - seen);
+    }).observe(list, { childList: true });
+    var mb = document.getElementById("cMenuBtn"), md = document.getElementById("cMenu");
+    function menu(on) { if (!md) return; md.hidden = !on; mb.setAttribute("aria-expanded", on ? "true" : "false"); }
+    if (mb) mb.onclick = function (e) { e.stopPropagation(); menu(md.hidden); };
+    if (md) md.addEventListener("click", function (e) { if (e.target.id !== "cCopy" && e.target.id !== "cRoomRefresh") setTimeout(function () { menu(false); }, 0); });
+    document.addEventListener("click", function (e) { if (md && !md.hidden && !md.contains(e.target) && e.target !== mb) menu(false); });
+})();
+</script>
 </body>
 </html>
