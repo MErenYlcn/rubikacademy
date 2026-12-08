@@ -90,10 +90,15 @@
         }
         // bir hamle Bluetooth'ta kaybolursa model küpten kayar ve doğru hamleler de "yanlış" görünür:
         // karıştırma tutmayınca küpün gerçek durumunu iste (en çok 1,5 sn'de bir)
-        var reqT = 0;
+        // R2 gibi iki hamlelik adımlarda ara durum da "uyuşmaz" görünür: hamleler 0,7 sn durunca hâlâ uyuşmuyorsa sorulur
+        var reqT = 0, rsT = 0;
         function resync() {
-            if (!conn || Date.now() - reqT < 1500 || (conn.capabilities && !conn.capabilities.facelets)) return;
-            reqT = Date.now(); try { conn.sendCommand({ type: "REQUEST_FACELETS" }).catch(function () {}); } catch (e) {}
+            clearTimeout(rsT);
+            rsT = setTimeout(function () {
+                if (!conn || !cube || phase === "run" || prefix.lastIndexOf(cube.asString()) >= 0) return;
+                if (Date.now() - reqT < 1500 || (conn.capabilities && !conn.capabilities.facelets)) return;
+                reqT = Date.now(); try { conn.sendCommand({ type: "REQUEST_FACELETS" }).catch(function () {}); } catch (e) {}
+            }, 700);
         }
         function connect() {
             if (conn || !supported()) return;
@@ -112,7 +117,9 @@
                     if (ev.type === "MOVE") onMove(ev.face, ev.direction);
                     else if (ev.type === "FACELETS" && ev.facelets && ev.facelets.length === 54 && (!known || phase !== "run")) {
                         // ilk bağlanışta ve karıştırırken küpün gerçek durumu modelin yerine geçer
-                        try { var c2 = Cube.fromString(ev.facelets); if (!cube || c2.asString() !== cube.asString()) { cube = c2; dev = []; } known = true; } catch (e) {}
+                        // model karıştırmayla zaten uyuşuyorsa geç gelen (eski) durum yazılmaz
+                        try { var c2 = Cube.fromString(ev.facelets), okNow = known && cube && prefix.lastIndexOf(cube.asString()) >= 0;
+                            if (!okNow && (!cube || c2.asString() !== cube.asString())) { cube = c2; dev = []; } known = true; } catch (e) {}
                         if (phase !== "run") { sync(); render(); }
                     } else if (ev.type === "GYRO") { if (o.onGyro) o.onGyro(ev.quaternion); }
                     else if (ev.type === "DISCONNECT") drop();

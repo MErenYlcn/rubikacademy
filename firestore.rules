@@ -266,6 +266,7 @@ service cloud.firestore {
     //  slot 0..(mode-1) = A takımı, mode..(2*mode-1) = B takımı. Her oyuncu yalnız kendi slotunun alanlarını yazar
     //  (u = uid, n = ad, x = durum, l = tur süreleri "ms,ms,..."). Oda sahibi her alanı değiştirir (takım değiştirme, atma, turlar).
     match /duels/{code} {
+      // lim (isteğe bağlı): ilk biten oyuncudan sonra kalanlara verilen süre (sn, 0 = sınırsız); dolunca DNF
       function dk() { return ['host', 'mode', 'fmt', 'round', 'scr', 'st', 'ts',
         'u0', 'n0', 'x0', 'l0', 'u1', 'n1', 'x1', 'l1', 'u2', 'n2', 'x2', 'l2',
         'u3', 'n3', 'x3', 'l3', 'u4', 'n4', 'x4', 'l4', 'u5', 'n5', 'x5', 'l5']; }
@@ -286,15 +287,16 @@ service cloud.firestore {
         return d.n0.size() <= 24 && d.n1.size() <= 24 && d.n2.size() <= 24 && d.n3.size() <= 24 && d.n4.size() <= 24 && d.n5.size() <= 24
           && d.x0.size() <= 40 && d.x1.size() <= 40 && d.x2.size() <= 40 && d.x3.size() <= 40 && d.x4.size() <= 40 && d.x5.size() <= 40
           && d.l0.size() <= 200 && d.l1.size() <= 200 && d.l2.size() <= 200 && d.l3.size() <= 200 && d.l4.size() <= 200 && d.l5.size() <= 200
-          && d.scr is string && d.scr.size() <= 200; }
+          && d.scr is string && d.scr.size() <= 200
+          && (!('lim' in d) || d.lim in [0, 30, 60, 120]); }
       allow get: if request.auth != null;
       allow list: if isAdmin();
       allow create: if betaTester() && code.matches('^[A-Z0-9]{5}$')
-        && request.resource.data.keys().hasOnly(dk()) && request.resource.data.keys().hasAll(dk())
+        && request.resource.data.keys().hasOnly(dk().concat(['lim'])) && request.resource.data.keys().hasAll(dk())
         && request.resource.data.host == request.auth.uid && request.resource.data.u0 == request.auth.uid
         && request.resource.data.mode in [1, 2, 3] && request.resource.data.fmt in [3, 5, 12]
         && dSizes();
-      allow update: if betaTester() && request.resource.data.keys().hasOnly(dk()) && request.resource.data.keys().hasAll(dk())
+      allow update: if betaTester() && request.resource.data.keys().hasOnly(dk().concat(['lim'])) && request.resource.data.keys().hasAll(dk())
         && request.resource.data.host == resource.data.host && request.resource.data.mode == resource.data.mode
         && request.resource.data.fmt in [3, 5, 12]
         && (request.auth.uid == resource.data.host || isAdmin()

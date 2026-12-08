@@ -156,7 +156,7 @@
             if (solved(cube)) finishSolve();
         } else if (phase === "done" || phase === "idle") {
             // çözüldükten sonra yeniden karıştırmaya başlarsa takip et
-            if (scr) { phase = "scrambling"; var s2 = cube.asString(), k2 = prefix.lastIndexOf(s2); prog = k2 >= 0 ? k2 : 0; dev = k2 >= 0 ? [] : [m]; renderScramble(); renderHint(); }
+            if (scr) { phase = "scrambling"; var s2 = cube.asString(), k2 = prefix.lastIndexOf(s2); prog = k2 >= 0 ? k2 : 0; dev = k2 >= 0 ? [] : [m]; if (k2 < 0) resyncFacelets(); renderScramble(); renderHint(); }
         }
     }
 
@@ -341,7 +341,9 @@
                 else if (ev.type === "FACELETS") {
                     // ilk bağlanışta ve karıştırırken (kaybolan hamle sonrası) küpün gerçek durumu modelin yerine geçer
                     if ((!modelKnown || phase === "scrambling") && ev.facelets && ev.facelets.length === 54) {
-                        try { var c2 = Cube.fromString(ev.facelets); if (!cube || c2.asString() !== cube.asString()) { cube = c2; dev = []; } modelKnown = true; emitSync(); } catch (e) {}
+                        // model karıştırmayla zaten uyuşuyorsa geç gelen (eski) durum yazılmaz
+                        try { var c2 = Cube.fromString(ev.facelets), okNow = modelKnown && cube && prefix.lastIndexOf(cube.asString()) >= 0;
+                            if (!okNow && (!cube || c2.asString() !== cube.asString())) { cube = c2; dev = []; } modelKnown = true; emitSync(); } catch (e) {}
                         if (phase === "scrambling" || phase === "idle") { phase = "scrambling"; syncProgress(); renderScramble(); renderHint(); }
                     }
                 } else if (ev.type === "GYRO") hook("gyro", ev.quaternion);
@@ -363,10 +365,15 @@
         });
     }
     // karıştırma tutmayınca küpün gerçek durumunu iste (Bluetooth'ta kaybolan hamle modeli kaydırır); en çok 1,5 sn'de bir
-    var faceReqT = 0;
+    // R2 gibi iki hamlelik adımların ara durumu için hemen sorulmaz: hamleler 0,7 sn durunca hâlâ uyuşmuyorsa sorulur
+    var faceReqT = 0, faceRsT = 0;
     function resyncFacelets() {
-        if (!conn || Date.now() - faceReqT < 1500 || (conn.capabilities && !conn.capabilities.facelets)) return;
-        faceReqT = Date.now(); try { conn.sendCommand({ type: "REQUEST_FACELETS" }).catch(function () {}); } catch (e) {}
+        clearTimeout(faceRsT);
+        faceRsT = setTimeout(function () {
+            if (!conn || !cube || phase !== "scrambling" || prefix.lastIndexOf(cube.asString()) >= 0) return;
+            if (Date.now() - faceReqT < 1500 || (conn.capabilities && !conn.capabilities.facelets)) return;
+            faceReqT = Date.now(); try { conn.sendCommand({ type: "REQUEST_FACELETS" }).catch(function () {}); } catch (e) {}
+        }, 700);
     }
     function dropConn() {
         if (sub) { try { sub.unsubscribe(); } catch (e) {} }

@@ -66,7 +66,8 @@
         if (!connected()) { msg("⚔️ Düello yalnızca Bluetooth akıllı küple oynanır. Önce yukarıdan <b>küpünü bağla</b>.", 1); $("akConnBox").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
         var mode = +(document.querySelector('input[name="dMode"]:checked') || {}).value || 1;
         var fm = +(document.querySelector('input[name="dFmt"]:checked') || {}).value || 5;
-        var c = K.code5(), me = K.uid(), f = { host: me, mode: mode, fmt: fm, round: 0, scr: "", st: "lobby", ts: new Date() };
+        var lim = +(document.querySelector('input[name="dLim"]:checked') || {}).value || 0;
+        var c = K.code5(), me = K.uid(), f = { host: me, mode: mode, fmt: fm, lim: lim, round: 0, scr: "", st: "lobby", ts: new Date() };
         for (var s = 0; s < SLOTS; s++) { f["u" + s] = ""; f["n" + s] = ""; f["x" + s] = ""; f["l" + s] = ""; }
         f.u0 = me; f.n0 = K.myName(); f.x0 = "hazır";
         msg("Oda kuruluyor…");
@@ -101,10 +102,46 @@
         // canlı dinleme: maç belgesi yalnız değişince okunur (eskiden 1,5 sn'de bir okunuyordu)
         var code = c;
         duel.w = K.watch("/duels/" + c, function (d) { if (duel && duel.code === code) onDoc(d); }, 4000);
+        duel.limI = setInterval(limTick, 250);
+    }
+    /* ---------- süre sınırı: turda ilk biten olunca kalanların d.lim saniyesi var; dolunca çözüm DNF sayılır.
+       Herkes kendi süresini kendisi DNF'ler; bağlantısı kopan oyuncu için oda sahibi 15 sn sonra DNF yazar ---------- */
+    function limOf(d) { return d && +d.lim > 0 ? +d.lim : 0; }
+    function limLeft() {
+        var d = duel && duel.doc; if (!d || d.st !== "run" || !limOf(d) || over(d)) return null;
+        var ri = (d.round || 1) - 1;
+        if (!duel.fs || duel.fs.r !== d.round || roundDone(d, ri)) return null;
+        return duel.fs.t + limOf(d) * 1000 - Date.now();
+    }
+    function limNote(d) {
+        var ri = (d.round || 1) - 1;
+        if (!limOf(d) || d.st !== "run" || roundDone(d, ri)) return;
+        if (filled(d).some(function (p) { return p.l[ri] != null; })) { if (!duel.fs || duel.fs.r !== d.round) duel.fs = { r: d.round, t: Date.now() }; }
+        else if (duel.fs && duel.fs.r === d.round) duel.fs = null;
+    }
+    function limTick() {
+        var left = limLeft(), el = $("dLimC");
+        if (left == null) { if (el) el.textContent = ""; return; }
+        var sec = Math.max(0, Math.ceil(left / 1000));
+        if (el) el.textContent = sec + " sn";
+        if (left <= 0 && canSolve() && !duel.limDone) {
+            duel.limDone = duel.doc.round;
+            if (window.AkilliKup && AkilliKup.giveUp) AkilliKup.giveUp("Süre doldu");
+            if (canSolve()) submit(DNF);
+            K.toast("⏱️ Süre doldu: bu tur DNF sayıldı.");
+        }
+        var d = duel.doc;
+        if (left <= -15000 && d.host === K.uid() && duel.limHost !== d.round) {
+            duel.limHost = d.round;
+            var ri = (d.round || 1) - 1, f = {}, any = false;
+            filled(d).forEach(function (p) { if (p.l[ri] == null) { var L = p.l.slice(); while (L.length < ri) L.push(DNF); L[ri] = DNF; f["l" + p.s] = L.join(","); f["x" + p.s] = "süre doldu"; any = true; } });
+            if (any) patch(f).then(poll);
+        }
+        if (window.AkilliKup && AkilliKup.renderHint && canSolve()) AkilliKup.renderHint();
     }
     function leaveUi() {
         if (!duel) return;
-        if (duel.w) duel.w.stop(); clearTimeout(duel.advT); duel = null;
+        if (duel.w) duel.w.stop(); clearTimeout(duel.advT); clearInterval(duel.limI); duel = null;
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
         $("dLobby").hidden = false; $("dRoom").hidden = true; $("dTableBox").hidden = true; closeFinal(); document.documentElement.classList.remove("ok-inroom");
         if (window.AkilliKup) AkilliKup.setScramble("");
@@ -129,6 +166,7 @@
             if (was >= 0 && duel.me < 0) { leaveUi(); K.ask("Oda sahibi seni odadan çıkardı.", "Tamam"); return; }
             if (d.st === "run" && d.round !== duel.seenRound) { duel.seenRound = d.round; if (window.AkilliKup) AkilliKup.setScramble(d.scr || ""); }
             if (d.st !== "run" && duel.seenRound !== -1) { duel.seenRound = -1; if (window.AkilliKup) AkilliKup.setScramble(""); }
+            limNote(d);
             hostTick(d);
             render(d);
         }
@@ -244,6 +282,8 @@
             if (d.st === "lobby") return full(d) ? (d.host === K.uid() ? "Herkes hazır. <b>Maçı başlat</b>!" : "Herkes hazır, oda sahibinin başlatması bekleniyor…") : "Oyuncular bekleniyor… Kodu arkadaşlarınla paylaş.";
             if (over(d)) return "🏁 Maç bitti.";
             if (!canSolve() && duel.me >= 0) return "✅ Turu bitirdin. Diğer oyuncular bekleniyor…";
+            var left = limLeft();
+            if (left != null) return "⏱️ <b>" + Math.max(0, Math.ceil(left / 1000)) + " sn</b> içinde bitirmezsen DNF · " + h;
             return h;
         }
     };
@@ -255,7 +295,7 @@
         renderReq(); vizScr(d);
         $("dCode").textContent = duel.code;
         var n = d.fmt || 5, m = matchData(d), ps = slotsOf(d), me = duel.me, host = d.host === K.uid(), ri = Math.max(1, d.round || 1) - 1, isOver = over(d);
-        $("dFmt").textContent = d.mode + "v" + d.mode + " · " + fmtName(n);
+        $("dFmt").textContent = d.mode + "v" + d.mode + " · " + fmtName(n) + (limOf(d) ? " · ⏱️ " + (limOf(d) >= 60 ? limOf(d) / 60 + " dk" : limOf(d) + " sn") : "");
         $("dRound").textContent = d.st === "lobby" ? "Lobi · " + filled(d).length + "/" + d.mode * 2 : isOver ? "Bitti" : "Tur " + Math.min(d.round || 1, n) + " / " + n;
         // takımlar
         [0, 1].forEach(function (t) {
@@ -291,6 +331,7 @@
         } else {
             var waiting = filled(d).filter(function (p) { return p.l[ri] == null; }).map(function (p) { return p.name; });
             hint = roundDone(d, ri) ? "Tur bitti! Sıradaki tur birazdan başlıyor…" : "Herkes aynı karıştırmayı çözüyor. Bekleniyor: <b>" + esc(waiting.join(", ")) + "</b>";
+            if (limLeft() != null) hint += ' · ⏱️ <b id="dLimC" dir="ltr">' + Math.max(0, Math.ceil(limLeft() / 1000)) + ' sn</b>';
             // çözümü istediği an bırakabilir: bu tur DNF sayılır
             if (canSolve()) btns = '<button type="button" class="btn sm" id="dGiveUp">🏳️ DNF olarak bırak</button>';
             if (host) btns += '<button type="button" class="btn sm" id="dToLobby">↩ Maçı bitir, lobiye dön</button>';

@@ -331,6 +331,8 @@
             </div>
             <label class="ok-lab">Format</label>
             <div class="dv-fmt" role="radiogroup" aria-label="Maç formatı"><label><input type="radio" name="dFmt" value="3"><span>mo3<small>3 tur</small></span></label><label><input type="radio" name="dFmt" value="5" checked><span>ao5<small>5 tur</small></span></label><label><input type="radio" name="dFmt" value="12"><span>ao12<small>12 tur</small></span></label></div>
+            <label class="ok-lab">Süre sınırı <small>(ilk biten oyuncudan sonra; dolunca DNF)</small></label>
+            <div class="dv-fmt" role="radiogroup" aria-label="Süre sınırı"><label><input type="radio" name="dLim" value="0"><span>Yok<small>sınırsız</small></span></label><label><input type="radio" name="dLim" value="30"><span>30 sn<small>hızlı</small></span></label><label><input type="radio" name="dLim" value="60" checked><span>1 dk<small>normal</small></span></label><label><input type="radio" name="dLim" value="120"><span>2 dk<small>rahat</small></span></label></div>
             <button type="button" class="btn primary lg" id="dCreate" style="margin-top:16px;width:100%">Maçı kur</button>
         </div>
         <div class="dv-joinc">
@@ -416,7 +418,7 @@
 <script src="/js/oda-kit.js?v=20261214b"></script>
 <script>window.AK_PAGE = "duel";</script>
 <script src="/js/cube-view.js?v=20261212b"></script>
-<script src="/js/duello.js?v=20261214a"></script>
-<script src="/js/akilli-kup.js?v=20261214b"></script>
+<script src="/js/duello.js?v=20261215a"></script>
+<script src="/js/akilli-kup.js?v=20261215a"></script>
 </body>
 </html>
