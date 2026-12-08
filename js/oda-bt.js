@@ -36,7 +36,7 @@
         function sync() {
             if (!cube) return;
             var k = prefix.lastIndexOf(cube.asString());
-            if (k >= 0) { prog = k; dev = []; }
+            if (k >= 0) { prog = k; dev = []; if (o.onCubeSync) o.onCubeSync(moves.slice(0, k).join(" ")); }
             phase = prog === moves.length && moves.length ? "ready" : "scr";
         }
         function render() {
@@ -62,6 +62,7 @@
             var m = FACES[face] + (dir === 0 ? "" : "'");
             if (!cube) cube = newCube(); if (!cube) return;
             cube.move(m);
+            if (o.onCubeMove) o.onCubeMove(m); // canlı 3D küp
             if (!o.canSolve()) return;
             if (phase === "scr") {
                 var k = prefix.lastIndexOf(cube.asString());
@@ -94,12 +95,14 @@
                     else if (ev.type === "FACELETS" && !known && ev.facelets && ev.facelets.length === 54) {
                         try { cube = Cube.fromString(ev.facelets); known = true; } catch (e) {}
                         if (phase !== "run") { sync(); render(); }
-                    } else if (ev.type === "DISCONNECT") drop();
+                    } else if (ev.type === "GYRO") { if (o.onGyro) o.onGyro(ev.quaternion); }
+                    else if (ev.type === "DISCONNECT") drop();
                 });
                 if (!c.capabilities || c.capabilities.facelets) c.sendCommand({ type: "REQUEST_FACELETS" }).catch(function () {});
                 state("Bağlı: <b>" + esc(c.deviceName || "akıllı küp") + "</b>");
                 go.textContent = "Kes"; go.classList.remove("primary"); go.disabled = false; rs.hidden = false;
                 if (window.raNoteCube) try { raNoteCube(c.deviceName); } catch (e) {}
+                if (o.onConn) o.onConn(true);
                 prepare();
             }).catch(function (err) {
                 go.disabled = false;
@@ -112,6 +115,7 @@
             sub = null; conn = null; phase = "off"; cancelAnimationFrame(raf);
             go.textContent = "Bağla"; go.classList.add("primary"); rs.hidden = true; state("Bağlı değil");
             o.timer.external(null); o.timer.setTime("0.00");
+            if (o.onConn) o.onConn(false);
             if (wasRun && o.onDrop) o.onDrop();
             var el = o.scrEl && o.scrEl(); if (el && o.redrawScramble) o.redrawScramble();
         }

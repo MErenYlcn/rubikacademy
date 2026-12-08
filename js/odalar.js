@@ -11,7 +11,7 @@
     function evIc(id) { return window.PuzzleIcon ? PuzzleIcon(id) : ""; }
     var MINE_KEY = "oda-mine-v1", HB_MS = 120000, LIVE_MS = 300000, MAX_ROWS = 200;
     var room = null; // { code, doc, list (benim süreler), pollT, hbT, busy }
-    var timer = null, bt = null;
+    var timer = null, bt = null, liveCube = null;
 
     /* ---------- lobi ---------- */
     function msg(t, bad) { var m = $("rMsg"); m.innerHTML = t || ""; m.className = "ok-msg" + (bad ? " bad" : ""); }
@@ -141,8 +141,14 @@
             canSolve: function () { return !!(room && room.doc && room.list); },
             onStart: function () { document.documentElement.classList.add("ok-running"); status("çözüyor"); },
             onDone: function (ms) { document.documentElement.classList.remove("ok-running"); addSolve({ ms: ms, pen: "" }); },
-            onDrop: function () { document.documentElement.classList.remove("ok-running"); addSolve({ ms: 0, pen: "dnf" }); K.toast("Bağlantı koptu: çözüm DNF sayıldı."); }
+            onDrop: function () { document.documentElement.classList.remove("ok-running"); addSolve({ ms: 0, pen: "dnf" }); K.toast("Bağlantı koptu: çözüm DNF sayıldı."); },
+            // canlı 3D küp (hamleler + jiroskop)
+            onConn: function (on) { if (!liveCube) return; if (on) liveCube.show(); else liveCube.hide(); render(); },
+            onCubeMove: function (m) { if (liveCube) liveCube.move(m); },
+            onCubeSync: function (alg) { if (liveCube) liveCube.reset(alg); },
+            onGyro: function (q) { if (liveCube) liveCube.gyro(q); }
         });
+        if (!liveCube && window.CubeView) liveCube = CubeView.live($("rViz"));
         // canlı dinleme: oda belgesi yalnız değişince okunur (eskiden 3,5 sn'de bir okunuyordu).
         // "Buradayım" yazısı 2 dakikada bir: her yazma odadaki herkese 1 okuma olduğu için seyrek
         var code0 = room.code, first = true;
@@ -299,6 +305,8 @@
         if (box.getAttribute("data-k") !== d.ev + n) { box.setAttribute("data-k", d.ev + n); box.innerHTML = K.scrHtml(s); box.className = "ok-scr" + (d.ev === "minx" ? " minx" : (d.ev === "555" || d.ev === "444" || d.ev === "clock") ? " long" : ""); if (bt) bt.newScramble(); }
         else if (bt) bt.refresh();
         $("rScrN").textContent = "#" + (n + 1);
+        // karıştırma görseli (akıllı küp bağlıyken yerinde canlı 3D küp)
+        if (window.CubeView && !(bt && bt.connected())) CubeView.scramble($("rViz"), d.ev, s);
         // son çözüm
         var last = room.list[n - 1];
         $("rLast").innerHTML = last ? 'Son: <b dir="ltr">' + K.fmtR(last) + '</b><button type="button" data-p="+2" class="' + (last.pen === "+2" ? "on" : "") + '">+2</button><button type="button" data-p="dnf" class="' + (last.pen === "dnf" ? "on" : "") + '">DNF</button><button type="button" data-del="1">🗑</button>' : '<span>İlk çözümün için timer\'ı kullan ya da süreni elle gir.</span>';

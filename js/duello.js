@@ -209,8 +209,18 @@
         var f = {}; f["l" + duel.me] = L.join(","); d["l" + duel.me] = f["l" + duel.me];
         patch(f).then(poll); render(d);
     }
+    // karıştırma görseli / canlı 3D küp (cube-view.js)
+    var dCube = null;
+    function vizScr(d) {
+        var box = $("dViz"); if (!box || !window.CubeView || connected()) return;
+        if (d && d.st === "run" && d.scr && !over(d)) CubeView.scramble(box, "333", d.scr);
+        else if (box._cvKey) { box._cvKey = ""; box.innerHTML = ""; box.removeAttribute("data-mode"); }
+    }
     window.AK_HOOKS = {
         init: function () {},
+        move: function (m) { if (dCube) dCube.move(m); },
+        sync: function (alg) { if (dCube) dCube.reset(alg); },
+        gyro: function (q) { if (dCube) dCube.gyro(q); },
         canSolve: canSolve,
         scramble: function () { var d = duel && duel.doc; return d && d.st === "run" ? d.scr : ""; },
         scrambling: function (p, n) { if (canSolve()) setX("karıştırıyor"); },
@@ -221,6 +231,8 @@
         dnf: function (dnf, ms) { setDnf(dnf, ms); },
         conn: function (on) {
             renderReq();
+            if (!dCube && window.CubeView && $("dViz")) dCube = CubeView.live($("dViz"));
+            if (dCube) { if (on) dCube.show(); else { dCube.hide(); vizScr(duel && duel.doc); } }
             if (on && pendingJoin && !duel) join(pendingJoin);
             if (duel && duel.me >= 0) setX(on ? (duel.doc && duel.doc.st === "run" ? "karıştırıyor" : "hazır") : "küp bağlı değil");
         },
@@ -239,7 +251,7 @@
     function renderReq() { $("dReq").hidden = connected(); }
     function render(d) {
         if (!duel) return;
-        renderReq();
+        renderReq(); vizScr(d);
         $("dCode").textContent = duel.code;
         var n = d.fmt || 5, m = matchData(d), ps = slotsOf(d), me = duel.me, host = d.host === K.uid(), ri = Math.max(1, d.round || 1) - 1, isOver = over(d);
         $("dFmt").textContent = d.mode + "v" + d.mode + " · " + fmtName(n);

@@ -498,3 +498,23 @@ html.ok-inroom #dTableBox .ok-scroll { flex: 1; min-height: 60px; max-height: no
 .ok-memsm { text-align: start; }
 .ok-memsm h3 { text-align: center; }
 .ok-memsm .ok-mems { max-height: 60vh; overflow: auto; }
+
+/* karıştırma görseli / canlı 3D küp (altta, özetin yanında) */
+.ok-dockrow { display: flex; align-items: center; gap: 10px; }
+.ok-dockrow > .ok-stats { flex: 1; min-width: 0; }
+.ok-viz { flex-shrink: 0; width: 108px; height: 82px; display: grid; place-items: center; border-radius: 12px; }
+.ok-viz:empty { display: none; }
+.ok-viz .cv-net { width: 100%; height: auto; display: block; }
+.ok-viz twisty-player { width: 100%; height: 100%; display: grid; }
+.ok-viz[data-mode="3d"] { width: 118px; height: 118px; margin-block: -14px -6px; }
+.ok-viz.cv-gyro { cursor: pointer; }
+.ok-viz.dv-viz { margin: 6px auto 0; }
+.ok-viz.dv-viz[data-mode="3d"] { margin: 0 auto -4px; }
+.cv-none { font-size: 11px; color: var(--text-soft); text-align: center; }
+@media (min-width: 1000px) {
+    /* orta sütun dar kalırsa görsel özetin altına iner */
+    .ok-dockrow { flex-wrap: wrap; justify-content: center; row-gap: 4px; }
+    .ok-dockrow > .ok-stats { flex: 1 1 240px; }
+    .ok-viz { width: 160px; height: 118px; }
+    .ok-viz[data-mode="3d"] { width: 170px; height: 170px; margin-block: -12px -8px; }
+}

@@ -99,6 +99,15 @@
         var s = cube.asString(), k = prefix.lastIndexOf(s);
         if (k >= 0) { prog = k; dev = []; }
         if (prog === scrMoves.length && phase === "scrambling") { phase = "ready"; dev = []; }
+        emitSync();
+    }
+    // canlı 3D küp için: küp karıştırmanın bir adımındaysa (ya da çözülmüşse) o duruma eşitle
+    var SOLVED_S = null;
+    function emitSync() {
+        if (!cube || !window.AK_HOOKS) return;
+        var s = cube.asString(), k = prefix.lastIndexOf(s);
+        if (k >= 0) hook("sync", scrMoves.slice(0, k).join(" "));
+        else if (s === (SOLVED_S || (SOLVED_S = new Cube().asString()))) hook("sync", "");
     }
     function renderScramble() {
         var html = scrMoves.map(function (m, i) {
@@ -129,7 +138,7 @@
     function onMove(face, dir) {
         var m = FACES[face] + (dir === 0 ? "" : "'");
         if (!cube) cube = new Cube();
-        cube.move(m);
+        cube.move(m); hook("move", m);
         if (tab === "comp" && (!comp || comp.mode !== "bt" || !compCanSolve())) return;
         if (tab === "duel" && !hook("canSolve")) return;
         if (phase === "scrambling") {
@@ -330,10 +339,11 @@
                 if (ev.type === "MOVE") onMove(ev.face, ev.direction);
                 else if (ev.type === "FACELETS") {
                     if (!modelKnown && ev.facelets && ev.facelets.length === 54) {
-                        try { cube = Cube.fromString(ev.facelets); modelKnown = true; } catch (e) {}
+                        try { cube = Cube.fromString(ev.facelets); modelKnown = true; emitSync(); } catch (e) {}
                         if (phase === "scrambling" || phase === "idle") { phase = "scrambling"; syncProgress(); renderScramble(); renderHint(); }
                     }
-                } else if (ev.type === "BATTERY") { $("akBatt").textContent = ev.batteryLevel != null ? "🔋 %" + ev.batteryLevel : ""; }
+                } else if (ev.type === "GYRO") hook("gyro", ev.quaternion);
+                else if (ev.type === "BATTERY") { $("akBatt").textContent = ev.batteryLevel != null ? "🔋 %" + ev.batteryLevel : ""; }
                 else if (ev.type === "DISCONNECT") dropConn();
             });
             if (!c.capabilities || c.capabilities.facelets) c.sendCommand({ type: "REQUEST_FACELETS" }).catch(function () {});
@@ -342,7 +352,7 @@
             if (window.raNoteCube) raNoteCube(c.deviceName);
             $("akConnect").hidden = true; $("akDisc").hidden = false; $("akConnect").disabled = false; $("akReset").hidden = false;
             if (phase !== "solving") { phase = "scrambling"; syncProgress(); }
-            renderScramble(); renderHint(); hook("conn", true);
+            renderScramble(); renderHint(); hook("conn", true); emitSync();
         }).catch(function (err) {
             if (bt.requestDevice !== orig) bt.requestDevice = orig;
             connecting = false; $("akConnect").disabled = false;
@@ -366,7 +376,7 @@
     }
     function disconnect() { var c = conn; dropConn(); if (c) c.disconnect().catch(function () {}); }
     // Kullanıcı "küpüm çözülmüş" derse modeli sıfırla (küp durumu bildiremiyorsa)
-    function resetModel() { cube = new Cube(); modelKnown = true; if (phase !== "solving") { phase = "scrambling"; syncProgress(); } renderScramble(); renderHint(); }
+    function resetModel() { cube = new Cube(); modelKnown = true; if (phase !== "solving") { phase = "scrambling"; syncProgress(); } else emitSync(); renderScramble(); renderHint(); }
 
     /* ---------- Firestore REST ---------- */
     var cfg = window.RA_FIREBASE || {};
