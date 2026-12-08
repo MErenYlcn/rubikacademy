@@ -823,6 +823,7 @@
         }).catch(function (e) { comp = null; cMsg(esc(e.message), 1); });
     }
     function leaveComp(keep) {
+        if (window.raLive) { window.raLive(null); window.raDnd(false); }
         if (mag.on) magToggle(false); mag.tried = false; // odadan çıkınca sensörleri kapat
         if (window.HwTimer) HwTimer.stop(); hw.auto = false;
         clearInterval(compPollT); clearInterval(hbT); if (comp) { clearInterval(comp.cdT); if (comp.liveStop) comp.liveStop(); }
@@ -1681,8 +1682,21 @@
         $("cScrBig").innerHTML = sc ? sc.split(" ").map(function (m) { return "<span>" + esc(m) + "</span>"; }).join(" ") : '<span class="c-scr-wait">' + (d.st === "run" ? "⏳ Sıradaki karıştırma, herkes bitirince gelecek" : "—") + '</span>';
         $("cNet").innerHTML = sc ? netHtml(sc, d.ev === "222") : "";
     }
+    // Uygulamada: bildirim çubuğunda canlı kart ve tur sürerken Rahatsız Etmeyin
+    function appLive() {
+        if (!window.raLive || !comp || !comp.doc) return;
+        var d = comp.doc, me = !comp.watch && myP() && eligible(comp.uid), url = "/icerikler/ev-yarismasi?ev=" + comp.code;
+        var n = me ? myTimes().length : 0, run = d.st === "run" && me && n < NS();
+        window.raDnd(run);
+        if (comp.watch || !myP() || (d.st === "end" && d.fin)) { window.raLive(null); return; }
+        var txt = d.st === "lobby" ? "Lobi · " + comp.players.length + "/" + d.cap + " kişi" : d.st === "prep" ? roundLabel(d) + " birazdan başlıyor" :
+            d.st === "end" ? roundLabel(d) + " bitti · sonuçlar" : !me ? roundLabel(d) + " · bu turda yoksun" : n >= NS() ? roundLabel(d) + " · bitirdin, diğerleri bekleniyor" :
+            roundLabel(d) + " · " + (n + 1) + ". çözüm · " + (compCanSolve() ? "sıra sende" : "diğerleri bekleniyor");
+        window.raLive({ title: "🏠 " + (d.name || "Ev yarışması"), text: txt, url: url, end: d.st === "prep" && d.pa > Date.now() ? d.pa : 0 });
+    }
     function renderComp() {
         if (!comp || !comp.doc) return;
+        appLive();
         var d = comp.doc, host = isHost(), owner = isOwner();
         $("cTitle").textContent = d.name || "Ev yarışması";
         $("cCode").textContent = comp.code;

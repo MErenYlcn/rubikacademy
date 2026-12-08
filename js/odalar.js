@@ -167,6 +167,7 @@
         if (!room) return;
         if (room.w) room.w.stop(); clearInterval(room.hbT);
         var code = room.code; room = null;
+        if (window.raLive) { window.raLive(null); window.raDnd(false); }
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
         $("rRoom").hidden = true; $("rLobby").hidden = false; $("okIntro").hidden = false; if ($("rMemsM")) $("rMemsM").remove(); $("rChat").removeAttribute("data-k");
         document.documentElement.classList.remove("ok-inroom");
@@ -402,6 +403,12 @@
         var d = room.doc, ev = K.evInfo(d.ev), n = room.list.length, mem = members();
         $("rTitle").textContent = d.name;
         $("rSub").textContent = (d.lock ? "🔒 Şifreli · " : "") + ev.name;
+        // Uygulamada: bildirim çubuğunda canlı kart; odadayken Rahatsız Etmeyin
+        if (window.raLive) {
+            var wf = waitFor();
+            window.raDnd(true);
+            window.raLive({ title: "🧊 " + d.name, text: ev.name + " · " + (n + 1) + ". karıştırma · " + (wf.length ? "bekleniyor: " + wf.map(function (o) { return o.n; }).join(", ") : "sıra sende") + " · " + mem.length + " kişi", url: "/icerikler/odalar?oda=" + room.code });
+        }
         var btOn = useBt(); $("rBt").hidden = !btOn; if (!btOn && bt && bt.connected()) bt.destroy();
         var waiting = waitFor().length > 0 && !(timer && /hold|ready|insp|run/.test(timer.state)) && !(bt && bt.running());
         $("rScr").parentNode.classList.toggle("wait", waiting);

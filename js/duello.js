@@ -142,6 +142,7 @@
     function leaveUi() {
         if (!duel) return;
         if (duel.w) duel.w.stop(); clearTimeout(duel.advT); clearInterval(duel.limI); duel = null;
+        if (window.raLive) { window.raLive(null); window.raDnd(false); }
         try { history.replaceState(null, "", location.pathname); } catch (e) {}
         $("dLobby").hidden = false; $("dRoom").hidden = true; $("dTableBox").hidden = true; closeFinal(); document.documentElement.classList.remove("ok-inroom");
         if (window.AkilliKup) AkilliKup.setScramble("");
@@ -349,9 +350,22 @@
         if ($("dToLobby")) $("dToLobby").onclick = function () { K.ask("Maç bitirilip lobiye dönülsün mü?", "Lobiye dön").then(function (ok) { if (ok) toLobby(); }); };
         if ($("dShowFin")) $("dShowFin").onclick = function () { showFinal(d); };
         renderTable(d, m);
+        appLive(d, m);
         // maç bitti penceresi (bir kez)
         if (isOver) { var fk = duel.code + "|" + ps.map(function (p) { return p.l.join(","); }).join("|"); if (duel.shown !== fk) { duel.shown = fk; showFinal(d); } }
         if (window.AkilliKup) AkilliKup.renderHint();
+    }
+    // Uygulamada: bildirim çubuğunda canlı kart (tur, skor, süre sınırı) ve maç sürerken Rahatsız Etmeyin
+    function appLive(d, m) {
+        if (!window.raLive) return;
+        var run = d.st === "run" && !over(d) && duel.me >= 0, ri = Math.max(1, d.round || 1) - 1;
+        window.raDnd(run);
+        if (d.st === "lobby") { window.raLive({ title: "⚔️ Düello · " + d.mode + "v" + d.mode, text: "Lobi · " + filled(d).length + "/" + d.mode * 2 + " oyuncu", url: "/icerikler/duello?duel=" + duel.code }); return; }
+        if (!run) { window.raLive(null); return; }
+        var left = limLeft(), mine = duel.me >= 0 ? slotsOf(d)[duel.me].l[ri] : null;
+        var st = roundDone(d, ri) ? "tur bitti" : mine != null ? "rakip bekleniyor" : left != null ? "süre işliyor, bitir!" : "sıra sende";
+        window.raLive({ title: "⚔️ Düello · Tur " + Math.min(d.round || 1, m.n) + "/" + m.n, text: TEAM[0].name + " " + m.wa + " - " + m.wb + " " + TEAM[1].name + " · " + st,
+            url: "/icerikler/duello?duel=" + duel.code, end: left != null && mine == null ? duel.fs.t + limOf(d) * 1000 : 0 });
     }
     function renderTable(d, m) {
         var ps = filled(d), n = d.fmt || 5, box = $("dTable");

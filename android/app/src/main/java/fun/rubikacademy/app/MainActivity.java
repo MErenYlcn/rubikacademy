@@ -78,6 +78,7 @@ public class MainActivity extends Activity {
     String pendingPushId;
     Ble ble;
     AppUpdateManager updater;
+    boolean dndWant; // site "yarışıyorum" dedi: uygulama öndeyken telefon sessizde (Live.dndOn)
     boolean updateAsked; // bu açılışta güncelleme bir kez sorulur; vazgeçilirse bir sonraki açılışta yine sorulur
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
@@ -86,6 +87,7 @@ public class MainActivity extends Activity {
         super.onCreate(saved);
         applyOrientation(getResources().getConfiguration());
         PushService.ensureChannel(this);
+        Live.dndOff(this); // önceki açılışta kalmış sessiz modu geri al
 
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#F4F4F2"));
@@ -275,8 +277,17 @@ public class MainActivity extends Activity {
         checkUpdate(true); // güncelleme yarıda kaldıysa (uygulamadan çıkıldıysa) kaldığı yerden sürdür
     }
 
+    // Uygulamadan çıkınca (ana ekran, başka uygulama) sessiz mod kapanır; geri dönünce yarışma sürüyorsa yeniden açılır
+    @Override
+    protected void onStart() { super.onStart(); if (dndWant) Live.dndOn(this); }
+
+    @Override
+    protected void onStop() { Live.dndOff(this); super.onStop(); }
+
     @Override
     protected void onDestroy() {
+        Live.dndOff(this);
+        if (isFinishing()) Live.clear(this);
         if (ble != null) ble.closeAll();
         super.onDestroy();
     }
@@ -449,6 +460,30 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void openExternal(String id, String arg) { MainActivity.this.openExternal(arg); }
+
+        // Canlı yarışma kartı: {"on":true,"title":"…","text":"…","url":"/…","end":ms} · {"on":false} kaldırır
+        @JavascriptInterface
+        public void live(String id, String arg) {
+            try {
+                JSONObject o = new JSONObject(arg);
+                if (o.optBoolean("on", false)) Live.show(MainActivity.this, o.optString("title", "Rubik Academy"), o.optString("text", ""), o.optString("url", "/"), o.optLong("end", 0));
+                else Live.clear(MainActivity.this);
+                reply(id, "true");
+            } catch (Exception e) { reply(id, "false"); }
+        }
+
+        // Yarışırken Rahatsız Etmeyin: "status" → granted|need · "ask" → izin ekranı · "on" / "off"
+        @JavascriptInterface
+        public void dnd(String id, String arg) {
+            String a = arg == null ? "" : arg.replace("\"", "");
+            runOnUiThread(() -> {
+                if ("ask".equals(a)) {
+                    try { startActivity(new Intent(android.provider.Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)); } catch (Exception ignored) { }
+                } else if ("on".equals(a)) { dndWant = true; Live.dndOn(MainActivity.this); }
+                else if ("off".equals(a)) { dndWant = false; Live.dndOff(MainActivity.this); }
+                reply(id, JSONObject.quote(Live.dndAllowed(MainActivity.this) ? "granted" : "need"));
+            });
+        }
 
         // Durum/gezinme çubuğu rengi sitenin zeminine uysun
         @JavascriptInterface

@@ -93,6 +93,7 @@ html[dir="rtl"] .srow { text-align: right; } html[dir="rtl"] .srow .go { margin-
 
 <div class="set-card"><h2 id="hData">Veriler &amp; Bildirimler</h2>
     <button type="button" class="srow" id="btnNotify"><span class="ico">🔔</span><span>Bildirimlere izin ver</span><span class="go" id="notifState">→</span></button>
+    <button type="button" class="srow" id="btnDnd" hidden><span class="ico">🔕</span><span>Yarışırken sessize al<small class="rsub">Ev yarışması, düello ve odadayken aramalar ve bildirimler gelmez</small></span><span class="go" id="dndState"></span></button>
     <button type="button" class="srow" id="btnInstall" hidden><span class="ico">📲</span><span>Uygulama olarak yükle</span><span class="go">→</span></button>
     <button type="button" class="srow danger" id="btnReset"><span class="ico">🗑️</span><span>Tüm verilerimi sil</span></button>
     <div class="set-msg" id="dataMsg"></div>
@@ -105,9 +106,34 @@ html[dir="rtl"] .srow { text-align: right; } html[dir="rtl"] .srow .go { margin-
 </div>
 <footer><span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span></footer>
 <script src="/js/i18n.js?v=20270141"></script>
-<script src="/js/common.js?v=20261215a"></script>
+<script src="/js/common.js?v=20261215b"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
 <script src="/js/account.js?v=20261210a"></script>
+<script>
+/* Uygulamada: yarışırken Rahatsız Etmeyin (RAAppNative.dnd) aç / kapat */
+(function () {
+    var btn = document.getElementById("btnDnd"), N = window.RAAppNative;
+    if (!btn || !N || !N.dnd || !window.RAApp) return;
+    btn.hidden = false;
+    var K = "ra-dnd";
+    function on() { try { return localStorage.getItem(K) !== "0"; } catch (e) { return true; } }
+    function paint() {
+        RAApp.call("dnd", "status").then(function (st) {
+            document.getElementById("dndState").textContent = !on() ? "Kapalı" : st === "granted" ? "Açık" : "İzin gerekli →";
+        });
+    }
+    btn.onclick = function () {
+        RAApp.call("dnd", "status").then(function (st) {
+            if (on() && st !== "granted") { RAApp.call("dnd", "ask"); return; }
+            try { localStorage.setItem(K, on() ? "0" : "1"); } catch (e) {}
+            if (on() && st !== "granted") RAApp.call("dnd", "ask");
+            paint();
+        });
+    };
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) paint(); });
+    paint();
+})();
+</script>
 <script>
 (function () {
     function $(id) { return document.getElementById(id); }

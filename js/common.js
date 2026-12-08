@@ -39,6 +39,29 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
         native: true, call: call,
         info: function () { try { return JSON.parse(N.info()) || {}; } catch (e) { return {}; } }
     };
+    // Canlı yarışma kartı (bildirim çubuğunda sabit): raLive({ title, text, url, end }) · raLive(null) kaldırır
+    var liveKey = "";
+    window.raLive = function (o) {
+        if (!N.live) return;
+        var k = o ? JSON.stringify(o) : "";
+        if (k === liveKey) return; liveKey = k;
+        call("live", o ? { on: true, title: o.title || "Rubik Academy", text: o.text || "", url: o.url || location.pathname + location.search, end: o.end || 0 } : { on: false });
+    };
+    // Yarışırken Rahatsız Etmeyin: raDnd(true) tur sürerken, raDnd(false) bitince. İlk seferde bir kez izin sorulur.
+    var dndNow = null, DND_KEY = "ra-dnd";
+    window.raDnd = function (on) {
+        if (!N.dnd) return;
+        on = !!on;
+        var pref = null; try { pref = localStorage.getItem(DND_KEY); } catch (e) {}
+        if (on && pref === "0") on = false;
+        if (on === dndNow) return; dndNow = on;
+        call("dnd", on ? "on" : "off").then(function (st) {
+            if (!on || st === "granted" || pref) return;
+            try { localStorage.setItem(DND_KEY, "1"); } catch (e) {}
+            if (confirm("Yarışırken telefon sessize alınsın mı?\n\nTur sürerken aramalar ve bildirimler gelmez; yarışma bitince ya da uygulamadan çıkınca eski haline döner.\n\nAçılan ekranda Rubik Academy'ye izin ver.")) call("dnd", "ask");
+            else try { localStorage.setItem(DND_KEY, "0"); } catch (e) {}
+        });
+    };
     // WebView'de Web Bluetooth yok: akıllı küp / akıllı timer için navigator.bluetooth'un kullanılan kısmını yerel köprüyle (Ble.java) taklit et
     // Eski uygulama sürümünde Bluetooth köprüsü yok: sayfalar "uygulamayı güncelle" desin
     if (!N.ble && !navigator.bluetooth) window.RA_BT_UPDATE = true;
