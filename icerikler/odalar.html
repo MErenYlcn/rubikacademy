@@ -44,7 +44,7 @@
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
 
-<link rel="stylesheet" href="/styles/oda.css?v=20261213a">
+<link rel="stylesheet" href="/styles/oda.css?v=20261214b">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7KXWC8B5N"></script>
@@ -121,9 +121,10 @@
     <ul>
         <li>Odayı kuran <b>oda sahibi</b> olur (👑); üyeleri odadan çıkarabilir ve odayı silebilir.</li>
         <li>Her çözümün karıştırması odadaki herkes için aynıdır: senin 7. çözümün ile arkadaşının 7. çözümü aynı karıştırmayla yapılır.</li>
-        <li>Süreyi <b>boşluk tuşu / dokunma</b> ile tut ya da <b>elle gir</b>. İstersen 15 sn WCA incelemesi aç. 3x3 odalarında <b>akıllı küp</b> (Bluetooth) bağlayabilirsin: karıştırmayı küpte uygularsın, ilk hamlede süre başlar, küp çözülünce durur.</li>
+        <li>Herkes aynı turu bitirmeden sıradaki karıştırmaya geçilmez: odada <b>tur tur</b> yarışırsınız.</li>
+        <li>Süre girme yöntemini odadaki <b>⚙️ Ayarlar</b>'dan seçersin: <b>dokunarak</b> (boşluk tuşu), <b>elle gir</b> ya da 3x3 odalarında <b>akıllı küp</b> (Bluetooth). İstersen 15 sn WCA incelemesi aç. Girdiğin süreleri sonradan düzenleyebilirsin (akıllı küple yapılanlar hariç).</li>
         <li>Odaya listeden girilir. <b>Şifreli oda</b> kurarsan şifreyi arkadaşlarına sen verirsin; şifreyi bilmeyen giremez.</li>
-        <li>Odada <b>sohbet</b> edebilirsin; süre tablosunda herkesin Ao5 ve Ao12'si görünür. Liste uzasa da sayfa uzamaz: süreler kendi kutusunda kayar.</li>
+        <li>Odada <b>sohbet</b> edebilirsin; sıralamada herkes, çözümü olmasa da görünür; Ao5 ve Ao12 yanında yazar.</li>
     </ul>
 </section>
 </div>
@@ -133,6 +134,7 @@
         <button type="button" class="ok-ib ok-back" id="rLeave" aria-label="Odadan çık" title="Odadan çık"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
         <div class="ok-bar-t"><b id="rTitle">-</b><small id="rSub">-</small></div>
         <span class="ok-pill" id="rCount">👥 0</span>
+        <button type="button" class="ok-ib" id="rSetBtn" aria-label="Ayarlar" title="Ayarlar: süre girme yöntemi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
         <div class="ok-menu end">
             <button type="button" class="ok-ib" id="rMenuBtn" aria-label="Oda menüsü" aria-haspopup="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
             <div class="ok-dd" id="rMenu" hidden>
@@ -142,11 +144,11 @@
             </div>
         </div>
     </div>
-    <div class="ok-tabs ok-hide-run" role="tablist"><button type="button" data-tab="t" class="on">⏱️ Süreler</button><button type="button" data-tab="c">💬 Sohbet <span class="ok-badge" id="rChatN" hidden></span></button></div>
+    <div class="ok-tabs ok-hide-run" role="tablist"><button type="button" data-tab="t" class="on">🏆 Sıralama</button><button type="button" data-tab="h">⏱️ Turlar</button><button type="button" data-tab="c">💬 Sohbet <span class="ok-badge" id="rChatN" hidden></span></button></div>
     <div class="ok-scrw"><div class="ok-scr-h"><span>Karıştırma <b id="rScrN">#1</b></span></div><div class="ok-scr" id="rScr" dir="ltr"></div></div>
     <div class="ok-bt" id="rBt" hidden></div>
     <div class="ok-panel ok-hide-run">
-        <div class="ok-pane" data-pane="t"><h3 class="ok-ph">⏱️ Süreler <small class="muted">· en yeni üstte</small></h3><div class="ok-scroll" id="rTable"></div></div>
+        <div class="ok-pane" data-pane="t"><div class="ok-rank" id="rRank"></div><h3 class="ok-ph ok-rdh">⏱️ Turlar <small class="muted">· en yeni üstte · sürene dokunarak düzenle</small></h3><div class="ok-scroll ok-rds" id="rTable"></div></div>
         <div class="ok-pane ok-chat" data-pane="c"><h3 class="ok-ph">💬 Sohbet</h3><div class="ok-msgs" id="rChat" aria-live="polite"></div><form class="ok-chatf" id="rChatF" autocomplete="off"><input id="rChatIn" maxlength="200" placeholder="Mesaj yaz…" enterkeyhint="send" aria-label="Mesaj"><button type="submit" class="btn primary" id="rChatGo">Gönder</button></form></div>
     </div>
     <div class="ok-dock">
@@ -172,9 +174,9 @@
 <script src="/js/timer-core.js?v=20270141"></script>
 <script src="/js/vendor/cubejs/cube.js?v=20270141"></script>
 <script src="/js/puzzle-icons.js?v=20261208a"></script>
-<script src="/js/oda-kit.js?v=20261214a"></script>
+<script src="/js/oda-kit.js?v=20261214b"></script>
 <script src="/js/cube-view.js?v=20261212b"></script>
-<script src="/js/oda-bt.js?v=20261212a"></script>
-<script src="/js/odalar.js?v=20261214a"></script>
+<script src="/js/oda-bt.js?v=20261214b"></script>
+<script src="/js/odalar.js?v=20261214b"></script>
 </body>
 </html>

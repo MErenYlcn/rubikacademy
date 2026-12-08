@@ -121,6 +121,7 @@
         if (phase === "scrambling") {
             if (!modelKnown && prog === 0) h = "Küpü çözülmüş hale getir, beyaz üstte yeşil önde tutarak karıştırmayı uygula.";
             else if (dev.length) h = "⚠️ Yanlış hamle — geri al: <b dir=\"ltr\">" + esc(simplify(dev.slice().reverse().map(inv)).join(" ")) + "</b>";
+            else if (cube && prefix.lastIndexOf(cube.asString()) < 0) h = "⚠️ Küp karıştırmayla uyuşmuyor. Küpü çözülmüş yap ve <b>Küpüm çözülmüş</b>'e bas.";
             else h = "Karıştırmayı uygula (" + prog + " / " + scrMoves.length + ")";
         } else if (phase === "ready") h = "✅ Karıştırma tamam. <b>İlk hamlende süre başlar.</b>";
         else if (phase === "solving") h = "Çözülüyor…";
@@ -143,7 +144,7 @@
         if (tab === "duel" && !hook("canSolve")) return;
         if (phase === "scrambling") {
             var s = cube.asString(), k = prefix.lastIndexOf(s);
-            if (k >= 0) { prog = k; dev = []; } else dev.push(m);
+            if (k >= 0) { prog = k; dev = []; } else { dev = simplify(dev.concat([m])); resyncFacelets(); }
             if (prog === scrMoves.length) { phase = "ready"; dev = []; hook("ready"); } else hook("scrambling", prog, scrMoves.length);
             renderScramble(); renderHint();
             return;
@@ -338,8 +339,9 @@
             sub = c.events$.subscribe(function (ev) {
                 if (ev.type === "MOVE") onMove(ev.face, ev.direction);
                 else if (ev.type === "FACELETS") {
-                    if (!modelKnown && ev.facelets && ev.facelets.length === 54) {
-                        try { cube = Cube.fromString(ev.facelets); modelKnown = true; emitSync(); } catch (e) {}
+                    // ilk bağlanışta ve karıştırırken (kaybolan hamle sonrası) küpün gerçek durumu modelin yerine geçer
+                    if ((!modelKnown || phase === "scrambling") && ev.facelets && ev.facelets.length === 54) {
+                        try { var c2 = Cube.fromString(ev.facelets); if (!cube || c2.asString() !== cube.asString()) { cube = c2; dev = []; } modelKnown = true; emitSync(); } catch (e) {}
                         if (phase === "scrambling" || phase === "idle") { phase = "scrambling"; syncProgress(); renderScramble(); renderHint(); }
                     }
                 } else if (ev.type === "GYRO") hook("gyro", ev.quaternion);
@@ -359,6 +361,12 @@
             if (err && err.name === "NotFoundError") { setConn("Bağlı değil", ""); return; }
             setConn("Bağlanamadı" + (err && err.message ? ": " + err.message : ""), "bad");
         });
+    }
+    // karıştırma tutmayınca küpün gerçek durumunu iste (Bluetooth'ta kaybolan hamle modeli kaydırır); en çok 1,5 sn'de bir
+    var faceReqT = 0;
+    function resyncFacelets() {
+        if (!conn || Date.now() - faceReqT < 1500 || (conn.capabilities && !conn.capabilities.facelets)) return;
+        faceReqT = Date.now(); try { conn.sendCommand({ type: "REQUEST_FACELETS" }).catch(function () {}); } catch (e) {}
     }
     function dropConn() {
         if (sub) { try { sub.unsubscribe(); } catch (e) {} }

@@ -1,7 +1,7 @@
 /* =========================================================
    Odalar (/icerikler/odalar): herkes oda kurar (8-16 üye), etkinlik seçer
-   (2x2-5x5, Pyraminx, Skewb, Megaminx, FTO, Clock). Tur yok: herkes kendi hızında,
-   istediği kadar çözüm yapar; i. çözümün karıştırması herkes için aynı (odanın tohumundan).
+   (2x2-5x5, Pyraminx, Skewb, Megaminx, FTO, Clock). Tur tur: aktif herkes i. çözümü bitirmeden kimse
+   (i+1). karıştırmaya geçemez; i. çözümün karıştırması herkes için aynı (odanın tohumundan).
    Firestore: rooms/{kod} tek belge (M = üyeler) — her yoklama tek okuma.
 ========================================================= */
 (function () {
@@ -9,7 +9,11 @@
     var K = window.OdaKit, $ = K.$, esc = K.esc, fmt = K.fmt;
     // bulmaca görselleri antrenördekilerle aynı (js/puzzle-icons.js)
     function evIc(id) { return window.PuzzleIcon ? PuzzleIcon(id) : ""; }
-    var MINE_KEY = "oda-mine-v1", HB_MS = 120000, LIVE_MS = 300000, MAX_ROWS = 200;
+    var MINE_KEY = "oda-mine-v1", MODE_KEY = "oda-entry-v1", HB_MS = 120000, LIVE_MS = 300000, MAX_ROWS = 200;
+    // giriş yöntemi (⚙️): "timer" dokunarak / boşluk, "manual" elle, "bt" akıllı küp
+    function mode() { try { var v = localStorage.getItem(MODE_KEY); return v === "manual" || v === "bt" ? v : "timer"; } catch (e) { return "timer"; } }
+    function btAllowed() { return !!(room && room.doc && room.doc.ev === "333" && window.OdaBT && OdaBT.supported()); }
+    function useBt() { return mode() === "bt" && btAllowed(); }
     var room = null; // { code, doc, list (benim süreler), pollT, hbT, busy }
     var timer = null, bt = null, liveCube = null;
 
@@ -129,8 +133,7 @@
         document.documentElement.classList.add("ok-inroom");
         if (!timer) timer = new K.Timer({
             el: $("rTimer"),
-            canStart: function () { return !!(room && room.doc && room.list); },
-            blockedText: function () { return "Oda yükleniyor…"; },
+            canStart: canGo, blockedText: blockedTx, noOpts: true, manual: mode() === "manual",
             onState: function (st) {
                 document.documentElement.classList.toggle("ok-running", st === "run");
                 if (st === "run") status("çözüyor");
@@ -142,10 +145,10 @@
             scramble: function () { return room && room.doc ? K.scramble(room.doc.ev, room.doc.seed, room.list ? room.list.length : 0) : ""; },
             scrEl: function () { return $("rScr"); },
             redrawScramble: function () { $("rScr").removeAttribute("data-k"); render(); },
-            canSolve: function () { return !!(room && room.doc && room.list); },
+            canSolve: canGo, blockedText: blockedTx,
             onStart: function () { document.documentElement.classList.add("ok-running"); status("çözüyor"); },
-            onDone: function (ms) { document.documentElement.classList.remove("ok-running"); addSolve({ ms: ms, pen: "" }); },
-            onDrop: function () { document.documentElement.classList.remove("ok-running"); addSolve({ ms: 0, pen: "dnf" }); K.toast("Bağlantı koptu: çözüm DNF sayıldı."); },
+            onDone: function (ms) { document.documentElement.classList.remove("ok-running"); addSolve({ ms: ms, pen: "", bt: true }); },
+            onDrop: function () { document.documentElement.classList.remove("ok-running"); addSolve({ ms: 0, pen: "dnf", bt: true }); K.toast("Bağlantı koptu: çözüm DNF sayıldı."); },
             // canlı 3D küp (hamleler + jiroskop)
             onConn: function (on) { if (!liveCube) return; if (on) liveCube.show(); else liveCube.hide(); render(); },
             onCubeMove: function (m) { if (liveCube) liveCube.move(m); },
@@ -157,7 +160,7 @@
         // "Buradayım" yazısı 2 dakikada bir: her yazma odadaki herkese 1 okuma olduğu için seyrek
         var code0 = room.code, first = true;
         room.w = K.watch("/rooms/" + code0, function (o) { if (room && room.code === code0) { onDoc(o, first); first = false; } }, 8000);
-        clearInterval(room.hbT); room.hbT = setInterval(function () { if (document.visibilityState === "visible" && Date.now() - (room.lastW || 0) > HB_MS - 10000) writeMe(lastStatus); }, 30000);
+        clearInterval(room.hbT); room.hbT = setInterval(function () { if (document.visibilityState === "visible" && Date.now() - (room.lastW || 0) > HB_MS - 10000) writeMe(lastStatus); if (room && room.doc && document.visibilityState === "visible") render(); }, 30000);
         window.scrollTo({ top: 0 });
     }
     function leave(stay) {
@@ -186,8 +189,34 @@
             room.doc = o;
             if (room.list == null) room.list = K.listOf(M[me] ? M[me].t : "");
             if (room.chat == null) room.chat = chatOf(M[me] && M[me].c);
+            catchUp();
             if (first && timer && timer.refresh) timer.refresh(); // "Oda yükleniyor…" ipucu kalmasın
             render();
+        }
+    }
+    /* ---------- turlar: herkes aynı turu bitirmeden kimse sıradaki karıştırmaya geçemez ----------
+       Yalnız aktif üyeler (son 5 dk'da görülen) beklenir; uzun süre yok olan beklenmez. Sonradan katılan ya da
+       uzun süre ayrılıp dönen, kaçırdığı turları "atlandı" olarak geçer ve odanın turuna katılır. */
+    function liveOthers() {
+        var M = (room && room.doc && room.doc.M) || {}, me = K.uid();
+        return Object.keys(M).filter(function (u) { return u !== me && Date.now() - (M[u].z || 0) < LIVE_MS; })
+            .map(function (u) { return { uid: u, n: M[u].n || "?", c: K.listOf(M[u].t).length }; });
+    }
+    function waitFor() { if (!room || !room.list) return []; var n = room.list.length; return liveOthers().filter(function (o) { return o.c < n; }); }
+    function canGo() { return !!(room && room.doc && room.list) && !waitFor().length; }
+    function blockedTx() {
+        if (!(room && room.doc && room.list)) return "Oda yükleniyor…";
+        return "⏳ Bekleniyor: <b>" + esc(waitFor().map(function (o) { return o.n; }).join(", ")) + "</b><small>Herkes bu turu bitirince sıradaki karıştırma açılır</small>";
+    }
+    function catchUp() {
+        if (!room || !room.list || (timer && timer.state !== "idle") || (bt && bt.running())) return;
+        var o = liveOthers(); if (!o.length) return;
+        var mn = Math.min.apply(null, o.map(function (x) { return x.c; })), n = room.list.length;
+        // 1 tur gerideysen o turu çözersin (diğerleri bekler); daha gerideysen kaçırdıkların atlanır
+        if (n < mn - 1) {
+            while (room.list.length < mn) room.list.push({ ms: 0, pen: "skip" });
+            K.toast("Oda " + (mn + 1) + ". turda: oradan devam ediyorsun.");
+            writeMe("");
         }
     }
     function myEntry(s) { var e = { n: K.myName(), t: K.joinList(room.list), s: s || "", z: new Date() }; if (room.chat && room.chat.length) e.c = JSON.stringify(room.chat); return e; }
@@ -247,7 +276,7 @@
     }
     function setPen(pen) {
         if (!room || !room.list || !room.list.length) return;
-        var r = room.list[room.list.length - 1]; r.pen = r.pen === pen ? "" : pen;
+        var r = room.list[room.list.length - 1]; if (r.pen === "skip" || (r.bt && pen === "+2")) return; r.pen = r.pen === pen ? "" : pen;
         if (room.doc && room.doc.M) room.doc.M[K.uid()] = myEntry("");
         render(); writeMe("");
     }
@@ -258,6 +287,54 @@
             if (room.doc && room.doc.M) room.doc.M[K.uid()] = myEntry("");
             render(); writeMe("");
         });
+    }
+    // süre düzenleme (akıllı küple yapılanlar hariç)
+    function editSolve(i) {
+        var r = room && room.list && room.list[i]; if (!r || r.bt || r.pen === "skip") return;
+        var m = document.createElement("div"); m.className = "ok-modal";
+        m.innerHTML = '<div class="ok-modal-b ok-edm" role="dialog" aria-modal="true"><h3>✏️ ' + (i + 1) + '. tur süresi</h3><p>Şu an <b dir="ltr">' + K.fmtR(r) + '</b></p>' +
+            '<input class="ok-in" id="rEdIn" inputmode="decimal" dir="ltr" autocomplete="off" value="' + esc(fmt(r.ms)) + '" aria-label="Süre">' +
+            '<div class="ok-edp">' + [["", "Normal"], ["+2", "+2"], ["dnf", "DNF"]].map(function (x) { return '<button type="button" data-pp="' + x[0] + '" class="' + (r.pen === x[0] ? "on" : "") + '">' + x[1] + '</button>'; }).join("") + '</div>' +
+            '<p class="ok-ede" id="rEdE"></p><div class="ok-modal-a"><button type="button" class="btn" data-x>Vazgeç</button><button type="button" class="btn primary" data-ok>Kaydet</button></div></div>';
+        document.body.appendChild(m);
+        var pen = r.pen, inp = m.querySelector("#rEdIn");
+        Array.prototype.forEach.call(m.querySelectorAll("[data-pp]"), function (b) { b.onclick = function () { pen = b.getAttribute("data-pp"); Array.prototype.forEach.call(m.querySelectorAll("[data-pp]"), function (y) { y.classList.toggle("on", y === b); }); }; });
+        var close = function () { m.remove(); };
+        m.querySelector("[data-x]").onclick = close; m.onclick = function (e) { if (e.target === m) close(); };
+        var save = function () {
+            var ms = K.parseInput(inp.value);
+            if (ms == null || ms <= 0) { if (pen === "dnf") ms = r.ms; else { m.querySelector("#rEdE").textContent = "Süreyi anlayamadım (ör. 12.34 ya da 1234)."; return; } }
+            if (ms > 3600000) { m.querySelector("#rEdE").textContent = "Süre çok uzun."; return; }
+            if (!room || room.list[i] !== r) { close(); return; }
+            room.list[i] = { ms: ms, pen: pen }; close();
+            if (room.doc && room.doc.M) room.doc.M[K.uid()] = myEntry("");
+            render(); writeMe(""); K.toast("Süre güncellendi ✓");
+        };
+        m.querySelector("[data-ok]").onclick = save; inp.onkeydown = function (e) { if (e.key === "Enter") save(); };
+        setTimeout(function () { inp.focus(); inp.select(); }, 30);
+    }
+    // ⚙️ ayarlar: giriş yöntemi + inceleme
+    function showSettings() {
+        var md = mode(), canBt = btAllowed(), insp = timer && timer.insp;
+        var m = document.createElement("div"); m.className = "ok-modal";
+        var opt = function (v, ic, t, sub, dis) { return '<label class="ok-opt' + (dis ? " dis" : "") + '"><input type="radio" name="rMode" value="' + v + '"' + (md === v || (v === "timer" && md === "bt" && !canBt) ? " checked" : "") + (dis ? " disabled" : "") + '><span><b>' + ic + ' ' + t + '</b><small>' + sub + '</small></span></label>'; };
+        m.innerHTML = '<div class="ok-modal-b ok-setm" role="dialog" aria-modal="true"><h3>⚙️ Ayarlar</h3><p class="ok-setl">Süreyi nasıl gireceksin?</p>' +
+            opt("timer", "👆", "Dokunarak", "Ekrana basılı tut, bırakınca başlar (bilgisayarda boşluk tuşu)") +
+            opt("manual", "⌨️", "Elle gir", "Süreni başka bir timer'da tut, buraya yaz") +
+            opt("bt", "📶", "Akıllı küp (Bluetooth)", !(window.OdaBT && OdaBT.supported()) ? "Bu tarayıcı Bluetooth desteklemiyor (Chrome / Edge kullan)" : room && room.doc && room.doc.ev !== "333" ? "Yalnız 3x3 odalarında" : "Karıştırmayı küpte uygula, ilk hamlede süre başlar", !canBt) +
+            '<label class="ok-chk"><input type="checkbox" id="rInsp"' + (insp ? " checked" : "") + '> 15 sn WCA incelemesi <small>(dokunarak modunda)</small></label>' +
+            '<div class="ok-modal-a"><button type="button" class="btn primary" data-x>Tamam</button></div></div>';
+        document.body.appendChild(m);
+        var apply = function () {
+            var v = (m.querySelector('input[name="rMode"]:checked') || {}).value || "timer";
+            try { localStorage.setItem(MODE_KEY, v); } catch (e) {}
+            if (timer) { timer.setManual(v === "manual"); timer.setInsp(m.querySelector("#rInsp").checked); }
+            if (v !== "bt" && bt && bt.connected()) bt.destroy();
+            render();
+        };
+        Array.prototype.forEach.call(m.querySelectorAll("input"), function (x) { x.onchange = apply; });
+        var close = function () { apply(); m.remove(); };
+        m.querySelector("[data-x]").onclick = close; m.onclick = function (e) { if (e.target === m) close(); };
     }
     function isHost() { return !!(room && room.doc && (room.doc.host === K.uid() || (window.Account && Account.isAdmin && Account.isAdmin()))); }
     function kick(uid) {
@@ -308,7 +385,9 @@
         var d = room.doc, ev = K.evInfo(d.ev), n = room.list.length, mem = members();
         $("rTitle").textContent = d.name;
         $("rSub").textContent = (d.lock ? "🔒 Şifreli · " : "") + ev.name;
-        var btOk = d.ev === "333"; $("rBt").hidden = !btOk; if (!btOk && bt && bt.connected()) bt.destroy();
+        var btOn = useBt(); $("rBt").hidden = !btOn; if (!btOn && bt && bt.connected()) bt.destroy();
+        var waiting = waitFor().length > 0 && !(timer && /hold|ready|insp|run/.test(timer.state)) && !(bt && bt.running());
+        $("rScr").parentNode.classList.toggle("wait", waiting);
         $("rCount").textContent = "👥 " + mem.length + "/" + d.cap;
         $("rDel").hidden = !isHost();
         var s = K.scramble(d.ev, d.seed, n), box = $("rScr");
@@ -319,10 +398,14 @@
         if (window.CubeView && !(bt && bt.connected())) CubeView.scramble($("rViz"), d.ev, s);
         // son çözüm
         var last = room.list[n - 1];
-        $("rLast").innerHTML = last ? 'Son: <b dir="ltr">' + K.fmtR(last) + '</b><button type="button" data-p="+2" class="' + (last.pen === "+2" ? "on" : "") + '">+2</button><button type="button" data-p="dnf" class="' + (last.pen === "dnf" ? "on" : "") + '">DNF</button><button type="button" data-del="1">🗑</button>' : '<span>İlk çözümün için timer\'ı kullan ya da süreni elle gir.</span>';
+        $("rLast").innerHTML = !last ? '<span>İlk çözümün için timer\'ı kullan. Giriş yöntemini ⚙️ Ayarlar\'dan seçebilirsin.</span>' : last.pen === "skip" ? '<span>Odaya bu turda katıldın; sıradaki karıştırma senin.</span>' :
+            'Son: <b dir="ltr">' + K.fmtR(last) + '</b>' + (last.bt ? '<small class="ok-btm" title="Akıllı küple yapıldı: süre düzenlenemez">📶</small>' : '<button type="button" data-p="+2" class="' + (last.pen === "+2" ? "on" : "") + '">+2</button>') +
+            '<button type="button" data-p="dnf" class="' + (last.pen === "dnf" ? "on" : "") + '">DNF</button>' + (last.bt ? '' : '<button type="button" data-ed="1" title="Süreyi düzenle">✏️</button><button type="button" data-del="1" title="Sil">🗑</button>');
         Array.prototype.forEach.call($("rLast").querySelectorAll("[data-p]"), function (b) { b.onclick = function () { setPen(b.getAttribute("data-p")); }; });
         if ($("rLast").querySelector("[data-del]")) $("rLast").querySelector("[data-del]").onclick = delLast;
-        if (timer && last && timer.state === "idle" && !(bt && bt.connected())) timer.show(K.fmtR(last));
+        if ($("rLast").querySelector("[data-ed]")) $("rLast").querySelector("[data-ed]").onclick = function () { editSolve(room.list.length - 1); };
+        if (timer) timer.refresh();
+        if (timer && last && last.pen !== "skip" && timer.state === "idle" && !(bt && bt.connected())) timer.show(K.fmtR(last));
         // istatistikler
         var st = K.stats(room.list), lastV = last ? K.fmtR(last) : "-";
         // alt şerit: güncel / en iyi (single, ao5, ao12) + ortalama ve çözüm sayısı — tek bakışta, kaydırmadan
@@ -330,10 +413,11 @@
         $("rStats").innerHTML = '<div class="ok-tiles">' + tile("Son", lastV, fmt(st.best), 1) + tile("Ao5", fmt(st.ao5), fmt(st.bestAo5), 1) +
             tile("Ao12", fmt(st.ao12), fmt(st.bestAo12), 1) + tile("Ort.", fmt(st.mean), st.count + " çözüm") + '</div>';
         // sıralama (son Ao5'e göre)
-        var key = function (m) { return m.st.ao5 == null ? Infinity : m.st.ao5; };
-        mem.sort(function (a, b) { var x = key(a), y = key(b); if (x !== y) return x - y; return b.st.count - a.st.count; });
+        var key = function (m) { return m.st.ao5 == null ? Infinity : m.st.ao5; }, key2 = function (m) { return m.st.mean == null ? Infinity : m.st.mean; };
+        mem.sort(function (a, b) { var x = key(a), y = key(b); if (x !== y) return x - y; x = key2(a); y = key2(b); if (x !== y) return x - y; return a.n.localeCompare(b.n, "tr"); });
         var host = isHost();
         renderChat(mem);
+        renderRank(mem);
         if (!$("rMems")) { renderTable(mem); return; } // üye listesi yalnız "Üyeler" penceresi açıkken
         $("rMems").innerHTML = mem.map(function (m, i) {
             var live = Date.now() - m.z < LIVE_MS || m.me, run = m.s === "çözüyor" && live;
@@ -345,24 +429,39 @@
         Array.prototype.forEach.call($("rMems").querySelectorAll("[data-k]"), function (b) { b.onclick = function () { kick(b.getAttribute("data-k")); }; });
         renderTable(mem);
     }
+    // sıralama: herkes görünür (çözümü olmasa da); bu turdaki durumu ve Ao5 / Ao12
+    function renderRank(mem) {
+        var live = function (m) { return m.me || Date.now() - m.z < LIVE_MS; };
+        var lv = mem.filter(live), ri = lv.length ? Math.min.apply(null, lv.map(function (m) { return m.list.length; })) : 0;
+        var html = '<div class="ok-rk-h"><b>' + (ri + 1) + '. tur</b><span>' + lv.filter(function (m) { return m.list.length > ri; }).length + ' / ' + lv.length + ' bitirdi</span></div>' + mem.map(function (m, i) {
+            var on = live(m), run = on && m.s === "çözüyor", r = m.list[ri], cur;
+            if (!on) cur = '<span class="ok-rk-s">çevrimdışı</span>';
+            else if (r) cur = '<b class="ok-rk-t' + (r.pen === "dnf" ? " dnf" : "") + '" dir="ltr">' + K.fmtR(r) + '</b>';
+            else cur = '<span class="ok-rk-s' + (run ? " run" : "") + '">' + (run ? "çözüyor…" : "sırada") + '</span>';
+            return '<div class="ok-rk' + (m.me ? " me" : "") + (on ? "" : " off") + '"><span class="ok-rk-r">' + (m.st.count ? i + 1 : "–") + '</span>' +
+                '<span class="ok-dot' + (run ? " run" : on ? " on" : "") + '"></span><span class="ok-rk-n">' + esc(m.n) + (m.uid === room.doc.host ? ' <small title="Oda sahibi">👑</small>' : '') + (m.me ? ' <small>(sen)</small>' : '') + '</span>' +
+                '<span class="ok-rk-c">' + cur + '</span><span class="ok-rk-a" dir="ltr"><b>' + fmt(m.st.ao5) + '</b><small>ao12 ' + fmt(m.st.ao12) + '</small></span></div>';
+        }).join("");
+        var box = $("rRank"); if (box._h !== html) { box._h = html; box.innerHTML = html; }
+    }
+    // turlar: her tur bir satır, herkesin süresi yan yana (sığmazsa alt satıra geçer; yana kaydırma yok)
     function renderTable(mem) {
-        var cols = mem.slice().sort(function (a, b) { return (b.me ? 1 : 0) - (a.me ? 1 : 0); });
+        var cols = mem.slice().sort(function (a, b) { return (b.me ? 1 : 0) - (a.me ? 1 : 0) || a.n.localeCompare(b.n, "tr"); });
         var max = Math.max.apply(null, cols.map(function (m) { return m.list.length; }).concat([0]));
-        if (!max) { $("rTable").innerHTML = '<p class="ok-empty" style="padding:12px">Henüz süre yok.</p>'; return; }
-        var bestOf = cols.map(function (m) { var v = m.list.map(K.val).filter(function (x) { return x !== K.DNF; }); return v.length ? Math.min.apply(null, v) : null; });
+        var box = $("rTable");
+        if (!max) { var e = '<p class="ok-empty" style="padding:12px">Henüz süre yok. İlk turu başlat!</p>'; if (box._h !== e) { box._h = e; box.innerHTML = e; } return; }
         var rows = [], from = Math.max(0, max - MAX_ROWS);
         for (var i = max - 1; i >= from; i--) {
-            rows.push('<tr><td class="n">' + (i + 1) + '</td>' + cols.map(function (m, ci) {
-                var r = m.list[i]; if (!r) return '<td class="' + (m.me ? "me" : "") + '">·</td>';
-                var v = K.val(r);
-                return '<td class="' + (m.me ? "me " : "") + (r.pen === "dnf" ? "dnf" : v === bestOf[ci] ? "best" : "") + '" dir="ltr">' + K.fmtR(r) + '</td>';
-            }).join("") + '</tr>');
+            var vs = cols.map(function (m) { return K.val(m.list[i]); }).filter(function (v) { return v != null && v !== K.DNF; }), best = vs.length ? Math.min.apply(null, vs) : null;
+            rows.push('<div class="ok-rd"><span class="ok-rd-n">' + (i + 1) + '</span><div class="ok-chips">' + cols.map(function (m) {
+                var r = m.list[i]; if (!r && !(m.me || Date.now() - m.z < LIVE_MS)) return "";
+                var ed = m.me && r && !r.bt && r.pen !== "skip";
+                var cls = "ok-chip" + (m.me ? " me" : "") + (!r ? " pend" : r.pen === "dnf" ? " dnf" : best != null && K.val(r) === best && vs.length > 1 ? " best" : "") + (ed ? " ed" : "");
+                return '<' + (ed ? 'button type="button" data-ed="' + i + '" title="Süreyi düzenle"' : 'span') + ' class="' + cls + '"><i>' + esc(m.me ? "Sen" : m.n.length > 10 ? m.n.slice(0, 9) + "…" : m.n) + '</i><b dir="ltr">' + (r ? K.fmtR(r) : "…") + (r && r.bt ? '<small title="Akıllı küp">📶</small>' : '') + '</b></' + (ed ? 'button' : 'span') + '>';
+            }).join("") + '</div></div>');
         }
-        var html = '<table class="ok-t"><thead><tr><th class="n">#</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '">' + esc(m.n.length > 10 ? m.n.slice(0, 9) + "…" : m.n) + '</th>'; }).join("") + '</tr>' +
-            '<tr><th class="n">ao5</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.ao5) + '</th>'; }).join("") + '</tr>' +
-            '<tr><th class="n">ao12</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.ao12) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.join("") + '</tbody></table>' +
-            (from ? '<p class="ok-empty" style="padding:8px 12px">Son ' + MAX_ROWS + ' çözüm gösteriliyor.</p>' : '');
-        var box = $("rTable"); if (box._h !== html) { box._h = html; box.innerHTML = html; }
+        var html = rows.join("") + (from ? '<p class="ok-empty" style="padding:8px 12px">Son ' + MAX_ROWS + ' tur gösteriliyor.</p>' : '');
+        if (box._h !== html) { box._h = html; box.innerHTML = html; Array.prototype.forEach.call(box.querySelectorAll("[data-ed]"), function (b) { b.onclick = function () { editSolve(+b.getAttribute("data-ed")); }; }); }
     }
 
     // Üyeler penceresi: kim odada, kim çevrimiçi; oda sahibi buradan çıkarır
@@ -392,6 +491,7 @@
         var tab = function (t) { $("rRoom").setAttribute("data-tab", t); Array.prototype.forEach.call(document.querySelectorAll("#rRoom .ok-tabs [data-tab]"), function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); }); };
         Array.prototype.forEach.call(document.querySelectorAll("#rRoom .ok-tabs [data-tab]"), function (b) { b.onclick = function () { tab(b.getAttribute("data-tab")); }; });
         $("rMemsBtn").onclick = function () { menu(false); showMembers(); };
+        $("rSetBtn").onclick = function () { menu(false); showSettings(); };
         $("rChatF").onsubmit = function (e) { e.preventDefault(); if (sendChat($("rChatIn").value) !== false) $("rChatIn").value = ""; };
         var tab0 = tab; tab = function (t) { tab0(t); if (t === "c" && room && room.doc) { render(); var c = $("rChat"); c.scrollTop = c.scrollHeight; } };
         $("rCopy").onclick = function () { menu(false); if (room) { K.copy(location.origin + "/icerikler/odalar?oda=" + room.code); } };

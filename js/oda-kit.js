@@ -13,17 +13,20 @@
     function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
     /* ---------- süre ---------- */
-    // Kayıt biçimi (virgüllü liste): "12345" = 12.345 sn, "12345+" = +2 cezalı (ham süre), "D12345" = DNF
+    // Kayıt biçimi (virgüllü liste): "12345" = 12.345 sn, "12345+" = +2 cezalı (ham süre), "D12345" = DNF,
+    // sonda "b" = akıllı küple (Bluetooth) yapıldı (süresi düzenlenemez), "-" = o tur atlandı (odaya sonradan katıldı)
     function parseTok(s) {
         s = String(s || "").trim(); if (!s) return null;
+        if (s === "-") return { ms: 0, pen: "skip" };
+        var bt = s.indexOf("b") >= 0; if (bt) s = s.replace(/b/g, "");
         var dnf = s[0] === "D", p2 = s[s.length - 1] === "+";
         var ms = parseInt(s.replace(/[^0-9]/g, ""), 10) || 0;
-        return { ms: ms, pen: dnf ? "dnf" : p2 ? "+2" : "" };
+        var r = { ms: ms, pen: dnf ? "dnf" : p2 ? "+2" : "" }; if (bt) r.bt = true; return r;
     }
-    function tok(r) { return r.pen === "dnf" ? "D" + r.ms : r.ms + (r.pen === "+2" ? "+" : ""); }
+    function tok(r) { if (r.pen === "skip") return "-"; return (r.pen === "dnf" ? "D" + r.ms : r.ms + (r.pen === "+2" ? "+" : "")) + (r.bt ? "b" : ""); }
     function listOf(str) { return String(str || "").split(",").map(parseTok).filter(Boolean); }
     function joinList(arr) { return arr.map(tok).join(","); }
-    function val(r) { return !r ? null : r.pen === "dnf" ? DNF : r.ms + (r.pen === "+2" ? 2000 : 0); }
+    function val(r) { return !r || r.pen === "skip" ? null : r.pen === "dnf" ? DNF : r.ms + (r.pen === "+2" ? 2000 : 0); }
     function fmt(ms) {
         if (ms == null || isNaN(ms)) return "-";
         if (ms === DNF) return "DNF";
@@ -31,7 +34,7 @@
         if (s < 60) return s.toFixed(2);
         var m = Math.floor(s / 60); return m + ":" + (s - m * 60).toFixed(2).padStart(5, "0");
     }
-    function fmtR(r) { if (!r) return "-"; if (r.pen === "dnf") return "DNF"; return fmt(val(r)) + (r.pen === "+2" ? "+" : ""); }
+    function fmtR(r) { if (!r) return "-"; if (r.pen === "skip") return "—"; if (r.pen === "dnf") return "DNF"; return fmt(val(r)) + (r.pen === "+2" ? "+" : ""); }
     // aoN: en iyi ve en kötü atılır (ao5'te 1+1, ao12'de 1+1); 2+ DNF varsa DNF
     function aoN(vals, n) {
         if (vals.length < n) return null;
@@ -42,7 +45,7 @@
     }
     // listedeki çözümler (eskiden yeniye) -> istatistik
     function stats(list) {
-        var v = list.map(val), ok = v.filter(function (x) { return x !== DNF; });
+        var v = list.filter(function (r) { return r.pen !== "skip"; }).map(val), ok = v.filter(function (x) { return x !== DNF; });
         var lastN = function (n) { return v.length >= n ? aoN(v.slice(-n), n) : null; };
         var bestN = function (n) { var b = null; for (var i = 0; i + n <= v.length; i++) { var a = aoN(v.slice(i, i + n), n); if (a != null && (b == null || a < b)) b = a; } return b; };
         return {
@@ -223,6 +226,7 @@
     function Timer(opts) {
         var self = this, el = opts.el;
         self.state = "idle"; self.insp = localStorage.getItem(INSP_KEY) === "1"; self.manual = localStorage.getItem(MODE_KEY) === "manual";
+        if (opts.manual != null) self.manual = !!opts.manual;
         el.innerHTML =
             '<div class="ok-tm" tabindex="0" role="button" aria-label="Timer: basılı tut, bırakınca başlar">' +
             '<div class="ok-tm-t" dir="ltr">0.00</div><div class="ok-tm-h"></div></div>' +
@@ -312,6 +316,10 @@
         man.querySelector(".ok-man-p").onclick = function () { submit("+2"); };
         man.querySelector(".ok-man-d").onclick = function () { submit("dnf"); };
         inp.onkeydown = function (e) { if (e.key === "Enter") submit(""); };
+        // ayarlar dışarıdan (oda ⚙️ penceresi): seçenek satırı gizlenir
+        if (opts.noOpts) el.querySelector(".ok-tm-opts").hidden = true;
+        self.setManual = function (v) { self.manual = !!v; oM.checked = self.manual; apply(); hint(); };
+        self.setInsp = function (v) { self.insp = !!v; oI.checked = self.insp; try { localStorage.setItem(INSP_KEY, self.insp ? "1" : "0"); } catch (x) {} };
         apply(); hint(); loop();
     }
 

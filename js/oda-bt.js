@@ -15,6 +15,15 @@
     }
     function savedMacs() { try { return JSON.parse(localStorage.getItem(MAC_KEY)) || {}; } catch (e) { return {}; } }
     function inv(m) { return m.slice(-1) === "'" ? m.slice(0, -1) : m.slice(-1) === "2" ? m : m + "'"; }
+    // art arda aynı yüz hamlelerini birleştir (R R -> R2, L' L -> yok)
+    function simplify(list) {
+        var out = [];
+        list.forEach(function (m) {
+            var q = m[1] === "2" ? 2 : (m[1] === "'" ? 3 : 1), last = out[out.length - 1];
+            if (last && last.f === m[0]) { last.q = (last.q + q) % 4; if (!last.q) out.pop(); } else out.push({ f: m[0], q: q });
+        });
+        return out.map(function (x) { return x.f + (x.q === 2 ? "2" : x.q === 3 ? "'" : ""); });
+    }
     function fmt(ms) { var s = ms / 1000; return s < 60 ? s.toFixed(2) : Math.floor(s / 60) + ":" + (s % 60).toFixed(2).padStart(5, "0"); }
 
     function attach(o) {
@@ -49,11 +58,12 @@
                 Array.prototype.forEach.call(sp, function (s, i) { s.className = phase !== "scr" || i < prog ? (phase === "scr" ? "obt-done" : "obt-done") : i === prog && !dev.length ? "obt-cur" : ""; });
             }
             var h;
-            if (!o.canSolve()) h = "Oda yükleniyor…";
+            if (!o.canSolve()) h = o.blockedText ? o.blockedText() : "Oda yükleniyor…";
             else if (phase === "run") h = "Çözülüyor… küp çözülünce süre durur.";
             else if (phase === "ready") h = "✅ Karıştırma tamam. <b>İlk hamlende süre başlar.</b>";
             else if (!known && prog === 0 && !dev.length) h = "Küpü çözülmüş tut (beyaz üst, yeşil ön) ve karıştırmayı uygula. Küp çözülmüş ama sayaç ilerlemiyorsa <b>↺ Çözülmüş</b>'e bas.";
-            else if (dev.length) h = "⚠️ Yanlış hamle, geri al: <b dir=\"ltr\">" + esc(dev.slice().reverse().map(inv).join(" ")) + "</b>";
+            else if (dev.length) h = "⚠️ Yanlış hamle, geri al: <b dir=\"ltr\">" + esc(simplify(dev.slice().reverse().map(inv)).join(" ")) + "</b>";
+            else if (cube && prefix.lastIndexOf(cube.asString()) < 0) h = "⚠️ Küp karıştırmayla uyuşmuyor. Küpü çözülmüş yap ve <b>↺ Çözülmüş</b>'e bas.";
             else h = "Karıştırmayı küpte uygula (" + prog + " / " + moves.length + ")";
             o.timer.external(h);
         }
@@ -63,10 +73,11 @@
             if (!cube) cube = newCube(); if (!cube) return;
             cube.move(m);
             if (o.onCubeMove) o.onCubeMove(m); // canlı 3D küp
-            if (!o.canSolve()) return;
+            // beklerken de karıştırma takip edilir (ilerleme görünür); yalnız süre başlamaz
+            if (!o.canSolve()) { if (phase === "scr" || phase === "ready") { var k0 = prefix.lastIndexOf(cube.asString()); if (k0 >= 0) { prog = k0; dev = []; } else { dev = simplify(dev.concat([m])); resync(); } phase = prog === moves.length && moves.length ? "ready" : "scr"; render(); } return; }
             if (phase === "scr") {
                 var k = prefix.lastIndexOf(cube.asString());
-                if (k >= 0) { prog = k; dev = []; } else dev.push(m);
+                if (k >= 0) { prog = k; dev = []; } else { dev = simplify(dev.concat([m])); resync(); }
                 if (prog === moves.length) phase = "ready";
                 render(); return;
             }
@@ -76,6 +87,13 @@
                 o.timer.setTime(fmt(ms)); phase = "done"; known = true;
                 o.onDone(ms);   // oda yeni karıştırmaya geçer, sonra newScramble() çağrılır
             }
+        }
+        // bir hamle Bluetooth'ta kaybolursa model küpten kayar ve doğru hamleler de "yanlış" görünür:
+        // karıştırma tutmayınca küpün gerçek durumunu iste (en çok 1,5 sn'de bir)
+        var reqT = 0;
+        function resync() {
+            if (!conn || Date.now() - reqT < 1500 || (conn.capabilities && !conn.capabilities.facelets)) return;
+            reqT = Date.now(); try { conn.sendCommand({ type: "REQUEST_FACELETS" }).catch(function () {}); } catch (e) {}
         }
         function connect() {
             if (conn || !supported()) return;
@@ -92,8 +110,9 @@
                 try { if (c.deviceMAC) { var macs = savedMacs(); macs[c.deviceName || "?"] = c.deviceMAC; localStorage.setItem(MAC_KEY, JSON.stringify(macs)); } } catch (e) {}
                 sub = c.events$.subscribe(function (ev) {
                     if (ev.type === "MOVE") onMove(ev.face, ev.direction);
-                    else if (ev.type === "FACELETS" && !known && ev.facelets && ev.facelets.length === 54) {
-                        try { cube = Cube.fromString(ev.facelets); known = true; } catch (e) {}
+                    else if (ev.type === "FACELETS" && ev.facelets && ev.facelets.length === 54 && (!known || phase !== "run")) {
+                        // ilk bağlanışta ve karıştırırken küpün gerçek durumu modelin yerine geçer
+                        try { var c2 = Cube.fromString(ev.facelets); if (!cube || c2.asString() !== cube.asString()) { cube = c2; dev = []; } known = true; } catch (e) {}
                         if (phase !== "run") { sync(); render(); }
                     } else if (ev.type === "GYRO") { if (o.onGyro) o.onGyro(ev.quaternion); }
                     else if (ev.type === "DISCONNECT") drop();
