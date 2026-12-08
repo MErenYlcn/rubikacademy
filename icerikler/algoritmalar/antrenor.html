@@ -738,10 +738,13 @@ body.th-in .th-head { display: none; }
 .th-list-go { flex-shrink: 0; height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--ui-accent, #6c5ce7); color: var(--ui-accent-text, #fff); font: 900 14px Inter, sans-serif; cursor: pointer; }
 .th-list-go[hidden] { display: none; }
 #trFrame[hidden] { display: none; }
-#trFrame { max-width: 1180px; margin: 0 auto; }
-#frameEl { display: block; width: 100%; height: 70vh; min-height: 420px; border: 1px solid var(--border); border-radius: 18px; background: var(--background); }
+/* liste sayfası kutu içinde değil, sayfanın kendisi gibi: kenardan kenara, tek kaydırma çubuğu (çerçevenin) */
+#trFrame { margin: 0 calc(50% - 50vw); width: 100vw; }
+#frameEl { display: block; width: 100%; height: 70vh; min-height: 320px; border: 0; background: transparent; }
 body.th-frame footer { display: none; }
-body.th-frame .page { padding-bottom: 12px; min-height: 0; }
+body.th-frame .page { padding-bottom: 0; min-height: 0; }
+html:has(body.th-frame), body.th-frame { overflow: hidden; }
+body.th-frame .th-bar { margin-bottom: 0; }
 .sc2-list { grid-column: 1 / -1; }
 .th-back { width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; }
 .th-back svg { width: 22px; height: 22px; }
@@ -1277,7 +1280,7 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 
 <script>var PAGE_ID = "antrenor";</script>
 <script src="/js/i18n.js?v=20270141"></script>
-<script src="/js/common.js?v=20261208c"></script>
+<script src="/js/common.js?v=20261215a"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
 <script src="/js/account.js?v=20261210a"></script>
 
@@ -2399,7 +2402,7 @@ function sizeFrame() {
     if (view !== "frame") return;
     var el = document.getElementById("frameEl"), tb = document.getElementById("raTabbar");
     var bottom = tb && tb.offsetParent !== null ? tb.offsetHeight : 0;
-    el.style.height = Math.max(420, Math.round(window.innerHeight - el.getBoundingClientRect().top - bottom - 12)) + "px";
+    el.style.height = Math.max(320, Math.round(window.innerHeight - el.getBoundingClientRect().top - bottom)) + "px";
 }
 window.addEventListener("resize", sizeFrame);
 function setView(v, push) {

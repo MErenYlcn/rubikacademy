@@ -1616,7 +1616,9 @@ if ("serviceWorker" in navigator) {
     if (!d.classList.contains("ra-embed")) return;
     var st = document.createElement("style");
     st.textContent = "html.ra-embed header.navbar,html.ra-embed footer,html.ra-embed .nav-bar,html.ra-embed section.bottom,html.ra-embed #raTabbar,html.ra-embed .bg-glow{display:none!important}" +
-        "html.ra-embed .page{min-height:0!important;padding-top:14px!important;padding-bottom:40px!important}html.ra-embed body{padding-bottom:0!important}";
+        "html.ra-embed .page{min-height:0!important;padding-top:22px!important;padding-bottom:40px!important;padding-left:max(5%,calc((100% - 1180px) / 2))!important;padding-right:max(5%,calc((100% - 1180px) / 2))!important}html.ra-embed body{padding-bottom:0!important}" +
+        // başlık kartı gizli: sayfanın adı antrenörün üst çubuğunda zaten yazıyor
+        "html.ra-embed section.hero,html.ra-embed section.intro{display:none!important}";
     (document.head || d).appendChild(st);
     document.addEventListener("click", function (e) {
         var a = e.target && e.target.closest && e.target.closest("a[href]");
