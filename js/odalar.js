@@ -485,7 +485,9 @@
         var host = room.doc.host;
         var html = '<table class="ok-t"><thead><tr><th class="n">#</th>' + cols.map(function (m) { var on = m.me || Date.now() - m.z < LIVE_MS; return '<th class="' + (m.me ? "me" : "") + (on ? "" : " off") + '" title="' + esc(m.n) + (on ? "" : " · çevrimdışı") + '">' + esc(m.n.length > 10 ? m.n.slice(0, 9) + "…" : m.n) + (m.uid === host ? ' <small>👑</small>' : isMod(m.uid) ? ' <small>🛡️</small>' : '') + '</th>'; }).join("") + '</tr>' +
             '<tr><th class="n">ao5</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.ao5) + '</th>'; }).join("") + '</tr>' +
-            '<tr><th class="n">ao12</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.ao12) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.join("") + '</tbody></table>' +
+            // ao12 satırı biri 12 çözüme ulaşınca çıkar; o zamana kadar ortalama (ort.) gösterilir
+            (cols.some(function (m) { return m.st.ao12 != null; }) ? '<tr><th class="n">ao12</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.ao12) + '</th>'; }).join("") + '</tr>' : '') +
+            '<tr><th class="n">ort.</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.mean) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.join("") + '</tbody></table>' +
             (!max ? '<p class="ok-empty" style="padding:12px">Henüz süre yok. İlk çözümü yap!</p>' : '') +
             (from ? '<p class="ok-empty" style="padding:8px 12px">Son ' + MAX_ROWS + ' çözüm gösteriliyor.</p>' : '');
         var box = $("rTable");
