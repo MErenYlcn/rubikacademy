@@ -1262,7 +1262,7 @@
             if (!confirm("Çekiliş silinsin mi? Bu geri alınamaz.")) return;
             req("/giveaways/" + g.id, { method: "DELETE" }).then(function (r) { if (r.ok) backToList(); else alert("Silinemedi."); });
         };
-        if (p === "claimed") loadClaim(g);
+        if ($("gwClaim")) $("gwClaim").textContent = "";
         loadPrevClaims(g);
     }
     // site sahibi: hesabı olanı ada / profil bağlantısına göre bul (az okuma: önek araması, en çok 6 sonuç)
@@ -1313,37 +1313,41 @@
         return [["Ad soyad", o.name], ["Telefon", o.phone], ["E-posta", o.email], ["İl / ilçe", o.city != null ? o.city + " / " + (o.district || "") : null], ["Adres", o.address], ["Posta kodu", o.zip], [g.askQ || "Özel soru", o.extra], ["Not", o.note], ["Gönderim", dt(o.ts)]]
             .filter(function (x) { return x[1] != null && x[1] !== ""; });
     }
-    function loadPrevClaims(g) {
-        var box = $("gwClaimPrev"), pw = prevW(g); if (!box) return; if (!pw.length) { box.textContent = ""; return; }
-        var key = g.id + "|" + g.wu + "|" + g.wl; if (S.reuse && S.pcKey === key && box.childNodes.length) return; S.pcKey = key;
+    // tüm kazananların gönderdiği bilgiler (yönetici): önceki + şu anki kazanan aynı listede, aynı görünümde
+    function loadPrevClaims(g, force) {
+        var box = $("gwClaimPrev"); if (!box) return;
+        var pw = prevW(g).slice(), curOn = g.st === "claimed" && g.w;
+        if (curOn) pw.push({ uid: g.w, name: g.wName || "?", cur: 1 });
+        if (!pw.length) { box.textContent = ""; return; }
+        var key = g.id + "|" + g.wu + "|" + g.wl + "|" + g.st + "|" + g.w; if (!force && S.reuse && S.pcKey === key && box.childNodes.length) return; S.pcKey = key;
+        var many = pw.length > 1 || nwOf(g) > 1;
         Promise.all(pw.map(function (x) { return isM(x.uid) || !needInfo(g) ? Promise.resolve(null) : req("/giveaways/" + g.id + "/claim/" + x.uid).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; }); })).then(function (ds) {
             var b = $("gwClaimPrev"); if (!b) return;
-            b.innerHTML = '<h4>🏆 Önceki kazananlar</h4>' + pw.map(function (x, i) {
-                var d = ds[i], rows = d ? claimRows(g, dec(d)) : [];
-                return '<details class="gw-pclaim"><summary><b>' + (i + 1) + '. ' + esc(x.name) + '</b> · ' + (isM(x.uid) ? "elle eklenen (hesabı yok)" : !needInfo(g) ? "onayladı (bilgi istenmedi)" : d ? "bilgilerini gönderdi" : "bilgilerini henüz göndermedi") + '</summary>' +
+            if (curOn && (isM(g.w) || !needInfo(g) || ds[ds.length - 1])) S.claimSeen = g.id + g.w;
+            var all = [], op = {}; Array.prototype.forEach.call(b.querySelectorAll("details.gw-pclaim"), function (e, k) { if (e.open) op[k] = 1; });
+            b.innerHTML = '<h4>🏆 ' + (many ? 'Kazananlar' : 'Kazanan') + '</h4>' + pw.map(function (x, i) {
+                var d = ds[i], rows = d ? claimRows(g, dec(d)) : []; all[i] = rows;
+                var st = isM(x.uid) ? "elle eklenen (hesabı yok)" : !needInfo(g) ? "onayladı (bilgi istenmedi)" : d ? "bilgilerini gönderdi" : "bilgilerini henüz göndermedi" + (x.cur && g.cAt ? ' (<span data-ago="' + g.cAt + '">' + left(Date.now() - g.cAt).replace("şimdi", "az önce") + '</span> önce onayladı)' : '');
+                return '<details class="gw-pclaim' + (d || isM(x.uid) || !needInfo(g) ? '' : ' no') + '"' + (op[i] ? ' open' : '') + '><summary><b>' + (many ? (i + 1) + '. ' : '') + esc(x.name) + '</b> · ' + st + '</summary>' +
                     (rows.length ? '<div class="gw-claim">' + rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + esc(r[1] || "—") + '</b></div>'; }).join("") + '</div>' : '') +
-                    (isM(x.uid) ? '' : '<p class="gw-note"><a href="/icerikler/profil?u=' + encodeURIComponent(x.uid) + '" target="_blank" rel="noopener">Profilini aç ↗</a></p>') + '</details>';
+                    (isM(x.uid) && !rows.length ? '<p class="gw-note">Hesabı yok; ödülün teslimatını kendin ayarla.</p>' : !needInfo(g) && !isM(x.uid) ? '<p class="gw-note">Bu çekilişte bilgi istenmedi; ödül için kazananla sen iletişime geç.</p>' : '') +
+                    '<div class="gw-pcact">' + (rows.length ? '<button type="button" class="btn sm" data-pccopy="' + i + '">📋 Kopyala</button>' : '') +
+                    '<button type="button" class="btn sm gw-del" data-pcre="' + i + '">🔁 Yerine yeniden çek</button>' +
+                    (isM(x.uid) ? '' : '<a class="btn sm" href="/icerikler/profil?u=' + encodeURIComponent(x.uid) + '" target="_blank" rel="noopener">Profil ↗</a>') + '</div></details>';
             }).join("");
+            Array.prototype.forEach.call(b.querySelectorAll("[data-pccopy]"), function (e) {
+                e.onclick = function () { var t = all[+e.getAttribute("data-pccopy")].map(function (x) { return x[0] + ": " + (x[1] || "-"); }).join("\n"); try { navigator.clipboard.writeText(t); e.textContent = "Kopyalandı ✓"; } catch (er) { prompt("Bilgiler:", t); } };
+            });
+            Array.prototype.forEach.call(b.querySelectorAll("[data-pcre]"), function (e) {
+                e.onclick = function () {
+                    var i = +e.getAttribute("data-pcre"), x = pw[i]; if (!x) return;
+                    if (!confirm((many ? (i + 1) + ". kazanan " : "") + x.name + " çıkarılıp yerine rastgele yeni bir kişi çekilsin mi?\n" + x.name + " tekrar çekilmez.")) return;
+                    if (x.cur) draw(true); else draw("slot", i);
+                };
+            });
         });
     }
-    function loadClaim(g) {
-        if (isM(g.w)) { var c0 = $("gwClaim"); if (c0) c0.innerHTML = '<div class="gw-wait"><p>✋ <b>' + esc(g.wName) + '</b> elle eklenen bir katılımcı (hesabı yok). Ödülün teslimatını kendin ayarla.</p></div>'; return; }
-        if (!needInfo(g)) { var c1 = $("gwClaim"); if (c1) c1.innerHTML = '<div class="gw-wait"><p>🏆 <b>' + esc(g.wName) + '</b> onayladı. Bu çekilişte kazanandan bilgi istenmedi; ödül için kazananla sen iletişime geç. <a href="/icerikler/profil?u=' + encodeURIComponent(g.w) + '" target="_blank" rel="noopener">Profilini aç ↗</a></p></div>'; S.claimSeen = g.id + g.w; return; }
-        req("/giveaways/" + g.id + "/claim/" + g.w).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-            var c = $("gwClaim"); if (!c) return;
-            if (!d) {
-                c.innerHTML = '<div class="gw-wait"><p><b>' + esc(g.wName) + '</b> onayladı ama bilgilerini henüz göndermedi' + (g.cAt ? ' (<span data-ago="' + g.cAt + '">' + left(Date.now() - g.cAt).replace("şimdi", "az önce") + '</span> önce onayladı)' : '') + '.</p>' +
-                    '<button type="button" class="btn sm gw-del" id="gwNoInfo">🔁 Bilgi girmedi — yeni kişi çek</button></div>';
-                $("gwNoInfo").onclick = function () { if (confirm(g.wName + " iptal edilip yeni bir kişi rastgele çekilsin mi?")) draw(true); };
-                return;
-            }
-            S.claimSeen = g.id + g.w;
-            var o = dec(d), rows = [["Ad soyad", o.name], ["Telefon", o.phone], ["E-posta", o.email], ["İl / ilçe", o.city != null ? o.city + " / " + (o.district || "") : null], ["Adres", o.address], ["Posta kodu", o.zip], [g.askQ || "Özel soru", o.extra], ["Not", o.note], ["Gönderim", dt(o.ts)]]
-                .filter(function (x) { return x[1] != null && x[1] !== ""; });
-            c.innerHTML = '<h4>' + (o.address ? '📦 Teslimat bilgileri' : '📝 Kazananın bilgileri') + '</h4><div class="gw-claim">' + rows.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + esc(x[1] || "—") + '</b></div>'; }).join("") + '</div><button type="button" class="btn sm" id="gwCopy">📋 Kopyala</button>';
-            $("gwCopy").onclick = function () { var t = rows.map(function (x) { return x[0] + ": " + (x[1] || "-"); }).join("\n"); try { navigator.clipboard.writeText(t); this.textContent = "Kopyalandı ✓"; } catch (e) { prompt("Bilgiler:", t); } };
-        });
-    }
+    function loadClaim(g) { var c = $("gwClaim"); if (c) c.textContent = ""; loadPrevClaims(g, true); }
 
     // çarkta görünecek adlar (en çok 40): kazananın tüm kopyaları + rastgele diğerleri
     function wheelNames(pool, w) {
@@ -1352,7 +1356,8 @@
         for (var i = oth.length - 1; i > 0; i--) { var j = rnd(i + 1), t = oth[i]; oth[i] = oth[j]; oth[j] = t; }
         return JSON.stringify(win.concat(oth.slice(0, 40 - win.length)).map(function (n) { return String(n).slice(0, 24); }));
     }
-    function draw(redo) {
+    // redo: true = şu anki kazananı yeniden çek, "next" = sıradaki kazanan, "slot" = slot. önceki kazananın yerine yeni kişi
+    function draw(redo, slot) {
         var g = S.g; if (!g || S.busy) return; S.busy = true; S.drawing = true;
         // kota sınırında yeniden denemeler 1 dakikayı bulabilir: yöneticiye beklediğini göster
         modal('<div id="gwDrawWait" style="text-align:center"><div class="gw-confetti">⏳</div><h3>Çekiliş yapılıyor…</h3><p>Veritabanı şu an yoğun; otomatik olarak tekrar deneniyor. Bu 1 dakikayı bulabilir. <b>Sayfayı kapatma, tekrar basma.</b></p><p class="gw-note" id="gwDrawTry"></p></div>');
@@ -1367,7 +1372,10 @@
             var skip = String(g.x || "").split(",").filter(Boolean);
             if (redo === true && g.w) skip.push(g.w + "|" + String(g.wName || "").replace(/[,|]/g, " ").slice(0, 24));
             var skipU = skip.map(function (x) { return x.split("|")[0]; });
-            var wonU = prevW(g).map(function (x) { return x.uid; }); if (redo === "next" && g.w) wonU.push(g.w);
+            var wonU = prevW(g).map(function (x) { return x.uid; }); if ((redo === "next" || redo === "slot") && g.w) wonU.push(g.w);
+            var old = redo === "slot" ? prevW(g)[slot] : null;
+            if (redo === "slot" && !old) { unwait(); S.busy = false; S.drawing = false; return; }
+            if (old) skip.push(old.uid + "|" + clean(old.name));
             var pool = l.filter(function (x) { return skipU.indexOf(x.uid) < 0 && wonU.indexOf(x.uid) < 0; });
             // askıya alınmış / silinmiş hesaplar çekilmez: seçileni kontrol et, uygunsa kabul et
             function pick() {
@@ -1388,24 +1396,27 @@
                 return pick();
             }).then(function (w) {
                 if (w === "stop") return;
-                if (!w && redo === "next") { unwait(); alert("Çekilebilecek başka katılımcı kalmadı."); return; }
+                if (!w && (redo === "next" || redo === "slot")) { unwait(); alert("Çekilebilecek başka katılımcı kalmadı."); return; }
                 var now = Date.now(), o;
-                if (!w) o = { st: "empty", x: skip.join(",").slice(0, 20000), n: l.length };
+                // önceki bir kazananın yerine: sıra korunur, yeni kişi onaylı sayılır; şu anki kazanan değişmez
+                if (old) { var nl = prevW(g); nl[slot] = { uid: w.uid, name: w.name }; o = { wu: nl.map(function (y) { return y.uid; }).join(","), wl: nl.map(function (y) { return clean(y.name); }).join("|"), x: skip.join(",").slice(0, 20000) }; }
+                else if (!w) o = { st: "empty", x: skip.join(",").slice(0, 20000), n: l.length };
                 else o = { st: isM(w.uid) || w.oc ? "claimed" : "drawn", w: w.uid, wName: w.name, wAt: now, claimBy: now + CLAIM_MS + 5000, x: skip.join(",").slice(0, 20000), n: l.length, wn: wheelNames(pool, w) };
                 // elle eklenen kazananın hesabı yok: onay beklenmez, teslimatı yönetici kendisi ayarlar
                 // yönetimin "onaysız" seçtiği kişi de onay beklemeden kazanır (cAt == wAt)
-                if (w && (isM(w.uid) || w.oc)) o.cAt = now;
-                if (g.man) o.man = false;
+                if (!old && w && (isM(w.uid) || w.oc)) o.cAt = now;
+                if (!old && g.man) o.man = false;
                 if (w && redo === "next") { o.wu = wonU.join(","); o.wl = prevW(g).map(function (x) { return x.name; }).concat([String(g.wName || "?")]).map(function (n) { return String(n).replace(/[|,]/g, " ").slice(0, 24); }).join("|"); }
                 // aynı anda iki yöneticinin çekmesini önle: yazmadan hemen önce belge hâlâ aynı mı bak
                 return req("/giveaways/" + g.id).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
                     var cur = d ? dec(d) : null;
-                    if (!cur || cur.st !== g.st || (cur.w || "") !== (g.w || "")) { alert("Çekiliş bu arada başka bir yönetici tarafından değiştirilmiş; sayfa yenileniyor."); return { ok: true, skip: 1 }; }
+                    if (!cur || cur.st !== g.st || (cur.w || "") !== (g.w || "") || (cur.wu || "") !== (g.wu || "")) { alert("Çekiliş bu arada başka bir yönetici tarafından değiştirilmiş; sayfa yenileniyor."); return { ok: true, skip: 1 }; }
                     // okuma ile yazma arasında başka biri (ikinci yönetici / onaylayan kazanan) değiştirdiyse yazma
                     return patch("/giveaways/" + g.id, o, d.updateTime ? "&currentDocument.updateTime=" + encodeURIComponent(d.updateTime) : "");
                 }).then(function (r) {
                     if (r.skip) return;
                     if (!r.ok) throw new Error(r.status);
+                    if (old && !isM(w.uid)) patch("/users/" + w.uid + "/notifications/" + newId(), { text: "🎉 Tebrikler! “" + g.title + "” çekilişinin kazananlarından birisin (" + (slot + 1) + ". kazanan). Ödül için çekiliş sayfasını aç: rubikacademy.fun/icerikler/cekilis?id=" + g.id, ts: Date.now(), pushed: false }).catch(function () {});
                     if (o.st === "drawn") patch("/users/" + o.w + "/notifications/" + newId(), { text: "🎉 Tebrikler! “" + g.title + "” çekilişini " + (nwOf(g) > 1 ? "(" + (prevW(g).length + (redo === "next" ? 2 : 1)) + ". kazanan olarak) " : "") + "kazandın! 2 dakika içinde onaylamak için çekiliş sayfasını aç: rubikacademy.fun/icerikler/cekilis?id=" + g.id, ts: Date.now(), pushed: false }).catch(function () {});
                 });
             });

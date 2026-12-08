@@ -104,6 +104,9 @@
 .gw-claim { display: grid; gap: 6px; margin: 8px 0; }
 .gw-pclaim { margin: 6px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
 .gw-pclaim summary { cursor: pointer; font-size: 14px; }
+.gw-pclaim.no { border-color: color-mix(in srgb, #f59e0b 45%, var(--border)); }
+.gw-pcact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.gw-pcact .btn { text-decoration: none; }
 .gw-claim div { display: flex; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
 .gw-claim span { min-width: 90px; color: var(--text-soft); font-weight: 750; font-size: 13px; }
 .gw-claim b { font-weight: 750; word-break: break-word; }
@@ -751,6 +754,6 @@ html.gw-embed body > *:not(#gwModal) { visibility: hidden !important; }
 <script src="/js/common.js?v=20261208c"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
 <script src="/js/account.js?v=20261210a"></script>
-<script src="/js/cekilis.js?v=20261211c"></script>
+<script src="/js/cekilis.js?v=20261214a"></script>
 </body>
 </html>
