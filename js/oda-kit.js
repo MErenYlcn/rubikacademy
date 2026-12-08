@@ -208,7 +208,10 @@
         return {
             stop: function () { stopped = true; clearInterval(pollT); clearInterval(chkT); document.removeEventListener("visibilitychange", onVis); if (unsub) try { unsub(); } catch (e) {} },
             refresh: getOnce,
-            polling: function () { return !!pollT; }
+            polling: function () { return !!pollT; },
+            // belgeye az önce yazıldı: sağlıklı dinleme bu değişikliği birkaç saniyede getirir. Getirmezse dinleme
+            // donmuştur (iPhone Safari): hemen bir kez oku ve yoklamaya geç (dinleme düzelirse yoklama kendiliğinden durur)
+            expect: function () { var t = Date.now(); setTimeout(function () { if (stopped || pollT || last >= t) return; getOnce(); poll(); }, 6000); }
         };
     }
     function code5() { var a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = ""; for (var i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }

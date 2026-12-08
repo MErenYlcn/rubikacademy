@@ -42,6 +42,10 @@
         K.api(":runQuery", { method: "POST", body: JSON.stringify(q) }).then(function (r) { return r.ok ? r.json() : []; }).then(function (arr) {
             var rows = (Array.isArray(arr) ? arr : []).filter(function (x) { return x.document; }).map(function (x) { return K.parseDoc(x.document); })
                 .filter(function (o) { return o.pub !== false && Date.now() - (o.ts || 0) < 7 * 86400000; });
+            var liveN = function (o) { var M = o.M || {}; return Object.keys(M).filter(function (u) { return Date.now() - (M[u].z || 0) < LIVE_MS; }).length; };
+            // içinde kimse kalmamış odalar listede görünmez; sahibinin uzun süredir boş kalan odaları da silinir
+            rows.forEach(function (o) { if (o.host === K.uid() && !liveN(o) && Date.now() - (o.ts || 0) > 6 * 3600000) dropRoom(o._id, o.lock); });
+            rows = rows.filter(function (o) { return liveN(o) > 0; });
             if (!rows.length) { box.innerHTML = '<p class="ok-empty">Şu an açık oda yok. İlk odayı sen kur!</p>'; return; }
             box.innerHTML = rows.map(function (o) {
                 var M = o.M || {}, n = Object.keys(M).length, live = Object.keys(M).filter(function (u) { return Date.now() - (M[u].z || 0) < LIVE_MS; }).length;
@@ -231,7 +235,7 @@
         if (!room || !room.list) return Promise.resolve();
         var f = {}; f["M." + K.uid()] = myEntry(s); f.ts = new Date();
         room.busy++; room.lastW = Date.now();
-        return K.patch("/rooms/" + room.code, f).then(function (r) { room && room.busy--; if (!r.ok && r.status === 403) K.toast("Kaydedilemedi: odadan çıkarılmış olabilirsin."); }, function () { room && room.busy--; K.toast("Bağlantı hatası, tekrar denenecek."); });
+        return K.patch("/rooms/" + room.code, f).then(function (r) { room && room.busy--; if (r.ok && room && room.w && room.w.expect) room.w.expect(); if (!r.ok && r.status === 403) K.toast("Kaydedilemedi: odadan çıkarılmış olabilirsin."); }, function () { room && room.busy--; K.toast("Bağlantı hatası, tekrar denenecek."); });
     }
     var lastStatus = "";
     function status(s) { if (s === lastStatus) return; lastStatus = s; writeMe(s); }
@@ -265,6 +269,9 @@
             K.patch("/rooms/" + room.code, f, ["M." + uid]).then(function (r) { if (!r.ok) K.toast("Çıkarılamadı (" + r.status + ")"); poll(); });
         });
     }
+    function dropRoom(code, lock) {
+        return K.api("/rooms/" + code, { method: "DELETE" }).then(function (r) { if (r.ok) { if (lock) K.api("/roomkeys/" + code, { method: "DELETE" }).catch(function () {}); forget(code); renderMine(); } return r.ok; }, function () { return false; });
+    }
     function delRoom() {
         K.ask("Oda tamamen silinsin mi? Tüm süreler gider.", "Odayı sil", true).then(function (ok) {
             if (!ok || !room) return;
@@ -275,11 +282,14 @@
     }
     function quit() {
         if (!room) return;
-        K.ask("Odadan çıkılsın mı? Sürelerin odadan silinir.", "Çık", true).then(function (ok) {
+        var M0 = (room.doc && room.doc.M) || {}, alone = !Object.keys(M0).some(function (u) { return u !== K.uid() && Date.now() - (M0[u].z || 0) < LIVE_MS; });
+        K.ask(isHost() ? (alone ? "Odadan çıkılsın mı? Odada başka kimse yok, oda kapanır." : "Odadan çıkılsın mı? Oda diğerleri için açık kalır.") : "Odadan çıkılsın mı? Sürelerin odadan silinir.", "Çık", true).then(function (ok) {
             if (!ok || !room) return;
-            var code = room.code, me = K.uid(), host = isHost();
+            var code = room.code, me = K.uid(), host = isHost(), lock = room.doc && room.doc.lock, M = (room.doc && room.doc.M) || {};
+            var others = Object.keys(M).filter(function (u) { return u !== me && Date.now() - (M[u].z || 0) < LIVE_MS; }).length;
             leave(true);
-            if (host) { renderMine(); loadList(); return; } // sahibi çıkınca da oda ve süreleri durur; "Odaların"dan geri döner
+            // sahibi çıkınca odada başka kimse yoksa oda silinir; varsa oda ve süreleri durur, "Odaların"dan geri döner
+            if (host) { if (!others) { dropRoom(code, lock).then(function () { loadList(); }); return; } renderMine(); loadList(); return; }
             forget(code);
             K.patch("/rooms/" + code, { ts: new Date() }, ["M." + me]).then(function () { renderMine(); loadList(); }, function () { renderMine(); loadList(); });
         });
@@ -352,7 +362,7 @@
             '<tr><th class="n">ao5</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.ao5) + '</th>'; }).join("") + '</tr>' +
             '<tr><th class="n">ao12</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.ao12) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.join("") + '</tbody></table>' +
             (from ? '<p class="ok-empty" style="padding:8px 12px">Son ' + MAX_ROWS + ' çözüm gösteriliyor.</p>' : '');
-        var box = $("rTable"); if (box.getAttribute("data-h") !== String(html.length) + max) { box.setAttribute("data-h", String(html.length) + max); box.innerHTML = html; }
+        var box = $("rTable"); if (box._h !== html) { box._h = html; box.innerHTML = html; }
     }
 
     // Üyeler penceresi: kim odada, kim çevrimiçi; oda sahibi buradan çıkarır
