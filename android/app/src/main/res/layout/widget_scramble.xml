@@ -17,6 +17,6 @@
     <TextView android:id="@+id/s_scr" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center"
         android:paddingTop="6dp" android:text="…" android:textColor="@color/w_text" android:textSize="15sp" android:textStyle="bold" android:fontFamily="monospace"
         android:lineSpacingMultiplier="1.15" android:ellipsize="end" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Dokun: timer\'da çöz"
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Dokun: yeni karıştırma"
         android:textColor="@color/w_soft" android:textSize="10.5sp" />
 </LinearLayout>

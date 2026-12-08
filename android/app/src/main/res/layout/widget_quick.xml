@@ -26,10 +26,10 @@
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/sc_cube"
             android:textColor="@color/w_text" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/w_timer" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+    <LinearLayout android:id="@+id/w_week" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
         android:orientation="vertical" android:gravity="center">
-        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/sc_timer" android:contentDescription="@string/sc_timer" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/sc_timer"
+        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/sc_week" android:contentDescription="@string/sc_week" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/sc_week"
             android:textColor="@color/w_text" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
     </LinearLayout>
 </LinearLayout>

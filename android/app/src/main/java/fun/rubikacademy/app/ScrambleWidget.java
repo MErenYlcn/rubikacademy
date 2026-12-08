@@ -17,7 +17,7 @@ import java.util.Random;
 
 /**
  * Karıştırma widget'ı: 3x3, 2x2, 4x4, Pyraminx, Skewb için rastgele hamle karıştırması.
- * İnternet kullanmaz. "3x3 ▾" bulmacayı değiştirir, "↻ Yeni" yeni karıştırma verir, karıştırmaya dokununca timer açılır.
+ * İnternet kullanmaz. "3x3 ▾" bulmacayı değiştirir, "↻ Yeni" yeni karıştırma verir, karıştırmaya dokununca da yenisi gelir.
  */
 public class ScrambleWidget extends AppWidgetProvider {
     static final String ACT_NEW = "fun.rubikacademy.app.SCR_NEW", ACT_EV = "fun.rubikacademy.app.SCR_EV";
@@ -51,7 +51,7 @@ public class ScrambleWidget extends AppWidgetProvider {
         v.setTextViewTextSize(R.id.s_scr, TypedValue.COMPLEX_UNIT_SP, ev == 2 ? 12.5f : 15f);
         v.setOnClickPendingIntent(R.id.s_new, act(c, ACT_NEW, 401));
         v.setOnClickPendingIntent(R.id.s_ev, act(c, ACT_EV, 402));
-        v.setOnClickPendingIntent(R.id.s_scr, WidgetNet.open(c, "/icerikler/timer", 403));
+        v.setOnClickPendingIntent(R.id.s_scr, act(c, ACT_NEW, 403));
         AppWidgetManager.getInstance(c).updateAppWidget(new ComponentName(c, ScrambleWidget.class), v);
     }
 

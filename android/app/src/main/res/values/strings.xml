@@ -9,8 +9,8 @@
     <string name="sc_gift_long">Çekiliş</string>
     <string name="sc_cube">Sanal küp</string>
     <string name="sc_cube_long">Sanal 3D küp</string>
-    <string name="sc_timer">Timer</string>
-    <string name="widget_desc">Antrenör, yarışma, çekiliş, sanal küp ve timer\'a tek dokunuşla git</string>
+    <string name="sc_week">Haftalık</string>
+    <string name="widget_desc">Antrenör, yarışma, çekiliş, sanal küp ve haftalık yarışmaya tek dokunuşla git</string>
     <string name="w_gift">Çekiliş geri sayımı</string>
     <string name="w_gift_desc">En yakın çekiliş ve kalan süre (30 dakikada bir güncellenir)</string>
     <string name="w_comp">Canlı ev yarışması</string>

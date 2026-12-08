@@ -10,8 +10,8 @@ import android.widget.RemoteViews;
 
 /** Ana ekran widget'ı: 5 hızlı bağlantı. Ağdan veri çekmez (pil ve Firebase kotası harcamaz). */
 public class QuickWidget extends AppWidgetProvider {
-    static final int[] IDS = { R.id.w_trainer, R.id.w_comp, R.id.w_gift, R.id.w_cube, R.id.w_timer };
-    static final String[] URLS = { "/icerikler/algoritmalar/antrenor", "/icerikler/ev-yarismasi", "/icerikler/cekilis", "/icerikler/sanal-kup", "/icerikler/timer" };
+    static final int[] IDS = { R.id.w_trainer, R.id.w_comp, R.id.w_gift, R.id.w_cube, R.id.w_week };
+    static final String[] URLS = { "/icerikler/algoritmalar/antrenor", "/icerikler/ev-yarismasi", "/icerikler/cekilis", "/icerikler/sanal-kup", "/icerikler/haftalik" };
 
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] widgetIds) {
