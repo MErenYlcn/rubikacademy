@@ -373,6 +373,24 @@ html.ok-inroom .ok-how, html.ok-inroom .ra-tabbar, html.ok-inroom #okGate { disp
     .ok-app .ok-pane { display: flex !important; }
     .ok-ph { display: block; font-size: 14px; margin: 0 0 8px; color: var(--text); }
 }
+/* bilgisayar: üç sütun — solda süreler, ortada timer, sağda sohbet; karıştırma üstte boydan boya */
+@media (min-width: 1000px) {
+    .ok-app { display: grid; grid-template-columns: minmax(14px, 1fr) minmax(0, 400px) minmax(0, 600px) minmax(0, 400px) minmax(14px, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); column-gap: 16px; }
+    .ok-app > :not(.ok-bar) { max-width: none; margin: 0; width: auto; }
+    .ok-app > .ok-bar { grid-column: 1 / -1; grid-row: 1; padding-inline: 18px; }
+    .ok-app > .ok-scrw { grid-column: 1 / -1; grid-row: 2; padding: 14px max(14px, calc((100vw - 1440px) / 2)) 12px; }
+    .ok-app .ok-scr { font-size: clamp(18px, 1.6vw, 24px); max-height: 20vh; }
+    .ok-app > .ok-panel { display: contents; }
+    .ok-app .ok-pane[data-pane="t"] { grid-column: 2; grid-row: 3 / 5; padding: 16px 0 16px; }
+    .ok-app .ok-pane[data-pane="c"] { grid-column: 4; grid-row: 3 / 5; padding: 16px 0 16px; }
+    .ok-app > .ok-bt { grid-column: 3; grid-row: 3; margin: 16px 0 0; padding: 0; }
+    .ok-app > .ok-dock { grid-column: 3; grid-row: 4; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 10px; margin: 16px 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); }
+    .ok-app .ok-tm { flex: 1; min-height: 0; max-height: 46vh; border-radius: 18px; }
+    .ok-app .ok-tm-t { font-size: clamp(60px, 6.6vw, 140px); }
+    .ok-app .ok-tm-h { font-size: 14px; }
+    .ok-app .ok-st2 td { font-size: 17px; }
+    html.ok-running .ok-app .ok-pane { visibility: hidden; }
+}
 /* alt bölüm: büyük timer + son çözüm + özet */
 .ok-dock { flex-shrink: 0; display: grid; gap: 6px; padding: 4px 10px 10px; border-top: 1px solid var(--border); background: var(--surface); }
 .ok-app .ok-tm { border: 0; background: none; border-radius: 18px; padding: 6px 8px 2px; min-height: clamp(104px, 16vh, 200px); align-content: center; }
@@ -442,15 +460,22 @@ html.ok-inroom #dTableBox .ok-stat { padding: 6px; }
 html.ok-inroom #dTableBox .ok-stat b { font-size: 16px; }
 html.ok-inroom #dTableBox .ok-scroll { flex: 1; min-height: 60px; max-height: none; }
 @media (min-width: 900px) {
-    html.ok-inroom .dv-wrap { display: grid; grid-template-columns: minmax(10px, 1fr) minmax(0, 610px) minmax(0, 490px) minmax(10px, 1fr); grid-template-rows: auto auto auto auto auto minmax(0, 1fr); column-gap: 14px; align-content: stretch; }
-    html.ok-inroom .dv-wrap > *, html.ok-inroom #dRoom > * { width: auto; max-width: none; margin: 8px 0 0; grid-column: 2; }
-    html.ok-inroom #dRoom > .ok-bar { grid-column: 1 / -1; grid-row: 1; margin: 0; }
-    html.ok-inroom #akConnBox { grid-column: 2 / 4; grid-row: 2; }
-    html.ok-inroom .dv-arena { grid-row: 3; }
+    /* bilgisayar: takımlar üstte geniş; altında solda karıştırma, sağda turlar (kalan yüksekliği doldurur) */
+    html.ok-inroom .dv-wrap { display: grid; grid-template-columns: minmax(14px, 1fr) minmax(0, 560px) minmax(0, 640px) minmax(14px, 1fr); grid-template-rows: auto auto auto auto auto minmax(0, 1fr); column-gap: 16px; align-content: stretch; overflow-y: auto; }
+    html.ok-inroom .dv-wrap > *, html.ok-inroom #dRoom > * { width: auto; max-width: none; margin: 10px 0 0; grid-column: 2 / 4; }
+    html.ok-inroom #dRoom > .ok-bar { grid-column: 1 / -1; grid-row: 1; margin: 0; padding-inline: 18px; }
+    html.ok-inroom #akConnBox { grid-row: 2; }
+    html.ok-inroom .dv-arena { grid-row: 3; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; }
+    html.ok-inroom .dv-vs i { width: 54px; height: 54px; font-size: 17px; }
+    html.ok-inroom .dv-team { padding: 14px; gap: 8px; }
+    html.ok-inroom .dv-team-h b { font-size: 14px; } html.ok-inroom .dv-team-h span { font-size: 30px; }
+    html.ok-inroom .dv-tt b { font-size: 34px; }
+    html.ok-inroom .dv-pl { padding: 9px 12px; } html.ok-inroom .dv-pl-n { font-size: 15px; } html.ok-inroom .dv-pl-t { font-size: 18px; }
     html.ok-inroom .dv-rounds { grid-row: 4; justify-content: center; }
     html.ok-inroom .dv-ctl { grid-row: 5; }
-    html.ok-inroom #akSolve { grid-column: 3; grid-row: 3 / span 3; align-self: start; padding: 18px; }
-    html.ok-inroom #dTableBox { grid-column: 2 / 4; grid-row: 6; min-height: 0; }
+    html.ok-inroom #akSolve { grid-column: 2; grid-row: 6; align-self: start; padding: 22px 18px; margin-bottom: 14px; }
+    html.ok-inroom #akSolve .ak-scr { font-size: clamp(18px, 1.5vw, 22px); }
+    html.ok-inroom #dTableBox { grid-column: 3; grid-row: 6; min-height: 220px; margin-bottom: 14px; }
 }
 
 /* oda sohbeti */
