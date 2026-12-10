@@ -57,6 +57,18 @@
         }
         return out.join(" ");
     }
+    // WCA resmi karıştırması (rastgele durum, js/karistirma.js); worker yoksa / 15 sn'de gelmezse eski üretici
+    function officialScr(ev) {
+        var fb = function () { return ev === "222" ? genScramble222() : genScramble(); };
+        if (!(window.Karistirma && Karistirma.ok(ev))) return Promise.resolve(fb());
+        return Promise.race([Karistirma.next(ev), new Promise(function (r) { setTimeout(r, 15000); })]).then(function (x) { return x || fb(); }, fb);
+    }
+    // antrenman sekmesi: yeni karıştırma (istekler üst üste gelirse yalnız sonuncusu uygulanır)
+    var scrReq = 0;
+    function newScramble(keep) {
+        var my = ++scrReq;
+        officialScr("333").then(function (x) { if (my === scrReq) setScramble(x, keep); });
+    }
     function inv(m) { return m[1] === "2" ? m : (m[1] === "'" ? m[0] : m[0] + "'"); }
     // art arda aynı yüz hamlelerini birleştir (R R -> R2, R R' -> yok)
     function simplify(list) {
@@ -206,7 +218,7 @@
         setLast(Math.round(t), false); miniShow("done");
         compDone(Math.round(t)); hook("done", Math.round(t));
         // Çözüm analizi: küp çözüldü, yeni karıştırmayı otomatik ver (sonuçlar ekranda kalır)
-        if (tab === "analysis" && conn) { autoScr = true; setScramble(genScramble(), true); }
+        if (tab === "analysis" && conn) { autoScr = true; newScramble(true); }
     }
     function buildResult(total) {
         var segs = [];
@@ -942,6 +954,8 @@
                 if (prev.st && prev.st !== d.st && d.st === "prep" && comp.startedByMe !== d.round) flashMsg((d.fin ? "🏆 Final turu" : "Tur " + d.round) + " başladı: hazırlık süresi işliyor.");
             }
             if (isHost() && d.st === "run") autoEnd();
+            // yönetici: sıradaki turun karıştırmalarını arka planda hazırla
+            if (isHost() && (d.st === "lobby" || d.st === "end") && window.Karistirma) Karistirma.warm(d.ev === "222" ? "222" : "333");
             checkPrep();
             checkTimeout();
             if (d.st === "end" && comp.shownR !== d.round + ":" + d.fin) { comp.shownR = d.round + ":" + d.fin; showRoundResults(lastRound()); }
@@ -1481,7 +1495,17 @@
         var d = comp.doc, adv = "";
         var lr = lastRound();
         if (topN && lr) adv = lr.rows.filter(function (r) { return r.a != null && r.a < DNF; }).slice(0, topN).map(function (r) { return r.u; }).join(",");
-        var s = []; for (var i = 0; i < (sn === 12 ? 12 : 5); i++) s.push(d.ev === "222" ? genScramble222() : genScramble());
+        var ev = d.ev === "222" ? "222" : "333", c0 = comp, ps = [];
+        for (var i = 0; i < (sn === 12 ? 12 : 5); i++) ps.push(officialScr(ev));
+        comp.starting = true;
+        Promise.all(ps).then(function (s) {
+            if (comp !== c0) return;
+            comp.starting = false;
+            if ((comp.doc.round || 0) !== (d.round || 0) || comp.doc.st !== d.st) return; // bu arada başka yönetici başlattı
+            sendRound(d, fin, adv, s);
+        });
+    }
+    function sendRound(d, fin, adv, s) {
         closeFinal();
         // Her turdan önce hazırlık (bu sürede odaya katılım açık): 1 dk
         var first = d.st === "lobby";
@@ -1955,7 +1979,7 @@
         el("akPad").hidden = true; el("cType").hidden = true;
         el("akConnBox").hidden = t === "comp"; // yarışmada akıllı küp kullanılmıyor
         if (t === "duel") { setScramble(hook("scramble") || ""); return; }
-        if (t === "analysis") setScramble(genScramble());
+        if (t === "analysis") newScramble();
         else if (t === "comp") { if (comp && comp.doc) nextScramble(true); else setScramble(""); }
     }
     function init() {
@@ -1968,7 +1992,7 @@
         if ($("cCubeGo")) { $("cCubeGo").onclick = connect; $("cCubeOff").onclick = disconnect; }
         $("akDisc").onclick = disconnect;
         $("akReset").onclick = resetModel;
-        $("akNew").onclick = function () { autoScr = false; setScramble(genScramble()); };
+        $("akNew").onclick = function () { autoScr = false; newScramble(); };
         $("akDnf").onclick = toggleDnf; $("akMiniDnf").onclick = toggleDnf;
         $("akMiniX").onclick = miniHide;
         // bitmiş süreye dokununca kapanır (DNF düğmesi hariç)
@@ -2014,7 +2038,7 @@
         setLast(DNF, true, why || "Bırakıldı"); miniShow("done"); renderHint();
         hook("done", DNF);
     }
-    window.AkilliKup = { setScramble: setScramble, giveUp: giveUp, genScramble: genScramble, setTab: setTab, renderHint: function () { renderHint(); },
+    window.AkilliKup = { setScramble: setScramble, giveUp: giveUp, genScramble: genScramble, officialScr: officialScr, setTab: setTab, renderHint: function () { renderHint(); },
         state: function () { return { phase: phase, conn: !!conn, scr: scr, prog: prog, total: scrMoves.length }; }, comp: function () { return comp; }, refreshRole: function () { initCompRole(); return betaP; } }; // test/geliştirme için
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
