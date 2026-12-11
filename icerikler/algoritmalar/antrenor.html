@@ -847,6 +847,8 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 .th-rows { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
 .th-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; cursor: pointer; font-size: 15.5px; font-weight: 700; }
 .th-row + .th-row { border-top: 1px solid var(--border); }
+.th-row-seg { cursor: default; flex-wrap: wrap; }
+.th-row-seg .th-seg { flex-shrink: 0; }
 .th-row small { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-soft); margin-top: 3px; }
 .th-sw { appearance: none; -webkit-appearance: none; flex-shrink: 0; width: 50px; height: 30px; border-radius: 99px; background: var(--border); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
 .th-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
@@ -1018,9 +1020,14 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
         <label class="th-row"><span>Algoritmayı göster<small>Süreyi durdurunca case adı ve çözümü açılır</small></span><input type="checkbox" class="th-sw" id="swReveal"></label>
         <label class="th-row"><span>Süreyi kendim yazacağım<small>Ayrı bir timer kullanıyorsan sonucu elle gir</small></span><input type="checkbox" class="th-sw" id="swManual"></label>
     </div>
-    <h4>Küp tutuşu</h4>
+    <h4>Cross</h4>
     <div class="th-rows">
-        <label class="th-row"><span>Beyaz yüz yukarıda<small>Kapalıysa sarı yukarıda; yeşil hep önde</small></span><input type="checkbox" class="th-sw" id="swHold"></label>
+        <div class="th-row th-row-seg"><span>Artı rengi<small id="crossModeSub">Beyaz ya da sarı artı; tutuşun küpten kendiliğinden anlaşılır</small></span>
+            <div class="th-seg" id="crossModeSeg" role="radiogroup" aria-label="Artı rengi">
+                <button type="button" class="th-seg-btn" data-cross="yw" role="radio">Sarı-Beyaz Artı</button>
+                <button type="button" class="th-seg-btn" data-cross="cn" role="radio">Color Neutral (CN)</button>
+            </div>
+        </div>
     </div>
     <a class="th-more" href="/ayarlar#antrenor">Diğer ayarlar ve renk körlüğü seçenekleri →</a>
 </div>
@@ -1287,7 +1294,7 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 
 <script src="/js/custom-algs.js?v=20270141"></script>
 <script src="/js/cross-solver.js?v=20270141"></script>
-<script src="/icerikler/algoritmalar/antrenor-bt.js?v=20270182"></script>
+<script src="/icerikler/algoritmalar/antrenor-bt.js?v=20270183"></script>
 <script src="/js/pll-rehber.js?v=20261207p"></script>
 <script src="/js/rg-tabs.js?v=20261206d"></script>
 <script src="/js/oll-rehber.js?v=20261207c"></script>
@@ -1375,7 +1382,8 @@ var crossRes = null, curBaseScramble = "";
 function crossDraw(c, size) {
     var on = { 1: 1, 3: 1, 4: 1, 5: 1, 7: 1 }, h = "";
     for (var i = 0; i < 9; i++) h += '<rect x="' + (1 + (i % 3) * 10) + '" y="' + (1 + Math.floor(i / 3) * 10) + '" width="10" height="10" rx="1.5" fill="' + (on[i] ? "#ffffff" : "#8b93a7") + '" stroke="#17171f" stroke-width="1"/>';
-    var n = { easy: "≤5", mid: "6", hard: "7+" }[c.lvl] || "";
+    var n = crossCN() ? (CROSS_LEVELS_CN[c.lvl] || {}).n || "" : ({ easy: "≤5", mid: "6", hard: "7+" }[c.lvl] || "");
+    if (crossCN()) { var cols = ["#ffffff", "#ffd21f", "#16a34a", "#2563eb", "#f0383a", "#ff7a1a"]; h = ""; for (var j = 0; j < 9; j++) h += '<rect x="' + (1 + (j % 3) * 10) + '" y="' + (1 + Math.floor(j / 3) * 10) + '" width="10" height="10" rx="1.5" fill="' + (on[j] ? cols[[0, 2, 0, 4, 0, 5, 0, 3, 0][j] || 0] : "#8b93a7") + '" stroke="#17171f" stroke-width="1"/>'; }
     return '<svg viewBox="0 0 32 32" width="' + size + '" height="' + size + '" xmlns="http://www.w3.org/2000/svg">' + h +
         '<text x="16" y="19.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="' + (n.length > 1 ? 7 : 9) + '" fill="#17171f">' + n + '</text></svg>';
 }
@@ -1403,16 +1411,59 @@ function xcrossScramble(l) {
     var x = pool[Math.floor(Math.random() * pool.length)];
     return { scramble: x.s, res: { length: x.n, slot: x.slot, solutions: x.sol } };
 }
+/* Artı rengi (localStorage "trainer-cross-v1"): "yw" sarı-beyaz artı (alttaki artı; tutuş küpten anlaşılır)
+   ya da "cn" Color Neutral: altı renkten herhangi birinde artı. CN'de zorluk = en kısa renk artısının uzunluğu. */
+var CROSS_KEY = "trainer-cross-v1";
+function crossCN() { try { return localStorage.getItem(CROSS_KEY) === "cn"; } catch (e) { return false; } }
+window.trainerCrossCN = crossCN;
+var CROSS_LEVELS_CN = { easy: { min: 0, max: 4, n: "≤4" }, mid: { min: 5, max: 5, n: "5" }, hard: { min: 6, max: 8, n: "6+" } };
+function crossName(id) { return T((crossCN() ? "cross_cn_" : "cross_") + id); }
+function setCrossMode(m) {
+    var cn = m === "cn";
+    if (cn === crossCN()) return;
+    try { localStorage.setItem(CROSS_KEY, cn ? "cn" : "yw"); } catch (e) {}
+    (DATA.cross || []).forEach(function (c) { c.name = crossName(c.lvl.id); });
+    if (current && current.gen === "cross" && !busy()) {
+        renderCases();
+        document.getElementById("holdTip").textContent = T(holdTipKey());
+        nextCase();
+    }
+}
+/* Her yüzün artısı: karıştırma o yüz alta gelecek şekilde döndürülür (yüz adları tutuşa göre) */
+var CN_ROT = {
+    D: { rot: "", map: null },
+    U: { rot: "x2", map: { U: "D", D: "U", F: "B", B: "F", R: "R", L: "L" } },
+    F: { rot: "x'", map: { F: "D", D: "B", B: "U", U: "F", R: "R", L: "L" } },
+    B: { rot: "x", map: { B: "D", D: "F", F: "U", U: "B", R: "R", L: "L" } },
+    R: { rot: "z", map: { R: "D", D: "L", L: "U", U: "R", F: "F", B: "B" } },
+    L: { rot: "z'", map: { L: "D", D: "R", R: "U", U: "L", F: "F", B: "B" } }
+};
+function cnMap(scr, f) { var m = CN_ROT[f].map; return m ? scr.trim().split(/\s+/).map(function (x) { return m[x[0]] + x.slice(1); }).join(" ") : scr; }
+function cnMin(scr) { var d = 99; for (var f in CN_ROT) d = Math.min(d, CrossSolver.distance(cnMap(scr, f))); return d; }
+function cnAll(scr) {
+    return Object.keys(CN_ROT).map(function (f) {
+        var r = CrossSolver.solve(cnMap(scr, f), 1);
+        return { face: f, length: r.length, sol: (CN_ROT[f].rot ? CN_ROT[f].rot + " " : "") + (r.solutions[0] || "") };
+    }).sort(function (a, b) { return a.length - b.length; });
+}
+// Yüzün rengi (tutuşa göre; ikisinde de yeşil önde)
+function cnColor(f) {
+    var w = trainerHold() === "w";
+    return T("col_" + { U: w ? "white" : "yellow", D: w ? "yellow" : "white", F: "green", B: "blue", R: w ? "red" : "orange", L: w ? "orange" : "red" }[f]);
+}
 function crossCases(s) {
     return CROSS_LEVELS.map(function (l) {
         var raw = { lvl: l.id, alg: "", __set: s };
-        return { key: "cross::" + l.id, name: T("cross_" + l.id), subset: "cross", alg: "", raw: raw, scrambles: [], set: s, setId: s.id, lvl: l };
+        return { key: "cross::" + l.id, name: crossName(l.id), subset: "cross", alg: "", raw: raw, scrambles: [], set: s, setId: s.id, lvl: l };
     });
 }
 function crossScramble(l) {
-    var s, d, tries = 0;
-    do { s = CrossSolver.scramble(20); d = CrossSolver.distance(s); tries++; } while ((d < l.min || d > l.max) && tries < 3000);
-    return { scramble: s, res: CrossSolver.solve(s, 3) };
+    var s, d, tries = 0, cn = crossCN();
+    if (cn) l = CROSS_LEVELS_CN[l.id] || l;
+    do { s = CrossSolver.scramble(20); d = cn ? cnMin(s) : CrossSolver.distance(s); tries++; } while ((d < l.min || d > l.max) && tries < 3000);
+    if (!cn) return { scramble: s, res: CrossSolver.solve(s, 3) };
+    var all = cnAll(s);
+    return { scramble: s, res: { length: all[0].length, solutions: [all[0].sol], cn: all } };
 }
 var PUZ_KEY = "trainer-puzzle-sets-v1"; // bulmaca -> son seçilen set
 /* Pyraminx, Skewb, 4x4, 5x5 ve Roux: veri dosyasındaki çokgen geometrisiyle çiz (algoritma sayfalarıyla aynı) */
@@ -1468,6 +1519,13 @@ var FALLBACK = {
     hint_card_cross: "Karıştırmaya bak, artıyı aklında planla; hazır olunca dokun ya da bir tuşa bas",
     hint_card_done_cross: "Planın en kısa çözüme yakın mıydı? İyi (1) / Zorlandım (2)",
     cross_best: "En kısa çözüm: {n} hamle",
+    cross_cn_easy: "Kolay (≤4)",
+    cross_cn_mid: "Orta (5)",
+    cross_cn_hard: "Zor (6+)",
+    cross_best_cn: "En kısa artı: {c} · {n} hamle",
+    hold_tip_cross_cn: "Sarı üstte, yeşil önde tutarak çözülmüş küpe uygula. Color Neutral: altı renkten hangisinde artı en kısaysa onu 15 saniyede planla.",
+    hold_tip_cross_cn_w: "Beyaz üstte, yeşil önde tutarak çözülmüş küpe uygula. Color Neutral: altı renkten hangisinde artı en kısaysa onu 15 saniyede planla.",
+    col_white: "Beyaz", col_yellow: "Sarı", col_green: "Yeşil", col_blue: "Mavi", col_red: "Kırmızı", col_orange: "Turuncu",
     cross_yours: "Senin çözümün: {n} hamle",
     known_none: "Bu sette \"Biliyorum\" olarak işaretlediğin case yok. Algoritma sayfasında case kartlarına tıklayarak işaretleyebilirsin.",
     hint_card: "Algoritmayı aklından geçir, hazır olunca dokun ya da bir tuşa bas",
@@ -1526,7 +1584,7 @@ var mode = (load(MODE_KEY, {}).mode === "card") ? "card" : "cube";
 function statId() { return mode === "card" ? current.id + ":card" : current.id; }
 // Küple modda süre işlerken set/case değiştirilmez; kart modunda her an değiştirilebilir
 function holdTipKey() {
-    if (current.gen === "cross") return "hold_tip_cross";
+    if (current.gen === "cross") return crossCN() ? "hold_tip_cross_cn" : "hold_tip_cross";
     if (current.gen === "xcross") return "hold_tip_xcross";
     if (current.puzzle === "mega") return "hold_tip_mega";
     if (current.puzzle === "sq1") return "hold_tip_sq1";
@@ -1942,8 +2000,19 @@ function grade(hard) {
 /* Açılan cevapta algoritma + "kendi algoritman" düzenleme */
 function showRevealAlg() {
     if ((current.gen === "cross" || current.gen === "xcross") && crossRes) {
-        document.getElementById("revealName").textContent = current.gen === "xcross" ? T("xcross_best").replace("{n}", crossRes.length).replace("{slot}", crossRes.slot) : T("cross_best").replace("{n}", crossRes.length);
-        document.getElementById("revealAlg").innerHTML = '<div class="cross-sols">' + crossRes.solutions.map(function (x) { return "<div>" + esc(x) + "</div>"; }).join("") + "</div>";
+        var cnList = null;
+        if (current.gen === "cross" && crossRes.cn) {
+            // Akıllı küpte karıştırma artıyı geri kuran bir girişle başlayabilir: çözümler küpün gerçek durumundan
+            var bt = mode === "cube" && typeof btIsActive === "function" && btIsActive() && window.btCnRes;
+            cnList = bt || crossRes.cn;
+        }
+        if (cnList) {
+            document.getElementById("revealName").textContent = T("cross_best_cn").replace("{n}", cnList[0].length).replace("{c}", cnColor(cnList[0].face));
+            document.getElementById("revealAlg").innerHTML = '<div class="cross-sols">' + cnList.map(function (x) { return "<div><b>" + esc(cnColor(x.face)) + " · " + x.length + "</b>&nbsp; " + esc(x.sol) + "</div>"; }).join("") + "</div>";
+        } else {
+            document.getElementById("revealName").textContent = current.gen === "xcross" ? T("xcross_best").replace("{n}", crossRes.length).replace("{slot}", crossRes.slot) : T("cross_best").replace("{n}", crossRes.length);
+            document.getElementById("revealAlg").innerHTML = '<div class="cross-sols">' + crossRes.solutions.map(function (x) { return "<div>" + esc(x) + "</div>"; }).join("") + "</div>";
+        }
         var yours = (mode === "cube" && typeof btIsActive === "function" && btIsActive() && window.btSolveCount != null) ? T("cross_yours").replace("{n}", window.btSolveCount) : "";
         document.getElementById("revealMine").textContent = yours;
         document.getElementById("revealEdit").style.display = "none";
@@ -2164,7 +2233,7 @@ applyMode();
 // Dil değişince dinamik metinleri yenile (common.js applyLanguage sonrası çağırır)
 function onLanguageApplied() {
     if (document.getElementById("cvdModal").classList.contains("show")) renderCvdModal();
-    (DATA.cross || []).forEach(function (c) { c.name = T("cross_" + c.lvl.id); });
+    (DATA.cross || []).forEach(function (c) { c.name = crossName(c.lvl.id); });
     RecogTrainer.onLang();
     if (!current) return;
     renderCases();
@@ -2201,7 +2270,6 @@ window.trainerAutoHold = function (h) {
     try { localStorage.setItem(HOLD_KEY, h === "w" ? "w" : "y"); } catch (e) {}
     applyHold();
     if (current) document.getElementById("holdTip").textContent = T(holdTipKey());
-    var sw = document.getElementById("swHold"); if (sw) sw.checked = h === "w";
 };
 
 /* ---------------- RENK KÖRLÜĞÜ SORUSU ----------------
@@ -2544,7 +2612,7 @@ window.addEventListener("popstate", function () { applyUrl(); });
         var p = prefs();
         document.getElementById("swReveal").checked = p.reveal;
         document.getElementById("swManual").checked = p.manual;
-        document.getElementById("swHold").checked = trainerHold() === "w";
+        paintCrossMode();
         sh.classList.add("show"); bd.classList.add("show");
     }
     function close() { sh.classList.remove("show"); bd.classList.remove("show"); }
@@ -2559,9 +2627,21 @@ window.addEventListener("popstate", function () { applyUrl(); });
             applyPrefs();
         });
     });
-    document.getElementById("swHold").addEventListener("change", function () {
-        setTrainerHold(this.checked ? "w" : "y");
-        if (view === "sets") renderHome();
+    function paintCrossMode() {
+        var cn = crossCN();
+        Array.prototype.forEach.call(document.querySelectorAll("#crossModeSeg .th-seg-btn"), function (b) {
+            var on = (b.getAttribute("data-cross") === "cn") === cn;
+            b.classList.toggle("active", on); b.setAttribute("aria-checked", on ? "true" : "false");
+        });
+        document.getElementById("crossModeSub").textContent = cn
+            ? "Altı renkten hangisinde artı en kısaysa onu yap (X-Cross'ta beyaz/sarı)"
+            : "Beyaz ya da sarı artı; tutuşun küpten kendiliğinden anlaşılır";
+    }
+    document.getElementById("crossModeSeg").addEventListener("click", function (e) {
+        var b = e.target.closest(".th-seg-btn");
+        if (!b) return;
+        setCrossMode(b.getAttribute("data-cross"));
+        paintCrossMode();
     });
 })();
 

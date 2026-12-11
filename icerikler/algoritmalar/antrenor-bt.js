@@ -164,6 +164,32 @@
         for (var j = 0; j < 4; j++) if (st[j] == null) return null;
         return st;
     }
+    /* Küpü döndür (eksen yüzüne bakarken saat yönünde, q kez): konumlar ve renk adları birlikte döner */
+    function rotModel(m, axis, q) {
+        var a = NORMALS[axis];
+        for (var t = 0; t < q; t++) {
+            var out = new Array(m.length);
+            for (var i = 0; i < m.length; i++) {
+                var s = STK[i];
+                out[INDEX[key(rotCW(a, s.p), rotCW(a, s.n))]] = letterOf(rotCW(a, NORMALS[m[i]]));
+            }
+            m = out;
+        }
+        return m;
+    }
+    // Color Neutral: her yüzün artısı için o yüzü alta getiren döndürme (x2, x', x, z, z')
+    var CN_ROT = { D: null, U: ["R", 2, "x2"], F: ["L", 1, "x'"], B: ["R", 1, "x"], R: ["F", 1, "z"], L: ["B", 1, "z'"] };
+    function cnSolutions(m) {
+        if (!window.CrossSolver || !m) return null;
+        var out = [];
+        for (var f in CN_ROT) {
+            var r = CN_ROT[f], st = crossFromModel(r ? rotModel(m, r[0], r[1]) : m);
+            if (!st) return null;
+            var res = CrossSolver.solveState(st, 1);
+            out.push({ face: f, length: res.length, sol: (r ? r[2] + " " : "") + (res.solutions[0] || "") });
+        }
+        return out.sort(function (a, b) { return a.length - b.length; });
+    }
     function isSolved(model) {
         for (var i = 0; i < model.length; i++) if (model[i] !== STK[i].c) return false;
         return true;
@@ -192,7 +218,22 @@
         }
         return true;
     }
-    function crossDone(model) { return faceCrossDone(model, -1) || faceCrossDone(model, 1); }
+    /* Color Neutral (antrenörde "trainer-cross-v1" = "cn"): artı altı yüzden herhangi birinde olabilir */
+    function cnOn() { return typeof window.trainerCrossCN === "function" && window.trainerCrossCN(); }
+    function anyFaceCrossDone(model, f) {
+        var n = NORMALS[f], cen = model[CENTER[f]];
+        for (var i = 0; i < STK.length; i++) {
+            var s = STK[i];
+            if (dot(s.p, n) !== 1 || Math.abs(s.p[0]) + Math.abs(s.p[1]) + Math.abs(s.p[2]) !== 2) continue; // o yüzün kenarları
+            if (dot(s.n, n) === 1) { if (model[i] !== cen) return false; }
+            else if (model[i] !== model[INDEX[key(s.n, s.n)]]) return false;
+        }
+        return true;
+    }
+    function crossDone(model) {
+        if (cnOn() && isCross()) return Object.keys(NORMALS).some(function (f) { return anyFaceCrossDone(model, f); });
+        return faceCrossDone(model, -1) || faceCrossDone(model, 1);
+    }
     /* X-Cross: artı + o artının yanındaki en az bir F2L yuvası (orta kenar + köşe) çözülü */
     function stOk(model, i) { var s = STK[i]; return model[i] === model[INDEX[key(s.n, s.n)]]; }
     function slotDone(model, fy, x, z) {
@@ -522,7 +563,7 @@
     }
     function startScrambleTracking() {
         stopInsp();
-        window.btSolveCount = null;
+        window.btSolveCount = null; window.btCnRes = null;
         tooMany = false;
         todo = parseScramble(curScramble);
         total = todo.length;
@@ -669,7 +710,7 @@
                 return;
             }
             if (!todo.length && mCands) { model = mCands[0].model; hold = mCands[0].frame; mCands = null; }
-            if (!todo.length) { phase = "ready"; setHint("bt_hint_ready"); if (isCross()) startInsp(); }
+            if (!todo.length) { phase = "ready"; setHint("bt_hint_ready"); if (isCross()) { startInsp(); window.btCnRes = cnOn() ? cnSolutions(model) : null; } }
             renderScramble();
             return;
         }

@@ -69,6 +69,7 @@ html[dir="rtl"] .srow { text-align: right; } html[dir="rtl"] .srow .go { margin-
 
 <div class="set-card" id="antrenor"><h2>Antrenör</h2>
     <button type="button" class="srow" id="tHold"><span class="ico">🧊</span><span>Tutuş<small class="rsub">Karıştırmayı uygularken üstteki renk (yeşil önde)</small></span><span class="go" id="tHoldV"></span></button>
+    <button type="button" class="srow" id="tCross"><span class="ico">✚</span><span>Cross antrenöründe artı<small class="rsub">Sarı-Beyaz Artı ya da Color Neutral (CN): her renkte artı</small></span><span class="go" id="tCrossV"></span></button>
     <button type="button" class="srow" id="tReveal"><span class="ico">👁</span><span>Çözümden sonra algoritmayı göster</span><span class="go" id="tRevealV"></span></button>
     <button type="button" class="srow" id="tManual"><span class="ico">⌨️</span><span>Süreyi elle gir<small class="rsub">Kendi timer'ınla ölçtüğün süreyi yazarsın</small></span><span class="go" id="tManualV"></span></button>
     <p class="about" style="margin:6px 12px 0">Renk körlüğü dostu renkler yukarıdaki Görünüm bölümünde.</p>
@@ -256,11 +257,14 @@ html[dir="rtl"] .srow { text-align: right; } html[dir="rtl"] .srow .go { margin-
             var h = "y"; try { h = localStorage.getItem("trainer-hold-v1") === "w" ? "w" : "y"; } catch (e) {}
             var p = lp();
             $("tHoldV").textContent = h === "w" ? "Beyaz üst" : "Sarı üst";
+            var cn = false; try { cn = localStorage.getItem("trainer-cross-v1") === "cn"; } catch (e) {}
+            $("tCrossV").textContent = cn ? "Color Neutral (CN)" : "Sarı-Beyaz Artı";
             $("tRevealV").textContent = p.reveal !== false ? "✓ Açık" : "Kapalı";
             $("tManualV").textContent = p.manual ? "✓ Açık" : "Kapalı";
         }
         function setP(k, v) { var p = lp(); p.reveal = p.reveal !== false; p.manual = !!p.manual; p[k] = v; try { localStorage.setItem("trainer-prefs-v1", JSON.stringify(p)); } catch (e) {} paint(); }
         $("tHold").onclick = function () { try { localStorage.setItem("trainer-hold-v1", localStorage.getItem("trainer-hold-v1") === "w" ? "y" : "w"); } catch (e) {} paint(); };
+        $("tCross").onclick = function () { try { localStorage.setItem("trainer-cross-v1", localStorage.getItem("trainer-cross-v1") === "cn" ? "yw" : "cn"); } catch (e) {} paint(); };
         $("tReveal").onclick = function () { setP("reveal", !(lp().reveal !== false)); };
         $("tManual").onclick = function () { setP("manual", !lp().manual); };
         paint();
