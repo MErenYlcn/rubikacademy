@@ -24,28 +24,42 @@ final class Live {
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("ra", Context.MODE_PRIVATE); }
 
-    static void ensureChannel(Context c) {
-        if (Build.VERSION.SDK_INT < 26) return;
+    /** DND izni varken kullanılan kanal: Rahatsız Etmeyin açıkken de görünür (bypassDnd yalnız izinli uygulamada geçerli). */
+    static final String CH_DND = "ra_live_dnd";
+    // son gösterilen kart: kanal değişince (izin verildi) ya da bildirim izni gelince yeniden gösterilir
+    private static String lTitle, lText, lUrl;
+    private static long lEnd;
+
+    /** Kartın gideceği kanalı hazırlar ve kimliğini döner. */
+    static String ensureChannel(Context c) {
+        if (Build.VERSION.SDK_INT < 26) return CH;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        if (nm == null || nm.getNotificationChannel(CH) != null) return;
-        NotificationChannel ch = new NotificationChannel(CH, "Canlı yarışma", NotificationManager.IMPORTANCE_LOW);
+        if (nm == null) return CH;
+        boolean dnd = dndAllowed(c);
+        String id = dnd ? CH_DND : CH;
+        NotificationChannel ch = new NotificationChannel(id, "Canlı yarışma", NotificationManager.IMPORTANCE_LOW);
         ch.setDescription("Yarışma, düello ya da odadayken tur ve süre bilgisi");
         ch.setShowBadge(false);
         ch.enableVibration(false);
         ch.setSound(null, null);
-        nm.createNotificationChannel(ch);
+        if (dnd) ch.setBypassDnd(true);
+        try { nm.createNotificationChannel(ch); } catch (Exception ignored) { } // var olan kanalda ad/açıklama güncellenir, kullanıcı ayarı korunur
+        // ayarlarda iki "Canlı yarışma" görünmesin
+        try { nm.deleteNotificationChannel(dnd ? CH : CH_DND); } catch (Exception ignored) { }
+        return id;
     }
 
     /** end > 0 ise kart o ana kadar geri sayar (düello süre sınırı). */
     static void show(Context c, String title, String text, String url, long end) {
-        ensureChannel(c);
+        lTitle = title; lText = text; lUrl = url; lEnd = end;
+        String chId = ensureChannel(c);
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         Intent i = new Intent(c, MainActivity.class);
         i.putExtra("url", url == null || !url.startsWith("/") ? "/" : url);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, ID, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CH) : new Notification.Builder(c);
+        Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, chId) : new Notification.Builder(c);
         b.setSmallIcon(R.drawable.ic_notification)
                 .setColor(Color.parseColor("#111111"))
                 .setContentTitle(title)
@@ -65,7 +79,13 @@ final class Live {
         RaTile.refresh(c);
     }
 
+    /** Kart açıksa yeniden gösterir (ör. DND ya da bildirim izni yeni verildi). */
+    static void reshow(Context c) {
+        if (lTitle != null) show(c, lTitle, lText, lUrl, lEnd);
+    }
+
     static void clear(Context c) {
+        lTitle = null;
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm != null) nm.cancel(ID);
         prefs(c).edit().putLong("live_at", System.currentTimeMillis()).apply();
@@ -79,7 +99,9 @@ final class Live {
         return nm != null && nm.isNotificationPolicyAccessGranted();
     }
 
-    /** Sessize al (yalnız alarmlar çalar). Önceki mod saklanır; telefon zaten sessizdeyse dokunulmaz. */
+    /** Sessize al: telefonun normal Rahatsız Etmeyin modu (öncelik). "Yalnız alarmlar" modu bildirim çubuğunu da
+     *  boşalttığı için canlı kart görünmüyordu; öncelik modunda kartın kanalı (bypassDnd) görünür kalır.
+     *  Önceki mod saklanır; telefon zaten sessizdeyse dokunulmaz. */
     static void dndOn(Context c) {
         if (!dndAllowed(c)) return;
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -88,9 +110,10 @@ final class Live {
         int cur = nm.getCurrentInterruptionFilter();
         if (cur != NotificationManager.INTERRUPTION_FILTER_ALL) return; // kullanıcı kendisi bir mod açmış: bozma
         try {
-            nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALARMS);
+            nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_PRIORITY);
             p.edit().putBoolean("dnd_ours", true).putInt("dnd_prev", cur).apply();
         } catch (SecurityException ignored) { }
+        reshow(c); // kart DND'yi aşan kanala geçsin
     }
 
     /** Yalnız bizim açtığımız sessiz modu kapatır. */
@@ -101,7 +124,8 @@ final class Live {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null || !dndAllowed(c)) return;
         // bu arada kullanıcı modu kendisi değiştirdiyse dokunma
-        if (nm.getCurrentInterruptionFilter() != NotificationManager.INTERRUPTION_FILTER_ALARMS) return;
+        int f = nm.getCurrentInterruptionFilter(); // eski sürüm "yalnız alarmlar" açmış olabilir
+        if (f != NotificationManager.INTERRUPTION_FILTER_PRIORITY && f != NotificationManager.INTERRUPTION_FILTER_ALARMS) return;
         try { nm.setInterruptionFilter(p.getInt("dnd_prev", NotificationManager.INTERRUPTION_FILTER_ALL)); } catch (SecurityException ignored) { }
     }
 }

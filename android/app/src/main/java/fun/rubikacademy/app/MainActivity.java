@@ -298,6 +298,17 @@ public class MainActivity extends Activity {
         if (code == RQ_PERM && pendingPerm != null) { grantMedia(pendingPerm); pendingPerm = null; }
         if (code == RQ_BLE) ble.onPerm();
         if (code == RQ_NOTIF && pendingPushId != null) { reply(pendingPushId, JSONObject.quote(pushStatus())); pendingPushId = null; }
+        if (code == RQ_NOTIF) Live.reshow(this); // izin yeni geldiyse canlı kart hemen görünsün
+    }
+
+    // Android 13+: bildirim izni yoksa canlı kart hiç görünmez. Kart ilk gösterilirken bir kez sorulur
+    // (duyuru bildirimleri için daha önce sorulup reddedildiyse tekrar sorulmaz).
+    void askLiveNotif() {
+        if (Build.VERSION.SDK_INT < 33 || has(Manifest.permission.POST_NOTIFICATIONS)) return;
+        android.content.SharedPreferences p = getSharedPreferences("ra", MODE_PRIVATE);
+        if (p.getBoolean("asked", false) || p.getBoolean("live_asked", false)) return;
+        p.edit().putBoolean("asked", true).putBoolean("live_asked", true).apply();
+        runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, RQ_NOTIF));
     }
 
     @Override
@@ -466,8 +477,10 @@ public class MainActivity extends Activity {
         public void live(String id, String arg) {
             try {
                 JSONObject o = new JSONObject(arg);
-                if (o.optBoolean("on", false)) Live.show(MainActivity.this, o.optString("title", "Rubik Academy"), o.optString("text", ""), o.optString("url", "/"), o.optLong("end", 0));
-                else Live.clear(MainActivity.this);
+                if (o.optBoolean("on", false)) {
+                    Live.show(MainActivity.this, o.optString("title", "Rubik Academy"), o.optString("text", ""), o.optString("url", "/"), o.optLong("end", 0));
+                    askLiveNotif();
+                } else Live.clear(MainActivity.this);
                 reply(id, "true");
             } catch (Exception e) { reply(id, "false"); }
         }
