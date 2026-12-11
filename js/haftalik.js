@@ -21,7 +21,9 @@
     /* ---------- durum ---------- */
     var cur = null, prev = null, doc = null, prevDoc = null, mine = null, joined = false, pollT = 0, hbT = 0, timer = null, lastStatus = "";
     function isOpen() { var t = Date.now(); return cur && t >= cur.start && t < cur.end; }
-    function scr(i) { return K.scramble(EV, "haftalik-" + cur.id, i); }
+    // 12 Aralık 2026 haftasından itibaren WCA resmi karıştırması (cubing.js); önceki haftalar eski üreticiyle aynı kalır
+    function scr(i) { return K.scramble(EV, (cur.id >= "2026-12-12" ? "w2" : "") + "haftalik-" + cur.id, i); }
+    K.onScramble(function () { if (cur && joined) render(); });
 
     /* ---------- geri sayım + başlık ---------- */
     function cdHtml(ms, label) {
@@ -79,8 +81,8 @@
         $("wPlay").hidden = false;
         if (!timer) timer = new K.Timer({
             el: $("wTimer"),
-            canStart: function () { return joined && isOpen() && mine && mine.length < N; },
-            blockedText: function () { return mine && mine.length >= N ? "5 çözümünü tamamladın 🎉" : "Yarışma kapalı."; },
+            canStart: function () { return joined && isOpen() && mine && mine.length < N && !!scr(mine.length); },
+            blockedText: function () { return mine && mine.length >= N ? "5 çözümünü tamamladın 🎉" : isOpen() && mine && !scr(mine.length) ? "⏳ Karıştırma hazırlanıyor…" : "Yarışma kapalı."; },
             onState: function (st) { document.documentElement.classList.toggle("ok-running", st === "run"); if (st === "run") status("çözüyor"); else if (st === "insp") status("inceliyor"); },
             onDone: function (ms, pen) { addSolve({ ms: ms, pen: pen }); }
         });
@@ -163,6 +165,7 @@
             $("wProg").innerHTML = [0, 1, 2, 3, 4].map(function (i) { var r = mine[i]; return '<div class="' + (i === c ? "cur" : "") + (r && r.pen === "dnf" ? " dnf" : "") + '"><span>' + (i + 1) + '. çözüm</span><b dir="ltr">' + (r ? K.fmtR(r) : i === c ? "▶" : "–") + '</b></div>'; }).join("");
             var box = $("wScr");
             if (done) { box.innerHTML = '<span style="font-family:Inter,sans-serif">🎉 5 çözümün bitti. Sonucun sıralamada.</span>'; box.removeAttribute("data-k"); }
+            else if (!scr(c)) { if (box.getAttribute("data-k") !== "pend") { box.setAttribute("data-k", "pend"); box.innerHTML = '<span style="font-family:Inter,sans-serif">Karıştırma hazırlanıyor…</span>'; } }
             else if (box.getAttribute("data-k") !== String(c)) { box.setAttribute("data-k", String(c)); box.innerHTML = K.scrHtml(scr(c)); }
             $("wScrN").textContent = done ? "bitti" : (c + 1) + " / " + N;
             var last = mine[c - 1];

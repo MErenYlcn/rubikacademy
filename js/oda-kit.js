@@ -99,10 +99,29 @@
         var TC = window.TimerCore, e = TC && TC.eventById(ev);
         return e && e.gen ? e.gen() : "";
     }
-    var scrCache = {};
+    // "w2" önekli tohumlar WCA resmi karıştırması (cubing.js, js/karistirma.js) kullanır: worker'da tohumdan
+    // üretilir, herkes aynı karıştırmayı alır. Eski tohumlar (önceden açılmış odalar) eski üreticiyle devam eder:
+    // aynı odadaki eski ve yeni sürüm sayfalar farklı karıştırma görmesin.
+    var SEED_V2 = "w2";
+    function seedV2() { return SEED_V2 + Math.random().toString(36).slice(2, 12); }
+    var scrCache = {}, scrFail = {}, readyFns = [];
+    function onScramble(fn) { readyFns.push(fn); }
+    function official(ev, seed) { return String(seed).indexOf(SEED_V2) === 0 && window.Karistirma && Karistirma.ok(ev); }
+    function legacy(ev, seed, i) { return withSeed(seed + ":" + ev + ":" + i, function () { return genFor(ev); }); }
+    function fetchScr(ev, seed, i) {
+        var k = ev + "|" + seed + "|" + i;
+        if (scrCache[k] || scrFail[k]) return;
+        Karistirma.get(ev, seed + ":" + i).then(function (s) { scrCache[k] = s; }, function () { scrFail[k] = true; })
+            .then(function () { readyFns.forEach(function (f) { try { f(); } catch (e) {} }); });
+    }
+    // Eşzamanlı: hazırsa karıştırmayı, resmi karıştırma henüz üretiliyorsa "" döner (hazır olunca onScramble çağrılır).
+    // Bir sonrakini de arka planda hazırlar.
     function scramble(ev, seed, i) {
         var k = ev + "|" + seed + "|" + i;
-        if (!scrCache[k]) scrCache[k] = withSeed(seed + ":" + ev + ":" + i, function () { return genFor(ev); });
+        if (scrCache[k]) { if (official(ev, seed)) fetchScr(ev, seed, i + 1); return scrCache[k]; }
+        if (official(ev, seed) && !scrFail[k]) { fetchScr(ev, seed, i); return ""; }
+        // worker yok / hata: eski üretici (bu cihaz diğerlerinden farklı karıştırma görebilir)
+        scrCache[k] = legacy(ev, seed, i);
         return scrCache[k];
     }
     function scrHtml(s) {
@@ -369,7 +388,7 @@
     window.OdaKit = {
         gate: gate,
         DNF: DNF, esc: esc, $: $, fmt: fmt, fmtR: fmtR, parseTok: parseTok, tok: tok, listOf: listOf, joinList: joinList, val: val, aoN: aoN, stats: stats, parseInput: parseInput,
-        EVENTS: EVENTS, evInfo: evInfo, scramble: scramble, scrHtml: scrHtml, withSeed: withSeed, hash: hash,
+        EVENTS: EVENTS, evInfo: evInfo, scramble: scramble, onScramble: onScramble, seedV2: seedV2, scrHtml: scrHtml, withSeed: withSeed, hash: hash,
         api: api, patch: patch, getDoc: getDoc, watch: watch, enc: enc, dec: dec, parseDoc: parseDoc, fieldsOf: fieldsOf, signedIn: signedIn, uid: uid, myName: myName, code5: code5,
         Timer: Timer, ask: ask, toast: toast, copy: copy, ago: ago
     };
