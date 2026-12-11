@@ -357,8 +357,8 @@
         setTimeout(function () { d.classList.remove("show"); setTimeout(function () { d.remove(); }, 300); }, 2600);
     }
     function copy(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { toast("Kopyalandı ✓"); }, function () { prompt("Bağlantı:", text); });
-        prompt("Bağlantı:", text); return Promise.resolve();
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { toast("Kopyalandı ✓"); }, function () { return window.RADialog.copy("Bağlantı:", text); });
+        return window.RADialog.copy("Bağlantı:", text);
     }
     function ago(ts) { var s = Math.max(0, (Date.now() - ts) / 1000); return s < 60 ? "az önce" : s < 3600 ? Math.floor(s / 60) + " dk önce" : s < 86400 ? Math.floor(s / 3600) + " sa önce" : Math.floor(s / 86400) + " gün önce"; }
 

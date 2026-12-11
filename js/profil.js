@@ -188,8 +188,8 @@
     b.onclick = function () {
       var url = location.origin + "/icerikler/profil?u=" + encodeURIComponent(uid);
       var done = function () { var m = $("pMsg"); if (m) { m.textContent = "Link kopyalandı ✓"; setTimeout(function () { m.textContent = ""; }, 2500); } };
-      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt("Linki kopyala:", url); });
-      else prompt("Linki kopyala:", url);
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.RADialog.copy("Linki kopyala:", url); });
+      else window.RADialog.copy("Linki kopyala:", url);
     };
   }
 
@@ -260,7 +260,7 @@
       setTimeout(renderOwn, 300);
     };
     $("pOut").onclick = function () { window.Account.signOut(); };
-    $("pDel").onclick = function () { if (confirm("Hesabın ve buluttaki verilerin kalıcı olarak silinsin mi?")) window.Account.deleteAccount(); };
+    $("pDel").onclick = function () { window.RADialog.confirm("Hesabın ve buluttaki verilerin kalıcı olarak silinsin mi?", { ok: "Hesabı sil", danger: true }).then(function (y) { if (y) window.Account.deleteAccount(); }); };
   }
 
   // Uygulama içi zorunlu bağlantılar (Google Play): ayarlar, gizlilik, koşullar, hesap silme, iletişim

@@ -77,8 +77,8 @@
                 var p = b.getAttribute("data-p");
                 if (p === r.pen) b.className = "on";
                 b.onclick = function () {
-                    if (p === "del") { if (!confirm("Bu süre silinsin mi?")) return; times.splice(i, 1); }
-                    else r.pen = r.pen === p ? "" : p;
+                    if (p === "del") { window.RADialog.confirm("Bu süre silinsin mi?", { ok: "Sil", danger: true }).then(function (y) { if (y) { times.splice(i, 1); saveTimes(); renderTimes(); } }); return; }
+                    r.pen = r.pen === p ? "" : p;
                     saveTimes(); renderTimes();
                 };
             });
@@ -376,7 +376,7 @@
         $("ktEv").onchange = function () { opts.ev = this.value; saveOpts(); if (state !== "solving") newScramble(); };
         $("ktCam").onclick = startCam;
         $("ktNew").onclick = function () { if (state !== "solving") newScramble(); };
-        $("ktClear").onclick = function () { if (times.length && confirm("Tüm süreler silinsin mi?")) { times = []; saveTimes(); renderTimes(); } };
+        $("ktClear").onclick = function () { if (times.length) window.RADialog.confirm("Tüm süreler silinsin mi?", { ok: "Sil", danger: true }).then(function (y) { if (y) { times = []; saveTimes(); renderTimes(); } }); };
         $("ktStage").addEventListener("pointerdown", manualStop);
         document.addEventListener("keydown", function (e) {
             if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;

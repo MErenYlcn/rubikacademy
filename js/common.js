@@ -18,6 +18,104 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
     } catch (e) {}
 })();
 /* =========================================================
+   SİTE İÇİ PENCERE (window.RADialog) — tarayıcının alert / confirm / prompt pencereleri yerine
+   Tarayıcı penceresi uygulamada "https://rubikacademy.fun adresindeki sayfada şunlar belirtiliyor" başlığıyla çıkar,
+   site temasına uymaz ve "başka iletişim kutusu açmasını engelle" seçilince sessizce false döner.
+     RADialog.alert(mesaj, ayar)            → Promise (kapanınca)
+     RADialog.confirm(mesaj, ayar)          → Promise<boolean>
+     RADialog.prompt(mesaj, değer, ayar)    → Promise<string | null>   (Vazgeç: null)
+     RADialog.copy(mesaj, metin, ayar)      → Promise (kopyalanabilir metin kutusu)
+   ayar: { title, ok, cancel, danger, html (mesaj HTML), type ("password"…), placeholder }
+   Mesaj düz metindir; satır sonları korunur. Aynı anda birden çok pencere istenirse sırayla açılır.
+========================================================= */
+(function () {
+    var queue = Promise.resolve(), css = false;
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function style() {
+        if (css) return; css = true;
+        var st = document.createElement("style");
+        st.textContent =
+            ".ra-dlg{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,12,18,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:Inter,system-ui,sans-serif}" +
+            ".ra-dlg-b{width:min(420px,100%);max-height:calc(100% - 32px);overflow:auto;box-sizing:border-box;padding:18px 18px 16px;border-radius:20px;background:var(--surface,#fff);color:var(--text,#14161a);border:var(--card-bw,1px) solid var(--card-border,var(--border,#dfe6ef));box-shadow:0 24px 60px rgba(0,0,0,.35);animation:raDlg .16s ease-out}" +
+            "@keyframes raDlg{from{transform:translateY(8px) scale(.97);opacity:0}}" +
+            "@media(prefers-reduced-motion:reduce){.ra-dlg-b{animation:none}}" +
+            ".ra-dlg-h{display:flex;align-items:center;gap:6px;font:800 12px Inter,sans-serif;letter-spacing:.3px;color:var(--text-soft,#5d6470)}" +
+            ".ra-dlg-h .ra-i{width:22px;height:22px}" +
+            ".ra-dlg-p{margin:10px 0 14px;font:600 15.5px/1.5 Inter,sans-serif;color:var(--text,#14161a);overflow-wrap:anywhere}" +
+            ".ra-dlg-in{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--border,#dfe6ef);background:var(--surface-soft,var(--surface,#fff));color:var(--text,#14161a);font:500 16px Inter,sans-serif;outline:none}" +
+            ".ra-dlg-in:focus{border-color:var(--ui-accent,#2563eb)}" +
+            ".ra-dlg-a{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}" +
+            ".ra-dlg-a button{min-height:44px;padding:10px 16px;border-radius:12px;border:var(--card-bw,1px) solid var(--border,#dfe6ef);background:var(--surface,#fff);color:var(--text,#14161a);font:800 14px Inter,sans-serif;cursor:pointer}" +
+            ".ra-dlg-a button:focus-visible{outline:2px solid var(--ui-accent,#2563eb);outline-offset:2px}" +
+            ".ra-dlg-a .ok{background:var(--ui-accent,#2563eb);color:var(--ui-accent-text,#fff);border-color:transparent}" +
+            ".ra-dlg-a .ok.danger{background:#dc2626;color:#fff}";
+        (document.head || document.documentElement).appendChild(st);
+    }
+    // düz metin mesaj seçili dile çevrilir (js/metin); HTML mesajın metin düğümlerini sayfa çevirmeni yakalar
+    function tx(m) { try { return typeof raTxStr === "function" && typeof m === "string" ? raTxStr(m) : m; } catch (e) { return m; } }
+    function msgHtml(m, o) { return o.html ? String(m == null ? "" : m) : esc(tx(m)).replace(/\n/g, "<br>"); }
+    // kind: alert | confirm | prompt | copy
+    function open(kind, m, val, o) {
+        o = o || {};
+        var run = function () {
+            return new Promise(function (res) {
+                if (!document.body) { res(kind === "confirm" ? false : null); return; }
+                style();
+                var box = document.createElement("div"); box.className = "ra-dlg"; box.setAttribute("role", kind === "alert" ? "alertdialog" : "dialog"); box.setAttribute("aria-modal", "true");
+                var logo = window.RAIcons && RAIcons.svg ? '<span class="ra-i ra-i-ra">' + RAIcons.svg("ra") + "</span>" : "";
+                var input = kind === "prompt" || kind === "copy";
+                var okTx = o.ok || (kind === "copy" ? "Kopyala" : "Tamam"), noTx = o.cancel || (kind === "copy" ? "Kapat" : "Vazgeç");
+                box.innerHTML = '<div class="ra-dlg-b"><div class="ra-dlg-h">' + logo + "<b>" + esc(o.title || "Rubik Academy") + "</b></div>" +
+                    (m != null && m !== "" ? '<p class="ra-dlg-p">' + msgHtml(m, o) + "</p>" : "") +
+                    (input ? '<input class="ra-dlg-in" autocomplete="off"' + (kind === "copy" ? " readonly" : "") + ">" : "") +
+                    '<div class="ra-dlg-a">' + (kind === "alert" ? "" : '<button type="button" data-a="0">' + esc(noTx) + "</button>") +
+                    '<button type="button" class="ok' + (o.danger ? " danger" : "") + '" data-a="1">' + esc(okTx) + "</button></div></div>";
+                var inp = box.querySelector("input");
+                if (inp) { inp.type = o.type || "text"; inp.value = val == null ? "" : String(val); if (o.placeholder) inp.placeholder = o.placeholder; }
+                var prev = document.activeElement;
+                document.body.appendChild(box);
+                var finish = function (ok) {
+                    if (kind === "copy" && ok) { copyText(inp.value).then(function (did) { var b = box.querySelector(".ok"); if (b) b.textContent = did ? "Kopyalandı ✓" : "Seçip kopyala"; if (!did) { inp.focus(); inp.select(); } }); return; }
+                    document.removeEventListener("keydown", kd, true);
+                    box.remove();
+                    try { if (prev && prev.focus) prev.focus(); } catch (e) {}
+                    res(kind === "confirm" ? !!ok : kind === "prompt" ? (ok ? inp.value : null) : undefined);
+                };
+                var kd = function (e) {
+                    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); finish(false); }
+                    else if (e.key === "Enter" && (e.target === inp || kind === "alert")) { e.preventDefault(); e.stopPropagation(); finish(true); }
+                };
+                document.addEventListener("keydown", kd, true);
+                box.addEventListener("click", function (e) {
+                    var b = e.target.closest("[data-a]");
+                    if (b) finish(b.getAttribute("data-a") === "1");
+                    else if (e.target === box) finish(false);
+                });
+                setTimeout(function () { try { if (inp) { inp.focus(); inp.select(); } else box.querySelector(".ok").focus(); } catch (e) {} }, 30);
+            });
+        };
+        var p = queue.then(run, run);
+        queue = p.then(function () {}, function () {});
+        return p;
+    }
+    function copyText(t) {
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacyCopy(t); });
+        return Promise.resolve(legacyCopy(t));
+    }
+    function legacyCopy(t) {
+        try { var a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select(); var ok = document.execCommand("copy"); a.remove(); return ok; } catch (e) { return false; }
+    }
+    window.RADialog = {
+        alert: function (m, o) { return open("alert", m, null, o); },
+        confirm: function (m, o) { return open("confirm", m, null, o); },
+        prompt: function (m, v, o) { return open("prompt", m, v, o); },
+        copy: function (m, t, o) { return open("copy", m, t, o); },
+        copyText: copyText
+    };
+    // Gözden kaçan alert() çağrıları da site penceresiyle açılsın (bekletmez; sonrasında bir şey yapan çağrılar RADialog.alert kullanır)
+    window.alert = function (m) { window.RADialog.alert(m == null ? "" : String(m)); };
+})();
+/* =========================================================
    ANDROID UYGULAMASI KÖPRÜSÜ (window.RAApp)
    Uygulama siteyi kendi WebView'inde açar ve window.RAAppNative verir (android/…/MainActivity.java).
    Yanıtlar window.raAppCb(id, değer) ile gelir; burada Promise'e çevrilir.
@@ -58,8 +156,10 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
         call("dnd", on ? "on" : "off").then(function (st) {
             if (!on || st === "granted" || pref) return;
             try { localStorage.setItem(DND_KEY, "1"); } catch (e) {}
-            if (confirm("Yarışırken telefon sessize alınsın mı?\n\nTur sürerken aramalar ve bildirimler gelmez; yarışma bitince ya da uygulamadan çıkınca eski haline döner.\n\nAçılan ekranda Rubik Academy'ye izin ver.")) call("dnd", "ask");
-            else try { localStorage.setItem(DND_KEY, "0"); } catch (e) {}
+            window.RADialog.confirm("Yarışırken telefon sessize alınsın mı?\n\nTur sürerken aramalar ve bildirimler gelmez; yarışma bitince ya da uygulamadan çıkınca eski haline döner.\n\nAçılan ekranda Rubik Academy'ye izin ver.", { ok: "Sessize al", cancel: "Hayır" }).then(function (y) {
+                if (y) call("dnd", "ask");
+                else try { localStorage.setItem(DND_KEY, "0"); } catch (e) {}
+            });
         });
     };
     // WebView'de Web Bluetooth yok: akıllı küp / akıllı timer için navigator.bluetooth'un kullanılan kısmını yerel köprüyle (Ble.java) taklit et
@@ -1504,7 +1604,10 @@ if ("serviceWorker" in navigator) {
         bar.addEventListener("click", function (e) {
             var b = e.target.closest("button"); if (!b) return;
             var st = b.getAttribute("data-st");
-            if (!st && !confirm(t().ask)) return;
+            if (!st) { window.RADialog.confirm(t().ask, { danger: true }).then(function (y) { if (y) apply(st); }); return; }
+            apply(st);
+        });
+        function apply(st) {
             // Görünen case'ler (arama/filtreyle gizlenenler hariç); hiçbiri görünmüyorsa hepsi
             var all = Array.prototype.slice.call(document.querySelectorAll(".case-card[data-case]"));
             var vis = all.filter(function (c) { return c.offsetParent !== null || c.closest("details:not([open])"); });
@@ -1517,7 +1620,7 @@ if ("serviceWorker" in navigator) {
             });
             window.saveProgress(p);
             if (typeof window.updateSummary === "function") window.updateSummary();
-        });
+        }
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(ready, 0); });
     else setTimeout(ready, 0);

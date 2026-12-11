@@ -157,8 +157,9 @@
         $("ptAnswers").addEventListener("click", function (e) { var b = e.target.closest(".pt-ans"); if (b) answer(+b.getAttribute("data-a")); });
         $("ptNext").addEventListener("click", next);
         $("ptReset").addEventListener("click", function () {
-            if (!confirm("Bu modun istatistikleri sıfırlansın mı?")) return;
-            saveStats({ n: 0, ok: 0, streak: 0, best: 0 }); paintStats();
+            window.RADialog.confirm("Bu modun istatistikleri sıfırlansın mı?", { ok: "Sıfırla", danger: true }).then(function (y) {
+                if (y) { saveStats({ n: 0, ok: 0, streak: 0, best: 0 }); paintStats(); }
+            });
         });
         document.addEventListener("keydown", function (e) {
             if ($("toolParity").hidden || /INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "")) return;

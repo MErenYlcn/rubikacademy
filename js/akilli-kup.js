@@ -1633,7 +1633,7 @@
             var t = shareTextR(r);
             if (navigator.share) navigator.share({ text: t }).catch(function () {});
             else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { $("akShareMsg").textContent = "Metin kopyalandı ✓"; });
-            else prompt("Sonuçlar:", t);
+            else RADialog.copy("Sonuçlar:", t);
         };
         // Görsel pencere açılınca hazırlanır: tıklayınca beklemeden paylaşılır (tarayıcı paylaşım iznini kaybetmez).
         // Yalnız dosya gönderilir: metin eklenirse WhatsApp vb. görseli atıp sadece metni paylaşıyor.
@@ -1694,8 +1694,11 @@
         box.innerHTML = h;
         if ($("cSkip")) $("cSkip").onclick = function () {
             var l = lateList(); if (!l.length) return;
-            if (!confirm(l.map(function (p) { return p.name; }).join(", ") + " bu çözümü girmedi. Atlansın mı? Onlara bu çözüm için DNF yazılır.")) return;
-            this.disabled = true; dnfLate();
+            var btn = this;
+            ask(esc(l.map(function (p) { return p.name; }).join(", ")) + " bu çözümü girmedi. Atlansın mı? Onlara bu çözüm için DNF yazılır.", "Atla", true).then(function (y) {
+                if (!y) return;
+                btn.disabled = true; dnfLate();
+            });
         };
         if ($("cGoNow")) $("cGoNow").onclick = function () { this.disabled = true; checkPrep(true); };
         var c = $("cEditCancel"); if (c) c.onclick = function () { comp.editIdx = null; renderComp(); };
@@ -1957,7 +1960,7 @@
         $("cCopy").onclick = function () {
             var link = location.origin + "/icerikler/ev-yarismasi?" + (comp && comp.watch ? "izle=" : "ev=") + (comp && comp.code);
             var done = function () { $("cCopy").textContent = "Kopyalandı ✓"; setTimeout(function () { $("cCopy").textContent = "🔗 Davet bağlantısı"; }, 1500); };
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, function () {}); else prompt("Bağlantı:", link);
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, function () {}); else RADialog.copy("Bağlantı:", link);
         };
         ["akPad", "akMini"].forEach(function (id) {
             var el = $(id);

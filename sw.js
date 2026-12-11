@@ -7,7 +7,7 @@
    Güncelleme yayınlarken sürüm numarası (?v=… ve burası) birlikte artırılır. /version.json elle değişmez:
    GitHub Pages her yayında commit kimliğini yazar; açık kalan sayfalar buna bakıp bir kez yenilenir
    (js/common.js "YENİ SÜRÜM KONTROLÜ"). */
-var VERSION = "ra-20270181";
+var VERSION = "ra-20270182";
 var PRECACHE = [
     "/",
     "/icerikler.html",
@@ -49,10 +49,10 @@ var PRECACHE = [
     "/js/pll-rehber.js?v=20261206d",
     "/js/oll-rehber.js?v=20261206d",
     "/js/rg-tabs.js?v=20261206d",
-    "/js/recog-trainer.js?v=20261206c",
+    "/js/recog-trainer.js?v=20270143",
     "/styles/common.css?v=20270141",
-    "/js/i18n.js?v=20270141",
-    "/js/common.js?v=20261208c",
+    "/js/i18n.js?v=20270143",
+    "/js/common.js?v=20270143",
     "/js/ra-icons.js?v=20270141",
     "/js/custom-algs.js?v=20270141",
     "/darkmode.js",

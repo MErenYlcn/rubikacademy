@@ -235,8 +235,9 @@
     document.getElementById("rcWhy").addEventListener("click", function (e) { if (answered && !document.getElementById("rcReveal").classList.contains("show") && !e.target.closest("a")) next(); });
     document.addEventListener("keydown", function (e) { if (!document.getElementById("toolRecog").hidden && answered && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); next(); } });
     document.getElementById("rcReset").addEventListener("click", function () {
-        if (!confirm(T("reset_confirm", "Tanıma istatistikleri silinsin mi?"))) return;
-        stats = { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; save(); renderStats(); renderKats();
+        window.RADialog.confirm(T("reset_confirm", "Tanıma istatistikleri silinsin mi?"), { danger: true }).then(function (y) {
+            if (y) { stats = { n: 0, ok: 0, sum: 0, streak: 0, cases: {} }; save(); renderStats(); renderKats(); }
+        });
     });
     function onLang() { if (DATA) { renderStats(); renderModes(); } }
     function start() {

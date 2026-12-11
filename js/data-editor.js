@@ -64,22 +64,28 @@
         if (b.dataset.tab) { tab = b.dataset.tab; render(); return; }
         if (b.closest("summary")) e.preventDefault();
         if (b.dataset.trSet) {
-            if (!confirm(setName(b.dataset.trSet) + " antrenör istatistikleri silinsin mi?")) return;
-            var st = get("trainer-stats-v1"); delete st[b.dataset.trSet]; put("trainer-stats-v1", st); render(); say("Silindi ✓");
+            window.RADialog.confirm(setName(b.dataset.trSet) + " antrenör istatistikleri silinsin mi?", { ok: "Sil", danger: true }).then(function (y) {
+                if (!y) return;
+                var st = get("trainer-stats-v1"); delete st[b.dataset.trSet]; put("trainer-stats-v1", st); render(); say("Silindi ✓");
+            });
         } else if (b.dataset.trCase) {
             var p = b.dataset.trCase.split("|"), st2 = get("trainer-stats-v1");
             if (st2[p[0]]) { delete st2[p[0]][p.slice(1).join("|")]; if (!Object.keys(st2[p[0]]).length) delete st2[p[0]]; }
             put("trainer-stats-v1", st2); render(); say("Silindi ✓");
         } else if (b.dataset.daily) {
             var k = b.dataset.daily, d = k.split(":")[0];
-            if (!confirm(d + " günlük sonucu silinsin mi? Sıralamadaki girdisi de kaldırılır.")) return;
+            window.RADialog.confirm(d + " günlük sonucu silinsin mi? Sıralamadaki girdisi de kaldırılır.", { ok: "Sil", danger: true }).then(function (y) {
+            if (!y) return;
             var res = get("daily-results-v1"); delete res[k]; put("daily-results-v1", res);
             var sent = get("daily-sent-v1"); if (sent[d]) { delete sent[d]; put("daily-sent-v1", sent); }
             render();
             Promise.resolve(store.deleteDaily ? store.deleteDaily(d) : true).then(function (ok) { say(ok === false ? "Sıralama girdisi silinemedi." : "Silindi ✓", ok === false); }, function () { say("Sıralama girdisi silinemedi.", 1); });
+            });
         } else if (b.dataset.algSet) {
-            if (!confirm(setName(b.dataset.algSet.replace("algo-progress-", "")) + " işaretleri temizlensin mi?")) return;
-            put(b.dataset.algSet, {}); render(); say("Temizlendi ✓");
+            window.RADialog.confirm(setName(b.dataset.algSet.replace("algo-progress-", "")) + " işaretleri temizlensin mi?", { ok: "Temizle", danger: true }).then(function (y) {
+                if (!y) return;
+                put(b.dataset.algSet, {}); render(); say("Temizlendi ✓");
+            });
         }
     });
     root.addEventListener("change", function (e) {

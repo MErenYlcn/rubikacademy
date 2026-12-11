@@ -107,8 +107,8 @@
                 return window.GanBT.connectSmartCube(function (device, fallback) {
                     var saved = savedMacs()[(device && device.name) || "?"];
                     if (!fallback) return Promise.resolve(saved || null);
-                    var v = prompt("Küpün MAC adresini yaz (ör. AB:12:CD:34:EF:56). Bulmak için Çözüm Analizi sayfasındaki yardıma bak.", saved || "");
-                    return Promise.resolve(v ? v.trim().toUpperCase() : null);
+                    return window.RADialog.prompt("Küpün MAC adresini yaz (ör. AB:12:CD:34:EF:56). Bulmak için Çözüm Analizi sayfasındaki yardıma bak.", saved || "", { ok: "Bağlan", placeholder: "AB:12:CD:34:EF:56" })
+                        .then(function (v) { return v ? v.trim().toUpperCase() : null; });
                 });
             }).then(function (c) {
                 conn = c; cube = newCube(); known = false;

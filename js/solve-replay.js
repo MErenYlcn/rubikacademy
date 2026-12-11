@@ -91,8 +91,8 @@
     function share(r, btn) {
         var url = link(r), done = function () { if (btn) { var t0 = btn.textContent; btn.textContent = "Bağlantı kopyalandı ✓"; setTimeout(function () { btn.textContent = t0; }, 1800); } };
         if (navigator.share) { navigator.share({ title: "Çözümüm · " + fmt(r.t), url: url }).catch(function () {}); return; }
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { prompt("Bağlantı:", url); });
-        else prompt("Bağlantı:", url);
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.RADialog.copy("Bağlantı:", url); });
+        else window.RADialog.copy("Bağlantı:", url);
     }
     var modal = null, player = null;
     function open(r) {

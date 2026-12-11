@@ -11969,7 +11969,7 @@ alg5: {
    yüklenir; Türkçe kullanıcılar bu dosyayı hiç indirmez.
 ========================================================= */
 SITE_I18N.text = SITE_I18N.text || {};
-SITE_I18N.textVersion = "20270144";
+SITE_I18N.textVersion = "20270145";
 (function () {
     var l = "tr";
     try { l = localStorage.getItem("site-lang") || "tr"; } catch (e) {}

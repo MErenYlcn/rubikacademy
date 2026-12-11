@@ -186,7 +186,7 @@
         var url = "https://rubikacademy.fun/icerikler/cekilis?id=" + encodeURIComponent(g.id), t = g.title + " — " + (g.prize || "") + " | Rubik Academy";
         if (navigator.share) { navigator.share({ title: t, text: "🎁 " + t, url: url }).catch(function () {}); return; }
         var ok = function () { if (btn) { var o = btn.innerHTML; btn.innerHTML = "✓ Bağlantı kopyalandı"; setTimeout(function () { btn.innerHTML = o; }, 1800); } };
-        try { navigator.clipboard.writeText(url).then(ok, function () { prompt("Bağlantı:", url); }); } catch (e) { prompt("Bağlantı:", url); }
+        try { navigator.clipboard.writeText(url).then(ok, function () { window.RADialog.copy("Bağlantı:", url); }); } catch (e) { window.RADialog.copy("Bağlantı:", url); }
     }
 
     /* ---------- liste ---------- */
@@ -239,7 +239,7 @@
             b.onclick = function (e) {
                 e.preventDefault(); e.stopPropagation(); b.disabled = true;
                 var g = S.list.filter(function (x) { return x.id === b.getAttribute("data-pin"); })[0]; if (!g) return;
-                patch("/giveaways/" + g.id, { pin: g.pin ? 0 : Date.now() }).then(function (r) { if (!r.ok) throw 0; return loadList(); }).catch(function () { b.disabled = false; alert("Sabitlenemedi."); });
+                patch("/giveaways/" + g.id, { pin: g.pin ? 0 : Date.now() }).then(function (r) { if (!r.ok) throw 0; return loadList(); }).catch(function () { b.disabled = false; window.RADialog.alert("Sabitlenemedi."); });
             };
         });
     }
@@ -260,9 +260,9 @@
             box.insertBefore(d, box.firstChild);
             Array.prototype.forEach.call(d.querySelectorAll("[data-restore]"), function (btn) {
                 btn.onclick = function () {
-                    var g = del.filter(function (x) { return x.id === btn.getAttribute("data-restore"); })[0]; if (!g || !confirm("“" + g.title + "” geri yüklensin mi?")) return;
+                    var g = del.filter(function (x) { return x.id === btn.getAttribute("data-restore"); })[0]; if (!g) return; window.RADialog.confirm("“" + g.title + "” geri yüklensin mi?", { ok: "Geri yükle" }).then(function (y) { if (!y) return;
                     btn.disabled = true; btn.textContent = "Yükleniyor…";
-                    restoreGw(g).then(function () { openOne(g.id); }, function () { btn.disabled = false; btn.textContent = "↩ Geri yükle"; alert("Geri yüklenemedi. Tekrar dene."); });
+                    restoreGw(g).then(function () { openOne(g.id); }, function () { btn.disabled = false; btn.textContent = "↩ Geri yükle"; window.RADialog.alert("Geri yüklenemedi. Tekrar dene."); }); });
                 };
             });
         });
@@ -311,14 +311,14 @@
                 l.forEach(function (y, k) { if (y.uid === x.uid && k !== i) dup = k; });
                 if (dup >= 0) { m.textContent = x.name + " zaten " + (dup + 1) + ". kazanan. Önce onu değiştir ya da kaldır."; m.className = "gw-msg bad"; return; }
                 if (l[i] && l[i].uid === x.uid) { m.textContent = x.name + " zaten " + (i + 1) + ". kazanan."; m.className = "gw-msg bad"; return; }
-                if (!confirm((i + 1) + ". kazanan “" + x.name + "” olarak kaydedilsin mi?" + (l[i] ? "\n(" + l[i].name + " kazananlardan çıkar)" : ""))) return;
+                window.RADialog.confirm((i + 1) + ". kazanan “" + x.name + "” olarak kaydedilsin mi?" + (l[i] ? "\n(" + l[i].name + " kazananlardan çıkar)" : ""), { ok: "Kaydet" }).then(function (y) { if (!y) return;
                 var xs = xList(gg).filter(function (q) { return q.uid !== x.uid; });
                 if (i < l.length) l[i] = { uid: x.uid, name: x.name }; else l.push({ uid: x.uid, name: x.name });
                 b.disabled = true; m.textContent = ""; m.className = "gw-msg";
                 saveWins(gg, l, xs, x).then(function () { b.disabled = false; });
-                return;
+                return; });
             }
-            if (!confirm("Kazanan “" + x.name + "” olarak kaydedilsin mi?\nÇekiliş saati: " + ($("gwWAt") && $("gwWAt").value ? new Date($("gwWAt").value).toLocaleString("tr-TR") : "şimdi"))) return;
+            window.RADialog.confirm("Kazanan “" + x.name + "” olarak kaydedilsin mi?\nÇekiliş saati: " + ($("gwWAt") && $("gwWAt").value ? new Date($("gwWAt").value).toLocaleString("tr-TR") : "şimdi"), { ok: "Kaydet" }).then(function (y) { if (!y) return;
             b.disabled = true;
             var at = $("gwWAt") && $("gwWAt").value ? new Date($("gwWAt").value).getTime() : Date.now();
             if (!at || at > Date.now() + 60000) { m.textContent = "Geçerli bir çekiliş saati seç (gelecekte olamaz)."; m.className = "gw-msg bad"; b.disabled = false; return; }
@@ -327,7 +327,7 @@
                 if (!r.ok) throw 0;
                 if (!isM(x.uid)) patch("/users/" + x.uid + "/notifications/" + newId(), { text: "🎉 Tebrikler! “" + g.title + "” çekilişinin kazananı sensin. Ödül için çekiliş sayfasını aç: rubikacademy.fun/icerikler/cekilis?id=" + g.id, ts: Date.now(), pushed: false }).catch(function () {});
                 return fetchOne(g.id).then(function () { renderOne(); });
-            }).catch(function () { b.disabled = false; m.textContent = "Kaydedilemedi, tekrar dene."; m.className = "gw-msg bad"; });
+            }).catch(function () { b.disabled = false; m.textContent = "Kaydedilemedi, tekrar dene."; m.className = "gw-msg bad"; }); });
         };
     }
 
@@ -416,14 +416,13 @@
     }
     function banUser(x) {
         if (!S.mgr || !x || isM(x.uid)) return;
-        var why = prompt((x.name || "Bu kişi") + " tüm çekilişlerden kalıcı olarak banlansın mı?\n\nBanlı kişi yeni çekilişlere katılamaz ve bu çekilişten çıkarılır.\nİstersen nedenini yaz (isteğe bağlı):", "");
-        if (why === null) return;
+        window.RADialog.prompt((x.name || "Bu kişi") + " tüm çekilişlerden kalıcı olarak banlansın mı?\n\nBanlı kişi yeni çekilişlere katılamaz ve bu çekilişten çıkarılır.\nİstersen nedenini yaz (isteğe bağlı):", "", { ok: "Banla", danger: true, placeholder: "Neden (isteğe bağlı)" }).then(function (why) { if (why === null) return;
         var o = { name: String(x.name || "Cuber").slice(0, 40), why: String(why).slice(0, 200), by: (me() || {}).uid || "", d: devOf(x).slice(0, 40), f: fpOf(x).slice(0, 40) };
         req("/gwban/" + x.uid, { method: "PATCH", body: JSON.stringify({ fields: Object.assign(enc(o), { ts: { timestampValue: new Date().toISOString() } }) }) }).then(function (r) {
             if (!r.ok) throw 0;
             S.bans = S.bans || {}; S.bans[x.uid] = Object.assign({ id: x.uid, ts: Date.now() }, o);
             removeMany([x.uid]); msg("⛔ " + o.name + " kalıcı olarak banlandı.");
-        }).catch(function () { alert("Banlanamadı."); });
+        }).catch(function () { window.RADialog.alert("Banlanamadı."); }); });
     }
     function unban(uid) {
         return req("/gwban/" + uid, { method: "DELETE" }).then(function (r) { if (!r.ok) throw 0; if (S.bans) delete S.bans[uid]; });
@@ -438,8 +437,8 @@
         if ($("gwAskNo")) $("gwAskNo").hidden = true;
         Array.prototype.forEach.call(m.querySelectorAll("[data-unban]"), function (b) {
             b.onclick = function () {
-                var k = b.getAttribute("data-unban"); if (!confirm(((B[k] || {}).name || "Bu kişi") + " için ban kaldırılsın mı?")) return;
-                b.disabled = true; unban(k).then(function () { var r = b.closest(".gw-ban"); if (r) r.remove(); paintCheck(); }, function () { b.disabled = false; alert("Kaldırılamadı."); });
+                var k = b.getAttribute("data-unban"); window.RADialog.confirm(((B[k] || {}).name || "Bu kişi") + " için ban kaldırılsın mı?", { ok: "Banı kaldır" }).then(function (y) { if (!y) return;
+                b.disabled = true; unban(k).then(function () { var r = b.closest(".gw-ban"); if (r) r.remove(); paintCheck(); }, function () { b.disabled = false; window.RADialog.alert("Kaldırılamadı."); }); });
             };
         });
     }
@@ -470,14 +469,14 @@
     // onay/ret kaldırılır: kişi yeniden "bekliyor" olur
     function clearRev(uid) {
         S.rev = S.rev || {}; var old = S.rev[uid]; delete S.rev[uid];
-        return req("/giveaways/" + S.g.id + "/rev/" + uid, { method: "DELETE" }).then(function (r) { if (!r.ok) throw 0; syncBw(uid); }).catch(function () { S.rev[uid] = old; alert("Geri alınamadı."); paintCheck(); });
+        return req("/giveaways/" + S.g.id + "/rev/" + uid, { method: "DELETE" }).then(function (r) { if (!r.ok) throw 0; syncBw(uid); }).catch(function () { S.rev[uid] = old; window.RADialog.alert("Geri alınamadı."); paintCheck(); });
     }
     function setRevF(uid, k, v) {
         // görseller incelemeden sonra değiştiyse eski kararın diğer yarısı da silinir (yeniden incelensin)
         var stale = changedAfter(uid), others = ["v", "b", "b2"].filter(function (x) { return x !== k; });
         S.rev = S.rev || {}; var old = S.rev[uid]; S.rev[uid] = Object.assign({}, old || {}); S.rev[uid][k] = v; S.rev[uid].ts = Date.now(); if (stale) others.forEach(function (x) { delete S.rev[uid][x]; });
         var o = { ts: Date.now() }; o[k] = v;
-        var pr = req("/giveaways/" + S.g.id + "/rev/" + uid + "?" + mask(o) + (stale ? others.map(function (x) { return "&updateMask.fieldPaths=" + x; }).join("") : ""), { method: "PATCH", body: JSON.stringify({ fields: enc(o) }) }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { S.rev[uid] = old; alert("Kaydedilemedi, tekrar dene."); paintCheck(); });
+        var pr = req("/giveaways/" + S.g.id + "/rev/" + uid + "?" + mask(o) + (stale ? others.map(function (x) { return "&updateMask.fieldPaths=" + x; }).join("") : ""), { method: "PATCH", body: JSON.stringify({ fields: enc(o) }) }).then(function (r) { if (!r.ok) throw 0; }).catch(function () { S.rev[uid] = old; window.RADialog.alert("Kaydedilemedi, tekrar dene."); paintCheck(); });
         pr.then(function () { syncBw(uid); }); return pr;
     }
     function listEntries(id) {
@@ -742,7 +741,7 @@
             if (!r.ok) throw new Error(r.status);
             if (notify && !isM(notify.uid)) patch("/users/" + notify.uid + "/notifications/" + newId(), { text: "🎉 Tebrikler! “" + g.title + "” çekilişinin kazananlarından birisin. Ödül için çekiliş sayfasını aç: rubikacademy.fun/icerikler/cekilis?id=" + g.id, ts: Date.now(), pushed: false }).catch(function () {});
             return fetchOne(g.id).then(function () { renderOne(); msg("Kazananlar güncellendi ✓"); });
-        }, function (e) { S.busy = false; throw e; }).catch(function () { alert("Kaydedilemedi, tekrar dene."); });
+        }, function (e) { S.busy = false; throw e; }).catch(function () { window.RADialog.alert("Kaydedilemedi, tekrar dene."); });
     }
     function bindWins(g) {
         if (!S.mgr) return;
@@ -783,8 +782,8 @@
         Array.prototype.forEach.call(root.querySelectorAll("[data-xdel]"), function (b) {
             b.onclick = function () {
                 var x = xList(g), k = +b.getAttribute("data-xdel"), y = x[k]; if (!y) return;
-                if (!confirm(y.name + " onaylamayanlar listesinden silinsin mi? Sonraki çekilişlerde yeniden çekilebilir.")) return;
-                x.splice(k, 1); saveWins(g, winList(g), x);
+                window.RADialog.confirm(y.name + " onaylamayanlar listesinden silinsin mi? Sonraki çekilişlerde yeniden çekilebilir.", { ok: "Sil", danger: true }).then(function (ok) { if (!ok) return;
+                x.splice(k, 1); saveWins(g, winList(g), x); });
             };
         });
         Array.prototype.forEach.call(root.querySelectorAll("[data-xwin]"), function (b) {
@@ -792,7 +791,7 @@
                 var x = xList(g), k = +b.getAttribute("data-xwin"), y = x[k], l = winList(g), p = phase(g); if (!y) return;
                 // şu anki kazanan henüz onaylamadıysa onun yerine geçer; onaylıysa ve yer varsa sıraya eklenir
                 var replace = l.length && l[l.length - 1].cur && (p === "drawn" || p === "expired");
-                if (!replace && l.length >= nwOf(g)) { alert("Kazanan sayısı dolu (" + nwOf(g) + "). Önce bir kazananı kaldır ya da Düzenle'den kazanan sayısını artır."); return; }
+                if (!replace && l.length >= nwOf(g)) { window.RADialog.alert("Kazanan sayısı dolu (" + nwOf(g) + "). Önce bir kazananı kaldır ya da Düzenle'den kazanan sayısını artır."); return; }
                 askBox("🏆 " + y.name + " kazanan yapılsın mı?", '<p>' + (replace ? esc(g.wName) + " yerine geçer (o henüz onaylamadı ve onaylamayanlara eklenir)." : "Kazananlar listesine eklenir.") + ' Onaylanmış sayılır, kişiye bildirim gider.</p>', "Kazanan yap").then(function (ok) {
                     if (!ok) return;
                     x.splice(k, 1);
@@ -1056,12 +1055,12 @@
         }).catch(function (e) { b.disabled = false; msg(String(e.message) === "403" ? "Kaydedilemedi: kayıtlar kapanmış olabilir." : "Kaydedilemedi, tekrar dene.", 1); });
     }
     function leave() {
-        var u = me(), g = S.g; if (!u || !g || !confirm("Çekiliş katılımın geri alınsın mı?")) return;
+        var u = me(), g = S.g; if (!u || !g) return; window.RADialog.confirm("Çekiliş katılımın geri alınsın mı?", { ok: "Geri al", danger: true }).then(function (y) { if (!y) return;
         req("/giveaways/" + g.id + "/e/" + u.uid, { method: "DELETE" }).then(function (r) {
             if (!r.ok) throw new Error(r.status);
             if (g.yt) req("/giveaways/" + g.id + "/proof/" + u.uid, { method: "DELETE" }).catch(function () {});
             S.joined = false; S.count = Math.max(0, S.count - 1); forget(g); renderOne();
-        }).catch(function () { msg("Geri alınamadı.", 1); });
+        }).catch(function () { msg("Geri alınamadı.", 1); }); });
     }
 
     /* ---------- kazanan: 2 dakikalık onay + teslimat bilgileri ---------- */
@@ -1239,28 +1238,28 @@
         bindWinEd(g);
         $("gwPin").onclick = function () {
             var b = this; b.disabled = true;
-            patch("/giveaways/" + g.id, { pin: g.pin ? 0 : Date.now() }).then(function (r) { if (!r.ok) throw 0; return fetchOne(g.id).then(renderOne); }).catch(function () { b.disabled = false; alert("Sabitlenemedi."); });
+            patch("/giveaways/" + g.id, { pin: g.pin ? 0 : Date.now() }).then(function (r) { if (!r.ok) throw 0; return fetchOne(g.id).then(renderOne); }).catch(function () { b.disabled = false; window.RADialog.alert("Sabitlenemedi."); });
         };
         $("gwEditGw").onclick = editGw;
         if ($("gwClose")) $("gwClose").onclick = function () {
             var b = this, reopen = early;
-            if (reopen && natClose <= Date.now()) { alert("Normal kapanış saati geçmiş; yeniden açılamaz."); return; }
+            if (reopen && natClose <= Date.now()) { window.RADialog.alert("Normal kapanış saati geçmiş; yeniden açılamaz."); return; }
             askBox(reopen ? "🔓 Katılım yeniden açılsın mı?" : "🔒 Katılım şimdi kapatılsın mı?", '<p>' + (reopen ? "Kayıtlar normal kapanış saatine kadar yeniden açılır." : "Bundan sonra kimse katılamaz. Katılmış olanlar çekilişte kalır; istersen hemen <b>Şimdi çek</b>e basabilirsin.") + '</p>', reopen ? "Yeniden aç" : "Katılımı kapat", !reopen).then(function (ok) {
                 if (!ok) return; b.disabled = true;
                 patch("/giveaways/" + g.id, { closeAt: reopen ? natClose : Date.now() }).then(function (r) { if (!r.ok) throw 0; return fetchOne(g.id).then(function () { renderOne(); schedule(); }); })
-                    .catch(function () { b.disabled = false; alert(reopen ? "Yeniden açılamadı, tekrar dene." : "Kapatılamadı, tekrar dene."); });
+                    .catch(function () { b.disabled = false; window.RADialog.alert(reopen ? "Yeniden açılamadı, tekrar dene." : "Kapatılamadı, tekrar dene."); });
             });
         };
         $("gwLink").onclick = function () {
             var u = "https://rubikacademy.fun/icerikler/cekilis?id=" + encodeURIComponent(g.id), b = this;
             var ok = function () { var sp = b.lastElementChild; sp.innerHTML = 'Kopyalandı<small>' + esc(u.replace("https://", "")) + '</small>'; b.classList.add("on"); setTimeout(function () { b.classList.remove("on"); sp.innerHTML = 'Bağlantıyı kopyala<small>Paylaşmak için</small>'; }, 2500); };
-            try { navigator.clipboard.writeText(u).then(ok, function () { prompt("Bağlantı:", u); }); } catch (e) { prompt("Bağlantı:", u); }
+            try { navigator.clipboard.writeText(u).then(ok, function () { window.RADialog.copy("Bağlantı:", u); }); } catch (e) { window.RADialog.copy("Bağlantı:", u); }
         };
         bindDraw(g);
         checkPeople();
         $("gwDel").onclick = function () {
-            if (!confirm("Çekiliş silinsin mi? Bu geri alınamaz.")) return;
-            req("/giveaways/" + g.id, { method: "DELETE" }).then(function (r) { if (r.ok) backToList(); else alert("Silinemedi."); });
+            window.RADialog.confirm("Çekiliş silinsin mi? Bu geri alınamaz.", { ok: "Sil", danger: true }).then(function (y) { if (!y) return;
+            req("/giveaways/" + g.id, { method: "DELETE" }).then(function (r) { if (r.ok) backToList(); else window.RADialog.alert("Silinemedi."); }); });
         };
         if ($("gwClaim")) $("gwClaim").textContent = "";
         loadPrevClaims(g);
@@ -1292,7 +1291,7 @@
     function addManual(g, uid, nm) {
         nm = String(nm || "").trim().slice(0, 24); var x2 = $("gwMX2").checked, b = $("gwMBtn"), m = $("gwMMsg");
         if (!nm) return;
-        if (!uid && (S.entries || []).some(function (y) { return String(y.name).toLocaleLowerCase("tr") === nm.toLocaleLowerCase("tr"); }) && !confirm("“" + nm + "” adında biri zaten var. Yine de eklensin mi?")) return;
+        (!uid && (S.entries || []).some(function (y) { return String(y.name).toLocaleLowerCase("tr") === nm.toLocaleLowerCase("tr"); }) ? window.RADialog.confirm("“" + nm + "” adında biri zaten var. Yine de eklensin mi?", { ok: "Ekle" }) : Promise.resolve(true)).then(function (ok) { if (!ok) return;
         var id = uid || "m_" + newId(); b.disabled = true; m.textContent = ""; m.className = "gw-msg";
         var w = { writes: [
             { update: { name: docName("/giveaways/" + g.id + "/e/" + id), fields: { name: { stringValue: nm }, m: { booleanValue: true }, x2: { booleanValue: x2 } } }, updateTransforms: [{ fieldPath: "ts", setToServerValue: "REQUEST_TIME" }], currentDocument: { exists: false } },
@@ -1306,7 +1305,7 @@
             m.textContent = "✓ " + nm + " eklendi" + (x2 ? " (×2)" : ""); m.className = "gw-msg";
             if ($("gwPplN")) $("gwPplN").textContent = S.count;
             paintCheck(); loadPeople();
-        }).catch(function (e) { b.disabled = false; m.textContent = String(e && e.message) === "403" ? "Eklenemedi: yetki yok." : String(e && e.message) === "400" || String(e && e.message) === "409" ? "Bu kişi zaten katılıyor." : "Eklenemedi, tekrar dene."; m.className = "gw-msg bad"; });
+        }).catch(function (e) { b.disabled = false; m.textContent = String(e && e.message) === "403" ? "Eklenemedi: yetki yok." : String(e && e.message) === "400" || String(e && e.message) === "409" ? "Bu kişi zaten katılıyor." : "Eklenemedi, tekrar dene."; m.className = "gw-msg bad"; }); });
     }
     // birden çok kazananlı çekilişte önceki kazananların gönderdiği bilgiler (yönetici)
     function claimRows(g, o) {
@@ -1336,13 +1335,13 @@
                     (isM(x.uid) ? '' : '<a class="btn sm" href="/icerikler/profil?u=' + encodeURIComponent(x.uid) + '" target="_blank" rel="noopener">Profil ↗</a>') + '</div></details>';
             }).join("");
             Array.prototype.forEach.call(b.querySelectorAll("[data-pccopy]"), function (e) {
-                e.onclick = function () { var t = all[+e.getAttribute("data-pccopy")].map(function (x) { return x[0] + ": " + (x[1] || "-"); }).join("\n"); try { navigator.clipboard.writeText(t); e.textContent = "Kopyalandı ✓"; } catch (er) { prompt("Bilgiler:", t); } };
+                e.onclick = function () { var t = all[+e.getAttribute("data-pccopy")].map(function (x) { return x[0] + ": " + (x[1] || "-"); }).join("\n"); try { navigator.clipboard.writeText(t).then(function () { e.textContent = "Kopyalandı ✓"; }, function () { window.RADialog.copy("Bilgiler:", t); }); } catch (er) { window.RADialog.copy("Bilgiler:", t); } };
             });
             Array.prototype.forEach.call(b.querySelectorAll("[data-pcre]"), function (e) {
                 e.onclick = function () {
                     var i = +e.getAttribute("data-pcre"), x = pw[i]; if (!x) return;
-                    if (!confirm((many ? (i + 1) + ". kazanan " : "") + x.name + " çıkarılıp yerine rastgele yeni bir kişi çekilsin mi?\n" + x.name + " tekrar çekilmez.")) return;
-                    if (x.cur) draw(true); else draw("slot", i);
+                    window.RADialog.confirm((many ? (i + 1) + ". kazanan " : "") + x.name + " çıkarılıp yerine rastgele yeni bir kişi çekilsin mi?\n" + x.name + " tekrar çekilmez.", { ok: "Yeniden çek", danger: true }).then(function (y) { if (!y) return;
+                    if (x.cur) draw(true); else draw("slot", i); });
                 };
             });
         });
@@ -1363,11 +1362,11 @@
         modal('<div id="gwDrawWait" style="text-align:center"><div class="gw-confetti">⏳</div><h3>Çekiliş yapılıyor…</h3><p>Veritabanı şu an yoğun; otomatik olarak tekrar deneniyor. Bu 1 dakikayı bulabilir. <b>Sayfayı kapatma, tekrar basma.</b></p><p class="gw-note" id="gwDrawTry"></p></div>');
         var waitT0 = Date.now(), waitT = setInterval(function () { var e = $("gwDrawTry"); if (!e) return clearInterval(waitT); e.textContent = Math.round((Date.now() - waitT0) / 1000) + " sn"; }, 1000);
         var unwait = function () { clearInterval(waitT); if ($("gwDrawWait")) closeModal(); };
-        var fail = function () { unwait(); alert("Veritabanı şu an çok yoğun (kota sınırı), çekiliş yapılamadı. Hiçbir şey değişmedi; birkaç saniye sonra tekrar dene."); };
+        var fail = function () { unwait(); window.RADialog.alert("Veritabanı şu an çok yoğun (kota sınırı), çekiliş yapılamadı. Hiçbir şey değişmedi; birkaç saniye sonra tekrar dene."); };
         listEntries(g.id).then(function (l) {
             S.entries = l;
             // katılan yokken çekiliş yapılmaz: hiçbir şey yazmadan uyar
-            if (!l.length) { unwait(); alert("Henüz katılan yok, çekiliş yapılamaz."); return; }
+            if (!l.length) { unwait(); window.RADialog.alert("Henüz katılan yok, çekiliş yapılamaz."); return; }
             // x: onaylamayan / iptal edilen kazananlar ("uid|isim,uid|isim"), tekrar çekilmezler
             var skip = String(g.x || "").split(",").filter(Boolean);
             if (redo === true && g.w) skip.push(g.w + "|" + String(g.wName || "").replace(/[,|]/g, " ").slice(0, 24));
@@ -1392,11 +1391,11 @@
                 pool = pool.filter(function (x) { return !(S.bans || {})[x.uid]; });
                 // WhatsApp topluluğu bonusu: onaylı her topluluk +1 (biri 2×, ikisi 3×); site sahibinin ×2'si de +1 (en çok 3×)
                 pool = pool.reduce(function (a, x) { for (var k = weightOf(x, rv); k > 0; k--) a.push(x); return a; }, []);
-                if (!pool.length && !redo) { unwait(); alert(g.yt ? "Onaylanmış katılımcı yok. Önce görselleri incele ve onayla." : "Çekilebilecek katılımcı yok."); return "stop"; }
+                if (!pool.length && !redo) { unwait(); window.RADialog.alert(g.yt ? "Onaylanmış katılımcı yok. Önce görselleri incele ve onayla." : "Çekilebilecek katılımcı yok."); return "stop"; }
                 return pick();
             }).then(function (w) {
                 if (w === "stop") return;
-                if (!w && (redo === "next" || redo === "slot")) { unwait(); alert("Çekilebilecek başka katılımcı kalmadı."); return; }
+                if (!w && (redo === "next" || redo === "slot")) { unwait(); window.RADialog.alert("Çekilebilecek başka katılımcı kalmadı."); return; }
                 var now = Date.now(), o;
                 // önceki bir kazananın yerine: sıra korunur, yeni kişi onaylı sayılır; şu anki kazanan değişmez
                 if (old) { var nl = prevW(g); nl[slot] = { uid: w.uid, name: w.name }; o = { wu: nl.map(function (y) { return y.uid; }).join(","), wl: nl.map(function (y) { return clean(y.name); }).join("|"), x: skip.join(",").slice(0, 20000) }; }
@@ -1410,7 +1409,7 @@
                 // aynı anda iki yöneticinin çekmesini önle: yazmadan hemen önce belge hâlâ aynı mı bak
                 return req("/giveaways/" + g.id).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
                     var cur = d ? dec(d) : null;
-                    if (!cur || cur.st !== g.st || (cur.w || "") !== (g.w || "") || (cur.wu || "") !== (g.wu || "")) { alert("Çekiliş bu arada başka bir yönetici tarafından değiştirilmiş; sayfa yenileniyor."); return { ok: true, skip: 1 }; }
+                    if (!cur || cur.st !== g.st || (cur.w || "") !== (g.w || "") || (cur.wu || "") !== (g.wu || "")) { window.RADialog.alert("Çekiliş bu arada başka bir yönetici tarafından değiştirilmiş; sayfa yenileniyor."); return { ok: true, skip: 1 }; }
                     // okuma ile yazma arasında başka biri (ikinci yönetici / onaylayan kazanan) değiştirdiyse yazma
                     return patch("/giveaways/" + g.id, o, d.updateTime ? "&currentDocument.updateTime=" + encodeURIComponent(d.updateTime) : "");
                 }).then(function (r) {
@@ -1827,14 +1826,14 @@
             b.onclick = function () {
                 var uid = b.getAttribute("data-x2"), x = l.filter(function (y) { return y.uid === uid; })[0]; if (!x) return;
                 var v = !x.x2; b.disabled = true;
-                patch("/giveaways/" + g.id + "/e/" + uid, { x2: v }, "&currentDocument.exists=true").then(function (r) { if (!r.ok) throw 0; x.x2 = v; paintCheck(); }).catch(function () { b.disabled = false; alert("Kaydedilemedi."); });
+                patch("/giveaways/" + g.id + "/e/" + uid, { x2: v }, "&currentDocument.exists=true").then(function (r) { if (!r.ok) throw 0; x.x2 = v; paintCheck(); }).catch(function () { b.disabled = false; window.RADialog.alert("Kaydedilemedi."); });
             };
         });
         Array.prototype.forEach.call(box.querySelectorAll("[data-oc]"), function (b) {
             b.onclick = function () {
                 var uid = b.getAttribute("data-oc"), x = l.filter(function (y) { return y.uid === uid; })[0]; if (!x) return;
                 var v = !x.oc; b.disabled = true;
-                patch("/giveaways/" + g.id + "/e/" + uid, { oc: v }, "&currentDocument.exists=true").then(function (r) { if (!r.ok) throw 0; x.oc = v; paintCheck(); }).catch(function () { b.disabled = false; alert("Kaydedilemedi."); });
+                patch("/giveaways/" + g.id + "/e/" + uid, { oc: v }, "&currentDocument.exists=true").then(function (r) { if (!r.ok) throw 0; x.oc = v; paintCheck(); }).catch(function () { b.disabled = false; window.RADialog.alert("Kaydedilemedi."); });
             };
         });
         Array.prototype.forEach.call(box.querySelectorAll("[data-rst]"), function (b) { b.onclick = function () { clearRev(b.getAttribute("data-rst")); paintCheck(); }; });
@@ -1852,7 +1851,7 @@
         Array.prototype.forEach.call(box.querySelectorAll("[data-out]"), function (b) {
             b.onclick = function () {
                 var uid = b.getAttribute("data-out"), x = l.filter(function (y) { return y.uid === uid; })[0];
-                if (confirm((x ? x.name : "Bu kişi") + " çekilişten çıkarılsın mı?")) removeMany([uid]);
+                window.RADialog.confirm((x ? x.name : "Bu kişi") + " çekilişten çıkarılsın mı?", { ok: "Çıkar", danger: true }).then(function (y) { if (y) removeMany([uid]); });
             };
         });
     }
@@ -1869,7 +1868,7 @@
         var hasWa = function (x) { return bonusUp(x) > 0; };
         var waPend = function (x) { return [0, 1].some(function (k) { return hasBk(x, k) && !revB(x.uid, BK[k]); }); };
         var pool = mode === "wa" ? l.filter(hasWa) : l;
-        if (!pool.length) { alert("WhatsApp görseli yükleyen kimse yok."); return; }
+        if (!pool.length) { window.RADialog.alert("WhatsApp görseli yükleyen kimse yok."); return; }
         var isPend = function (x) { return mode === "wa" ? waPend(x) : mode === "yt" ? !revOf(x.uid) : !revOf(x.uid) || waPend(x); };
         var newest = function (a, b) { return (changedAfter(b.uid) ? 1 : 0) - (changedAfter(a.uid) ? 1 : 0) || (b.ts || 0) - (a.ts || 0); };
         var pend = pool.filter(isPend).sort(newest).map(function (x) { return x.uid; });
@@ -1922,7 +1921,7 @@
             };
             $("gwRvSkip").onclick = nextPerson;
             $("gwRvX").onclick = function () { closeModal(); paintCheck(); };
-            $("gwRvOut").onclick = function () { if (confirm(x.name + " çekilişten çıkarılsın mı?")) { closeModal(); removeMany([x.uid]); } };
+            $("gwRvOut").onclick = function () { window.RADialog.confirm(x.name + " çekilişten çıkarılsın mı?", { ok: "Çıkar", danger: true }).then(function (y) { if (y) { closeModal(); removeMany([x.uid]); } }); };
         }
         show();
     }
@@ -2019,7 +2018,7 @@
         var x0 = $(pre + "ImgX"); if (x0) x0.onclick = function () { st.file = ""; st.cleared = true; $(pre + "Img").value = ""; show(""); };
         $(pre + "File").onchange = function () {
             var f = this.files && this.files[0]; if (!f) return;
-            compressImg(f).then(function (d) { st.file = d; st.cleared = false; $(pre + "Img").value = ""; show(d); }, function (e) { alert(e.message); });
+            compressImg(f).then(function (d) { st.file = d; st.cleared = false; $(pre + "Img").value = ""; show(d); }, function (e) { window.RADialog.alert(e.message); });
         };
         $(pre + "Img").oninput = function () { var v = this.value.trim(); if (/^https:\/\/.+/.test(v)) { st.file = ""; st.cleared = false; show(v); } };
     }
@@ -2137,7 +2136,7 @@
             var test = $("gnTest").checked, close = test ? 0 : CLOSE[mode];
             var at = new Date($("gnAt").value).getTime(), img = $("gnImg") ? $("gnImg").value.trim() : "";
             if (!at || at <= Date.now() + 60000) { $("gnMsg").textContent = "En az 1 dakika sonrası için bir tarih seç."; return; }
-            if (!test && close && at - close < Date.now() && !confirm("Çekilişe 10 dakikadan az var: kayıtlar hemen kapalı olur. Yine de oluşturulsun mu?")) return;
+            (!test && close && at - close < Date.now() ? window.RADialog.confirm("Çekilişe 10 dakikadan az var: kayıtlar hemen kapalı olur. Yine de oluşturulsun mu?", { ok: "Oluştur" }) : Promise.resolve(true)).then(function (ok) { if (!ok) return;
             if (img && !/^https:\/\//.test(img)) { $("gnMsg").textContent = "Görsel bağlantısı https:// ile başlamalı."; return; }
             var ycs = [], bad = "";
             Array.prototype.forEach.call(document.querySelectorAll("#gwNew .gw-ych:not(.gw-wab)"), function (row) {
@@ -2153,14 +2152,14 @@
             var u = me(), id = newId(), o = { title: $("gnTitle").value.trim(), prize: $("gnPrize").value.trim(), desc: $("gnDesc") ? $("gnDesc").value.trim() : "", img: img || "/img/cekilis/" + pick + ".svg", drawAt: at, closeAt: at - close, host: u.uid, hName: myName(), st: "open", n: 0, x: "", ts: Date.now(), mode: mode, test: test, yt: yt, ytUrl: ytUrl, wa: wa.wa, waUrl: wa.waUrl };
             var ak = askFormRead("gn"); o.ask = ak.ask; o.askQ = ak.askQ;
             var nw = Math.round(+$("gnNw").value || 1); if (nw < 1 || nw > 20) { $("gnMsg").textContent = "Kazanan sayısı 1 ile 20 arasında olmalı."; return; } if (nw > 1) o.nw = nw;
-            var b = this.querySelector("button[type=submit]"); b.disabled = true;
+            var b = $("gwNew").querySelector("button[type=submit]"); b.disabled = true;
             patch("/giveaways/" + id, o, "&currentDocument.exists=false").then(function (r) {
                 b.disabled = false;
                 if (!r.ok) { $("gnMsg").textContent = "Oluşturulamadı (" + r.status + ")."; return; }
                 // dosyadan seçilen görsel: oluşturma kuralı yalnız kısa bağlantıya izin verdiği için hemen ardından eklenir
                 if (nim.file) return patch("/giveaways/" + id, { img: nim.file }).then(function () { openOne(id); }, function () { openOne(id); });
                 openOne(id);
-            }, function () { b.disabled = false; $("gnMsg").textContent = "Bağlantı hatası."; });
+            }, function () { b.disabled = false; $("gnMsg").textContent = "Bağlantı hatası."; }); });
         };
     }
 

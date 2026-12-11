@@ -937,9 +937,11 @@ html[dir="rtl"] .tr-go { transform: scaleX(-1); }
             }).join("") : '<p class="req-msg">Henüz istek yok.</p>');
             Array.prototype.forEach.call(box.querySelectorAll("[data-del]"), function (b) {
                 b.onclick = function () {
-                    if (!confirm("Bu istek silinsin mi?")) return; b.disabled = true;
-                    Account.token().then(function (t) { return fetch("https://firestore.googleapis.com/v1/" + l[+b.getAttribute("data-del")].name, { method: "DELETE", headers: { Authorization: "Bearer " + t } }); })
-                        .then(function (r) { if (!r.ok) throw 0; b.closest(".req-item").remove(); }).catch(function () { b.disabled = false; alert("Silinemedi."); });
+                    window.RADialog.confirm("Bu istek silinsin mi?", { ok: "Sil", danger: true }).then(function (y) {
+                        if (!y) return; b.disabled = true;
+                        Account.token().then(function (t) { return fetch("https://firestore.googleapis.com/v1/" + l[+b.getAttribute("data-del")].name, { method: "DELETE", headers: { Authorization: "Bearer " + t } }); })
+                            .then(function (r) { if (!r.ok) throw 0; b.closest(".req-item").remove(); }).catch(function () { b.disabled = false; window.RADialog.alert("Silinemedi."); });
+                    });
                 };
             });
         }).catch(function (e) { box.innerHTML = '<p class="req-msg err">İstekler yüklenemedi (' + esc(e && e.message) + ').</p>'; });
@@ -971,10 +973,10 @@ html[dir="rtl"] .tr-go { transform: scaleX(-1); }
 </footer>
 
 <script>var PAGE_ID = "algoritmalar";</script>
-<script src="/js/i18n.js?v=20270141"></script>
-<script src="/js/common.js?v=20261215b"></script>
+<script src="/js/i18n.js?v=20270143"></script>
+<script src="/js/common.js?v=20270143"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
-<script src="/js/account.js?v=20261210a"></script>
+<script src="/js/account.js?v=20270143"></script>
 
 
 

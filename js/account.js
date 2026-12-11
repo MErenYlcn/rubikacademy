@@ -629,8 +629,10 @@
             if (Date.now() - last < 4 * 60000) return m;
             var isG = u.providerData.some(function (p) { return p.providerId === "google.com"; });
             if (isG) return m.reauthenticateWithPopup(u, new m.GoogleAuthProvider()).then(function () { return m; });
-            var pw = window.prompt(t("pass")); if (!pw) throw new Error("reauth-cancelled");
-            return m.reauthenticateWithCredential(u, m.EmailAuthProvider.credential(u.email, pw)).then(function () { return m; });
+            return window.RADialog.prompt(t("pass"), "", { type: "password" }).then(function (pw) {
+                if (!pw) throw new Error("reauth-cancelled");
+                return m.reauthenticateWithCredential(u, m.EmailAuthProvider.credential(u.email, pw)).then(function () { return m; });
+            });
         }).then(function (m) {
             return Promise.all(["kv", "visits", "sessions", "notifications", "meta"].map(function (c) { return listPaths("/users/" + uid + "/" + c); }))
                 .then(function (lists) {
@@ -1301,7 +1303,7 @@
             return m.deleteUser(auth.currentUser).catch(function () { return m.signOut(auth); });
         }).catch(function () {}).then(function () {
             clearAccountLocal();
-            setTimeout(function () { alert("Hesabın yönetici tarafından silindi."); location.href = "/"; }, 200);
+            setTimeout(function () { window.RADialog.alert("Hesabın yönetici tarafından silindi.").then(function () { location.href = "/"; }); }, 200);
         });
     }
     // Hesap silinip oturum kendiliğinden kapandıysa (son giriş yapılan hesap bilgisi duruyor) kontrol et
@@ -1318,7 +1320,7 @@
             if (r === "silindi") { removedByAdmin(); return; }
             if (r !== "askida") return;
             signOut();
-            setTimeout(function () { alert("Hesabın yönetici tarafından askıya alındı. Bir hata olduğunu düşünüyorsan bizimle iletişime geç."); }, 300);
+            setTimeout(function () { window.RADialog.alert("Hesabın yönetici tarafından askıya alındı. Bir hata olduğunu düşünüyorsan bizimle iletişime geç."); }, 300);
         });
     }
 

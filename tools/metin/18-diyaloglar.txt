@@ -1,0 +1,78 @@
+# Site içi onay / bilgi pencereleri (RADialog) için düğme ve mesajlar
+
+= Kopyala
+en Copy
+fr Copier
+ru Копировать
+de Kopieren
+ar نسخ
+
+= Kopyalandı ✓
+en Copied ✓
+fr Copié ✓
+ru Скопировано ✓
+de Kopiert ✓
+ar تم النسخ ✓
+
+= Seçip kopyala
+en Select and copy
+fr Sélectionne et copie
+ru Выделите и скопируйте
+de Markieren und kopieren
+ar حدّد وانسخ
+
+= Hayır
+en No
+fr Non
+ru Нет
+de Nein
+ar لا
+
+= Sessize al
+en Silence
+fr Mettre en silencieux
+ru Без звука
+de Stumm schalten
+ar كتم الصوت
+
+= Temizle
+en Clear
+fr Effacer
+ru Очистить
+de Leeren
+ar مسح
+
+= Atla
+en Skip
+fr Passer
+ru Пропустить
+de Überspringen
+ar تخطٍّ
+
+= Sıfırla
+en Reset
+fr Réinitialiser
+ru Сбросить
+de Zurücksetzen
+ar إعادة تعيين
+
+= Yarışırken telefon sessize alınsın mı?
+en Silence your phone while competing?
+fr Mettre le téléphone en silencieux pendant la compétition ?
+ru Включить беззвучный режим во время соревнования?
+de Handy während des Wettkampfs stumm schalten?
+ar هل تريد كتم صوت الهاتف أثناء المنافسة؟
+
+= Tur sürerken aramalar ve bildirimler gelmez; yarışma bitince ya da uygulamadan çıkınca eski haline döner.
+en Calls and notifications are held during a round; everything goes back to normal when the competition ends or you leave the app.
+fr Pas d'appels ni de notifications pendant une manche ; tout revient à la normale à la fin de la compétition ou quand tu quittes l'application.
+ru Во время раунда звонки и уведомления не приходят; всё вернётся как было, когда соревнование закончится или вы выйдете из приложения.
+de Während einer Runde kommen keine Anrufe und Benachrichtigungen; nach dem Wettkampf oder beim Verlassen der App wird alles wiederhergestellt.
+ar لن تصلك المكالمات والإشعارات أثناء الجولة؛ ويعود كل شيء كما كان عند انتهاء المنافسة أو الخروج من التطبيق.
+
+= Açılan ekranda Rubik Academy'ye izin ver.
+en Allow Rubik Academy on the screen that opens.
+fr Autorise Rubik Academy sur l'écran qui s'ouvre.
+ru Разрешите Rubik Academy на открывшемся экране.
+de Erlaube Rubik Academy auf dem Bildschirm, der sich öffnet.
+ar اسمح لـ Rubik Academy في الشاشة التي ستُفتح.
