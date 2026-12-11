@@ -135,6 +135,35 @@
         }
         return model;
     }
+    /* Tutuş değişince (sarı üst <-> beyaz üst) aynı küp durumunu yeni çerçevede yaz: z2 döndürmesi,
+       konumlar (x, y, z) -> (-x, -y, z), renk adları U<->D, R<->L. */
+    function z2Model(m) {
+        var out = new Array(m.length);
+        for (var i = 0; i < m.length; i++) {
+            var s = STK[i];
+            out[INDEX[key([-s.p[0], -s.p[1], s.p[2]], [-s.n[0], -s.n[1], s.n[2]])]] = Z2[m[i]];
+        }
+        return out;
+    }
+    /* Modelden CrossSolver durumu: D yüzünün 4 kenarının (DR, DF, DL, DB) yeri ve yönü.
+       Kociemba sırası ve yönü: kenarın D (ya da U) rengi konumun ilk yüzündeyse yön 0. */
+    var EDGE_POS = ["UR", "UF", "UL", "UB", "DR", "DF", "DL", "DB", "FR", "FL", "BL", "BR"];
+    function crossFromModel(m) {
+        if (!m) return null;
+        var st = [];
+        for (var e = 0; e < 12; e++) {
+            var a = EDGE_POS[e][0], b = EDGE_POS[e][1], na = NORMALS[a], nb = NORMALS[b];
+            var p = [na[0] + nb[0], na[1] + nb[1], na[2] + nb[2]];
+            var ca = m[INDEX[key(p, na)]], cb = m[INDEX[key(p, nb)]];
+            var piece = ca === "D" ? cb : cb === "D" ? ca : null;
+            if (!piece) continue;
+            var k = "RFLB".indexOf(piece);
+            if (k < 0) return null;
+            st[k] = e * 2 + (ca === "D" ? 0 : 1);
+        }
+        for (var j = 0; j < 4; j++) if (st[j] == null) return null;
+        return st;
+    }
     function isSolved(model) {
         for (var i = 0; i < model.length; i++) if (model[i] !== STK[i].c) return false;
         return true;
@@ -497,6 +526,7 @@
         tooMany = false;
         todo = parseScramble(curScramble);
         total = todo.length;
+        holdFree = true;
         if (is222()) startTrack222();
         phase = "scrambling";
         renderScramble();
@@ -550,9 +580,35 @@
         }, delay);
     }
 
+    /* Cross / X-Cross: kişinin küpü sarı üstte mi beyaz üstte mi tuttuğu ilk karıştırma hamlesinden
+       anlaşılır; ayarlardan tutuş seçmek gerekmez. F ve B iki tutuşta da aynıdır, bu yüzden karar ilk
+       U/D/R/L hamlesinde verilir: hamle bu tutuşta beklenene uymuyor ama öbür tutuşta tam uyuyorsa
+       tutuş değiştirilir (antrenördeki ayar da güncellenir). */
+    var holdFree = false; // takip başladığından beri yalnız F/B hamlesi yapıldı: tutuş henüz belli değil
+    function isCrossSet() { return !!(current && (current.gen === "cross" || current.gen === "xcross")); }
+    function autoHold(raw, d) {
+        if (!holdFree || raw === "F" || raw === "B") return;
+        if (typeof window.trainerAutoHold !== "function" || !isCrossSet() || phase !== "scrambling" || mCands) return;
+        var want = todo[0];
+        if (!want || want.fix) return;
+        var alt = whiteTop() ? Z2[raw] : raw, cur = mapF(raw);
+        if (want.f === cur || want.f !== alt || !(want.q === 2 || want.q === d)) return;
+        model = z2Model(model);
+        window.trainerAutoHold(whiteTop() ? "y" : "w"); // BT_WHITE_TOP burada değişir
+        renderBar(); setHint("bt_hint_scramble");
+        if (!isCross()) return;
+        // Artı yeni çerçevede (öbür renk) yeniden hesaplanır; gerekirse karıştırmanın başına artıyı kuran giriş eklenir
+        var cs = window.CrossSolver ? crossFromModel(model) : null;
+        var same = cs && crossSt && cs.join() === crossSt.join();
+        crossSt = cs;
+        if (cs && !same) { crossPrefix(); startScrambleTracking(); }
+    }
+
     function onMove(face, dir) {
-        var f = mapF(FACES[face]);
         var d = dir === 0 ? 1 : 3;
+        if (modelKnown && applies()) autoHold(FACES[face], d);
+        if (FACES[face] !== "F" && FACES[face] !== "B") holdFree = false;
+        var f = mapF(FACES[face]);
         model = turn(model, f, d);
         if (mCands) mCands.forEach(function (c) { c.model = turn(c.model, f, d); });
         if (crossSt && window.CrossSolver) crossSt = CrossSolver.apply(crossSt, fmtMove(f, d));
@@ -816,7 +872,7 @@
                         // Küpün kendi bildirdiği durum: çözülmüş ya da (Roux) M katmanı kayık olabilir
                         if (fm) {
                             model = fm; modelKnown = true; mCands = null;
-                            crossSt = (window.CrossSolver && isSolved(fm)) ? CrossSolver.SOLVED : null;
+                            crossSt = window.CrossSolver ? crossFromModel(fm) : null;
                         }
                         pendingCheck = false;
                         if (state !== "running") window.btOnNewCase();

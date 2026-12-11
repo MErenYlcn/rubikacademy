@@ -1287,7 +1287,7 @@ body.th-in .puzzle-pick, body.th-in .setup-top { display: none; }
 
 <script src="/js/custom-algs.js?v=20270141"></script>
 <script src="/js/cross-solver.js?v=20270141"></script>
-<script src="/icerikler/algoritmalar/antrenor-bt.js?v=20261203e"></script>
+<script src="/icerikler/algoritmalar/antrenor-bt.js?v=20270182"></script>
 <script src="/js/pll-rehber.js?v=20261207p"></script>
 <script src="/js/rg-tabs.js?v=20261206d"></script>
 <script src="/js/oll-rehber.js?v=20261207c"></script>
@@ -2194,6 +2194,15 @@ function setTrainerHold(h) {
     if (current) document.getElementById("holdTip").textContent = T(holdTipKey());
     if (typeof btHoldChanged === "function") btHoldChanged();
 }
+// Bluetooth küp tutuşu kendisi anladığında (cross / X-Cross): kayıt ve görünüm güncellenir, küp durumu
+// antrenor-bt.js içinde zaten yeni çerçeveye çevrildiği için btHoldChanged çağrılmaz
+window.trainerAutoHold = function (h) {
+    if (h === trainerHold()) return;
+    try { localStorage.setItem(HOLD_KEY, h === "w" ? "w" : "y"); } catch (e) {}
+    applyHold();
+    if (current) document.getElementById("holdTip").textContent = T(holdTipKey());
+    var sw = document.getElementById("swHold"); if (sw) sw.checked = h === "w";
+};
 
 /* ---------------- RENK KÖRLÜĞÜ SORUSU ----------------
    İlk girişte sorulur (localStorage "cvd-asked"); seçim common.js applyCvd ile tüm sitede geçerli. */
