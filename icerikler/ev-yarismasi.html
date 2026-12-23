@@ -79,6 +79,8 @@
 
 /* çözüm alanı */
 .ak-solve { text-align: center; }
+.c-dnfbar { position: fixed; top: calc(66px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 1950; padding: 10px 18px; border: 0; border-radius: 999px; background: #e5484d; color: #fff; font: 600 15px/1.2 inherit; box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; }
+.c-dnfbar[hidden] { display: none; }
 .ak-scr { font: 800 19px/1.7 "JetBrains Mono", monospace; color: var(--text); word-spacing: 3px; margin: 2px 0 8px; min-height: 1.7em; }
 .ak-scr span { padding: 1px 3px; border-radius: 6px; transition: .15s; }
 .ak-scr span.done { color: var(--text-soft); opacity: .45; }
@@ -809,7 +811,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
                                 <button type="button" data-in="magnet" role="menuitemradio">🧲 <span>Mıknatıs timer<small>Küpü telefona koy, kaldırınca başlar</small></span></button>
                                 <button type="button" data-in="stackmat" role="menuitemradio">⏱️ <span>Kablolu timer<small>Veri çıkışı olan her timer (SpeedStacks, MoYu, YJ…): ses kablosuyla, süre otomatik</small></span></button>
                                 <button type="button" data-in="gan" role="menuitemradio">📶 <span>Akıllı timer (Bluetooth)<small>GAN Smart Timer, GAN Halo: süre otomatik</small></span></button>
-                                <button type="button" data-in="cube" role="menuitemradio">🧊 <span>Akıllı küp (Bluetooth)<small>3x3 · ilk hamlede başlar, çözülünce durur · +0.25 sn kaldırma payı</small></span></button>
+                                <button type="button" data-in="cube" role="menuitemradio">🧊 <span>Akıllı küp (Bluetooth)<small>3x3 · ilk hamlede başlar, çözülünce durur · +0.30 sn kaldırma payı</small></span></button>
                             </div>
                         </div>
                         <div id="cManual">
@@ -871,6 +873,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
     </div>
 </section>
 
+<button type="button" class="c-dnfbar" id="cCubeDnf" hidden>⛔ Takıldı mı? <b>DNF gir</b></button>
 <section class="box ak-solve" id="akSolve">
     <div class="ak-scr" id="akScr" dir="ltr"></div>
     <div class="ak-hint" id="akHint"></div>
@@ -933,7 +936,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
 <script src="/js/karistirma.js?v=20270142"></script>
-<script src="/js/akilli-kup.js?v=20270143"></script>
+<script src="/js/akilli-kup.js?v=20270144"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
 <script>
 /* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */

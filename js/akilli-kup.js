@@ -156,6 +156,7 @@
         else if (!h) h = conn ? "" : "🔗 Başlamak için akıllı küpünü bağla.";
         if (tab === "duel") { var dh = hook("hint", phase, h); if (typeof dh === "string") h = dh; }
         $("akHint").innerHTML = h;
+        var db = $("cCubeDnf"); if (db) db.hidden = !(tab === "comp" && phase === "solving" && comp && comp.mode === "bt" && compCanSolve());
         if (tab === "comp") cubePaint(h);
         var sv = $("akSolve"); if (sv) sv.hidden = tab === "comp"; // yarışmada süre girişi oda içinde
     }
@@ -216,7 +217,7 @@
         hook("stage", st.oll != null ? "PLL" : p ? "F2L " + p + "/4" : st.cross != null ? "F2L" : "Cross");
     }
     // Ev yarışmasında akıllı küple süre ilk hamlede başlar: timer'daki gibi küpü kaldırma payı eklenir
-    var PICKUP_MS = 250;
+    var PICKUP_MS = 300;
     function finishSolve() {
         var t = now() - t0 + (tab === "comp" ? PICKUP_MS : 0);
         stopTick(); phase = "done";
@@ -1397,6 +1398,7 @@
         renderComp();
     }
     function startEdit() {
+        if (cubeMode()) return; // akıllı küple ölçülen süre elle değiştirilemez, yalnız DNF yapılabilir
         var n = myTimes().length; if (!n || comp.doc.st !== "run") return;
         comp.editIdx = n - 1; $("cTypeIn").value = ""; renderComp(); setTimeout(function () { $("cTypeIn").focus(); }, 30);
     }
@@ -1747,7 +1749,7 @@
         } else $("cScrs").hidden = true;
         // kendi süreleri
         var t = comp.watch ? [] : myTimes();
-        $("cMine").innerHTML = !comp.watch && d.st === "run" && myP() && eligible(comp.uid) ? '<div class="c-mine-h"><span class="c-lbl">Sürelerin</span>' + (t.length && comp.editIdx == null ? '<button type="button" class="c-linkbtn" id="cEditLast">✏️ Son süreyi düzenle</button>' : '') + '</div><div class="c-chips">' + slotsArr().map(function (i) {
+        $("cMine").innerHTML = !comp.watch && d.st === "run" && myP() && eligible(comp.uid) ? '<div class="c-mine-h"><span class="c-lbl">Sürelerin</span>' + (t.length && comp.editIdx == null && !cubeMode() ? '<button type="button" class="c-linkbtn" id="cEditLast">✏️ Son süreyi düzenle</button>' : '') + '</div><div class="c-chips">' + slotsArr().map(function (i) {
             if (i >= t.length) return '<span class="c-chip empty">' + (i + 1) + '</span>';
             return '<button type="button" class="c-chip' + (t[i] >= DNF ? " dnf" : "") + (i === comp.editIdx ? " edit" : "") + '" data-ci="' + i + '" title="DNF yap / kaldır">' + fmt(t[i]) + '</button>';
         }).join("") + '</div>' + (t.length >= NS() ? '<div class="c-ao">Ao' + NS() + ' <b>' + fmt(avgOf(t, NS())) + '</b></div>' : "") : "";
@@ -1784,7 +1786,7 @@
                     var x = r.t[i]; if (x == null) return i === cur ? '<span class="c-wait">…</span>' : "-";
                     var sus = host && window.RACompShare ? (r.sus || (r.sus = RACompShare.suspect(r.t, d.ev)))[i] : null;
                     if (sus) return '<span class="c-sus" title="' + esc(sus) + '">⚠️ ' + fmt(x) + '</span>';
-                    var pen = r.uid === comp.uid && !comp.watch && d.st === "run" && i === r.t.length - 1 && comp.editIdx == null ? ' <button type="button" class="c-pen" data-edit="1" title="Son süreyi düzenle">✏️</button>' : "";
+                    var pen = r.uid === comp.uid && !comp.watch && d.st === "run" && i === r.t.length - 1 && comp.editIdx == null && !cubeMode() ? ' <button type="button" class="c-pen" data-edit="1" title="Son süreyi düzenle">✏️</button>' : "";
                     return '<span class="' + (x >= DNF ? "dnf" : bestOf[i] === x ? "best" : "") + '">' + fmt(x) + "</span>" + pen;
                 });
             }).join("") + '</tbody></table>' : '<p class="c-now-p">Henüz yarışmacı yok.</p>';
@@ -2004,6 +2006,14 @@
         $("akConnect").onclick = connect;
         if ($("cCubeGo")) { $("cCubeGo").onclick = connect; $("cCubeOff").onclick = disconnect; }
         if ($("cCubeRs")) $("cCubeRs").onclick = resetModel;
+        // çözüm takılırsa (bağlantı, kaçan hamle…) süre DNF olarak kaydedilir
+        if ($("cCubeDnf")) $("cCubeDnf").onclick = function () {
+            ask("Bu çözüm DNF olarak kaydedilsin mi?", "DNF gir", true).then(function (ok) {
+                if (!ok || phase !== "solving" || tab !== "comp" || !comp) return;
+                stopTick(); phase = "done"; miniHide(); seq = []; $("akTime").textContent = "DNF";
+                compDone(DNF); renderHint();
+            });
+        };
         $("akDisc").onclick = disconnect;
         $("akReset").onclick = resetModel;
         $("akNew").onclick = function () { autoScr = false; newScramble(); };
