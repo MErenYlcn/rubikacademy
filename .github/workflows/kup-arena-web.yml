@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Paketi indir
-        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/web.zip" https://github.com/onlinecubeturkiye/rubiksimulation/releases/latest/download/KupArena-Web.zip
+        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/web.zip" https://github.com/MErenYlcn/rubiksimulation/releases/latest/download/KupArena-Web.zip
       - name: Paketi denetle
         run: |
           list=$(unzip -Z1 "$RUNNER_TEMP/web.zip")

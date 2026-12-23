@@ -120,7 +120,14 @@
         box.classList.toggle("solving", state === "solving");
         $("ktProg").textContent = state === "solving" ? "" : fin ? "✅ Karıştırma bitti — ellerini masaya koy" : (mvIdx + 1) + " / " + scrMoves.length + (opts.auto ? "  ·  hamleler hareketinle ilerler" : "  ·  → ile ilerlet");
     }
-    function newScramble() { setScramble(genScramble(opts.ev)); }
+    // WCA resmi karıştırması (js/karistirma.js); worker yoksa eski üretici
+    var scrReq = 0;
+    function newScramble() {
+        var my = ++scrReq, ev = opts.ev;
+        if (!(window.Karistirma && Karistirma.ok(ev))) { setScramble(genScramble(ev)); return; }
+        Karistirma.next(ev).then(function (s) { if (my === scrReq && state !== "solving") setScramble(s); },
+            function () { if (my === scrReq && state !== "solving") setScramble(genScramble(ev)); });
+    }
 
     var HINTS = {
         off: "Başlamak için kamerayı aç.",

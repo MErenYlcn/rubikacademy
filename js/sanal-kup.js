@@ -182,14 +182,21 @@
     }
     function resetModel() { state = STK.map(function (s, i) { return i; }); history = []; }
     function reset() {
-        cancelAnimationFrame(raf); mode = "free"; scr = ""; resetModel();
+        cancelAnimationFrame(raf); scrReq++; mode = "free"; scr = ""; resetModel();
         $("vcScr").textContent = ""; $("vcTime").textContent = "0.00"; $("vcCount").textContent = "0";
         if (player) { player.experimentalSetupAlg = "z2"; player.alg = ""; }
         setStatus("st_free");
     }
+    // WCA resmi karıştırması (js/karistirma.js); worker yoksa eski üretici
+    var scrReq = 0;
     function scramble() {
+        var my = ++scrReq;
+        if (!(window.Karistirma && Karistirma.ok("333"))) { applyScramble(genScramble()); return; }
+        Karistirma.next("333").then(function (s) { if (my === scrReq) applyScramble(s); }, function () { if (my === scrReq) applyScramble(genScramble()); });
+    }
+    function applyScramble(s) {
         cancelAnimationFrame(raf); resetModel();
-        scr = genScramble();
+        scr = s;
         scr.split(" ").forEach(applyMove);
         history = [];
         if (player) { player.experimentalSetupAlg = "z2 " + scr; player.alg = ""; }

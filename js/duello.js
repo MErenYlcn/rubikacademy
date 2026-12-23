@@ -184,15 +184,28 @@
         var d = duel.doc, n = d.fmt || 5;
         if (d.st !== "run" || !roundDone(d, (d.round || 1) - 1)) return;
         if (d.round >= n) { patch({ st: "end" }).then(poll); return; }
-        patch({ round: d.round + 1, scr: AkilliKup.genScramble() }).then(poll);
+        // tur başına bir kez (karıştırma üretilirken yoklama next'i tekrar çağırabilir); rövanşta tur 1'e döner, scr ayırt eder
+        if (duel.nexting === d.round + ":" + d.scr) return;
+        duel.nexting = d.round + ":" + d.scr;
+        AkilliKup.officialScr("333").then(function (scr) {
+            if (!duel || !duel.doc || duel.doc.round !== d.round || duel.doc.scr !== d.scr || duel.doc.st !== "run") return;
+            patch({ round: d.round + 1, scr: scr }).then(poll);
+        });
     }
     function start() {
         var d = duel && duel.doc; if (!d) return;
         if (!full(d)) { K.toast("Tüm koltuklar dolmadan maç başlamaz."); return; }
-        var f = { st: "run", round: 1, scr: AkilliKup.genScramble() };
-        slotsOf(d).forEach(function (p) { f["l" + p.s] = ""; f["x" + p.s] = p.uid ? "bekliyor" : ""; });
-        closeFinal(); duel.shown = "";
-        patch(f).then(poll);
+        if (duel.starting) return;
+        duel.starting = true;
+        var du = duel;
+        AkilliKup.officialScr("333").then(function (scr) {
+            du.starting = false;
+            if (duel !== du || !duel.doc || duel.doc.st === "run") return;
+            var f = { st: "run", round: 1, scr: scr };
+            slotsOf(duel.doc).forEach(function (p) { f["l" + p.s] = ""; f["x" + p.s] = p.uid ? "bekliyor" : ""; });
+            closeFinal(); duel.shown = "";
+            patch(f).then(poll);
+        });
     }
     function toLobby() {
         var d = duel && duel.doc; if (!d) return;

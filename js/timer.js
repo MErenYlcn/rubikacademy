@@ -95,7 +95,24 @@
         if (e.subs) { var sub = e.subs.filter(function (x) { return x.id === set.sub333; })[0]; if (sub && sub.gen) return withCn(sub.gen()); if (sub && sub.id === "rs") return withCn(T.nxn(3, 20)); }
         return withCn(e.gen());
     }
+    // WCA resmi karıştırması (cubing.js, js/karistirma.js): her kategori; hazır olana kadar yuva null kalır ("hazırlanıyor")
+    var offGen = 0;
+    function offId() {
+        var e = ev(), id = e.custom ? e.base : e.id;
+        if (e.subs && set.sub333 !== "rs") return null;
+        return window.Karistirma && Karistirma.ok(id) ? id : null;
+    }
+    function fillPending(g, s) {
+        if (g !== offGen) return; // bu arada kategori / ayar değişti
+        for (var i = 0; i < scrHist.length; i++) if (scrHist[i] == null) { scrHist[i] = s; if (i === scrIdx) renderScr(); return; }
+    }
     function genScramble() {
+        var id = offId();
+        if (id) {
+            var g = offGen;
+            Karistirma.next(id).then(function (s) { fillPending(g, withCn(s)); }, function () { fillPending(g, rsNeeded() ? withCn(T.nxn(3, 20)) : genBase()); });
+            return null;
+        }
         if (rsNeeded()) {
             rsFill();
             if (rsQueue.length) { var s = rsQueue.shift(); rsFill(); return withCn(s); }
@@ -111,7 +128,7 @@
         renderScr();
     }
     function prevScramble() { if (scrIdx > 0) { scrIdx--; renderScr(); } else toast("Daha eski karıştırma yok."); }
-    function resetScrambles() { scrHist = []; scrIdx = -1; rsWaiting = false; nextScramble(); }
+    function resetScrambles() { scrHist = []; scrIdx = -1; rsWaiting = false; offGen++; nextScramble(); }
     function renderScr() {
         var el = $("tmScr"), e = ev(), s = scrHist[scrIdx];
         el.textContent = s == null ? "⏳ WCA karıştırması hazırlanıyor…" : (s || (e.id === "other" || (e.custom && e.base === "none") ? "Bu küp türünde karıştırma yok" : ""));

@@ -7,6 +7,8 @@
 (function () {
     "use strict";
     var K = window.OdaKit, $ = K.$, esc = K.esc, fmt = K.fmt;
+    // resmi karıştırma worker'da hazırlanınca ekranı güncelle
+    K.onScramble(function () { if (room && room.doc && room.list) render(); });
     // bulmaca görselleri antrenördekilerle aynı (js/puzzle-icons.js)
     function evIc(id) { return window.PuzzleIcon ? PuzzleIcon(id) : ""; }
     var MINE_KEY = "oda-mine-v1", MODE_KEY = "oda-entry-v1", HB_MS = 120000, LIVE_MS = 300000, MAX_ROWS = 200;
@@ -68,7 +70,7 @@
         var M = {}; M[me] = { n: K.myName(), t: "", s: "", z: new Date() };
         var lock = $("rLock").checked, pw = $("rPw").value.trim();
         if (lock && (pw.length < 4 || pw.length > 32)) { msg("Şifre 4-32 karakter olmalı.", 1); $("rPw").focus(); return; }
-        var doc = { name: name.slice(0, 40), ev: ev, cap: cap, host: me, hn: K.myName(), seed: Math.random().toString(36).slice(2, 12), M: M, ban: "", ts: new Date(), pub: true, lock: lock };
+        var doc = { name: name.slice(0, 40), ev: ev, cap: cap, host: me, hn: K.myName(), seed: K.seedV2(), M: M, ban: "", ts: new Date(), pub: true, lock: lock };
         $("rCreate").disabled = true; msg("Oda kuruluyor…");
         K.api("/rooms?documentId=" + code, { method: "POST", body: JSON.stringify({ fields: K.fieldsOf(doc) }) }).then(function (r) {
             if (!r.ok) throw new Error(r.status === 403 ? "izin yok" : r.status);
@@ -204,9 +206,11 @@
             .map(function (u) { return { uid: u, n: M[u].n || "?", c: K.listOf(M[u].t).length }; });
     }
     function waitFor() { if (!room || !room.list) return []; var n = room.list.length; return liveOthers().filter(function (o) { return o.c < n; }); }
-    function canGo() { return !!(room && room.doc && room.list) && !waitFor().length; }
+    function scrNow() { return room && room.doc && room.list ? K.scramble(room.doc.ev, room.doc.seed, room.list.length) : ""; }
+    function canGo() { return !!(room && room.doc && room.list) && !waitFor().length && !!scrNow(); }
     function blockedTx() {
         if (!(room && room.doc && room.list)) return "Oda yükleniyor…";
+        if (!scrNow()) return "⏳ Karıştırma hazırlanıyor…";
         return "⏳ Bekleniyor: <b>" + esc(waitFor().map(function (o) { return o.n; }).join(", ")) + "</b><small>Herkes bu turu bitirince sıradaki karıştırma açılır</small>";
     }
     function catchUp() {
@@ -415,11 +419,12 @@
         $("rCount").textContent = "👥 " + mem.length + "/" + d.cap;
         $("rDel").hidden = !isHost();
         var s = K.scramble(d.ev, d.seed, n), box = $("rScr");
-        if (box.getAttribute("data-k") !== d.ev + n) { box.setAttribute("data-k", d.ev + n); box.innerHTML = K.scrHtml(s); box.className = "ok-scr" + (d.ev === "minx" ? " minx" : (d.ev === "555" || d.ev === "444" || d.ev === "clock") ? " long" : ""); if (bt) bt.newScramble(); }
+        if (!s) { if (box.getAttribute("data-k") !== "pend") { box.setAttribute("data-k", "pend"); box.innerHTML = '<span class="ok-scr-wait">Karıştırma hazırlanıyor…</span>'; box.className = "ok-scr"; } }
+        else if (box.getAttribute("data-k") !== d.ev + n) { box.setAttribute("data-k", d.ev + n); box.innerHTML = K.scrHtml(s); box.className = "ok-scr" + (d.ev === "minx" ? " minx" : (d.ev === "555" || d.ev === "444" || d.ev === "clock") ? " long" : ""); if (bt) bt.newScramble(); }
         else if (bt) bt.refresh();
         $("rScrN").textContent = "#" + (n + 1);
         // karıştırma görseli (akıllı küp bağlıyken yerinde canlı 3D küp)
-        if (window.CubeView && !(bt && bt.connected())) CubeView.scramble($("rViz"), d.ev, s);
+        if (s && window.CubeView && !(bt && bt.connected())) CubeView.scramble($("rViz"), d.ev, s);
         // son çözüm
         var last = room.list[n - 1];
         $("rLast").innerHTML = !last ? '<span>İlk çözümün için timer\'ı kullan. Giriş yöntemini ⚙️ Ayarlar\'dan seçebilirsin.</span>' : last.pen === "skip" ? '<span>Odaya bu turda katıldın; sıradaki karıştırma senin.</span>' :

@@ -1,0 +1,6 @@
+cubing.js (https://github.com/cubing/cubing.js) v0.66.0
+Copyright (c) cubing.js contributors.
+Licensed under the Mozilla Public License 2.0 (MPL-2.0) OR GPL-3.0-or-later.
+This directory contains an esbuild bundle of cubing.js's scramble code (search worker, twips) with a small
+Rubik Academy entry file (worker.js, source: tools/karistirma/worker-entry.js). cubing.js files are unmodified.
+MPL-2.0 text: https://www.mozilla.org/en-US/MPL/2.0/

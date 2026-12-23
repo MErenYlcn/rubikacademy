@@ -57,6 +57,18 @@
         }
         return out.join(" ");
     }
+    // WCA resmi karıştırması (rastgele durum, js/karistirma.js); worker yoksa / 15 sn'de gelmezse eski üretici
+    function officialScr(ev) {
+        var fb = function () { return ev === "222" ? genScramble222() : genScramble(); };
+        if (!(window.Karistirma && Karistirma.ok(ev))) return Promise.resolve(fb());
+        return Promise.race([Karistirma.next(ev), new Promise(function (r) { setTimeout(r, 15000); })]).then(function (x) { return x || fb(); }, fb);
+    }
+    // antrenman sekmesi: yeni karıştırma (istekler üst üste gelirse yalnız sonuncusu uygulanır)
+    var scrReq = 0;
+    function newScramble(keep) {
+        var my = ++scrReq;
+        officialScr("333").then(function (x) { if (my === scrReq) setScramble(x, keep); });
+    }
     function inv(m) { return m[1] === "2" ? m : (m[1] === "'" ? m[0] : m[0] + "'"); }
     // art arda aynı yüz hamlelerini birleştir (R R -> R2, R R' -> yok)
     function simplify(list) {
@@ -206,7 +218,7 @@
         setLast(Math.round(t), false); miniShow("done");
         compDone(Math.round(t)); hook("done", Math.round(t));
         // Çözüm analizi: küp çözüldü, yeni karıştırmayı otomatik ver (sonuçlar ekranda kalır)
-        if (tab === "analysis" && conn) { autoScr = true; setScramble(genScramble(), true); }
+        if (tab === "analysis" && conn) { autoScr = true; newScramble(true); }
     }
     function buildResult(total) {
         var segs = [];
@@ -519,8 +531,10 @@
     function heartbeat() {
         if (!comp) return;
         if (signedIn() && Account.token) Account.token().then(function (t) { if (comp) comp.tok = t; }, function () {});
-        var body = { fields: { ts: { timestampValue: new Date().toISOString() } } };
-        apiAny(cPath("/w/" + viewerId()) + "?updateMask.fieldPaths=ts", { method: "PATCH", body: JSON.stringify(body) }).catch(function () {});
+        var c = comp, ms = Date.now(), body = { fields: { ts: { timestampValue: new Date(ms).toISOString() } } };
+        apiAny(cPath("/w/" + viewerId()) + "?updateMask.fieldPaths=ts", { method: "PATCH", body: JSON.stringify(body) }).then(function (r) {
+            if (r.ok && comp === c) c.hbSent = { ms: ms, at: Date.now() };
+        }).catch(function () {});
     }
     function compPatch(fields) { return api(cPath() + "?" + cMask(fields), { method: "PATCH", body: JSON.stringify({ fields: cBody(fields) }) }); }
     function mePatch(fields) { return api(cPath("/p/" + comp.uid) + "?" + cMask(fields), { method: "PATCH", body: JSON.stringify({ fields: cBody(fields) }) }); }
@@ -851,27 +865,19 @@
     function compPoll() {
         if (!comp) return;
         if (comp.live) {
-            // Canlı dinleme bazen (özellikle iPhone Safari'de) hata vermeden donuyor: oda belgesini 60 sn'de bir,
-            // yarışmacıları 5 dk'da bir doğrudan oku (okuma kotası: bu yedek kontrol kişi sayısının karesiyle büyür); canlı veriden farklıysa ona geç ve dinlemeyi yeniden kur
-            var now = Date.now(), wantP = now - (comp.chkP || 0) > 300000;
-            if (now - (comp.chk || 0) < 60000) { applyComp(comp.doc, comp.players); return; }
-            comp.chk = now; if (wantP) comp.chkP = now;
-            var code0 = comp.code;
-            Promise.all([apiAny(cPath(), { method: "GET" }), wantP ? apiAny(cPath("/p?pageSize=50"), { method: "GET" }) : null]).then(function (rs) {
-                if (!rs[0] || !rs[0].ok) throw new Error("x");
-                return Promise.all([rs[0].json(), rs[1] && rs[1].ok ? rs[1].json() : null]);
-            }).then(function (res) {
-                if (!comp || comp.code !== code0 || !comp.live) return;
-                var d = parseDoc(res[0]), cd = comp.doc || {}, ps = res[1] ? parsePlayers(res[1]) : null;
-                var key = function (l) { return (l || []).map(function (p) { return p.uid + ":" + (p.rnd || 0) + ":" + (p.t || ""); }).sort().join("|"); };
-                var stale = ["st", "round", "pa", "fin", "scr", "host", "mods", "ban"].some(function (k) { return String(d[k] == null ? "" : d[k]) !== String(cd[k] == null ? "" : cd[k]); })
-                    || (ps && key(ps) !== key(comp.players));
-                if (!stale) { applyComp(comp.doc, comp.players); return; }
+            // Canlı dinleme bazen (özellikle iPhone Safari'de) hata vermeden donuyor. Kendi kalp atışımız 20 sn içinde
+            // dinlemeden geri gelmediyse donmuş say, yeniden kur; o arada REST'le oku. Oyuncuları yoklamak kişi sayısının
+            // karesiyle büyür, bu yol kişi başı kalp atışı başına 1 okuma
+            var hb = comp.hbSent, now = Date.now();
+            if (hb && !comp.noEcho && !(comp.hbEcho >= hb.ms) && now - hb.at > 20000 && now - (comp.rsAt || 0) > 120000) {
+                var code0 = comp.code;
                 try { comp.live(); } catch (e) {}
-                comp.live = null;
-                applyComp(d, ps || comp.players);
+                comp.live = null; comp.hbSent = null; comp.rsAt = now;
                 setTimeout(function () { if (comp && comp.code === code0 && !comp.live) liveStart(); }, 2500);
-            }).catch(function () { if (comp) applyComp(comp.doc, comp.players); });
+                compPoll();
+                return;
+            }
+            applyComp(comp.doc, comp.players);
             return;
         }
         // canlı dinleme yoksa: oda belgesi her yoklamada (1 okuma); yarışmacı listesi (kişi başı 1 okuma)
@@ -942,6 +948,8 @@
                 if (prev.st && prev.st !== d.st && d.st === "prep" && comp.startedByMe !== d.round) flashMsg((d.fin ? "🏆 Final turu" : "Tur " + d.round) + " başladı: hazırlık süresi işliyor.");
             }
             if (isHost() && d.st === "run") autoEnd();
+            // yönetici: sıradaki turun karıştırmalarını arka planda hazırla
+            if (isHost() && (d.st === "lobby" || d.st === "end") && window.Karistirma) Karistirma.warm(d.ev === "222" ? "222" : "333");
             checkPrep();
             checkTimeout();
             if (d.st === "end" && comp.shownR !== d.round + ":" + d.fin) { comp.shownR = d.round + ":" + d.fin; showRoundResults(lastRound()); }
@@ -971,6 +979,11 @@
             subs.push(fs.onSnapshot(fs.collection(db, "comps", code, "p"), function (qs) {
                 got.p = qs.docs.map(function (x) { var o = snapObj(x); o.uid = x.id; return o; }); push();
             }, fail));
+            // kendi kalp atışımız: dinlemenin donup donmadığını compPoll buna bakarak anlar
+            subs.push(fs.onSnapshot(fs.doc(db, "comps", code, "w", viewerId()), function (snap) {
+                var x = snap.exists() ? snap.data() : null;
+                if (comp && comp.code === code && x && x.ts && x.ts.toMillis) comp.hbEcho = x.ts.toMillis();
+            }, function () { if (comp && comp.code === code) comp.noEcho = true; }));
             subs.push(fs.onSnapshot(fs.query(fs.collection(db, "comps", code, "m"), fs.orderBy("ts", "desc"), fs.limit(40)), function (qs) {
                 if (!comp || comp.code !== code) return;
                 comp.chat = qs.docs.map(function (x) { var o = snapObj(x); o.id = x.id; return o; }).reverse(); renderChat();
@@ -1481,7 +1494,17 @@
         var d = comp.doc, adv = "";
         var lr = lastRound();
         if (topN && lr) adv = lr.rows.filter(function (r) { return r.a != null && r.a < DNF; }).slice(0, topN).map(function (r) { return r.u; }).join(",");
-        var s = []; for (var i = 0; i < (sn === 12 ? 12 : 5); i++) s.push(d.ev === "222" ? genScramble222() : genScramble());
+        var ev = d.ev === "222" ? "222" : "333", c0 = comp, ps = [];
+        for (var i = 0; i < (sn === 12 ? 12 : 5); i++) ps.push(officialScr(ev));
+        comp.starting = true;
+        Promise.all(ps).then(function (s) {
+            if (comp !== c0) return;
+            comp.starting = false;
+            if ((comp.doc.round || 0) !== (d.round || 0) || comp.doc.st !== d.st) return; // bu arada başka yönetici başlattı
+            sendRound(d, fin, adv, s);
+        });
+    }
+    function sendRound(d, fin, adv, s) {
         closeFinal();
         // Her turdan önce hazırlık (bu sürede odaya katılım açık): 1 dk
         var first = d.st === "lobby";
@@ -1955,7 +1978,7 @@
         el("akPad").hidden = true; el("cType").hidden = true;
         el("akConnBox").hidden = t === "comp"; // yarışmada akıllı küp kullanılmıyor
         if (t === "duel") { setScramble(hook("scramble") || ""); return; }
-        if (t === "analysis") setScramble(genScramble());
+        if (t === "analysis") newScramble();
         else if (t === "comp") { if (comp && comp.doc) nextScramble(true); else setScramble(""); }
     }
     function init() {
@@ -1968,7 +1991,7 @@
         if ($("cCubeGo")) { $("cCubeGo").onclick = connect; $("cCubeOff").onclick = disconnect; }
         $("akDisc").onclick = disconnect;
         $("akReset").onclick = resetModel;
-        $("akNew").onclick = function () { autoScr = false; setScramble(genScramble()); };
+        $("akNew").onclick = function () { autoScr = false; newScramble(); };
         $("akDnf").onclick = toggleDnf; $("akMiniDnf").onclick = toggleDnf;
         $("akMiniX").onclick = miniHide;
         // bitmiş süreye dokununca kapanır (DNF düğmesi hariç)
@@ -2014,7 +2037,7 @@
         setLast(DNF, true, why || "Bırakıldı"); miniShow("done"); renderHint();
         hook("done", DNF);
     }
-    window.AkilliKup = { setScramble: setScramble, giveUp: giveUp, genScramble: genScramble, setTab: setTab, renderHint: function () { renderHint(); },
+    window.AkilliKup = { setScramble: setScramble, giveUp: giveUp, genScramble: genScramble, officialScr: officialScr, setTab: setTab, renderHint: function () { renderHint(); },
         state: function () { return { phase: phase, conn: !!conn, scr: scr, prog: prog, total: scrMoves.length }; }, comp: function () { return comp; }, refreshRole: function () { initCompRole(); return betaP; } }; // test/geliştirme için
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
