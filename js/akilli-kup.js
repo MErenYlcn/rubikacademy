@@ -87,6 +87,18 @@
     var conn = null, sub = null, connecting = false, lastDevice = null, modelKnown = false;
     var tab = "analysis";
     var scr = "", scrMoves = [], prefix = [], prog = 0, dev = [];
+    // seq: karıştırma başından beri yapılan hamleler. Küpün hafızası kaymışsa (çözülü küp "karışık" bildirilir)
+    // bu hamleler çözülü küpe uygulanınca karıştırmaya uyuyorsa küp aslında çözülüydü: model ona göre düzeltilir
+    var seq = [], drifted = false;
+    function tryShadow(m) {
+        seq = simplify(seq.concat([m]));
+        if (prog > 0 || !seq.length || seq.length > 30) return false;
+        var c = new Cube(); seq.forEach(function (x) { c.move(x); });
+        var k = prefix.lastIndexOf(c.asString());
+        if (k < 1) return false;
+        cube = c; dev = []; prog = k; drifted = true; modelKnown = true; emitSync();
+        return true;
+    }
     var phase = "idle";              // idle | scrambling | ready | solving | done
     var t0 = 0, tick = 0, moves = [], st = null, lastResult = null;
     // Takım düellosu (/icerikler/duello, js/duello.js) çözüm olaylarını buradan alır
@@ -101,7 +113,7 @@
         prefix = [];
         var c = new Cube(); prefix.push(c.asString());
         scrMoves.forEach(function (m) { c.move(m); prefix.push(c.asString()); });
-        prog = 0; dev = [];
+        prog = 0; dev = []; seq = [];
         phase = conn ? "scrambling" : "idle";
         if (conn && cube) syncProgress();
         if (!keep) { stopTick(); $("akTime").textContent = "0.00"; miniHide(); last = null; renderLast(); renderStages(null); }
@@ -158,7 +170,7 @@
         if (tab === "comp" && !compCanSolve()) {
             if (phase === "scrambling" || phase === "ready" || phase === "done") {
                 var kw = prefix.lastIndexOf(cube.asString());
-                if (kw >= 0) { prog = kw; dev = []; } else if (phase !== "done") { dev = simplify(dev.concat([m])); resyncFacelets(); }
+                if (kw >= 0) { prog = kw; dev = []; if (!kw) seq = []; } else if (phase !== "done" && !tryShadow(m)) { dev = simplify(dev.concat([m])); resyncFacelets(); }
                 if (phase !== "done" || kw >= 0) phase = prog === scrMoves.length && scrMoves.length ? "ready" : "scrambling";
                 renderScramble(); renderHint();
             }
@@ -167,7 +179,7 @@
         if (tab === "duel" && !hook("canSolve")) return;
         if (phase === "scrambling") {
             var s = cube.asString(), k = prefix.lastIndexOf(s);
-            if (k >= 0) { prog = k; dev = []; } else { dev = simplify(dev.concat([m])); resyncFacelets(); }
+            if (k >= 0) { prog = k; dev = []; if (!k) seq = []; } else if (!tryShadow(m)) { dev = simplify(dev.concat([m])); resyncFacelets(); }
             if (prog === scrMoves.length) { phase = "ready"; dev = []; hook("ready"); } else hook("scrambling", prog, scrMoves.length);
             renderScramble(); renderHint();
             return;
@@ -179,7 +191,7 @@
             if (solved(cube)) finishSolve();
         } else if (phase === "done" || phase === "idle") {
             // çözüldükten sonra yeniden karıştırmaya başlarsa takip et
-            if (scr) { phase = "scrambling"; var s2 = cube.asString(), k2 = prefix.lastIndexOf(s2); prog = k2 >= 0 ? k2 : 0; dev = k2 >= 0 ? [] : [m]; if (k2 < 0) resyncFacelets(); renderScramble(); renderHint(); }
+            if (scr) { phase = "scrambling"; seq = []; var s2 = cube.asString(), k2 = prefix.lastIndexOf(s2); prog = k2 >= 0 ? k2 : 0; dev = k2 >= 0 ? [] : [m]; if (k2 < 0 && !tryShadow(m)) resyncFacelets(); else if (k2 < 0) dev = []; renderScramble(); renderHint(); }
         }
     }
 
@@ -208,6 +220,8 @@
     function finishSolve() {
         var t = now() - t0 + (tab === "comp" ? PICKUP_MS : 0);
         stopTick(); phase = "done";
+        // hafızası kaymış küp: şimdi gerçekten çözülü, hafızasını da çözülmüş yap
+        if (drifted && conn) { drifted = false; try { conn.sendCommand({ type: "REQUEST_RESET" }).catch(function () {}); } catch (e) {} }
         $("akTime").textContent = fmt(t);
         if (st.face) { for (var k = 0; k < 4; k++) if (st.pairs[k] == null) { st.pairs[k] = t; st.pairIdx[k] = moves.length; } if (st.oll == null) { st.oll = t; st.ollIdx = moves.length; } }
         st.pll = t;
@@ -419,7 +433,7 @@
     function disconnect() { var c = conn; dropConn(); if (c) c.disconnect().catch(function () {}); }
     // Kullanıcı "küpüm çözülmüş" derse modeli sıfırla (küp durumu bildiremiyorsa)
     function resetModel() {
-        cube = new Cube(); modelKnown = true; dev = [];
+        cube = new Cube(); modelKnown = true; dev = []; seq = []; drifted = false;
         // küpün kendi hafızasını da çözülmüş yap: yoksa küp yanlış durum bildirmeye devam eder
         if (conn) try { conn.sendCommand({ type: "REQUEST_RESET" }).catch(function () {}); } catch (e) {}
         if (phase !== "solving") { phase = "scrambling"; syncProgress(); } else emitSync(); renderScramble(); renderHint(); }
@@ -1134,9 +1148,9 @@
         if (!conn) {
             box.className = "c-mag-box wait"; $("cCubeT").textContent = "0.00"; $("cCubeName").textContent = "🧊 Akıllı küp";
             $("cCubeS").innerHTML = supported() ? "Bağlı değil" : "Bu tarayıcı Bluetooth desteklemiyor (Chrome / Edge kullan).";
-            $("cCubeGo").hidden = !supported(); $("cCubeOff").hidden = true; return;
+            $("cCubeGo").hidden = !supported(); $("cCubeOff").hidden = true; if ($("cCubeRs")) $("cCubeRs").hidden = true; return;
         }
-        $("cCubeGo").hidden = true; $("cCubeOff").hidden = false;
+        $("cCubeGo").hidden = true; $("cCubeOff").hidden = false; if ($("cCubeRs")) $("cCubeRs").hidden = phase === "solving";
         $("cCubeName").textContent = "🧊 " + ((conn && conn.deviceName) || "Akıllı küp");
         var can = compCanSolve();
         box.className = "c-mag-box " + (phase === "solving" ? "running" : !can ? "wait" : phase === "ready" ? "green" : "white");
@@ -1989,6 +2003,7 @@
         }
         $("akConnect").onclick = connect;
         if ($("cCubeGo")) { $("cCubeGo").onclick = connect; $("cCubeOff").onclick = disconnect; }
+        if ($("cCubeRs")) $("cCubeRs").onclick = resetModel;
         $("akDisc").onclick = disconnect;
         $("akReset").onclick = resetModel;
         $("akNew").onclick = function () { autoScr = false; newScramble(); };
