@@ -139,6 +139,18 @@
             return '<span class="' + cls + '">' + esc(m) + "</span>";
         }).join(" ");
         $("akScr").innerHTML = html || "&nbsp;";
+        compScrPaint();
+    }
+    // Ev yarışması (akıllı küp): büyük karıştırmada yapılan hamleler soluklaşır, sıradaki vurgulanır (odalardaki gibi)
+    function compScrPaint() {
+        var box = document.getElementById("cScrBig"); if (!box) return;
+        var sp = box.querySelectorAll("span:not(.c-scr-wait)");
+        var on = tab === "comp" && conn && comp && comp.mode === "bt" && sp.length === scrMoves.length &&
+            Array.prototype.every.call(sp, function (x, i) { return x.textContent === scrMoves[i]; });
+        Array.prototype.forEach.call(sp, function (x, i) {
+            var done = on && (phase !== "scrambling" || i < prog), cur = on && phase === "scrambling" && i === prog && !dev.length;
+            x.className = done ? "obt-done" : cur ? "obt-cur" : "";
+        });
     }
     function renderHint() {
         var h = "";
@@ -230,7 +242,8 @@
         lastResult = r;
         if (tab === "analysis") saveHist(r);
         renderStages(st); renderResult(r); renderHist(); renderHint();
-        setLast(Math.round(t), false); miniShow("done");
+        setLast(Math.round(t), false);
+        if (tab === "comp") miniHide(); else miniShow("done"); // yarışmada süre kutuda görünür: mini ekran hemen kapanır
         compDone(Math.round(t)); hook("done", Math.round(t));
         // Çözüm analizi: küp çözüldü, yeni karıştırmayı otomatik ver (sonuçlar ekranda kalır)
         if (tab === "analysis" && conn) { autoScr = true; newScramble(true); }
@@ -1719,6 +1732,7 @@
         var sc = show >= 0 ? list[show] : "";
         $("cScrHead").textContent = head;
         $("cScrBig").innerHTML = sc ? sc.split(" ").map(function (m) { return "<span>" + esc(m) + "</span>"; }).join(" ") : '<span class="c-scr-wait">' + (d.st === "run" ? "⏳ Sıradaki karıştırma, herkes bitirince gelecek" : "—") + '</span>';
+        compScrPaint();
         $("cNet").innerHTML = sc ? netHtml(sc, d.ev === "222") : "";
     }
     // Uygulamada: bildirim çubuğunda canlı kart ve tur sürerken Rahatsız Etmeyin
