@@ -1572,6 +1572,18 @@
             }).catch(function (e) { say("Kaydedilemedi (" + esc(e.message) + ")."); });
         });
     }
+    // Tanıtım ve kurallar: ilk girişte bir kez, sonra "📜 Kurallar" düğmesiyle
+    function showRules() {
+        try { localStorage.setItem("ra-ev-rules", "1"); } catch (e) {}
+        say('<b>📜 Ev yarışması nasıl işler?</b><div class="c-rules"><div class="c-rules-lv">🎯 Önerilen seviye: turlar için <b>sub-30</b>, finaller için <b>sub-20</b> ortalama.</div><ul>' +
+            '<li><b>Katıl:</b> yayındaki 5 harfli kodu gir. Herkes aynı karıştırmaları kendi evinde çözer.</li>' +
+            '<li><b>Turlar:</b> her tur 5 (Ao5) ya da 12 (Ao12) çözüm. En iyi ve en kötü süre atılır, kalanların ortalaması sıralamayı belirler.</li>' +
+            '<li><b>Sıra:</b> herkes çözümünü girince sıradaki karıştırma gelir. İlk süre girilince <b>1:00</b> geri sayım başlar; süreni girmezsen o çözüm <b>DNF</b> olur.</li>' +
+            '<li><b>Süre girişi:</b> elle, timerla (mıknatıs, Stackmat, GAN) ya da akıllı küple. Akıllı küpte süre ilk hamlede başlar, <b>+0.30 sn</b> kaldırma payı eklenir ve süre değiştirilemez, yalnız DNF yapılabilir.</li>' +
+            '<li><b>Final:</b> oda sahibi tur sonunda ilk kaç kişinin geçeceğini seçer. Final bitince birinci şampiyon olur.</li>' +
+            '<li><b>Dürüstlük:</b> karıştırmayı tam uygula, süreni olduğu gibi gir. Sonuçlar yönetici kontrolünden geçer.</li>' +
+            '</ul></div>');
+    }
     var PREP_MS = window.__evPrepMs || 60000, FIRST_PREP_MS = window.__evPrepMs || 60000;
     function prepLeft() { return comp && comp.doc && comp.doc.st === "prep" ? Math.max(0, (comp.doc.pa || 0) - Date.now()) : null; }
     // Hazırlık bitince (ya da "Hemen başlat" ile) oda sahibi / moderatör turu başlatır
@@ -1963,6 +1975,12 @@
         if ($("cLoginBtn")) $("cLoginBtn").onclick = function () { Account.openLogin && Account.openLogin(); };
         // Yenile: sayfayı yenilemeden listeyi / odayı güncelle
         var spin = function (b, txt) { b.classList.add("spin"); b.textContent = "🔄 Yenileniyor…"; setTimeout(function () { b.classList.remove("spin"); b.textContent = txt || "✓ Yenilendi"; setTimeout(function () { b.textContent = "🔄 Yenile"; }, 1500); }, 900); };
+        if ($("cRules")) {
+            $("cRules").onclick = showRules;
+            // ilk girişte bir kez açılır
+            var seen = false; try { seen = !!localStorage.getItem("ra-ev-rules"); } catch (e) {}
+            if (!seen && !/[?&]ev=/.test(location.search)) setTimeout(showRules, 600);
+        }
         if ($("cRefresh")) $("cRefresh").onclick = function () {
             spin(this); initCompRole(); betaP.then(function (ok) { if (ok && !comp) { loadLive(); showResume(); } });
         };

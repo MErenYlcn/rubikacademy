@@ -79,6 +79,11 @@
 
 /* çözüm alanı */
 .ak-solve { text-align: center; }
+.c-join-btns { display: flex; gap: 6px; }
+.c-rules { max-height: 60vh; overflow: auto; font-weight: 500; font-size: 14.5px; }
+.c-rules ul { margin: 8px 0 0; padding-left: 18px; }
+.c-rules li { margin: 0 0 7px; }
+.c-rules-lv { margin: 6px 0 4px; padding: 9px 12px; border-radius: 12px; background: var(--bg); border: 1.5px solid var(--border); }
 .c-set { display: block; margin: 12px 0 0; font: 700 13px Inter, sans-serif; color: var(--text-soft); }
 .c-set small { font-weight: 600; }
 .c-set input:not([type=radio]) { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font: 600 15px Inter, sans-serif; }
@@ -727,7 +732,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 </section>
 
 <section class="box c-joincard" id="cJoinCard">
-    <div class="c-join-h"><h2>🎟️ Yarışmaya katıl</h2><button type="button" class="btn sm c-refresh" id="cRefresh" title="Listeyi yenile">🔄 Yenile</button></div>
+    <div class="c-join-h"><h2>🎟️ Yarışmaya katıl</h2><span class="c-join-btns"><button type="button" class="btn sm" id="cRules">📜 Kurallar</button><button type="button" class="btn sm c-refresh" id="cRefresh" title="Listeyi yenile">🔄 Yenile</button></span></div>
     <div class="ak-join c-join-big"><input id="cJoinIn" maxlength="5" placeholder="KOD" autocomplete="off" autocapitalize="characters" enterkeyhint="go"><button type="button" class="btn primary" id="cJoin">Katıl</button></div>
     <div class="ak-login" id="cLoginNote" hidden>🔒 Yarışmaya katılmak için <button type="button" class="c-linkbtn" id="cLoginBtn">giriş yap</button>.</div>
     <div class="c-resume" id="cResume" hidden></div>
@@ -943,7 +948,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
 <script src="/js/karistirma.js?v=20270142"></script>
-<script src="/js/akilli-kup.js?v=20270147"></script>
+<script src="/js/akilli-kup.js?v=20270148"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
 <script>
 /* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */
