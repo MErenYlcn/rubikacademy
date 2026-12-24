@@ -144,7 +144,9 @@
     // Ev yarışması (akıllı küp): büyük karıştırmada yapılan hamleler soluklaşır, sıradaki vurgulanır (odalardaki gibi)
     function compScrPaint() {
         var box = document.getElementById("cScrBig"); if (!box) return;
-        var sp = box.querySelectorAll("span:not(.c-scr-wait)");
+        // yalnız karıştırma hamleleri (doğrudan alt span'lar); bekleme yazısı ve içindeki simgeye dokunulmaz
+        if (box.querySelector(".c-scr-wait")) return;
+        var sp = box.querySelectorAll(":scope > span");
         var on = tab === "comp" && conn && comp && comp.mode === "bt" && sp.length === scrMoves.length &&
             Array.prototype.every.call(sp, function (x, i) { return x.textContent === scrMoves[i]; });
         Array.prototype.forEach.call(sp, function (x, i) {
