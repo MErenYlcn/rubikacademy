@@ -1542,6 +1542,36 @@
         comp.startedByMe = (d.round || 0) + 1;
         compPatch({ round: (d.round || 0) + 1, st: "prep", pa: Date.now() + (first ? FIRST_PREP_MS : PREP_MS), scr: s.join("|"), fin: fin ? 1 : 0, adv: adv }).then(compPoll);
     }
+    // Oda sahibi yarışma sürerken de ayarları değiştirebilir: ad, katılımcı sınırı; kategori yalnız lobide (karıştırmalar ona göre üretilir)
+    function openCompSettings() {
+        if (!comp || !comp.doc || !isOwner()) return;
+        var d = comp.doc, c0 = comp, n = comp.players.length, minCap = Math.max(8, n), lobby = d.st === "lobby";
+        var msg = '<b>⚙️ Yarışma ayarları</b>' +
+            '<label class="c-set">Yarışma adı<input id="cSetName" maxlength="40" value="' + esc(d.name || "") + '"></label>' +
+            '<label class="c-set">Katılımcı sınırı <small>(' + minCap + '–24' + (n > 8 ? ', şu an ' + n + ' kişi' : '') + ')</small><input id="cSetCap" type="number" inputmode="numeric" min="' + minCap + '" max="24" step="1" value="' + (d.cap || 8) + '"></label>' +
+            '<div class="c-set">Kategori' + (lobby ? '' : ' <small>(yalnız lobide değişir)</small>') + '<div class="c-set-r">' +
+            ['333', '222'].map(function (e) { return '<label><input type="radio" name="cSetEv" value="' + e + '"' + ((d.ev === "222" ? "222" : "333") === e ? " checked" : "") + (lobby ? "" : " disabled") + '> ' + (e === "222" ? "2x2" : "3x3") + '</label>'; }).join("") + '</div></div>' +
+            '<div class="ak-msg" id="cSetErr"></div>';
+        ask(msg, "Kaydet").then(function (ok) {
+            if (!ok || comp !== c0) return;
+            var box = document.querySelector(".ra-ask"); if (!box) return;
+            var name = (box.querySelector("#cSetName").value || "").trim().slice(0, 40) || d.name;
+            var cap = Math.round(+box.querySelector("#cSetCap").value || d.cap);
+            var evEl = box.querySelector('input[name="cSetEv"]:checked'), ev = lobby && evEl ? evEl.value : d.ev;
+            if (!(cap >= minCap && cap <= 24)) { say("Katılımcı sınırı " + minCap + " ile 24 arasında olmalı" + (n > 8 ? " (odada " + n + " kişi var)" : "") + "."); return; }
+            var f = {};
+            if (name !== d.name) f.name = name;
+            if (cap !== d.cap) f.cap = cap;
+            if (lobby && ev !== d.ev && (ev === "333" || ev === "222")) f.ev = ev;
+            if (!Object.keys(f).length) return;
+            compPatch(f).then(function (r) {
+                if (!r.ok) throw new Error(r.status);
+                Object.keys(f).forEach(function (k) { comp.doc[k] = f[k]; });
+                if (f.ev) { try { applyInput(); } catch (e) {} }
+                renderComp(); compPoll();
+            }).catch(function (e) { say("Kaydedilemedi (" + esc(e.message) + ")."); });
+        });
+    }
     var PREP_MS = window.__evPrepMs || 60000, FIRST_PREP_MS = window.__evPrepMs || 60000;
     function prepLeft() { return comp && comp.doc && comp.doc.st === "prep" ? Math.max(0, (comp.doc.pa || 0) - Date.now()) : null; }
     // Hazırlık bitince (ya da "Hemen başlat" ile) oda sahibi / moderatör turu başlatır
@@ -1842,6 +1872,7 @@
         if ($("cFinish")) $("cFinish").hidden = !(d.st === "end" && !d.fin);
         if ($("cCloseRoom")) { $("cCloseRoom").hidden = !owner; $("cCloseRoom").disabled = false; }
         if ($("cStream") && !$("cStream").raB) { $("cStream").raB = 1; $("cStream").onclick = function () { setStream(!streamOn()); }; }
+        if ($("cSettings")) { $("cSettings").hidden = !owner; if (!$("cSettings").raB) { $("cSettings").raB = 1; $("cSettings").onclick = function () { $("cMenu").hidden = true; openCompSettings(); }; } }
         $("cShowRes").hidden = !hist().length;
         $("cHint").textContent = comp.watch ? "👁 İzleyici modundasın: tablo canlı güncellenir." : d.st === "lobby" ? (host ? (devRole ? "Turu başlatabilirsin (geliştirici: tek başına da olur)." : "Yarışmacılar katılınca turu başlat (en az 2 kişi).") : "Organizatörün turu başlatması bekleniyor.") : d.st === "run" ? "Herkes " + NS() + " çözümü bitirince tur kendiliğinden biter." : d.st === "prep" ? "Hazırlık: yeni katılımcılar şimdi girebilir." : (d.fin ? "Final bitti." : "Tur bitti.");
         renderModeUi();

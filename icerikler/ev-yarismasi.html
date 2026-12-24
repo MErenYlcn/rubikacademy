@@ -79,6 +79,10 @@
 
 /* çözüm alanı */
 .ak-solve { text-align: center; }
+.c-set { display: block; margin: 12px 0 0; font: 700 13px Inter, sans-serif; color: var(--text-soft); }
+.c-set small { font-weight: 600; }
+.c-set input:not([type=radio]) { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font: 600 15px Inter, sans-serif; }
+.c-set-r { display: flex; gap: 16px; margin-top: 6px; color: var(--text); font-weight: 700; }
 #cScrBig .obt-done { opacity: .3; transition: opacity .15s; }
 #cScrBig .obt-cur { color: var(--ui-accent); text-decoration: underline; text-underline-offset: 4px; }
 .c-dnfbar { position: fixed; top: calc(66px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 1950; padding: 10px 18px; border: 0; border-radius: 999px; background: #e5484d; color: #fff; font: 600 15px/1.2 inherit; box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; }
@@ -788,6 +792,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
                 <button type="button" class="ev-ib" id="cMenuBtn" aria-label="Yarışma menüsü" aria-haspopup="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
                 <div class="ev-dd" id="cMenu" hidden>
                     <button type="button" id="cCopy">🔗 Davet bağlantısı</button>
+                    <button type="button" id="cSettings" hidden>⚙️ Yarışma ayarları</button>
                     <button type="button" class="c-refresh" id="cRoomRefresh">🔄 Yenile</button>
                     <button type="button" id="cStream" title="Kendi süren büyük, altta diğerlerinin süreleri: ekran paylaşımı / yayın için">📺 Yayın modu</button>
                 </div>
@@ -938,7 +943,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
 <script src="/js/karistirma.js?v=20270142"></script>
-<script src="/js/akilli-kup.js?v=20270146"></script>
+<script src="/js/akilli-kup.js?v=20270147"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
 <script>
 /* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */
