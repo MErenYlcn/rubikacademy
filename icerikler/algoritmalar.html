@@ -954,10 +954,12 @@ html[dir="rtl"] .tr-go { transform: scaleX(-1); }
         var u = window.Account && Account.user && Account.user();
         var o = { kup: form.kup.value.slice(0, 30), set: set.slice(0, 80), note: form.not.value.trim().slice(0, 1000), contact: form.iletisim.value.trim().slice(0, 120), lang: (localStorage.getItem("site-lang") || "tr").slice(0, 5), by: u ? u.uid : "" };
         var fields = {}; Object.keys(o).forEach(function (k) { fields[k] = { stringValue: o[k] }; });
-        var body = JSON.stringify({ writes: [{ update: { name: "projects/" + cfg.projectId + "/databases/(default)/documents/algreq/" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), fields: fields }, updateTransforms: [{ fieldPath: "ts", setToServerValue: "REQUEST_TIME" }], currentDocument: { exists: false } }] });
+        function body() { return JSON.stringify({ writes: [{ update: { name: "projects/" + cfg.projectId + "/databases/(default)/documents/algreq/" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), fields: fields }, updateTransforms: [{ fieldPath: "ts", setToServerValue: "REQUEST_TIME" }], currentDocument: { exists: false } }] }); }
         (u && Account.token ? Account.token().then(function (t) { return { Authorization: "Bearer " + t }; }, function () { return {}; }) : Promise.resolve({})).then(function (h) {
+            // oturum anahtarı alınamadıysa ziyaretçi olarak gönder (kurallar girişsiz istekte by'ın boş olmasını ister)
+            if (!h.Authorization) fields.by.stringValue = "";
             h["Content-Type"] = "application/json";
-            return fetch(BASE + ":commit" + (h.Authorization ? "" : "?key=" + encodeURIComponent(cfg.apiKey)), { method: "POST", headers: h, body: body });
+            return fetch(BASE + ":commit" + (h.Authorization ? "" : "?key=" + encodeURIComponent(cfg.apiKey)), { method: "POST", headers: h, body: body() });
         }).then(function (r) {
             if (!r.ok) throw new Error(r.status === 429 ? "Site şu an çok yoğun, biraz sonra tekrar dene." : "HTTP " + r.status);
             msg.className = "req-msg ok"; msg.textContent = T("req_ok", "Teşekkürler! İsteğin bize ulaştı."); form.reset();
