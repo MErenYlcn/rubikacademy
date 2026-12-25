@@ -1,0 +1,47 @@
+[
+ {"ad":"İlk küpüm 50 TL","son":["Peki nasıl","çözdüm?"],"satir":[
+  ["acilis",0.3,3.6,"Her şey *50 liralık* bir küple başladı.","Her şey, elli liralık bir küple başladı."],
+  ["pandemi",0.0,4.2,"2020, pandemi. *6. sınıftaydım*, dersler ekrandaydı.","İki bin yirmi, pandemi. Altıncı sınıftaydım, dersler ekrandaydı."],
+  ["pandemi",4.3,9.3,"Bir gün önüme *küp videoları* düşmeye başladı. Biri bitiyor, *biri geliyordu*.","Bir gün, önüme küp videoları düşmeye başladı. Biri bitiyor, biri geliyordu."],
+  ["okul",0.0,4.7,"7. sınıfta sonunda *okula döndük*.","Yedinci sınıfta, sonunda okula döndük."],
+  ["okul",4.7,9.3,"Daha *2. günde*, okulun önündeki *ABC Kırtasiye*'ye girdim.","Daha ikinci günde, okulun önündeki, a-be-ce kırtasiyeye girdim."],
+  ["ilkkup",0.0,4.4,"Ve *ilk küpümü* aldım! 50 liralık, *stickerless* bir küp.","Ve ilk küpümü aldım! Elli liralık, stikırlıs bir küp."],
+  ["ilkkup",4.4,7.0,"Ama bir sorun vardı: *çözmeyi bilmiyordum*.","Ama bir sorun vardı: çözmeyi bilmiyordum."],
+  ["kapanis",0.2,3.2,"Nasıl öğrendiğim *2. bölümde*!","Nasıl öğrendiğim, ikinci bölümde!"]]},
+ {"ad":"Çözmeyi nasıl öğrendim?","son":["Lisede işler","değişti…"],"satir":[
+  ["video",0.0,2.2,"Küpüm vardı ama *çözmeyi bilmiyordum*.","Küpüm vardı, ama çözmeyi bilmiyordum."],
+  ["video",2.2,5.0,"YouTube'da *7-8 yıl önce* yayınlanmış bir video buldum.","Yutupta, yedi sekiz yıl önce yayınlanmış bir video buldum."],
+  ["video",5.0,7.15,"İzledim, hamleleri *tek tek* yaptım…","İzledim, hamleleri tek tek yaptım."],
+  ["video",7.2,10.6,"ve küpü *çözmeyi öğrendim*!","Ve küpü çözmeyi öğrendim!"],
+  ["twisty",0.0,4.6,"Sürelerimi *Twisty Timer* ile tutuyordum.","Sürelerimi, tıvisti taymır ile tutuyordum."],
+  ["twisty",4.7,9.3,"Bir çözümüm *1 dakika 20*, *1 dakika 30* saniye sürüyordu.","Bir çözümüm, bir dakika yirmi, bir dakika otuz saniye sürüyordu."],
+  ["raf",0.0,4.5,"2. dönemde iki yeni küp aldım: *2x2* ve *Pyraminx*.","İkinci dönemde iki yeni küp aldım: ikiye iki, ve piraminks."],
+  ["raf",4.7,9.3,"8. sınıfta da *arada* çözmeye devam ettim.","Sekizinci sınıfta da, arada çözmeye devam ettim."],
+  ["kapanis",0.2,3.2,"Ama lisede *işler değişti*. 3. bölümde!","Ama lisede işler değişti. Üçüncü bölümde!"]]},
+ {"ad":"Biyoloji hocam ve CFOP","son":["Sonra bir","yarışma gördüm…"],"satir":[
+  ["lise",0.0,4.2,"9. sınıfta sürelerim *45-50 saniyeye* inmişti.","Dokuzuncu sınıfta, sürelerim kırk beş, elli saniyeye inmişti."],
+  ["lise",4.2,7.0,"Ama hâlâ *başlangıç yöntemini* kullanıyordum.","Ama hâlâ, başlangıç yöntemini kullanıyordum."],
+  ["hoca",0.0,5.4,"Ekim ayında, *biyoloji hocam* sayesinde gelişmek istedim.","Ekim ayında, biyoloji hocam sayesinde gelişmek istedim."],
+  ["hoca",5.6,11.6,"Ve *CFOP* yöntemini öğrenmeye başladım.","Ve, sifop yöntemini öğrenmeye başladım."],
+  ["f2l",0.0,4.2,"*F2L* tamamdı. Ama *OLL ve PLL*, toplam *78 algoritma*… Zor geldi!","Ef tu el tamamdı. Ama o el el ve pi el el, toplam yetmiş sekiz algoritma. Zor geldi!"],
+  ["f2l",4.4,9.3,"Bir yıl boyunca *35-40 saniyede* takılı kaldım.","Bir yıl boyunca, otuz beş, kırk saniyede takılı kaldım."],
+  ["kapanis",0.2,3.2,"Sonra bir *yarışma* gördüm. 4. bölümde!","Sonra bir yarışma gördüm. Dördüncü bölümde!"]]},
+ {"ad":"Geçsem mi, geçmesem mi?","son":["Ve o yarışma","duyuruldu!"],"satir":[
+  ["kacti",0.0,3.1,"2023 sonunda *ZKT*'nin düzenlediği *yarışmaları* gördüm.","İki bin yirmi üç sonunda, ze ka tenin düzenlediği yarışmaları gördüm."],
+  ["kacti",3.1,5.05,"Gitmek istedim, ama…","Gitmek istedim, ama."],
+  ["kacti",5.1,9.0,"*kayıtlar kapanmıştı*. Sonra da aklımdan çıktı.","Kayıtlar kapanmıştı. Sonra da aklımdan çıktı."],
+  ["karar",0.0,4.4,"Ertesi yıl karar verdim: *OLL ve PLL* öğrenilecek!","Ertesi yıl karar verdim: o el el ve pi el el öğrenilecek!"],
+  ["karar",4.7,8.7,"Ama CFOP'a geçince *yavaşladım*! 40-45 saniyeye geriledim.","Ama sifopa geçince, yavaşladım! Kırk, kırk beş saniyeye geriledim."],
+  ["karar",8.8,11.5,"*Geçsem mi, geçmesem mi?* Emin olamadım.","Geçsem mi, geçmesem mi? Emin olamadım."],
+  ["karar",11.6,14.2,"Ama *geçtim*.","Ama geçtim."],
+  ["kapanis",0.2,3.2,"Tam o sırada bir *yarışma duyuruldu*. 5. bölümde!","Tam o sırada bir yarışma duyuruldu. Beşinci bölümde!"]]},
+ {"ad":"İlk yarışmam: Türkiye Şampiyonası","son":["Sen küpe","nasıl başladın?"],"satir":[
+  ["ilkkup",2.2,5.0,"*50 liralık* bir küple başlamıştım.","Elli liralık bir küple başlamıştım."],
+  ["karar",4.9,8.7,"*1.20*'lerden, *40 saniyelere* inmiştim.","Bir dakika yirmilerden, kırk saniyelere inmiştim."],
+  ["nats",0.0,4.75,"Tam *CFOP*'a geçtiğim sırada bir *yarışma* duyuruldu.","Tam sifopa geçtiğim sırada, bir yarışma duyuruldu."],
+  ["nats",4.8,7.0,"*Turkish Nationals 2024*!","Türkiş neyşınıls, iki bin yirmi dört!"],
+  ["nats",7.0,9.0,"Yani *Türkiye Şampiyonası*. Kasımda, *İstanbul*'da.","Yani Türkiye Şampiyonası. Kasımda, İstanbul'da."],
+  ["nats",9.0,14.2,"Ve bu, benim *ilk yarışmam* olacaktı.","Ve bu, benim ilk yarışmam olacaktı."],
+  ["kapanis",0.2,3.0,"Peki nasıl geçti? *Takip et*, devamı yakında!","Peki nasıl geçti? Takip et, devamı yakında!"],
+  ["kapanis",3.0,6.0,"Sen küpe nasıl başladın? *Yorumlara yaz*!","Sen küpe nasıl başladın? Yorumlara yaz!"]]}
+]

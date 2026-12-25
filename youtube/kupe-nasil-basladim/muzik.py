@@ -30,6 +30,7 @@ P = [("C", 3), ("G", 3), ("Am", 0), ("F", 0), ("Am", 1), ("F", 2), ("C", 2), ("G
      ("Am", 3), ("F", 3), ("G", 3), ("F", 1), ("C", 1), ("G", 3), ("C", 3), ("F", 3), ("F", 2), ("G", 2), ("Am", 0), ("E", 0),  # lise, hoca, f2l
      ("Am", 1), ("F", 1), ("Dm", 0), ("E", 0), ("C", 3), ("F", 3), ("Dm", 1), ("G", -1), ("C", 4), ("Am", -1), ("G", -1),  # kaçtı, karar, bildirim
      ("C", 4), ("F", 4), ("Am", 4), ("G", 4), ("C", 3), ("G", 3), ("Am", 3), ("F", 2), ("C", 9)]
+if d.get("akor"): P = [tuple(a) for a in d["akor"]]  # Shorts: akorlar JSON'dan gelir
 EZGI = [[0, 2, 3, None, 2, 1, 2, None], [1, 2, 3, 2, None, 1, 0, None], [3, None, 2, 3, 1, None, 2, 1], [2, 3, None, 2, 1, 0, None, 1]]
 for b, (ad, e) in enumerate(P):
     T = b * O; kok, nt = AK[ad]
@@ -83,9 +84,18 @@ for t0, tip in d["olay"]:
         s = 2.0; t = tt(s); koy(fx, t0 - s, yuksek(gurultu(s)) * (t / s) ** 3, .1)
 # yankı
 n = int(1.6 * SR); ir = rng.standard_normal((n, 2)) * np.exp(-np.arange(n) / SR * 4.2)[:, None]; ir[:400] *= .2; L = 1 << int(np.ceil(np.log2(N + n)))
-mix = kuru + yas + fx
+SES = d.get("ses"); fx *= .6 if SES else 1; mix = kuru + yas + fx
 for c in (0, 1):
     w = np.fft.irfft(np.fft.rfft(yas[:, c] + .25 * fx[:, c], L) * np.fft.rfft(alcak(ir[:, c], 5), L), L)[:N]; mix[:, c] += .055 * w
 son = int(1.0 * SR); mix[-son:] *= np.linspace(1, 0, son)[:, None]
 mix = np.tanh(mix / np.percentile(np.abs(mix), 99.9) * .95) * .65
+if SES: # anlatıcı: temizle, sıkıştır, konuşurken müziği kıs
+    import os, subprocess
+    an = np.zeros(N); kis = np.zeros(N)
+    for t0, ad in SES:
+        x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(sys.argv[3], ad), "-af", "highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3300:t=q:w=1:g=3,acompressor=threshold=-22dB:ratio=3:attack=5:release=90", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, dtype="<f4").astype(float)
+        x = x * (.17 / np.sqrt(np.mean(x[np.abs(x) > .02] ** 2))); i = int(t0 * SR); x = x[: N - i]; an[i:i + len(x)] += x; kis[max(0, i - int(.12 * SR)): i + len(x) + int(.1 * SR)] = 1
+    kis = np.clip(np.interp(np.arange(N), np.arange(0, N, 480), np.convolve(kis[::480], np.ones(18) / 18, "same")), 0, 1)
+    mix = mix * (.62 - .42 * kis)[:, None] + np.tanh(an * 1.15)[:, None] * .87
+    mix *= 1.18
 with wave.open(sys.argv[2], "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype("<i2").tobytes())

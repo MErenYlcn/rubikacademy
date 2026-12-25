@@ -29,6 +29,7 @@ function tutanEl(x, y, ten, yon, fl = 0) { // küpü kavrayan el; işaret parma�
 const golgeli = (fn, renk = "rgba(40,10,60,.16)") => { g.save(); g.clip(); g.fillStyle = renk; g.beginPath(); fn(); g.fill(); g.restore(); };
 /* o: x,y (kalça), s, hoodie, sac, ten, tarz, ag (ağız), kas (kaş -1..1), bak [x,y], egik, solEl, sagEl, on() (gövde ile eller arası), bacak, goz (0..1 açıklık) */
 function cocuk(o, t) {
+  if (DIK && !o.yan && Math.abs(o.bak?.[0] || 0) > .5) o = { ...o, bak: [Math.sign(o.bak[0]) * .25, -.75] }; // dikeyde nesne yukarıda
   const h = o.hoodie || M.sar, ten = o.ten || "#f6c79b", sac = o.sac || "#3a2418", nefes = Math.sin(t * 2.4 + o.x) * 3;
   ile(o.x, o.y, o.s || 1, o.don || 0, () => {
     if (o.bacak) for (const y of [-1, 1]) {

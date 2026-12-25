@@ -16,3 +16,17 @@ Tarayıcıda izlemek için `sahne.html#oynat` (`#oynat=60`: 60. saniyeden) (yere
 | `cocuk.js` | Karakter: saç, ten, kapüşon rengi, yüz ifadeleri |
 | `kup.js` | Gerçek hamlelerle dönen 3×3, 2×2, Pyraminx ve OLL/PLL şemaları |
 | `muzik.py` | Özgün müzik ve efektler (kodla sentezlenir, telif yok) |
+
+## Shorts (5 parça, ~30 sn, 1080×1920, anlatıcılı)
+
+```bash
+pip install piper-tts soundfile   # Türkçe ses: vits-piper-tr_TR-fettah-medium (CC0), indirme adresi ses.py başında
+node youtube/kupe-nasil-basladim/shorts.mjs MODEL_KLASORU ~/shorts
+```
+
+| Dosya | İş |
+|---|---|
+| `metin.json` | Bölümler: `[sahne, başlangıç, bitiş, ekrandaki yazı, okunuş]`. Metni değiştirince süreler kendiliğinden uyar |
+| `ses.py` | Satırları seslendirir |
+| `dikey.html`, `dikey.js` | Aynı sahnelerin dikey yerleşimi, kelime kelime altyazı, zaman çizelgesi |
+| `shorts.mjs` | Ses + müzik + görüntüyü birleştirir |
