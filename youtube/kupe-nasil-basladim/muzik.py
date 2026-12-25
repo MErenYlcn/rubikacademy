@@ -24,17 +24,19 @@ t = tt(.3); KICK = np.sin(2 * np.pi * (48 * t + 9 * (1 - np.exp(-t * 26)))) * np
 t = tt(.2); ALKIS = yuksek(gurultu(.2)) * np.exp(-t * 24) * .5 + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 32) * .4
 t = tt(.06); HAT = yuksek(yuksek(gurultu(.06))) * np.exp(-t * 75) * .22
 AK = {"C": (48, [60, 64, 67, 72]), "G": (43, [59, 62, 67, 71]), "Am": (45, [60, 64, 69, 72]), "F": (41, [60, 65, 69, 72]), "Dm": (38, [62, 65, 69, 74]), "Em": (40, [59, 64, 67, 71]), "E": (40, [59, 64, 68, 71])}
-# ölçü başına (akor, enerji 0..4) — sahnelerle aynı sırada, toplam 36 ölçü
-P = [("C", 1), ("G", 1), ("Am", 1), ("F", 1), ("C", 1), ("G", 2), ("Am", 2), ("F", 2), ("Dm", 1), ("Am", 0), ("E", 0),
-     ("F", 2), ("G", 2), ("C", 3), ("C", 3), ("Am", 3), ("F", 3), ("Dm", 3), ("G", 3), ("G", -1), ("G", -1),
-     ("C", 4), ("F", 4), ("Am", 4), ("G", 4), ("C", 4), ("F", 4), ("F", 1), ("G", 1), ("C", 4), ("F", 4), ("C", 3), ("G", 3), ("Am", 3), ("F", 2), ("C", 9)]
+# ölçü başına (akor, enerji 0..4) — sahnelerle aynı sırada, toplam 59 ölçü
+P = [("C", 3), ("G", 3), ("Am", 0), ("F", 0), ("Am", 1), ("F", 2), ("C", 2), ("G", 2), ("Am", 2), ("F", 2), ("C", 4), ("F", 4), ("G", 4),  # açılış, pandemi, okul, ilk küp
+     ("F", 2), ("G", 2), ("Am", 3), ("C", 4), ("G", 4), ("Am", 3), ("F", 3), ("C", 3), ("G", 3), ("C", 1), ("Am", 1), ("F", 2), ("G", 2),  # video, twisty, raf
+     ("Am", 3), ("F", 3), ("G", 3), ("F", 1), ("C", 1), ("G", 3), ("C", 3), ("F", 3), ("F", 2), ("G", 2), ("Am", 0), ("E", 0),  # lise, hoca, f2l
+     ("Am", 1), ("F", 1), ("Dm", 0), ("E", 0), ("C", 3), ("F", 3), ("Dm", 1), ("G", -1), ("C", 4), ("Am", -1), ("G", -1),  # kaçtı, karar, bildirim
+     ("C", 4), ("F", 4), ("Am", 4), ("G", 4), ("C", 3), ("G", 3), ("Am", 3), ("F", 2), ("C", 9)]
 EZGI = [[0, 2, 3, None, 2, 1, 2, None], [1, 2, 3, 2, None, 1, 0, None], [3, None, 2, 3, 1, None, 2, 1], [2, 3, None, 2, 1, 0, None, 1]]
 for b, (ad, e) in enumerate(P):
     T = b * O; kok, nt = AK[ad]
     if T >= d["sure"]: break
     if e == -1: # son hamle: gerilim
-        for k in range(8): koy(kuru, T + k * V / 2, KICK, .22 + (b == 20) * .2 + k * .02) if k % 2 == 0 or b == 20 else None
-        koy(yas, T, ped(nt[0] - 12, O + .3), .05); koy(yas, T, ped(nt[2], O), .03 + .02 * (b == 20)); continue
+        for k in range(8): koy(kuru, T + k * V / 2, KICK, .22 + (P[b - 1][1] == -1) * .2 + k * .02) if k % 2 == 0 or P[b - 1][1] == -1 else None
+        koy(yas, T, ped(nt[0] - 12, O + .3), .05); koy(yas, T, ped(nt[2], O), .04); continue
     if e == 9:
         for i, m in enumerate([48] + nt + [76]): koy(yas, T + i * .06, piyano(m, 2.3), .2)
         continue
@@ -63,6 +65,16 @@ for t0, tip in d["olay"]:
     elif tip == "tok": t = tt(.25); koy(fx, t0, np.sin(2 * np.pi * (95 * t + 4 * (1 - np.exp(-t * 40)))) * np.exp(-t * 18), .6); koy(fx, t0, tik(600), .5)
     elif tip == "hop": t = tt(.16); koy(fx, t0, np.sin(2 * np.pi * (380 * t + 1500 * t * t)) * np.sin(np.pi * t / .16), .15)
     elif tip == "kagit": t = tt(.28); koy(fx, t0, yuksek(gurultu(.28)) * np.sin(np.pi * t / .28) ** 2 * (1 + .6 * np.sin(2 * np.pi * 31 * t)), .13, .6)
+    elif tip == "adim": koy(fx, t0, alcak(gurultu(.07), 6) * np.exp(-tt(.07) * 60), .5)
+    elif tip == "bildirim":
+        for i, m in enumerate((88, 93)): koy(yas, t0 + i * .13, marimba(m, 1.2), .3)
+        t = tt(.35); koy(fx, t0, np.sin(2 * np.pi * 62 * t) * (np.sin(2 * np.pi * 9 * t) > 0) * .5, .3)
+    elif tip == "zil":
+        for i, m in enumerate((91, 86)): t = tt(1.0); koy(yas, t0 + i * .22, (np.sin(2 * np.pi * f(m) * t) + .4 * np.sin(2 * np.pi * 2.76 * f(m) * t)) * np.exp(-t * 5), .14)
+    elif tip == "kasa":
+        koy(fx, t0, tik(900), .5); t = tt(1.0)
+        for i, h in enumerate((2093, 2637, 3136)): koy(yas, t0 + .09 + i * .035, np.sin(2 * np.pi * h * t) * np.exp(-t * 6), .1)
+    elif tip == "damga": t = tt(.3); koy(fx, t0, np.sin(2 * np.pi * (70 * t + 5 * (1 - np.exp(-t * 35)))) * np.exp(-t * 14), .75); koy(fx, t0, alcak(gurultu(.09), 5) * np.exp(-tt(.09) * 45), .7)
     elif tip == "ding":
         for i, m in enumerate((84, 88, 91)): koy(yas, t0 + i * .07, marimba(m, 1.4), .2)
     elif tip == "pat":

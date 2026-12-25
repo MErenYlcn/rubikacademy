@@ -39,13 +39,13 @@ function esit(t0, moves, aralik, sure = aralik * .8) { return moves.map((m, i) =
 
 // boy: kenar uzunluğu (px); yaw/pitch/roll radyan
 function kupCiz(g, cx, cy, boy, durum, yaw = -.6, pitch = .5, roll = 0, cizgi = 1) {
-  const D = 9, k = boy / 3;
+  const D = 9, k = boy / (durum.n || 3);
   const R = (v) => rot(rot(rot(v, 1, yaw), 0, pitch), 2, roll);
   const Ri = (v) => rot(rot(rot(v, 2, -roll), 0, -pitch), 1, -yaw);
   const cam = Ri([0, 0, D]), pr = (v) => { const w = R(v), q = k * D / (D - w[2]); return [cx + w[0] * q, cy - w[1] * q]; };
   const dist = (p) => Math.hypot(p[0] - cam[0], p[1] - cam[1], p[2] - cam[2]);
   const ax = durum.ax ?? 1, yuz = [];
-  for (const l of [-1, 0, 1].sort((a, b) => Math.abs(cam[ax] - b) - Math.abs(cam[ax] - a))) {
+  for (const l of (durum.n === 2 ? [-.5, .5] : [-1, 0, 1]).sort((a, b) => Math.abs(cam[ax] - b) - Math.abs(cam[ax] - a))) {
     const don = durum.a && durum.l === l ? (v) => rot(v, ax, durum.a) : (v) => v;
     const cs = durum.c.filter((c) => c.p[ax] === l).map((c) => ({ c, d: dist(don(c.p)) })).sort((a, b) => b.d - a.d);
     for (const { c } of cs) for (const kn in NORM) {
@@ -62,14 +62,43 @@ function kupCiz(g, cx, cy, boy, durum, yaw = -.6, pitch = .5, roll = 0, cizgi = 
   g.lineWidth = boy * .055 * cizgi; for (const y of yuz) { yol(y.q); g.stroke(); }
   g.lineWidth = 1.5;
   for (const y of yuz) {
-    g.fillStyle = INK; yol(y.q); g.fill(); g.stroke();
+    g.fillStyle = y.renk && !durum.siyah ? "#1d1d26" : "#24242e"; yol(y.q); g.fill(); g.stroke();
     if (!y.renk) continue;
-    const e = .43, r = .13, n = y.nk; g.beginPath(); g.moveTo(...n(-e + r, -e));
+    const e = durum.siyah ? .43 : .47, r = .12, n = y.nk; g.beginPath(); g.moveTo(...n(-e + r, -e));
     for (const [a, b, c, d] of [[e - r, -e, e, -e + r], [e, e - r, e - r, e], [-e + r, e, -e, e - r], [-e, -e + r, -e + r, -e]]) {
       g.lineTo(...n(a, b)); g.quadraticCurveTo(...n(Math.abs(a) === e ? a : c, Math.abs(b) === e ? b : d), ...n(c, d));
     }
     g.closePath(); g.fillStyle = y.renk; g.fill();
+    if (boy > 90) { const p = n(-.5, -.5), q = n(.5, .5), pl = g.createLinearGradient(...p, ...q); pl.addColorStop(0, "rgba(255,255,255,.38)"); pl.addColorStop(.5, "rgba(255,255,255,0)"); pl.addColorStop(1, "rgba(20,10,60,.12)"); g.fillStyle = pl; g.fill(); }
     g.fillStyle = `rgba(20,20,60,${Math.max(0, Math.min(.2, .16 - y.isik * .26))})`; g.fill();
   }
   g.restore();
+}
+
+const IKI = (() => { const c = []; for (const x of [-.5, .5]) for (const y of [-.5, .5]) for (const z of [-.5, .5]) { const p = [x, y, z], f = []; for (const k in NORM) if (NORM[k].reduce((a, n, i) => a + n * p[i], 0) > 0) f.push({ n: NORM[k], c: RENK[k] }); c.push({ p, f }); } return { c, n: 2 }; })();
+function pyraminx(g, cx, cy, boy, yaw, pitch = .28) { // düzgün dörtyüzlü, yüz başına 9 üçgen
+  const h = 1.15, T = [0, h, 0], A = [0, 1, 2].map((i) => [Math.cos(i * 2.0944) * 1.08, -h * .42, Math.sin(i * 2.0944) * 1.08]);
+  const D = 6, k = boy / 2, R = (v) => rot(rot(v, 1, yaw), 0, pitch), pr = (v) => { const w = R(v), q = k * D / (D - w[2]); return [cx + w[0] * q, cy - w[1] * q]; };
+  const yz = [[T, A[1], A[0]], [T, A[2], A[1]], [T, A[0], A[2]], [A[0], A[1], A[2]]], rn = ["#3bab4c", "#d93033", "#2b93d1", "#fbcf12"];
+  const yol = (q) => { g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); };
+  g.save(); g.lineJoin = "round"; g.strokeStyle = INK;
+  const gor = yz.map((f, i) => ({ f, i, q: f.map(pr) })).filter(({ q: [a, b, c] }) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) < 0);
+  g.lineWidth = boy * .07; for (const { q } of gor) { yol(q); g.stroke(); }
+  for (const { f, i } of gor) {
+    const P = (a, b) => f[0].map((v, j) => v + (f[1][j] - v) * a / 3 + (f[2][j] - v) * b / 3), ucg = [];
+    for (let s = 0; s < 3; s++) for (let u = 0; u <= s; u++) { ucg.push([P(s - u, u), P(s + 1 - u, u), P(s - u, u + 1)]); if (u < s) ucg.push([P(s - u, u), P(s - u, u + 1), P(s - u - 1, u + 1)]); }
+    for (const u of ucg) { const m = [0, 1, 2].map((j) => (u[0][j] + u[1][j] + u[2][j]) / 3); yol(u.map(pr)); g.fillStyle = INK; g.fill(); yol(u.map((v) => pr(v.map((q, j) => m[j] + (q - m[j]) * .86)))); g.fillStyle = rn[i]; g.fill(); }
+  }
+  g.restore();
+}
+// Üstten görünüş şeması (OLL: yalnız sarı, PLL: yan renkler) — durum gerçekten algoritmanın tersinden hesaplanır
+function sema(g, x, y, b, alg, tur) {
+  const st = hepsi(cozuk(), ters(L_(alg))), k = b / 3.9, bul = (p, n) => st.find((c) => c.p.every((v, i) => v === p[i])).f.find((q) => q.n.every((v, i) => v === n[i])).c, S = RENK.U;
+  const kr = (a, c, w, h, r) => { g.beginPath(); g.roundRect(x + a * k, y + c * k, w * k, h * k, k * .12); g.fillStyle = r; g.fill(); g.lineWidth = Math.max(2, k * .07); g.strokeStyle = INK; g.stroke(); };
+  for (let i = -1; i < 2; i++) {
+    for (let j = -1; j < 2; j++) kr(i - .5, j - .5, 1, 1, bul([i, 1, j], [0, 1, 0]) === S ? S : "#9aa0ad");
+    for (const [n, a, c, w, h] of [[[0, 0, 1], i - .42, 1.6, .84, .28], [[0, 0, -1], i - .42, -1.88, .84, .28], [[1, 0, 0], 1.6, i - .42, .28, .84], [[-1, 0, 0], -1.88, i - .42, .28, .84]]) {
+      const c2 = bul(n[2] ? [i, 1, n[2]] : [n[0], 1, i], n); if (tur === "PLL" || c2 === S) kr(a, c, w, h, c2);
+    }
+  }
 }
