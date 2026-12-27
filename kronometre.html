@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<!-- Gizli sayfa: menülerde ve site haritasında yok, yalnız bağlantıyla açılır; arama motorları dizine eklemez -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0e14">
+<title>Kronometre · Rubik Academy</title>
+<link rel="icon" href="/icons/favicon-48.png" type="image/png">
+<style>
+:root { --bg1: #1a1e2b; --bg2: #07080c; --dial: #f6f3ea; --ink: #16171d; --red: #d6262d; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* sayfa hiçbir şekilde kaymasın / yakınlaşmasın / aşağı çekip yenilenmesin */
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+body {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh;
+    background: radial-gradient(ellipse at 50% 35%, var(--bg1), var(--bg2) 75%); color: #e9ebf2;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+}
+#watch { width: min(94vw, 76dvh, 620px); height: auto; display: block; filter: drop-shadow(0 18px 40px rgba(0,0,0,.55)); }
+#watch .btn { cursor: pointer; }
+#crownG, #resetG { transition: transform .08s ease-out; transform-box: fill-box; }
+#crownG.down { transform: translateY(6px); }
+#resetG.down { transform: translate(-4px, 4px); }
+.hint { font-size: clamp(12px, 1.9dvh, 15px); color: #9aa0b4; text-align: center; line-height: 1.5; max-width: 520px; }
+.hint b { color: #e9ebf2; }
+.last { font: 700 clamp(13px, 2.1dvh, 16px) ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #c7cbd8; min-height: 1.4em; letter-spacing: .5px; }
+</style>
+</head>
+<body>
+
+<svg id="watch" viewBox="0 0 400 470" xmlns="http://www.w3.org/2000/svg" aria-label="Kronometre">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f5f7"/><stop offset=".35" stop-color="#9ea3ad"/>
+      <stop offset=".55" stop-color="#e6e8ec"/><stop offset=".8" stop-color="#7c818c"/><stop offset="1" stop-color="#cfd2d8"/>
+    </linearGradient>
+    <linearGradient id="metalV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eceef1"/><stop offset=".5" stop-color="#8d929c"/><stop offset="1" stop-color="#d4d7dc"/>
+    </linearGradient>
+    <radialGradient id="dialG" cx=".45" cy=".38" r=".75">
+      <stop offset="0" stop-color="#fffdf7"/><stop offset=".85" stop-color="#efeadc"/><stop offset="1" stop-color="#ddd6c4"/>
+    </radialGradient>
+    <radialGradient id="glass" cx=".35" cy=".25" r=".7">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="knurl" width="4" height="6" patternUnits="userSpaceOnUse"><rect width="4" height="6" fill="#b9bdc6"/><rect width="1.6" height="6" fill="#70757f"/></pattern>
+    <clipPath id="logoClip"><circle cx="200" cy="352" r="30"/></clipPath>
+  </defs>
+
+  <!-- askı halkası + kurma kolu (başlat / durdur) -->
+  <g id="crownG" class="btn" data-act="toggle">
+    <rect x="160" y="8" width="80" height="94" rx="14" fill="transparent"/><!-- geniş dokunma alanı -->
+    <circle cx="200" cy="40" r="24" fill="none" stroke="url(#metalV)" stroke-width="8"/>
+    <rect x="186" y="58" width="28" height="22" rx="5" fill="url(#knurl)" stroke="#5d626c" stroke-width="1.2"/>
+    <rect x="192" y="78" width="16" height="18" fill="url(#metalV)" stroke="#5d626c" stroke-width="1"/>
+  </g>
+  <!-- yan düğme (sıfırla) -->
+  <g id="resetG" class="btn" data-act="reset">
+    <g transform="rotate(42 200 275)">
+      <rect x="178" y="70" width="44" height="46" rx="10" fill="transparent"/><!-- geniş dokunma alanı -->
+      <rect x="191" y="84" width="18" height="20" rx="3" fill="url(#knurl)" stroke="#5d626c" stroke-width="1.2"/>
+      <rect x="194" y="102" width="12" height="10" fill="url(#metalV)" stroke="#5d626c" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- kasa -->
+  <circle cx="200" cy="275" r="178" fill="url(#metal)" stroke="#4d525c" stroke-width="2"/>
+  <circle cx="200" cy="275" r="166" fill="none" stroke="#6f747e" stroke-width="2"/>
+  <circle cx="200" cy="275" r="160" fill="#2b2e36"/>
+
+  <!-- kadran -->
+  <g id="dialTap" class="btn" data-act="toggle">
+    <circle cx="200" cy="275" r="156" fill="url(#dialG)"/>
+    <g id="ticks"></g>
+    <g id="nums" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="17" fill="#16171d" text-anchor="middle" dominant-baseline="central"></g>
+
+    <!-- üst küçük kadran: dakika (0–30) -->
+    <circle cx="200" cy="196" r="36" fill="#f3eee1" stroke="#16171d" stroke-width="1.4"/>
+    <g id="mTicks"></g>
+    <text x="200" y="215" font-family="Inter, system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#6a6d78" text-anchor="middle">DAKİKA</text>
+    <line id="mHand" x1="200" y1="200" x2="200" y2="168" stroke="#16171d" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="200" cy="196" r="3.4" fill="#16171d"/>
+
+    <!-- alt küçük kadran: ZKT logosu -->
+    <circle cx="200" cy="352" r="36" fill="#13151d" stroke="#16171d" stroke-width="1.4"/>
+    <image href="/img/kronometre-zkt.webp" x="166" y="318" width="68" height="68" clip-path="url(#logoClip)" preserveAspectRatio="xMidYMid slice"/>
+    <circle cx="200" cy="352" r="30" fill="none" stroke="#2b2e36" stroke-width="1.5"/>
+
+    <!-- dijital pencere -->
+    <rect x="150" y="236" width="100" height="27" rx="5" fill="#c9d4b3" stroke="#16171d" stroke-width="1.6"/>
+    <rect x="152" y="238" width="96" height="23" rx="4" fill="none" stroke="#9aa685" stroke-width="1"/>
+    <text id="lcd" x="200" y="250" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#1e2416" text-anchor="middle" dominant-baseline="central" letter-spacing=".3">0:00.00</text>
+
+
+    <!-- saniye ibresi -->
+    <g id="sHand">
+      <line x1="200" y1="296" x2="200" y2="130" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="200" cy="293" r="5" fill="var(--red)"/>
+    </g>
+    <circle cx="200" cy="275" r="7.5" fill="var(--red)" stroke="#7a1418" stroke-width="1"/>
+    <circle cx="200" cy="275" r="2.6" fill="#f6f3ea"/>
+  </g>
+
+  <!-- cam parlaması -->
+  <circle cx="200" cy="275" r="156" fill="url(#glass)" pointer-events="none"/>
+</svg>
+
+<div class="last" id="last"></div>
+<p class="hint"><b>Kurma koluna</b> ya da <b>kadrana</b> dokun: başlat / durdur · <b>Yan düğme</b>: sıfırla<br>Klavye: Boşluk başlat / durdur · R sıfırla</p>
+
+<script>
+(function () {
+    var NS = "http://www.w3.org/2000/svg", CX = 200, CY = 275;
+    function el(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; }
+    // ana kadran: 1/5 saniye çizgileri, her saniye ve her 5 saniyede uzun çizgi + rakam
+    var tk = document.getElementById("ticks"), nm = document.getElementById("nums");
+    for (var i = 0; i < 300; i++) {
+        var a = i / 300 * 2 * Math.PI, s5 = i % 25 === 0, s1 = i % 5 === 0;
+        var r1 = 154, r2 = s5 ? 138 : s1 ? 145 : 149, sn = Math.sin(a), cs = -Math.cos(a);
+        el("line", { x1: CX + sn * r1, y1: CY + cs * r1, x2: CX + sn * r2, y2: CY + cs * r2, stroke: "#16171d", "stroke-width": s5 ? 2.4 : s1 ? 1.3 : .6 }, tk);
+    }
+    for (var n = 5; n <= 60; n += 5) {
+        var b = n / 60 * 2 * Math.PI, t = el("text", { x: CX + Math.sin(b) * 124, y: CY - Math.cos(b) * 124 }, nm);
+        t.textContent = n;
+    }
+    // dakika kadranı: 30 bölme, 5'te bir uzun
+    var mt = document.getElementById("mTicks"), MX = 200, MY = 196;
+    for (var j = 0; j < 30; j++) {
+        var c = j / 30 * 2 * Math.PI, L = j % 5 === 0;
+        el("line", { x1: MX + Math.sin(c) * 34, y1: MY - Math.cos(c) * 34, x2: MX + Math.sin(c) * (L ? 27 : 31), y2: MY - Math.cos(c) * (L ? 27 : 31), stroke: "#16171d", "stroke-width": L ? 1.6 : .8 }, mt);
+    }
+    [[0, "30"], [10, "10"], [20, "20"]].forEach(function (p) {
+        var d = p[0] / 30 * 2 * Math.PI, tt = el("text", { x: MX + Math.sin(d) * 20, y: MY - Math.cos(d) * 20, "font-size": 8, "font-weight": 700, "font-family": "Inter, system-ui, sans-serif", fill: "#16171d", "text-anchor": "middle", "dominant-baseline": "central" }, mt);
+        tt.textContent = p[1];
+    });
+
+    var sHand = document.getElementById("sHand"), mHand = document.getElementById("mHand"), lcd = document.getElementById("lcd"), last = document.getElementById("last");
+    var running = false, t0 = 0, acc = 0, raf = 0;
+    function now() { return performance.now(); }
+    function elapsed() { return acc + (running ? now() - t0 : 0); }
+    function fmt(ms) {
+        var cs = Math.floor(ms / 10), s = Math.floor(cs / 100), m = Math.floor(s / 60), h = Math.floor(m / 60);
+        var p2 = function (x) { return (x < 10 ? "0" : "") + x; };
+        return (h ? h + ":" + p2(m % 60) : (m % 60)) + ":" + p2(s % 60) + "." + p2(cs % 100);
+    }
+    function draw() {
+        var ms = elapsed();
+        sHand.setAttribute("transform", "rotate(" + (ms / 60000 * 360 % 360) + " " + CX + " " + CY + ")");
+        mHand.setAttribute("transform", "rotate(" + (ms / 1800000 * 360 % 360) + " 200 196)");
+        lcd.textContent = fmt(ms);
+        lcd.setAttribute("font-size", ms >= 3600000 ? 14 : 17);
+    }
+    function loop() { draw(); raf = running ? requestAnimationFrame(loop) : 0; }
+    function buzz() { try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} }
+    function press(id) { var g = document.getElementById(id); g.classList.add("down"); setTimeout(function () { g.classList.remove("down"); }, 120); }
+    function toggle() {
+        press("crownG"); buzz();
+        if (running) { acc += now() - t0; running = false; draw(); }
+        else { t0 = now(); running = true; loop(); }
+    }
+    function reset() {
+        press("resetG"); buzz();
+        if (running) return; // çalışırken sıfırlanmaz (gerçek kronometrelerdeki gibi)
+        if (acc > 0) last.textContent = "Son süre: " + fmt(acc);
+        acc = 0; draw();
+    }
+    // dokunma: basar basmaz tepki (pointerdown), tıklama gecikmesi yok
+    document.getElementById("watch").addEventListener("pointerdown", function (e) {
+        var b = e.target.closest && e.target.closest(".btn"); if (!b) return;
+        e.preventDefault();
+        (b.getAttribute("data-act") === "reset" ? reset : toggle)();
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.repeat) return;
+        if (e.code === "Space" || e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
+        else if (e.key === "r" || e.key === "R" || e.key === "Escape") { e.preventDefault(); reset(); }
+    });
+    // iOS: çift dokunma yakınlaştırması ve kaydırma engeli
+    document.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+    document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    // ekran kararmasın (destekleniyorsa)
+    var lock = null;
+    function wake() { try { if (navigator.wakeLock && document.visibilityState === "visible") navigator.wakeLock.request("screen").then(function (l) { lock = l; }, function () {}); } catch (e) {} }
+    document.addEventListener("visibilitychange", wake); wake();
+    draw();
+})();
+</script>
+</body>
+</html>
