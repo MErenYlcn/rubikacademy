@@ -1575,14 +1575,20 @@
     // Tanıtım ve kurallar: ilk girişte bir kez, sonra "📜 Kurallar" düğmesiyle
     function showRules() {
         try { localStorage.setItem("ra-ev-rules", "1"); } catch (e) {}
-        say('<b>📜 Ev yarışması nasıl işler?</b><div class="c-rules"><div class="c-rules-lv">🎯 Önerilen seviye: turlar için <b>sub-30</b>, finaller için <b>sub-20</b> ortalama.</div><ul>' +
-            '<li><b>Katıl:</b> yayındaki 5 harfli kodu gir. Herkes aynı karıştırmaları kendi evinde çözer.</li>' +
-            '<li><b>Turlar:</b> her tur 5 (Ao5) ya da 12 (Ao12) çözüm. En iyi ve en kötü süre atılır, kalanların ortalaması sıralamayı belirler.</li>' +
-            '<li><b>Sıra:</b> herkes çözümünü girince sıradaki karıştırma gelir. İlk süre girilince <b>1:00</b> geri sayım başlar; süreni girmezsen o çözüm <b>DNF</b> olur.</li>' +
-            '<li><b>Süre girişi:</b> elle, timerla (mıknatıs, Stackmat, GAN) ya da akıllı küple. Akıllı küpte süre ilk hamlede başlar, <b>+0.30 sn</b> kaldırma payı eklenir ve süre değiştirilemez, yalnız DNF yapılabilir.</li>' +
-            '<li><b>Final:</b> oda sahibi tur sonunda ilk kaç kişinin geçeceğini seçer. Final bitince birinci şampiyon olur.</li>' +
-            '<li><b>Dürüstlük:</b> karıştırmayı tam uygula, süreni olduğu gibi gir. Sonuçlar yönetici kontrolünden geçer.</li>' +
-            '</ul></div>');
+        var T = [
+            ["ticket", "#4f7cff", "Kodla katıl", "Yayındaki 5 harfli kod"],
+            ["shuffle", "#8b5cf6", "Aynı karıştırma", "Herkes evinde çözer"],
+            ["chart", "#06b6d4", "Ao5 · Ao12", "En iyi ve en kötü atılır"],
+            ["hourglass", "#f59e0b", "1:00 süre", "Girmezsen DNF"],
+            ["cube", "#22c55e", "Akıllı küp", "+0.30 sn · yalnız DNF"],
+            ["trophy", "#eab308", "Final", "Birinci şampiyon"],
+            ["target", "#3b82f6", "Sub-30", "Turlar için önerilir"],
+            ["fire", "#ef4444", "Sub-20", "Finaller için önerilir"],
+            ["handshake", "#14b8a6", "Dürüst ol", "Sonuçlar kontrol edilir"]
+        ];
+        say('<b>Ev yarışması nasıl işler?</b><div class="c-rules">' + T.map(function (t) {
+            return '<div class="c-rt" style="--c:' + t[1] + '"><span class="c-rt-i">' + (window.RAIcons ? RAIcons.svg(t[0]) : "") + '</span><b>' + t[2] + '</b><small>' + t[3] + '</small></div>';
+        }).join("") + '</div>');
     }
     var PREP_MS = window.__evPrepMs || 60000, FIRST_PREP_MS = window.__evPrepMs || 60000;
     function prepLeft() { return comp && comp.doc && comp.doc.st === "prep" ? Math.max(0, (comp.doc.pa || 0) - Date.now()) : null; }
