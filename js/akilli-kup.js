@@ -1573,21 +1573,37 @@
         });
     }
     // Tanıtım ve kurallar: ilk girişte bir kez, sonra "📜 Kurallar" düğmesiyle
+    // Kural kartlarının küçük çizimleri (64x64)
+    var RULE_ART = {
+        code: '<rect x="6" y="16" width="52" height="32" rx="7" fill="#fff" opacity=".95"/><circle cx="6" cy="32" r="5" fill="var(--c)"/><circle cx="58" cy="32" r="5" fill="var(--c)"/>' +
+            [0, 1, 2, 3, 4].map(function (k) { return '<rect x="' + (13 + k * 8) + '" y="26" width="6" height="12" rx="2" fill="' + ["#4f7cff", "#8b5cf6", "#22c55e", "#f59e0b", "#ef4444"][k] + '"/>'; }).join(""),
+        scr: (function () { var c = ["#fff", "#ef4444", "#22c55e", "#f59e0b", "#3b82f6", "#facc15", "#f97316", "#fff", "#22c55e"], o = '<rect x="10" y="10" width="44" height="44" rx="9" fill="#111827"/>';
+            for (var k = 0; k < 9; k++) o += '<rect x="' + (14 + (k % 3) * 13.3) + '" y="' + (14 + Math.floor(k / 3) * 13.3) + '" width="11" height="11" rx="3" fill="' + c[k] + '"/>'; return o; })(),
+        avg: [18, 30, 24, 40, 27].map(function (h, k) { var x = 8 + k * 10.5, dim = k === 0 || k === 3; return '<rect x="' + x + '" y="' + (54 - h) + '" width="8" height="' + h + '" rx="3" fill="#fff" opacity="' + (dim ? ".35" : ".95") + '"/>'; }).join("") +
+            '<path d="M8 42 L44 18" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>',
+        time: '<rect x="27" y="6" width="10" height="7" rx="2" fill="#fff"/><circle cx="32" cy="36" r="21" fill="#fff"/><circle cx="32" cy="36" r="16" fill="none" stroke="var(--c)" stroke-width="6" stroke-dasharray="75 101" transform="rotate(-90 32 36)" stroke-linecap="round"/><line x1="32" y1="36" x2="32" y2="24" stroke="#111827" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#111827"/>',
+        cube: '<path d="M32 12 L52 23 L32 34 L12 23Z" fill="#fff"/><path d="M12 23 L32 34 L32 56 L12 45Z" fill="#16a34a"/><path d="M32 34 L52 23 L52 45 L32 56Z" fill="#dc2626"/><path d="M22 18.5 L42 29.5 M42 18.5 L22 29.5 M12 34 L32 45 M22 28.5 L22 50.5 M32 45 L52 34 M42 28.5 L42 50.5" stroke="#111827" stroke-width="1.6" opacity=".55"/>' +
+            '<path d="M50 6 a8 8 0 0 1 8 8 M50 1 a13 13 0 0 1 13 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+        cup: '<path d="M18 10 H46 V24 a14 14 0 0 1 -28 0Z" fill="#fde047"/><path d="M18 14 H10 a8 8 0 0 0 8 12 M46 14 H54 a8 8 0 0 1 -8 12" fill="none" stroke="#fde047" stroke-width="4"/><rect x="28" y="37" width="8" height="9" fill="#facc15"/><rect x="20" y="46" width="24" height="8" rx="3" fill="#fff"/><path d="M32 15 l2.6 5.3 5.8.8 -4.2 4.1 1 5.8 -5.2-2.7 -5.2 2.7 1-5.8 -4.2-4.1 5.8-.8Z" fill="#fff"/>',
+        s30: '<circle cx="32" cy="32" r="24" fill="#fff"/><circle cx="32" cy="32" r="17" fill="var(--c)"/><circle cx="32" cy="32" r="10" fill="#fff"/><text x="32" y="37" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="14" fill="var(--c)">30</text>',
+        s20: '<path d="M32 6 C40 18 50 24 48 40 A16 16 0 0 1 16 40 C14 30 22 26 24 16 C28 22 30 24 32 6Z" fill="#fde047"/><path d="M32 22 C37 30 42 34 41 43 A9 9 0 0 1 23 43 C22 37 27 34 28 28 C30 32 31 31 32 22Z" fill="#fff"/><text x="32" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="12" fill="var(--c)">20</text>',
+        fair: '<path d="M32 6 L52 14 V30 C52 44 43 53 32 58 C21 53 12 44 12 30 V14Z" fill="#fff"/><path d="M22 32 L29 39 L43 24" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    };
     function showRules() {
         try { localStorage.setItem("ra-ev-rules", "1"); } catch (e) {}
         var T = [
-            ["ticket", "#4f7cff", "Kodla katıl", "Yayındaki 5 harfli kod"],
-            ["shuffle", "#8b5cf6", "Aynı karıştırma", "Herkes evinde çözer"],
-            ["chart", "#06b6d4", "Ao5 · Ao12", "En iyi ve en kötü atılır"],
-            ["hourglass", "#f59e0b", "1:00 süre", "Girmezsen DNF"],
+            ["code", "#4f7cff", "Kodla katıl", "Yayındaki 5 harfli kod"],
+            ["scr", "#8b5cf6", "Aynı karıştırma", "Herkes evinde çözer"],
+            ["avg", "#06b6d4", "Ao5 · Ao12", "En iyi ve en kötü atılır"],
+            ["time", "#f59e0b", "1:00 süre", "Girmezsen DNF"],
             ["cube", "#22c55e", "Akıllı küp", "+0.30 sn · yalnız DNF"],
-            ["trophy", "#eab308", "Final", "Birinci şampiyon"],
-            ["target", "#3b82f6", "Sub-30", "Turlar için önerilir"],
-            ["fire", "#ef4444", "Sub-20", "Finaller için önerilir"],
-            ["handshake", "#14b8a6", "Dürüst ol", "Sonuçlar kontrol edilir"]
+            ["cup", "#eab308", "Final", "Birinci şampiyon"],
+            ["s30", "#3b82f6", "Sub-30", "Turlar için önerilir"],
+            ["s20", "#ef4444", "Sub-20", "Finaller için önerilir"],
+            ["fair", "#14b8a6", "Dürüst ol", "Sonuçlar kontrol edilir"]
         ];
-        say('<b>Ev yarışması nasıl işler?</b><div class="c-rules">' + T.map(function (t) {
-            return '<div class="c-rt" style="--c:' + t[1] + '"><span class="c-rt-i">' + (window.RAIcons ? RAIcons.svg(t[0]) : "") + '</span><b>' + t[2] + '</b><small>' + t[3] + '</small></div>';
+        say('<b>Ev yarışması nasıl işler?</b><div class="c-rules">' + T.map(function (t, i) {
+            return '<div class="c-rt" style="--c:' + t[1] + ';--i:' + i + '"><svg class="c-rt-a" viewBox="0 0 64 64" aria-hidden="true">' + RULE_ART[t[0]] + '</svg><b>' + t[2] + '</b><small>' + t[3] + '</small></div>';
         }).join("") + '</div>');
     }
     var PREP_MS = window.__evPrepMs || 60000, FIRST_PREP_MS = window.__evPrepMs || 60000;
