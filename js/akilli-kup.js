@@ -615,6 +615,40 @@
         if (l.indexOf(comp.doc.host) < 0) l.push(comp.doc.host);
         compPatch({ host: uid, hName: String(name || "").slice(0, 24), mods: l.join(",") }).then(compPoll);
     }
+    // Bir turda 2 DNF alan o tur için diskalifiye olur: kalan çözümleri DNF yazılır (tur ortalaması DNF),
+    // odada kalır ve sonraki turda normal devam eder. Kendi ekranı hemen yazar; oda yöneticisi yedek olarak yazar.
+    var DQ_DNF = 2;
+    function dnfCount(t) { return t.filter(function (x) { return x >= DNF; }).length; }
+    function dqFill(t, tt) {
+        t = t.slice(); tt = (tt || []).slice(0, t.length);
+        while (tt.length < t.length) tt.push("0");
+        while (t.length < NS()) { t.push(DNF); tt.push(String(Date.now())); }
+        return { t: t, tt: tt };
+    }
+    function isDq(t) { return dnfCount(t) >= DQ_DNF; }
+    function selfDq() {
+        if (!comp || !comp.doc || comp.watch || comp.doc.st !== "run" || !eligible(comp.uid)) return;
+        var t = myTimes();
+        if (!isDq(t)) return;
+        if (t.length < NS()) {
+            var f = dqFill(t, myTT());
+            comp.local = { rnd: comp.doc.round, t: f.t, tt: f.tt };
+            mePatch({ t: f.t.join(","), tt: f.tt.join(","), rnd: comp.doc.round }).then(compPoll);
+            if (phase !== "solving") setScramble("");
+            renderComp();
+        }
+        if (comp.dqSaid !== comp.doc.round) { comp.dqSaid = comp.doc.round; say("⛔ Bu turda <b>" + DQ_DNF + " DNF</b> aldın. Bu tur için diskalifiye oldun; kalan çözümlerin DNF sayıldı.<br>Odada kalıyorsun, <b>sonraki turda</b> normal devam edersin."); }
+    }
+    function autoDq() {
+        if (!comp || !comp.doc || comp.watch || comp.doc.st !== "run" || !isHost() || comp.dqBusy) return;
+        var todo = comp.players.filter(function (p) { var t = timesOf(p); return p.uid !== comp.uid && eligible(p.uid) && isDq(t) && t.length < NS(); });
+        if (!todo.length) return;
+        comp.dqBusy = true;
+        Promise.all(todo.map(function (p) {
+            var f = dqFill(timesOf(p), p.rnd === comp.doc.round ? String(p.tt || "").split(",").filter(Boolean) : []);
+            return api(cPath("/p/" + p.uid) + "?updateMask.fieldPaths=t&updateMask.fieldPaths=tt&updateMask.fieldPaths=rnd&updateMask.fieldPaths=ts", { method: "PATCH", body: JSON.stringify({ fields: { t: val(f.t.join(",")), tt: val(f.tt.join(",")), rnd: val(comp.doc.round), ts: { timestampValue: new Date().toISOString() } } }) });
+        })).then(function () { comp && (comp.dqBusy = false); compPoll(); }, function () { comp && (comp.dqBusy = false); });
+    }
     function banned(uid) { return String((comp && comp.doc && comp.doc.ban) || "").split(",").indexOf(uid) >= 0; }
     var betaOk = true, betaP = Promise.resolve(true); // ev yarışması herkese açık (oda kurmak: organizatör / geliştirici)
     var SLOT_MS = window.__evSlotMs || 60000; // 1 dk içinde süre girilmezse DNF
@@ -700,6 +734,7 @@
         if (d.st === "lobby" || !d.st) return "Organizatör turu başlatınca karıştırmalar gelecek.";
         if (d.st === "end") return "Tur bitti. Sonuçları gör; organizatör yeni turu başlatacak.";
         if (!eligible(comp.uid)) return "Bu turda yoksun (bir sonraki tura kalmadın).";
+        if (isDq(myTimes())) return "⛔ Bu turda " + DQ_DNF + " DNF aldın: bu tur için diskalifiye oldun. Sonraki turu bekle.";
         var n = myTimes().length;
         if (n >= NS()) return "✅ " + NS() + " çözümün tamam. Diğerleri bekleniyor…";
         return "⌨️ Karıştırmayı uygula, kendi timer'ınla çöz ve süreni aşağıya yaz. (" + (n + 1) + ". çözüm)";
@@ -966,6 +1001,7 @@
                     comp.tableHtml = ""; renderComp();
                 }, function () {});
             }
+            autoDq(); selfDq();
             if (!comp.live || comp.chatPoll) { comp.pn = (comp.pn || 0) + 1; if (comp.pn % 2 === 1) chatLoad(); else renderChat(); }
             chatUi();
             comp.mode = baseMode();
@@ -1057,16 +1093,18 @@
         try { var cst = JSON.parse(localStorage.getItem(STATS_KEY) || "{}") || {}; cst.inp = cst.inp || {}; var ik = comp.mode === "timer" ? "mag" : comp.mode === "bt" ? "bt" : "man"; cst.inp[ik] = (cst.inp[ik] || 0) + 1; localStorage.setItem(STATS_KEY, JSON.stringify(cst)); } catch (e) {}
         mePatch({ name: myName(), mode: comp.mode, t: t.join(","), tt: tt.join(","), rnd: comp.doc.round }).then(compPoll);
         renderComp();
+        if (isDq(t)) { selfDq(); return; }
         // akıllı küp: sıradaki karıştırma takibe alınır (son süre ekranda kalır)
         if (comp.mode === "bt") { var nl = scrList()[t.length]; if (nl && t.length < NS()) setScramble(nl, true); }
     }
     function compSetDnf(i, on) {
         var t = myTimes(); if (i < 0 || i >= t.length) return;
+        if (isDq(t) && t.length >= NS() && comp.dqSaid === comp.doc.round) return; // tur için diskalifiye: süreler kilitli
         if (on) { if (t[i] < DNF) comp.orig[i] = t[i]; t[i] = DNF; }
         else if (comp.orig[i]) t[i] = comp.orig[i]; else return;
         comp.local = { rnd: comp.doc.round, t: t, tt: myTT() };
         mePatch({ t: t.join(","), rnd: comp.doc.round }).then(compPoll);
-        renderComp();
+        renderComp(); selfDq();
     }
     function setMode(m) {
         if (!comp || phase === "solving") return;
@@ -1587,6 +1625,8 @@
         cup: '<path d="M18 10 H46 V24 a14 14 0 0 1 -28 0Z" fill="#fde047"/><path d="M18 14 H10 a8 8 0 0 0 8 12 M46 14 H54 a8 8 0 0 1 -8 12" fill="none" stroke="#fde047" stroke-width="4"/><rect x="28" y="37" width="8" height="9" fill="#facc15"/><rect x="20" y="46" width="24" height="8" rx="3" fill="#fff"/><path d="M32 15 l2.6 5.3 5.8.8 -4.2 4.1 1 5.8 -5.2-2.7 -5.2 2.7 1-5.8 -4.2-4.1 5.8-.8Z" fill="#fff"/>',
         s30: '<circle cx="32" cy="32" r="24" fill="#fff"/><circle cx="32" cy="32" r="17" fill="var(--c)"/><circle cx="32" cy="32" r="10" fill="#fff"/><text x="32" y="37" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="14" fill="var(--c)">30</text>',
         s20: '<path d="M32 6 C40 18 50 24 48 40 A16 16 0 0 1 16 40 C14 30 22 26 24 16 C28 22 30 24 32 6Z" fill="#fde047"/><path d="M32 22 C37 30 42 34 41 43 A9 9 0 0 1 23 43 C22 37 27 34 28 28 C30 32 31 31 32 22Z" fill="#fff"/><text x="32" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="12" fill="var(--c)">20</text>',
+        dq: '<rect x="8" y="12" width="22" height="40" rx="5" fill="#fff"/><rect x="34" y="12" width="22" height="40" rx="5" fill="#fff"/><text x="19" y="37" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="9" fill="var(--c)">DNF</text><text x="45" y="37" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="9" fill="var(--c)">DNF</text>' +
+            '<circle cx="48" cy="48" r="12" fill="#111827"/><path d="M43 43 L53 53 M53 43 L43 53" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>',
         fair: '<path d="M32 6 L52 14 V30 C52 44 43 53 32 58 C21 53 12 44 12 30 V14Z" fill="#fff"/><path d="M22 32 L29 39 L43 24" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
     };
     var RULES = [
@@ -1594,6 +1634,7 @@
         ["scr", "#8b5cf6", "Aynı karıştırma", "Herkes aynı karıştırmayı kendi evinde çözer."],
         ["avg", "#06b6d4", "Ao5 · Ao12", "Her tur 5 ya da 12 çözüm. En iyi ve en kötü süre atılır."],
         ["time", "#f59e0b", "1:00 süre", "İlk süre girilince geri sayım başlar. Girmezsen DNF."],
+        ["dq", "#e11d48", "2 DNF = tur dışı", "Bir turda 2 DNF alan o turdan çıkar, sonraki turda devam eder."],
         ["cube", "#22c55e", "Akıllı küp", "Süre ilk hamlede başlar, +0.30 sn eklenir. Yalnız DNF yapılabilir."],
         ["cup", "#eab308", "Final", "En iyiler finale kalır. Birinci şampiyon olur."],
         ["s30", "#3b82f6", "Sub-30", "Turlar için 30 saniye altı ortalama önerilir."],
