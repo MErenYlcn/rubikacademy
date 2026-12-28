@@ -1589,22 +1589,46 @@
         s20: '<path d="M32 6 C40 18 50 24 48 40 A16 16 0 0 1 16 40 C14 30 22 26 24 16 C28 22 30 24 32 6Z" fill="#fde047"/><path d="M32 22 C37 30 42 34 41 43 A9 9 0 0 1 23 43 C22 37 27 34 28 28 C30 32 31 31 32 22Z" fill="#fff"/><text x="32" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="12" fill="var(--c)">20</text>',
         fair: '<path d="M32 6 L52 14 V30 C52 44 43 53 32 58 C21 53 12 44 12 30 V14Z" fill="#fff"/><path d="M22 32 L29 39 L43 24" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
     };
+    var RULES = [
+        ["code", "#4f7cff", "Kodla katıl", "Yayındaki 5 harfli kodu gir, yarışmaya katıl."],
+        ["scr", "#8b5cf6", "Aynı karıştırma", "Herkes aynı karıştırmayı kendi evinde çözer."],
+        ["avg", "#06b6d4", "Ao5 · Ao12", "Her tur 5 ya da 12 çözüm. En iyi ve en kötü süre atılır."],
+        ["time", "#f59e0b", "1:00 süre", "İlk süre girilince geri sayım başlar. Girmezsen DNF."],
+        ["cube", "#22c55e", "Akıllı küp", "Süre ilk hamlede başlar, +0.30 sn eklenir. Yalnız DNF yapılabilir."],
+        ["cup", "#eab308", "Final", "En iyiler finale kalır. Birinci şampiyon olur."],
+        ["s30", "#3b82f6", "Sub-30", "Turlar için 30 saniye altı ortalama önerilir."],
+        ["s20", "#ef4444", "Sub-20", "Finaller için 20 saniye altı ortalama önerilir."],
+        ["fair", "#14b8a6", "Dürüst ol", "Karıştırmayı tam uygula, süreni olduğu gibi gir."]
+    ];
+    var rulesBox = null;
     function showRules() {
         try { localStorage.setItem("ra-ev-rules", "1"); } catch (e) {}
-        var T = [
-            ["code", "#4f7cff", "Kodla katıl", "Yayındaki 5 harfli kod"],
-            ["scr", "#8b5cf6", "Aynı karıştırma", "Herkes evinde çözer"],
-            ["avg", "#06b6d4", "Ao5 · Ao12", "En iyi ve en kötü atılır"],
-            ["time", "#f59e0b", "1:00 süre", "Girmezsen DNF"],
-            ["cube", "#22c55e", "Akıllı küp", "+0.30 sn · yalnız DNF"],
-            ["cup", "#eab308", "Final", "Birinci şampiyon"],
-            ["s30", "#3b82f6", "Sub-30", "Turlar için önerilir"],
-            ["s20", "#ef4444", "Sub-20", "Finaller için önerilir"],
-            ["fair", "#14b8a6", "Dürüst ol", "Sonuçlar kontrol edilir"]
-        ];
-        say('<b>Ev yarışması nasıl işler?</b><div class="c-rules">' + T.map(function (t, i) {
-            return '<div class="c-rt" style="--c:' + t[1] + ';--i:' + i + '"><svg class="c-rt-a" viewBox="0 0 64 64" aria-hidden="true">' + RULE_ART[t[0]] + '</svg><b>' + t[2] + '</b><small>' + t[3] + '</small></div>';
-        }).join("") + '</div>');
+        if (!rulesBox) {
+            rulesBox = document.createElement("div"); rulesBox.className = "ra-ask c-rw"; rulesBox.setAttribute("role", "dialog"); rulesBox.setAttribute("aria-modal", "true");
+            document.body.appendChild(rulesBox);
+        }
+        var k = 0, n = RULES.length;
+        function close() { rulesBox.classList.remove("open"); document.removeEventListener("keydown", kd); }
+        function kd(e) { if (e.key === "Escape") close(); else if (e.key === "ArrowRight" || e.key === "Enter") { e.preventDefault(); go(1); } else if (e.key === "ArrowLeft") go(-1); }
+        function go(d) { if (k + d >= n) { close(); return; } k = Math.max(0, k + d); paint(); }
+        function paint() {
+            var t = RULES[k];
+            rulesBox.innerHTML = '<div class="ra-ask-b c-rw-b">' +
+                '<div class="c-rw-top"><span>Ev yarışması · ' + (k + 1) + ' / ' + n + '</span><button type="button" class="c-rw-x" data-r="x" aria-label="Kapat">Atla</button></div>' +
+                '<div class="c-rw-card" style="--c:' + t[1] + '"><svg class="c-rw-art" viewBox="0 0 64 64" aria-hidden="true">' + RULE_ART[t[0]] + '</svg></div>' +
+                '<h3 class="c-rw-h">' + t[2] + '</h3><p class="c-rw-p">' + t[3] + '</p>' +
+                '<div class="c-rw-dots">' + RULES.map(function (r, i) { return '<i' + (i === k ? ' class="on" style="--c:' + t[1] + '"' : i < k ? ' class="past"' : '') + '></i>'; }).join("") + '</div>' +
+                '<div class="ra-ask-a">' + (k ? '<button type="button" class="btn" data-r="-1">Geri</button>' : '') +
+                '<button type="button" class="btn primary" data-r="1">' + (k === n - 1 ? "Anladım, başla" : "Devam →") + '</button></div></div>';
+            setTimeout(function () { var o = rulesBox.querySelector('[data-r="1"]'); if (o) try { o.focus(); } catch (x) {} }, 30);
+        }
+        rulesBox.onclick = function (e) {
+            var b = e.target.closest("[data-r]");
+            if (b) { var r = b.getAttribute("data-r"); if (r === "x") close(); else go(+r); }
+        };
+        if (rulesBox.kd) document.removeEventListener("keydown", rulesBox.kd);
+        rulesBox.kd = kd; document.addEventListener("keydown", kd);
+        paint(); rulesBox.classList.add("open");
     }
     var PREP_MS = window.__evPrepMs || 60000, FIRST_PREP_MS = window.__evPrepMs || 60000;
     function prepLeft() { return comp && comp.doc && comp.doc.st === "prep" ? Math.max(0, (comp.doc.pa || 0) - Date.now()) : null; }

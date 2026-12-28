@@ -80,17 +80,26 @@
 /* çözüm alanı */
 .ak-solve { text-align: center; }
 .c-join-btns { display: flex; gap: 6px; }
-.c-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
-.c-rt { aspect-ratio: 1; min-width: 0; overflow: hidden; overflow-wrap: anywhere; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px; border-radius: 18px; text-align: center; position: relative;
-    background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--c) 55%, transparent), transparent 62%), linear-gradient(160deg, color-mix(in srgb, var(--c) 38%, var(--surface)), color-mix(in srgb, var(--c) 10%, var(--surface)));
-    border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 22%, transparent);
-    animation: cRtIn .5s cubic-bezier(.2, .9, .25, 1.15) both; animation-delay: calc(120ms + var(--i) * 110ms); }
-.c-rt-a { width: 46px; height: 46px; flex: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); animation: cRtPop .6s cubic-bezier(.2, .9, .25, 1.4) both; animation-delay: calc(260ms + var(--i) * 110ms); }
-@keyframes cRtIn { from { opacity: 0; transform: translateY(14px) scale(.86); } }
-@keyframes cRtPop { from { transform: scale(.3) rotate(-12deg); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .c-rt, .c-rt-a { animation: none; } }
-.c-rt b { font: 800 12.5px/1.15 Inter, sans-serif; color: var(--text); }
-.c-rt small { font: 600 10.5px/1.2 Inter, sans-serif; color: var(--text-soft); }
+.c-rw-b { text-align: center; }
+.c-rw-top { display: flex; justify-content: space-between; align-items: center; font: 800 12px Inter, sans-serif; letter-spacing: .3px; color: var(--text-soft); }
+.c-rw-x { background: none; border: 0; padding: 4px 2px; font: 700 13px Inter, sans-serif; color: var(--text-soft); cursor: pointer; }
+.c-rw-card { width: 168px; aspect-ratio: 1; margin: 16px auto 14px; display: grid; place-items: center; border-radius: 34px;
+    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 60%, transparent), transparent 65%), linear-gradient(155deg, color-mix(in srgb, var(--c) 45%, var(--surface)), color-mix(in srgb, var(--c) 12%, var(--surface)));
+    border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); box-shadow: 0 14px 34px color-mix(in srgb, var(--c) 32%, transparent);
+    animation: cRwIn .45s cubic-bezier(.2, .9, .25, 1.15) both; }
+.c-rw-art { width: 104px; height: 104px; filter: drop-shadow(0 5px 7px rgba(0,0,0,.28)); animation: cRwPop .6s .08s cubic-bezier(.2, .9, .25, 1.4) both; }
+.c-rw-h { margin: 0 0 6px; font: 900 22px/1.2 Inter, sans-serif; color: var(--text); animation: cRwUp .4s .12s both; }
+.c-rw-p { margin: 0 auto 16px; max-width: 300px; min-height: 2.9em; font: 600 15px/1.45 Inter, sans-serif; color: var(--text-soft); animation: cRwUp .4s .18s both; }
+.c-rw-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 16px; }
+.c-rw-dots i { width: 7px; height: 7px; border-radius: 99px; background: var(--border); transition: width .25s; }
+.c-rw-dots i.past { background: var(--text-soft); opacity: .5; }
+.c-rw-dots i.on { width: 22px; background: var(--c); }
+.c-rw .ra-ask-a { justify-content: center; }
+.c-rw .ra-ask-a .btn { min-width: 110px; }
+@keyframes cRwIn { from { opacity: 0; transform: translateX(28px) scale(.9); } }
+@keyframes cRwPop { from { opacity: 0; transform: scale(.3) rotate(-14deg); } }
+@keyframes cRwUp { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .c-rw-card, .c-rw-art, .c-rw-h, .c-rw-p { animation: none; } }
 .c-set { display: block; margin: 12px 0 0; font: 700 13px Inter, sans-serif; color: var(--text-soft); }
 .c-set small { font-weight: 600; }
 .c-set input:not([type=radio]) { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font: 600 15px Inter, sans-serif; }
@@ -955,7 +964,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
 <script src="/js/karistirma.js?v=20270142"></script>
-<script src="/js/akilli-kup.js?v=20270150"></script>
+<script src="/js/akilli-kup.js?v=20270151"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
 <script>
 /* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */
