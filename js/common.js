@@ -270,7 +270,7 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
     try {
         var q = location.search.match(/[?&]tasarim=(yeni|eski)\b/); if (q) localStorage.setItem("ra-v2", q[1] === "yeni" ? "1" : "0");
         var d = document.documentElement, on = localStorage.getItem("ra-v2") === "1";
-        if (on && !d.classList.contains("ra-v2")) { d.classList.add("ra-v2"); var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/styles/v2.css?v=20261229a"; document.head.appendChild(l); }
+        if (on && !d.classList.contains("ra-v2")) { d.classList.add("ra-v2"); var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/styles/v2.css?v=20261229b"; document.head.appendChild(l); }
         if (!on) d.classList.remove("ra-v2");
     } catch (e) {}
 })();
@@ -278,8 +278,13 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
 window.RA_PLAY = {
     web: "https://play.google.com/store/apps/details?id=fun.rubikacademy.app",
     market: "market://details?id=fun.rubikacademy.app",
-    native: function () { try { return !!window.RAAppNative || sessionStorage.getItem("ra-app") === "native"; } catch (e) { return !!window.RAAppNative; } },
-    androidWeb: function () { return /Android/i.test(navigator.userAgent || "") && !RA_PLAY.native(); },
+    native: function () { try { return !!window.RAAppNative || /RubikAcademyApp\//.test(navigator.userAgent || "") || sessionStorage.getItem("ra-app") === "native"; } catch (e) { return !!window.RAAppNative; } },
+    // yalnız Android'de sıradan tarayıcı sekmesi: uygulama, ana ekrana eklenmiş site (PWA) ve WebView'ler hariç
+    androidWeb: function () {
+        var ua = navigator.userAgent || "", d = document.documentElement, sa = false;
+        try { sa = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches; } catch (e) {}
+        return /Android/i.test(ua) && !/; wv\)/.test(ua) && !RA_PLAY.native() && !sa && !d.classList.contains("ra-app");
+    },
     // uygulamada Play Store uygulaması doğrudan açılır (WebView dış bağlantıyı Android'e verir)
     rateUrl: function () { return RA_PLAY.native() ? RA_PLAY.market : RA_PLAY.web; }
 };

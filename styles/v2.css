@@ -187,3 +187,72 @@ html.ra-v2 body .item:hover { border-color: var(--text-soft) !important; }
 html.ra-v2 body :is(h1, h2, h3, .nav-logo-text, .group-title, .section-title h2, .box h2) { font-family: "Bricolage Grotesque", "Inter", system-ui, sans-serif !important; font-weight: 800 !important; letter-spacing: -.02em !important; }
 html.ra-v2 body .v2-hero h1 em { color: var(--v2-yel) !important; }
 html.ra-v2.dark-mode .v2-hero { background: #1F1D26; border: 1px solid #2E2C35; }
+
+
+/* =========================================================
+   SAYFA DÜZENLERİ (yeni tasarım)
+========================================================= */
+html.ra-v2, html.ra-v2[data-skin] { --t1: #2F6BFF; --t2: #0E9456; --t3: #D9570B; --t4: #6E4FF0; --t5: #D93344; --t6: #C98F00; --v2-cube: url("data:image/svg+xml,%3Csvg viewBox=%22-85 -95 170 185%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg stroke=%22%2316151A%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22%3E%3Cpolygon points=%220,-90 77.9,-45 77.9,45 0,90 -77.9,45 -77.9,-45%22 fill=%22%2316151A%22 stroke=%22%2316151A%22 stroke-width=%224.8%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%220,-88.5 23.4,-75 0,-61.5 -23.4,-75%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-76.6,-42.8 -53.3,-29.3 -53.3,-2.3 -76.6,-15.8%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%221.3,0.8 24.7,-12.8 24.7,14.3 1.3,27.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%2226,-73.5 49.4,-60 26,-46.5 2.6,-60%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%22-50.7,-27.8 -27.3,-14.3 -27.3,12.8 -50.7,-0.8%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%2227.3,-14.3 50.7,-27.8 50.7,-0.8 27.3,12.8%22 fill=%22%232F6BFF%22/%3E%3Cpolygon points=%2252,-58.5 75.3,-45 52,-31.5 28.6,-45%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-24.7,-12.8 -1.3,0.8 -1.3,27.8 -24.7,14.3%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%2253.3,-29.3 76.6,-42.8 76.6,-15.8 53.3,-2.3%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%22-26,-73.5 -2.6,-60 -26,-46.5 -49.4,-60%22 fill=%22%232F6BFF%22/%3E%3Cpolygon points=%22-76.6,-12.8 -53.3,0.8 -53.3,27.8 -76.6,14.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%221.3,30.8 24.7,17.3 24.7,44.3 1.3,57.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%220,-58.5 23.4,-45 0,-31.5 -23.4,-45%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-50.7,2.3 -27.3,15.8 -27.3,42.8 -50.7,29.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%2227.3,15.8 50.7,2.3 50.7,29.3 27.3,42.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%2226,-43.5 49.4,-30 26,-16.5 2.6,-30%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%22-24.7,17.3 -1.3,30.8 -1.3,57.8 -24.7,44.3%22 fill=%22%23F0434F%22/%3E%3Cpolygon points=%2253.3,0.8 76.6,-12.8 76.6,14.3 53.3,27.8%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-52,-58.5 -28.6,-45 -52,-31.5 -75.3,-45%22 fill=%22%23F0434F%22/%3E%3Cpolygon points=%22-76.6,17.3 -53.3,30.8 -53.3,57.8 -76.6,44.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%221.3,60.8 24.7,47.3 24.7,74.3 1.3,87.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%22-26,-43.5 -2.6,-30 -26,-16.5 -49.4,-30%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-50.7,32.3 -27.3,45.8 -27.3,72.8 -50.7,59.3%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%2227.3,45.8 50.7,32.3 50.7,59.3 27.3,72.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%220,-28.5 23.4,-15 0,-1.5 -23.4,-15%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%22-24.7,47.3 -1.3,60.8 -1.3,87.8 -24.7,74.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%2253.3,30.8 76.6,17.3 76.6,44.3 53.3,57.8%22 fill=%22%232F6BFF%22/%3E%3C/g%3E%3C/svg%3E"); --v2-cube2: url("data:image/svg+xml,%3Csvg viewBox=%22-85 -95 170 185%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg stroke=%22%2316151A%22 stroke-width=%224%22 stroke-linejoin=%22round%22%3E%3Cpolygon points=%220,-90 77.9,-45 77.9,45 0,90 -77.9,45 -77.9,-45%22 fill=%22%2316151A%22 stroke=%22%2316151A%22 stroke-width=%228%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%220,-88.5 23.4,-75 0,-61.5 -23.4,-75%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-76.6,-42.8 -53.3,-29.3 -53.3,-2.3 -76.6,-15.8%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%221.3,0.8 24.7,-12.8 24.7,14.3 1.3,27.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%2226,-73.5 49.4,-60 26,-46.5 2.6,-60%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-50.7,-27.8 -27.3,-14.3 -27.3,12.8 -50.7,-0.8%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%2227.3,-14.3 50.7,-27.8 50.7,-0.8 27.3,12.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%2252,-58.5 75.3,-45 52,-31.5 28.6,-45%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-24.7,-12.8 -1.3,0.8 -1.3,27.8 -24.7,14.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%2253.3,-29.3 76.6,-42.8 76.6,-15.8 53.3,-2.3%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%22-26,-73.5 -2.6,-60 -26,-46.5 -49.4,-60%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-76.6,-12.8 -53.3,0.8 -53.3,27.8 -76.6,14.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%221.3,30.8 24.7,17.3 24.7,44.3 1.3,57.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%220,-58.5 23.4,-45 0,-31.5 -23.4,-45%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-50.7,2.3 -27.3,15.8 -27.3,42.8 -50.7,29.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%2227.3,15.8 50.7,2.3 50.7,29.3 27.3,42.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%2226,-43.5 49.4,-30 26,-16.5 2.6,-30%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-24.7,17.3 -1.3,30.8 -1.3,57.8 -24.7,44.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%2253.3,0.8 76.6,-12.8 76.6,14.3 53.3,27.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%22-52,-58.5 -28.6,-45 -52,-31.5 -75.3,-45%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-76.6,17.3 -53.3,30.8 -53.3,57.8 -76.6,44.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%221.3,60.8 24.7,47.3 24.7,74.3 1.3,87.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%22-26,-43.5 -2.6,-30 -26,-16.5 -49.4,-30%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-50.7,32.3 -27.3,45.8 -27.3,72.8 -50.7,59.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%2227.3,45.8 50.7,32.3 50.7,59.3 27.3,72.8%22 fill=%22%23FF7A1A%22/%3E%3Cpolygon points=%220,-28.5 23.4,-15 0,-1.5 -23.4,-15%22 fill=%22%23FFD43B%22/%3E%3Cpolygon points=%22-24.7,47.3 -1.3,60.8 -1.3,87.8 -24.7,74.3%22 fill=%22%2317B26A%22/%3E%3Cpolygon points=%2253.3,30.8 76.6,17.3 76.6,44.3 53.3,57.8%22 fill=%22%23FF7A1A%22/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* eski renkli kutucuklar: düz kart */
+html.ra-v2 body :is(a.set-card, .ls-item, .tile, .evh-card, .set-grp, .h-feat, .h-step) { background: var(--surface) !important; border: 1px solid var(--border) !important; box-shadow: none !important; border-radius: 20px !important; }
+html.ra-v2 body :is(a.set-card, .h-feat, .h-step)::after { display: none !important; }
+html.ra-v2 body :is(a.set-card, .ls-item, .tile, .item):hover { transform: translateY(-2px) !important; border-color: color-mix(in srgb, var(--text) 35%, var(--border)) !important; }
+
+/* --- algoritma sayfaları: koyu başlık kartı, sağda küp çizimi --- */
+html.ra-v2 body .page > section.hero, html.ra-v2 body .page > .hero {
+    min-height: 0 !important; margin: 6px auto 22px !important; padding: 34px 30px !important; border-radius: 30px !important;
+    background: #16151A var(--v2-cube) no-repeat right -40px center / 260px auto !important; border: 0 !important; color: #fff;
+    display: block !important; text-align: start !important; overflow: hidden;
+}
+html.ra-v2.dark-mode body .page > section.hero, html.ra-v2.dark-mode body .page > .hero { background-color: #1F1D26 !important; border: 1px solid #2E2C35 !important; }
+html.ra-v2 body .page > .hero .hero-text { max-width: 62% !important; text-align: start !important; margin: 0 !important; padding: 0 !important; align-items: flex-start !important; }
+html.ra-v2 body .page > .hero .badge { display: inline-flex !important; background: none !important; border: 0 !important; padding: 0 !important; margin: 0 0 10px !important; font: 800 12px Inter, sans-serif !important; letter-spacing: 1.3px; text-transform: uppercase; color: var(--v2-yel) !important; box-shadow: none !important; }
+html.ra-v2 body .page > .hero .badge i { display: none !important; }
+html.ra-v2 body .page > .hero h1 { color: #fff !important; font-size: clamp(32px, 5.4vw, 60px) !important; line-height: 1 !important; margin: 0 !important; text-align: start !important; }
+html.ra-v2 body .page > .hero h1 span { color: inherit !important; }
+html.ra-v2 body .page > .hero h1 span + span { color: var(--v2-yel) !important; }
+html.ra-v2 body .page > .hero p { color: #CFCBD6 !important; margin: 14px 0 0 !important; max-width: 46ch !important; text-align: start !important; font-size: 15.5px !important; line-height: 1.55 !important; }
+html.ra-v2 body .page > .hero .hero-visual, html.ra-v2 body .page > .hero .hero-img { display: none !important; }
+
+/* --- diğer sayfalar: sola hizalı başlık, sağda renkli küp kutusu --- */
+html.ra-v2 body section.intro {
+    position: relative; text-align: start !important; padding: 18px 150px 20px 0 !important; margin: 0 0 18px !important; min-height: 136px;
+    background: none !important; border: 0 !important; box-shadow: none !important; max-width: none !important;
+}
+html.ra-v2 body section.intro::after {
+    content: ""; position: absolute; right: 0; top: 14px; width: 128px; height: 128px; border-radius: 34px;
+    background: var(--v2-blue) var(--v2-cube2) no-repeat center / 84px auto; transform: rotate(6deg);
+}
+html.ra-v2 body section.intro::before { display: none !important; }
+html.ra-v2 body section.intro h1 { font-size: clamp(32px, 5.6vw, 56px) !important; line-height: 1 !important; margin: 6px 0 0 !important; text-align: start !important; }
+html.ra-v2 body section.intro h1 span { color: inherit !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+html.ra-v2 body section.intro p { text-align: start !important; margin: 12px 0 0 !important; max-width: 56ch !important; color: var(--text-soft) !important; font-size: 15.5px !important; line-height: 1.55 !important; }
+html.ra-v2 body section.intro .intro-badge { display: inline-flex !important; margin: 0 !important; padding: 6px 11px !important; border-radius: 99px !important; background: var(--surface) !important; border: 1px solid var(--border) !important; color: var(--text) !important; font: 800 11px Inter, sans-serif !important; letter-spacing: 1px; box-shadow: none !important; }
+html.ra-v2 body section.intro .intro-badge i { background: var(--v2-yel) !important; }
+/* sayfa sayfa kutu rengi */
+html.ra-v2 body.v2c-grn section.intro::after, html.ra-v2 body:has(.ls-wrap) section.intro::after { background-color: var(--v2-grn); }
+html.ra-v2 body:has(.vt-panel, .vid-tabs, [class*="video"]) section.intro::after { background-color: var(--v2-red); }
+html.ra-v2 body:has(.dv-wrap) section.intro::after { background-color: var(--v2-org); }
+html.ra-v2 body:has(.wrap) section.intro::after { background-color: var(--v2-pur); }
+
+/* sekmeler ve hap düğmeler: seçili olan koyu */
+html.ra-v2 body :is(.learn-tabs, .tabs, .seg, .rg-tabs) { background: var(--surface) !important; border: 1px solid var(--border) !important; box-shadow: none !important; border-radius: 99px !important; }
+html.ra-v2 body :is(.learn-tabs, .tabs, .seg, .rg-tabs) :is(a, button).active, html.ra-v2 body :is(.learn-tabs, .tabs, .seg, .rg-tabs) :is(a, button)[aria-selected="true"], html.ra-v2 body :is(.learn-tabs, .tabs, .seg, .rg-tabs) :is(a, button).on { background: var(--text) !important; color: var(--background) !important; border-radius: 99px !important; box-shadow: none !important; }
+
+/* --- İçerikler: telefonda satır listesi --- */
+@media (max-width: 700px) {
+    html.ra-v2 body .group .items { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+    html.ra-v2 body .group .items > .item { flex-direction: row !important; align-items: center !important; min-height: 0 !important; padding: 12px !important; gap: 14px !important; grid-column: auto !important; }
+    html.ra-v2 body .group .item .item-logo { width: 52px !important; height: 52px !important; flex-shrink: 0; }
+    html.ra-v2 body .group .item .item-info { min-width: 0; }
+    html.ra-v2 body .group .item .item-p { display: -webkit-box !important; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    html.ra-v2 body .group .item .item-tag { display: none !important; }
+    html.ra-v2 body .group .item .item-go { position: static !important; margin-left: auto; border: 0 !important; background: none !important; color: var(--text-soft) !important; }
+    html.ra-v2 body section.intro { padding-right: 104px !important; min-height: 110px; }
+    html.ra-v2 body section.intro::after { width: 88px; height: 88px; border-radius: 26px; background-size: 58px auto; top: 10px; }
+    html.ra-v2 body .page > section.hero, html.ra-v2 body .page > .hero { padding: 24px 20px !important; background-size: 150px auto !important; background-position: right -34px top 18px !important; }
+    html.ra-v2 body .page > .hero .hero-text { max-width: 72% !important; }
+}
+html.ra-v2 body .group-title { display: flex; align-items: center; gap: 10px; border: 0 !important; padding-left: 0 !important; }
+html.ra-v2 body .group-title::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--v2-yel); flex-shrink: 0; }
