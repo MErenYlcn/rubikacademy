@@ -88,7 +88,7 @@
 
     /* --- Yarışma sayfaları ve Videolar: fotoğraflı koyu başlık --- */
     var PH = {
-        yarisma: ["/img/v2/yarisma.jpg", "Ivo Kruusamägi", "https://commons.wikimedia.org/wiki/File:Megaminx,_Estonian_Open_2011.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"],
+        yarisma: ["/img/v2/yarisma.jpg?v=2"], // Rubik Academy'nin kendi yarışma fotoğrafı (hafif bulanık), kaynak satırı yok
         masa: ["/img/v2/masa.jpg", "Matěj Baťha", "https://commons.wikimedia.org/wiki/File:Rubiks_cube_and_Cube21.jpg", "CC BY-SA 2.5", "https://creativecommons.org/licenses/by-sa/2.5/"],
         kupler: ["/img/v2/kupler.jpg", "Gerwin Sturm", "https://commons.wikimedia.org/wiki/File:Rubik%27s_Cube_Collection_(4214513596).jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"]
     };
@@ -124,6 +124,7 @@
         var ph = document.createElement("div"); ph.className = "v2-ph"; ph.setAttribute("aria-hidden", "true");
         ph.style.backgroundImage = "url('" + p[0] + "')";
         intro.insertBefore(ph, intro.firstChild);
+        if (!p[1]) return;
         var cr = document.createElement("small"); cr.className = "v2-cr";
         cr.innerHTML = 'Fotoğraf: <a href="' + p[2] + '" target="_blank" rel="noopener">' + esc(p[1]) + '</a> · <a href="' + p[4] + '" target="_blank" rel="noopener">' + p[3] + '</a>';
         intro.appendChild(cr);

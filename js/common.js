@@ -272,7 +272,7 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
         try { localStorage.removeItem("ra-v2"); } catch (e) {}
         var d = document.documentElement, on = true;
         if (on && !d.classList.contains("ra-v2")) { d.classList.add("ra-v2"); var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/styles/v2.css?v=20261229n"; document.head.appendChild(l); }
-        if (on) { var sc = document.createElement("script"); sc.src = "/js/v2.js?v=20261229j"; sc.defer = true; document.head.appendChild(sc); }
+        if (on) { var sc = document.createElement("script"); sc.src = "/js/v2.js?v=20261229k"; sc.defer = true; document.head.appendChild(sc); }
     } catch (e) {}
 })();
 /* Google Play: Android'de tarayıcıdan girenlere "Play'den indir", uygulamanın içinden girenlere "puanla" */

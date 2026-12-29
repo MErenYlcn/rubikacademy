@@ -1939,24 +1939,28 @@
         // sekme gizliyken genişlik 0 gelir: odanın genişliğinden tahmin et (sekme açılınca gerçek genişlikle yeniden çizilir)
         var tw = ($("cTable") && $("cTable").clientWidth) || Math.min(window.innerWidth || 360, 1180) - 48;
         if (rows.length && rows.length * (host ? 104 : 72) + 52 > tw) {
-            var sl = slotsArr().filter(function (i) { return i <= cur || rows.some(function (r) { return r.t[i] != null; }); }).reverse();
-            sl = sl.slice(0, Math.max(1, Math.floor((tw - (host ? 270 : 200)) / 54)));
-            tHtml = '<table class="c-grid-t c-rows"><thead><tr><th class="c-rl">#</th><th class="c-nmh">Yarışmacı</th><th>Ao' + NS() + '</th>' +
-                sl.map(function (i) { return '<th class="' + (i === cur ? "cur" : "") + '">' + (i + 1) + '.</th>'; }).join("") + '</tr></thead><tbody>' +
+            // her kişi bir satır: isim, altında bütün çözümleri (1., 2., … sırayla; şu anki işaretli), sağda Ao
+            var sl = slotsArr();
+            tHtml = '<table class="c-grid-t c-rows"><thead><tr><th class="c-rl">#</th><th class="c-nmh">Yarışmacı · çözümler</th><th>Ao' + NS() + '</th></tr></thead><tbody>' +
                 rows.map(function (r, ri) {
                     var me = r.uid === comp.uid, mb = function (cls, attr, name, label) { return '<button type="button" class="c-ab ' + cls + '" ' + attr + ' title="' + label + '" aria-label="' + label + '">' + ic(name) + '</button>'; };
                     var acts = host ? (owner && r.uid !== d.host ? mb(isMod(r.uid) ? "mod on" : "mod", 'data-mod="' + esc(r.uid) + '"', isMod(r.uid) ? "modDel" : "modAdd", isMod(r.uid) ? "Moderatörlüğü al" : "Moderatör yap") +
                         mb("own", 'data-tr="' + esc(r.uid) + '" data-n="' + esc(r.n) + '"', "transfer", "Odayı devret") : '') + (r.uid !== comp.uid && r.uid !== d.host ? mb("kick", 'data-k="' + esc(r.uid) + '"', "kick", "Odadan at") : '') : '';
                     var role = r.uid === d.host ? '<span class="c-rico own" title="Oda sahibi">' + ic("owner") + '</span>' : isMod(r.uid) ? '<span class="c-rico mod" title="Moderatör">' + ic("mod") + '</span>' : '';
                     var off = r.uid !== comp.uid && !onlineOf(r.uid) ? '<span class="c-off" title="Bağlantısı yok / uygulama arka planda">' + ic("offline") + '</span>' : '';
+                    // dar ekranda işlemler tek "⋯" düğmesinin arkasında: dokununca kişinin altında açılır
+                    var narrow = tw < 560, open = acts && narrow && comp.actsOpen === r.uid;
+                    var actCell = !acts ? '' : narrow ? '<button type="button" class="c-ab more' + (open ? " on" : "") + '" data-more="' + esc(r.uid) + '" title="İşlemler" aria-label="İşlemler" aria-expanded="' + (open ? "true" : "false") + '">⋯</button>' : '<span class="c-acts">' + acts + '</span>';
+                    var extra = open ? '<tr class="c-actrow"><td colspan="3"><div class="c-acts c-acts-x">' + acts + '</div></td></tr>' : '';
+                    var chips = sl.map(function (i) {
+                        var x = r.t[i];
+                        if (x == null) return '<span class="c-sv' + (i === cur ? " cur" : " fut") + '"><i>' + (i + 1) + '</i>' + (i === cur ? "…" : "–") + '</span>';
+                        var sus = host && window.RACompShare ? (r.sus || (r.sus = RACompShare.suspect(r.t, d.ev)))[i] : null;
+                        return '<span class="c-sv' + (i === cur ? " cur" : "") + (x >= DNF ? " dnf" : bestOf[i] === x ? " best" : "") + (sus ? " sus" : "") + '"' + (sus ? ' title="' + esc(sus) + '"' : '') + '><i>' + (i + 1) + '</i>' + (sus ? "⚠️" : "") + fmt(x) + '</span>';
+                    }).join("");
                     return '<tr class="' + (me ? "me" : "") + '"><td class="c-rl">' + (r.a == null ? "–" : (ri + 1) + ".") + '</td>' +
-                        '<td class="c-nm"><div class="c-nmw"><span class="c-cx">' + esc(r.n) + '</span>' + role + off + (acts ? '<span class="c-acts">' + acts + '</span>' : '') + '</div></td>' +
-                        '<td><b class="' + (bestAo != null && r.a === bestAo ? "best" : "") + '">' + (r.a == null ? "-" : fmt(r.a)) + '</b></td>' +
-                        sl.map(function (i) {
-                            var x = r.t[i]; if (x == null) return '<td class="' + (i === cur ? "cur" : "") + '">' + (i === cur ? '<span class="c-wait">…</span>' : "-") + '</td>';
-                            var sus = host && window.RACompShare ? (r.sus || (r.sus = RACompShare.suspect(r.t, d.ev)))[i] : null;
-                            return '<td class="' + (i === cur ? "cur" : "") + '">' + (sus ? '<span class="c-sus" title="' + esc(sus) + '">⚠️ ' + fmt(x) + '</span>' : '<span class="' + (x >= DNF ? "dnf" : bestOf[i] === x ? "best" : "") + '">' + fmt(x) + '</span>') + '</td>';
-                        }).join("") + '</tr>';
+                        '<td class="c-nm"><div class="c-nmw"><span class="c-cx">' + esc(r.n) + '</span>' + role + off + actCell + '</div><div class="c-svs" style="grid-template-columns:repeat(' + Math.min(sl.length, 6) + ',minmax(0,1fr))">' + chips + '</div></td>' +
+                        '<td class="c-aot"><b class="' + (bestAo != null && r.a === bestAo ? "best" : "") + '">' + (r.a == null ? "-" : fmt(r.a)) + '</b></td></tr>' + extra;
                 }).join("") + '</tbody></table>';
         }
         // tablo değişmediyse yeniden çizme (yoksa butona basarken buton yenilenip tıklama kayboluyor)
@@ -1976,6 +1980,7 @@
         var t = $("cTable"); if (!t || t.raBound) return; t.raBound = 1;
         t.addEventListener("click", function (e) {
             var b = e.target.closest && e.target.closest("button"); if (!b || !comp) return;
+            if (b.hasAttribute("data-more")) { var u = b.getAttribute("data-more"); comp.actsOpen = comp.actsOpen === u ? null : u; renderComp(); return; }
             if (b.hasAttribute("data-edit")) { startEdit(); try { $("cTypeIn").focus(); } catch (x) {} }
             else if (b.hasAttribute("data-mod")) { if (isOwner()) toggleMod(b.getAttribute("data-mod")); }
             else if (b.hasAttribute("data-tr")) { if (isOwner()) transferTo(b.getAttribute("data-tr"), b.getAttribute("data-n")); }

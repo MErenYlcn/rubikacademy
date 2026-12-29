@@ -463,6 +463,24 @@ table.c-grid-t { width: 100%; border-collapse: collapse; font-size: 14px; }
 .c-grid-t.c-rows .c-ab { width: 26px; height: 26px; border-radius: 8px; }
 .c-grid-t.c-rows .c-ab .ra-i { width: 15px; height: 15px; }
 .c-grid-t.c-rows tr.me td { background: var(--ui-accent-soft); }
+.c-grid-t.c-rows td.c-nm { white-space: normal; }
+.c-grid-t.c-rows td.c-aot { width: 62px; vertical-align: top; padding-top: 12px; }
+.c-grid-t.c-rows .c-rl { vertical-align: top; padding-top: 12px; }
+.c-grid-t.c-rows .c-svs { display: grid; gap: 3px; margin-top: 6px; }
+.c-sv { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 1px 4px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font: 700 12px "JetBrains Mono", monospace; color: var(--text); white-space: nowrap; min-width: 0; overflow: hidden; }
+.c-sv i { font: 800 9.5px Inter, sans-serif; font-style: normal; color: var(--text-soft); }
+.c-sv i::after { content: "."; }
+.c-sv.best { color: #16a34a; font-weight: 900; }
+.c-sv.dnf { color: #dc2626; }
+.c-sv.cur { box-shadow: inset 0 0 0 1.5px var(--ui-accent); }
+.c-sv.fut { opacity: .45; }
+.c-grid-t.c-rows .c-ab.more { margin-inline-start: auto; flex-shrink: 0; font: 900 15px/1 Inter, sans-serif; letter-spacing: 1px; color: var(--text-soft); }
+.c-grid-t.c-rows .c-ab.more.on { background: var(--text); color: var(--background); border-color: var(--text); }
+.c-grid-t.c-rows tr.c-actrow td { padding: 0 8px 10px 38px; background: var(--surface-soft); white-space: normal; }
+.c-grid-t.c-rows .c-acts-x { justify-content: flex-start; margin: 0; padding-top: 8px; }
+.c-grid-t.c-rows .c-acts-x { flex-wrap: wrap; }
+.c-grid-t.c-rows .c-acts-x .c-ab { width: auto; height: 34px; padding: 0 10px; gap: 6px; font: 800 12.5px Inter, sans-serif; }
+.c-grid-t.c-rows .c-acts-x .c-ab::after { content: attr(aria-label); }
 .c-grid-t.c-rows td.cur, .c-grid-t.c-rows th.cur { background: rgba(108, 92, 231, .08); }
 .c-grid-t .best { color: #16a34a; font-weight: 900; }
 .c-grid-t .dnf { color: #dc2626; }
@@ -998,7 +1016,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <script>var PAGE_ID = "ev_yarismasi";</script>
 <script src="/js/yaris-nav.js?v=20261208c" data-cur="ev"></script>
 <script src="/js/i18n.js?v=20261229a"></script>
-<script src="/js/common.js?v=20261229n"></script>
+<script src="/js/common.js?v=20261229o"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
 <script src="/js/account.js?v=20261229a"></script>
 <script src="/js/vendor/cubejs/cube.js?v=20270141"></script>
@@ -1009,7 +1027,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
 <script src="/js/karistirma.js?v=20270142"></script>
-<script src="/js/akilli-kup.js?v=20261229b"></script>
+<script src="/js/akilli-kup.js?v=20261229f"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
 <script>
 /* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */
