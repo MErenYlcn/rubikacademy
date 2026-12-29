@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<script>try{var q=location.search.match(/[?&]tasarim=(yeni|eski)\b/);if(q)localStorage.setItem("ra-v2",q[1]==="yeni"?"1":"0");if(localStorage.getItem("ra-v2")==="1"){var dv=document.documentElement;dv.classList.add("ra-v2");document.write('<link rel="stylesheet" href="/styles/v2.css?v=20261229a">');if(matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches&&!dv.classList.contains("ra-app")){dv.classList.add("ra-app");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
 <meta property="og:title" content="Rubik Academy - Ayarlar">
@@ -39,6 +40,7 @@
 #setRoot .set-h { font-size: 12px; margin: 2px 8px 8px; }
 .srow { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 13px 12px; border-radius: 12px; border: 0; background: transparent; color: var(--text); font: 700 15px Inter, sans-serif; cursor: pointer; text-decoration: none; }
 .srow[hidden] { display: none; }
+.v2-only { display: none; }
 .srow:hover { background: var(--surface-soft); }
 .srow .ico { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
 .srow .go { margin-left: auto; color: var(--text-soft); }
@@ -87,6 +89,7 @@ html[dir="rtl"] .srow { text-align: right; } html[dir="rtl"] .srow .go { margin-
 <div class="set-card"><h2 id="hShortcuts">Kısayollar</h2>
     
     
+    <a class="srow v2-only" href="/?tasarim=eski"><span class="ico">🎨</span><span>Eski tasarıma dön<small class="rsub">Yeni tasarımın önizlemesini kapatır</small></span><span class="go">→</span></a>
     <a class="srow" id="btnRate" hidden href="https://play.google.com/store/apps/details?id=fun.rubikacademy.app"><span class="ico">⭐</span><span>Uygulamayı puanla<small class="rsub">Google Play'de puan ve yorum bırak</small></span><span class="go">→</span></a>
     <a class="srow" id="btnPlay" hidden href="https://play.google.com/store/apps/details?id=fun.rubikacademy.app" target="_blank" rel="noopener"><span class="ico">📲</span><span>Google Play'den indir<small class="rsub">Bildirimler, widget'lar ve akıllı küp desteğiyle Android uygulaması</small></span><span class="go">→</span></a>
     <a class="srow" href="/icerikler/sss"><span class="ico">❓</span><span>Yardım (SSS)</span><span class="go">→</span></a>
@@ -109,7 +112,7 @@ html[dir="rtl"] .srow { text-align: right; } html[dir="rtl"] .srow .go { margin-
 </div>
 <footer><span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span></footer>
 <script src="/js/i18n.js?v=20261229a"></script>
-<script src="/js/common.js?v=20261229a"></script>
+<script src="/js/common.js?v=20261229b"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
 <script src="/js/account.js?v=20261229a"></script>
 <script>
