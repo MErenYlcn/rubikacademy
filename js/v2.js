@@ -1,0 +1,84 @@
+/* =========================================================
+   YENİ TASARIM ÖNİZLEMESİ: yerleşim (yalnız html.ra-v2'de yüklenir, js/common.js)
+   - Bilgisayarda soldaki kenar menüsüne logo
+   - Bölüm başlıklarından yapışkan "bölümlere git" şeridi (İçerikler, algoritma setleri…)
+   - İçerikler: arama kutusu
+========================================================= */
+(function () {
+    var d = document.documentElement;
+    if (!d.classList.contains("ra-v2")) return;
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function norm(s) { return String(s || "").toLocaleLowerCase("tr").replace(/\s+/g, " ").trim(); }
+
+    /* --- kenar menüsü: üstte logo (bilgisayar) --- */
+    function sideLogo() {
+        var n = document.getElementById("raTabbar"); if (!n || n.querySelector(".v2-side-logo")) return !!n;
+        var a = document.createElement("a"); a.className = "v2-side-logo"; a.href = "/"; a.setAttribute("aria-label", "Rubik Academy ana sayfa");
+        a.innerHTML = '<img src="/icons/favicon-48.png" alt="" width="40" height="40">';
+        n.insertBefore(a, n.firstChild);
+        return true;
+    }
+
+    /* --- bölüm şeridi --- */
+    function heads() {
+        var page = document.querySelector(".page") || document.body;
+        return [].slice.call(page.querySelectorAll("h2")).filter(function (h) {
+            if (h.closest(".hero, .intro, .v2home, .item, .case-card, .box .p-head, dialog, [hidden], .ra-ask, .c-rw")) return false;
+            var t = (h.textContent || "").trim(); return t.length > 0 && t.length < 48 && h.offsetParent !== null;
+        });
+    }
+    function chips() {
+        if (document.getElementById("v2Chips")) return;
+        var hs = heads(); if (hs.length < 3) return;
+        var bar = document.createElement("nav"); bar.id = "v2Chips"; bar.className = "v2-chips-bar"; bar.setAttribute("aria-label", "Bölümler");
+        bar.innerHTML = hs.map(function (h, i) {
+            if (!h.id) h.id = "v2s-" + i;
+            return '<a href="#' + h.id + '" data-i="' + i + '">' + esc((h.textContent || "").trim()) + '</a>';
+        }).join("");
+        // ilk bölüm kutusunun hemen üstüne
+        var first = hs[0], anchor = first.closest(".group, .subset-block, section") || first;
+        if (anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor);
+        bar.addEventListener("click", function (e) {
+            var a = e.target.closest("a"); if (!a) return; e.preventDefault();
+            var h = document.getElementById(a.getAttribute("href").slice(1)); if (!h) return;
+            var y = h.getBoundingClientRect().top + window.pageYOffset - (bar.offsetHeight + 84);
+            window.scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        });
+        // görünen bölümü işaretle
+        var links = bar.querySelectorAll("a"), cur = -1;
+        function mark() {
+            var top = bar.getBoundingClientRect().bottom + 30, k = 0;
+            for (var i = 0; i < hs.length; i++) if (hs[i].getBoundingClientRect().top <= top) k = i;
+            if (k === cur) return; cur = k;
+            for (var j = 0; j < links.length; j++) links[j].classList.toggle("on", j === k);
+            var l = links[k]; if (l && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: l.offsetLeft - 16, behavior: "auto" });
+        }
+        window.addEventListener("scroll", mark, { passive: true }); mark();
+    }
+
+    /* --- İçerikler: arama --- */
+    function search() {
+        var groups = document.querySelectorAll(".group .items"); if (!groups.length || document.getElementById("v2Search")) return;
+        var intro = document.querySelector("section.intro"); if (!intro) return;
+        var box = document.createElement("label"); box.className = "v2-search"; box.id = "v2Search";
+        box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+            '<input type="search" placeholder="Rehber, algoritma ya da araç ara…" aria-label="İçeriklerde ara"><span class="v2-search-n" aria-live="polite"></span>';
+        intro.parentNode.insertBefore(box, intro.nextSibling);
+        var inp = box.querySelector("input"), out = box.querySelector(".v2-search-n");
+        inp.addEventListener("input", function () {
+            var q = norm(inp.value), shown = 0;
+            [].forEach.call(document.querySelectorAll(".group"), function (g) {
+                var any = false;
+                [].forEach.call(g.querySelectorAll(".item"), function (it) { var ok = !q || norm(it.textContent).indexOf(q) >= 0; it.style.display = ok ? "" : "none"; if (ok) { any = true; shown++; } });
+                g.style.display = any ? "" : "none";
+            });
+            var bar = document.getElementById("v2Chips"); if (bar) bar.style.display = q ? "none" : "";
+            out.textContent = q ? (shown ? shown + " sonuç" : "Sonuç yok") : "";
+        });
+    }
+
+    function run() { sideLogo(); search(); chips(); }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+    // sekme çubuğu ve sonradan çizilen bölümler (algoritma setleri JSON'dan gelir) için birkaç kez dene
+    var tries = 0, t = setInterval(function () { run(); if (++tries > 12 || document.getElementById("v2Chips")) { sideLogo(); if (tries > 12) clearInterval(t); } }, 500);
+})();

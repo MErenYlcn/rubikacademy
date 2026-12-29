@@ -256,3 +256,83 @@ html.ra-v2 body :is(.learn-tabs, .tabs, .seg, .rg-tabs) :is(a, button).active, h
 }
 html.ra-v2 body .group-title { display: flex; align-items: center; gap: 10px; border: 0 !important; padding-left: 0 !important; }
 html.ra-v2 body .group-title::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--v2-yel); flex-shrink: 0; }
+
+/* =========================================================
+   YERLEŞİM: menüler, bölüm şeridi, arama, vaka kutucukları, profil
+========================================================= */
+/* üst bar: logo solda, ince */
+html.ra-v2.ra-app body .navbar { justify-content: flex-start !important; padding: 10px 16px !important; min-height: 58px; }
+html.ra-v2.ra-app body .nav-logo { margin: 0 !important; gap: 9px !important; }
+html.ra-v2.ra-app body .nav-logo-mark { width: 30px !important; height: 30px !important; }
+html.ra-v2.ra-app body .nav-logo-text { font-size: 17px !important; }
+html.ra-v2.ra-app body .navbar:has(.ra-back) .nav-logo { margin-left: 42px !important; }
+html.ra-v2 body .ra-back { left: 8px !important; bottom: auto !important; top: 50% !important; transform: translateY(-50%); border-radius: 14px !important; background: var(--surface) !important; border: 1px solid var(--border) !important; }
+html.ra-v2 body .ra-tabbar .v2-side-logo { display: none; }
+
+/* bilgisayar: soldaki kenar menüsü */
+@media (min-width: 900px) {
+    html.ra-v2 body .ra-tabbar, html.ra-v2 body .ra-tabbar.six {
+        top: 16px !important; bottom: 16px !important; left: 16px !important; right: auto !important; transform: none !important;
+        width: 92px !important; display: flex !important; flex-direction: column; justify-content: flex-start; gap: 4px; padding: 14px 8px !important; border-radius: 28px !important;
+    }
+    html.ra-v2 body .ra-tabbar a { min-height: 66px !important; font-size: 11px !important; gap: 5px !important; }
+    html.ra-v2 body .ra-tabbar a.on { background: rgba(255, 255, 255, .1) !important; }
+    html.ra-v2 body .ra-tabbar a.on::before { top: 50% !important; left: -8px !important; margin: -12px 0 0 !important; width: 4px !important; height: 24px !important; border-radius: 0 4px 4px 0 !important; }
+    html.ra-v2 body .ra-tabbar .v2-side-logo { display: grid; place-items: center; min-height: 0 !important; height: 56px; margin-bottom: 10px; }
+    html.ra-v2 body .ra-tabbar .v2-side-logo img { width: 40px; height: 40px; border-radius: 12px; }
+    html.ra-v2 body .ra-tabbar .v2-side-logo::before { display: none !important; }
+    html.ra-v2.ra-app body { padding-left: 124px !important; padding-bottom: 30px !important; }
+    html.ra-v2.ra-app body .navbar { margin-left: -124px; padding-left: 140px !important; }
+    html.ra-v2.ra-app body .navbar .nav-logo { display: none !important; }
+    html.ra-v2.ra-app body .navbar:has(.ra-back) { padding-left: 190px !important; }
+    html.ra-v2 body .ra-back { left: 140px !important; }
+    html.ra-v2.ra-app body .v2-wrap { padding-top: 8px; }
+}
+
+/* bölüm şeridi (yapışkan) */
+.v2-chips-bar { position: sticky; top: 62px; z-index: 40; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 10px 2px; margin: 0 0 14px; background: var(--background); }
+.v2-chips-bar::-webkit-scrollbar { display: none; }
+.v2-chips-bar a { flex-shrink: 0; padding: 9px 14px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font: 700 13px Inter, sans-serif; text-decoration: none; white-space: nowrap; }
+.v2-chips-bar a.on { background: var(--text); color: var(--background); border-color: var(--text); }
+
+/* İçerikler: arama */
+.v2-search { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; margin: 0 0 6px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); color: var(--text-soft); cursor: text; }
+.v2-search:focus-within { border-color: var(--ui-accent); box-shadow: 0 0 0 3px var(--ui-accent-soft); }
+.v2-search svg { width: 20px; height: 20px; flex-shrink: 0; }
+.v2-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font: 600 15px Inter, sans-serif; }
+.v2-search-n { font: 700 12.5px Inter, sans-serif; white-space: nowrap; }
+@media (min-width: 701px) {
+    html.ra-v2 body .group .items { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    html.ra-v2 body .group .items > .item { flex-direction: row !important; align-items: center !important; min-height: 0 !important; padding: 16px !important; gap: 16px !important; grid-column: auto !important; }
+    html.ra-v2 body .group .item .item-logo { width: 60px !important; height: 60px !important; flex-shrink: 0; border-radius: 18px !important; }
+    html.ra-v2 body .group .item .item-go { position: static !important; margin-left: auto; }
+}
+
+/* algoritma vakaları: dikey kutucuk (diyagram üstte büyük) */
+html.ra-v2 body .case-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)) !important; gap: 12px !important; }
+html.ra-v2 body .case-card { position: relative; flex-direction: column !important; align-items: stretch !important; padding: 12px !important; gap: 10px !important; text-align: center; }
+html.ra-v2 body .case-card .case-diagram { width: 100% !important; display: grid !important; place-items: center; padding: 14px 0 !important; border-radius: 16px !important; margin: 0 !important; }
+html.ra-v2 body .case-card .case-diagram svg { width: 96px !important; height: 96px !important; }
+html.ra-v2 body .case-card .case-body { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; width: 100%; }
+html.ra-v2 body .case-card .case-name { font: 800 15px var(--font-display) !important; }
+html.ra-v2 body .case-card .case-alg { font-size: 12.5px !important; line-height: 1.5 !important; word-break: break-word; }
+html.ra-v2 body .case-card .alg-menu { position: absolute !important; top: 10px; right: 10px; margin: 0 !important; }
+html.ra-v2 body .case-card .alg-more { width: 34px !important; height: 34px !important; border-radius: 12px !important; background: var(--surface) !important; }
+html.ra-v2 body .progress-summary { border-radius: 99px !important; padding: 12px 18px !important; }
+@media (max-width: 420px) { html.ra-v2 body .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; } html.ra-v2 body .case-card .case-diagram svg { width: 78px !important; height: 78px !important; } }
+
+/* profil: kapak, ortada fotoğraf */
+html.ra-v2 body .box:has(> .p-head) { position: relative; overflow: hidden; padding-top: 0 !important; text-align: center; }
+html.ra-v2 body .box:has(> .p-head)::before { content: ""; display: block; height: 120px; margin: 0 -24px 0; background: var(--v2-blue) var(--v2-cube2) no-repeat right 18px top 14px / 92px auto; }
+html.ra-v2 body .p-head { flex-direction: column !important; align-items: center !important; gap: 10px !important; margin-top: -48px; }
+html.ra-v2 body .p-head .p-ava { width: 96px !important; height: 96px !important; border-radius: 32px !important; border: 5px solid var(--surface) !important; background: var(--v2-yel) !important; color: #16151A !important; font: 800 40px var(--font-display) !important; }
+html.ra-v2 body .p-id { display: flex; flex-direction: column; align-items: center; }
+html.ra-v2 body .p-id h1 { font-size: 26px !important; justify-content: center; }
+html.ra-v2 body .p-actions { justify-content: center !important; }
+html.ra-v2 body .p-btn { border-radius: 99px !important; }
+@media (min-width: 900px) {
+    html.ra-v2 body .ra-tabbar { z-index: 1100 !important; }
+    html.ra-v2.ra-app body .navbar { background: transparent !important; border-bottom: 0 !important; position: relative !important; min-height: 0 !important; padding-top: 14px !important; padding-bottom: 0 !important; }
+    html.ra-v2.ra-app body .navbar:not(:has(.ra-back)) { min-height: 0; }
+    html.ra-v2 body .v2-chips-bar { top: 0; }
+}

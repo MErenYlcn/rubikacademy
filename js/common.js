@@ -270,8 +270,9 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
     try {
         var q = location.search.match(/[?&]tasarim=(yeni|eski)\b/); if (q) localStorage.setItem("ra-v2", q[1] === "yeni" ? "1" : "0");
         var d = document.documentElement, on = localStorage.getItem("ra-v2") === "1";
-        if (on && !d.classList.contains("ra-v2")) { d.classList.add("ra-v2"); var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/styles/v2.css?v=20261229b"; document.head.appendChild(l); }
+        if (on && !d.classList.contains("ra-v2")) { d.classList.add("ra-v2"); var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/styles/v2.css?v=20261229c"; document.head.appendChild(l); }
         if (!on) d.classList.remove("ra-v2");
+        if (on) { var sc = document.createElement("script"); sc.src = "/js/v2.js?v=20261229c"; sc.defer = true; document.head.appendChild(sc); }
     } catch (e) {}
 })();
 /* Google Play: Android'de tarayıcıdan girenlere "Play'den indir", uygulamanın içinden girenlere "puanla" */
@@ -310,7 +311,7 @@ window.RA_PLAY = {
         else if (sa && mobile) sessionStorage.setItem("ra-app", "1");
         else if (!mobile && sessionStorage.getItem("ra-app") === "1") sessionStorage.removeItem("ra-app"); // masaüstünde önceden kalmış PWA bayrağını temizle
         var v = sessionStorage.getItem("ra-app");
-        on = v === "1" || v === "native" || (d0.classList.contains("ra-v2") && mobile); // yeni tasarım önizlemesi telefonda alt sekme çubuğunu kullanır
+        on = v === "1" || v === "native" || d0.classList.contains("ra-v2"); // yeni tasarım önizlemesi: telefonda alt sekmeler, bilgisayarda soldaki kenar menüsü
     } catch (e) {}
     window.RA_APP = on;
     if (!on) { document.documentElement.classList.remove("ra-app", "ra-native"); return; }
