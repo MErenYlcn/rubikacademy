@@ -265,6 +265,15 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
     window.addEventListener("load", bars);
     try { new MutationObserver(bars).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-skin"] }); } catch (e) {}
 })();
+/* Google Play: Android'de tarayıcıdan girenlere "Play'den indir", uygulamanın içinden girenlere "puanla" */
+window.RA_PLAY = {
+    web: "https://play.google.com/store/apps/details?id=fun.rubikacademy.app",
+    market: "market://details?id=fun.rubikacademy.app",
+    native: function () { try { return !!window.RAAppNative || sessionStorage.getItem("ra-app") === "native"; } catch (e) { return !!window.RAAppNative; } },
+    androidWeb: function () { return /Android/i.test(navigator.userAgent || "") && !RA_PLAY.native(); },
+    // uygulamada Play Store uygulaması doğrudan açılır (WebView dış bağlantıyı Android'e verir)
+    rateUrl: function () { return RA_PLAY.native() ? RA_PLAY.market : RA_PLAY.web; }
+};
 /* =========================================================
    UYGULAMA MODU (Android uygulaması / ana ekrana eklenmiş site)
    Algılama: ?source=twa|pwa, android-app:// yönlendireni ya da display-mode: standalone → oturum boyunca hatırlanır.
