@@ -525,3 +525,34 @@ html.ra-v2 body.v2-vid .vt-panel .vt-yt { justify-self: start; display: inline-f
     html.ra-v2 body.v2-vid .vt-panel .vt-yt { margin-left: 30px !important; }
 }
 html.ra-v2 body.v2-yr .wk-cd > .wk-cd-l { background: none !important; color: #D5D1DB !important; min-width: 0 !important; padding: 0 4px 0 0 !important; }
+
+/* yarışma içleri (oda, ev yarışması, düello, hafta sonu oyunu): vurgu rengi mavi yerine koyu; koyu modda sarı */
+html.ra-v2 body.v2-yr { --ui-accent: #16151A !important; --ui-accent-hover: #000 !important; --ui-accent-text: #fff !important; --ui-accent-soft: #FFF1C2 !important; }
+html.ra-v2.dark-mode body.v2-yr { --ui-accent: #FFC531 !important; --ui-accent-hover: #FFD45C !important; --ui-accent-text: #16151A !important; --ui-accent-soft: #3A3220 !important; }
+html.ra-v2 body.v2-yr .ok-stat.hl { background: var(--v2-ink) !important; color: #fff !important; }
+html.ra-v2 body.v2-yr .ok-stat.hl :is(small, span, i) { color: var(--v2-yel) !important; }
+html.ra-v2.dark-mode body.v2-yr .ok-stat.hl { background: var(--v2-yel) !important; color: #16151A !important; }
+html.ra-v2.dark-mode body.v2-yr .ok-stat.hl :is(small, span, i) { color: rgba(22,21,26,.7) !important; }
+
+/* Teşekkürler ve FTO Bencisco: koyu başlık kartı, sola hizalı, sağda küp kutusu */
+html.ra-v2 body :is(.thx-hero, .method-header) {
+    position: relative; overflow: hidden; text-align: start !important; margin: 6px 0 22px !important; padding: 26px 120px 24px 22px !important;
+    border-radius: 28px !important; border: 0 !important; box-shadow: none !important;
+    background: #16151A radial-gradient(circle at 88% 0%, rgba(47,107,255,.5), transparent 55%) !important; color: #fff;
+}
+html.ra-v2 body :is(.thx-hero, .method-header)::before { display: none !important; }
+html.ra-v2 body :is(.thx-hero, .method-header)::after {
+    content: "" !important; display: block !important; position: absolute; top: 22px; right: 18px; width: 88px; height: 88px; border-radius: 26px;
+    background: var(--v2-pur) var(--v2-cube2) no-repeat center / 58px auto; transform: rotate(8deg); box-shadow: 0 14px 30px rgba(0,0,0,.35);
+}
+html.ra-v2 body:has(.thx) .thx-hero::after { background-color: var(--v2-red); }
+html.ra-v2 body :is(.thx-hero, .method-header) .badge { display: inline-flex !important; margin: 0 0 10px !important; padding: 6px 11px !important; border-radius: 99px !important; background: rgba(255,255,255,.1) !important; border: 0 !important; color: var(--v2-yel) !important; font: 800 11px Inter, sans-serif !important; letter-spacing: 1.2px; box-shadow: none !important; }
+html.ra-v2 body :is(.thx-hero, .method-header) .badge i { background: var(--v2-yel) !important; }
+html.ra-v2 body :is(.thx-hero, .method-header) h1 { color: #fff !important; text-align: start !important; font-size: clamp(32px, 7vw, 56px) !important; line-height: 1 !important; margin: 0 !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+html.ra-v2 body :is(.thx-hero, .method-header) h1 span { color: inherit !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
+html.ra-v2 body :is(.thx-hero, .method-header) h1 .accent, html.ra-v2 body :is(.thx-hero, .method-header) h1 span + span { color: var(--v2-yel) !important; -webkit-text-fill-color: var(--v2-yel) !important; }
+html.ra-v2 body :is(.thx-hero, .method-header) p { color: #CFCBD6 !important; text-align: start !important; margin: 12px 0 0 !important; max-width: 46ch !important; font-size: 15.5px !important; line-height: 1.55 !important; }
+@media (min-width: 701px) {
+    html.ra-v2 body :is(.thx-hero, .method-header) { padding: 40px 220px 34px 40px !important; }
+    html.ra-v2 body :is(.thx-hero, .method-header)::after { width: 140px; height: 140px; border-radius: 38px; background-size: 90px auto; top: 32px; right: 44px; }
+}
