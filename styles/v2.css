@@ -519,3 +519,4 @@ html.ra-v2 body.v2-vid .vt-panel .vt-yt { justify-self: start; display: inline-f
     html.ra-v2 body.v2-vid .vt-panel > * { margin-left: 30px !important; margin-right: 30px !important; }
     html.ra-v2 body.v2-vid .vt-panel .vt-yt { margin-left: 30px !important; }
 }
+html.ra-v2 body.v2-yr .wk-cd > .wk-cd-l { background: none !important; color: #D5D1DB !important; min-width: 0 !important; padding: 0 4px 0 0 !important; }

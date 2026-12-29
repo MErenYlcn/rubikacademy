@@ -270,7 +270,7 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
     try {
         var q = location.search.match(/[?&]tasarim=(yeni|eski)\b/); if (q) localStorage.setItem("ra-v2", q[1] === "yeni" ? "1" : "0");
         var d = document.documentElement, on = localStorage.getItem("ra-v2") === "1";
-        if (on && !d.classList.contains("ra-v2")) { d.classList.add("ra-v2"); var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/styles/v2.css?v=20261229h"; document.head.appendChild(l); }
+        if (on && !d.classList.contains("ra-v2")) { d.classList.add("ra-v2"); var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/styles/v2.css?v=20261229i"; document.head.appendChild(l); }
         if (!on) d.classList.remove("ra-v2");
         if (on) { var sc = document.createElement("script"); sc.src = "/js/v2.js?v=20261229h"; sc.defer = true; document.head.appendChild(sc); }
     } catch (e) {}
