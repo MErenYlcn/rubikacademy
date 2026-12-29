@@ -211,7 +211,9 @@
     function blockedTx() {
         if (!(room && room.doc && room.list)) return "Oda yükleniyor…";
         if (!scrNow()) return "⏳ Karıştırma hazırlanıyor…";
-        return "⏳ Bekleniyor: <b>" + esc(waitFor().map(function (o) { return o.n; }).join(", ")) + "</b><small>Herkes bu turu bitirince sıradaki karıştırma açılır</small>";
+        // kalabalık odada isimler uzayıp ekranı kaplamasın: ilk 3 isim + kalan sayısı
+        var w = waitFor().map(function (o) { return o.n; }), nm = w.length > 3 ? w.slice(0, 3).join(", ") + " +" + (w.length - 3) + " kişi" : w.join(", ");
+        return "⏳ Bekleniyor: <b>" + esc(nm) + "</b><small>Herkes bu turu bitirince sıradaki karıştırma açılır</small>";
     }
     function catchUp() {
         if (!room || !room.list || (timer && timer.state !== "idle") || (bt && bt.running())) return;
@@ -419,12 +421,15 @@
         $("rCount").textContent = "👥 " + mem.length + "/" + d.cap;
         $("rDel").hidden = !isHost();
         var s = K.scramble(d.ev, d.seed, n), box = $("rScr");
-        if (!s) { if (box.getAttribute("data-k") !== "pend") { box.setAttribute("data-k", "pend"); box.innerHTML = '<span class="ok-scr-wait">Karıştırma hazırlanıyor…</span>'; box.className = "ok-scr"; } }
+        // herkes bu turu bitirene kadar sıradaki karıştırma hiç gösterilmez (bulanık da değil), görseli de
+        if (s && waiting) { if (box.getAttribute("data-k") !== "wait") { box.setAttribute("data-k", "wait"); box.innerHTML = '<span class="ok-scr-wait">🔒 Sıradaki karıştırma herkes bu turu bitirince açılır</span>'; box.className = "ok-scr"; } }
+        else if (!s) { if (box.getAttribute("data-k") !== "pend") { box.setAttribute("data-k", "pend"); box.innerHTML = '<span class="ok-scr-wait">Karıştırma hazırlanıyor…</span>'; box.className = "ok-scr"; } }
         else if (box.getAttribute("data-k") !== d.ev + n) { box.setAttribute("data-k", d.ev + n); box.innerHTML = K.scrHtml(s); box.className = "ok-scr" + (d.ev === "minx" ? " minx" : (d.ev === "555" || d.ev === "444" || d.ev === "clock") ? " long" : ""); if (bt) bt.newScramble(); }
         else if (bt) bt.refresh();
         $("rScrN").textContent = "#" + (n + 1);
         // karıştırma görseli (akıllı küp bağlıyken yerinde canlı 3D küp)
-        if (s && window.CubeView && !(bt && bt.connected())) CubeView.scramble($("rViz"), d.ev, s);
+        $("rViz").style.visibility = waiting ? "hidden" : "";
+        if (s && !waiting && window.CubeView && !(bt && bt.connected())) CubeView.scramble($("rViz"), d.ev, s);
         // son çözüm
         var last = room.list[n - 1];
         $("rLast").innerHTML = !last ? '<span>İlk çözümün için timer\'ı kullan. Giriş yöntemini ⚙️ Ayarlar\'dan seçebilirsin.</span>' : last.pen === "skip" ? '<span>Odaya bu turda katıldın; sıradaki karıştırma senin.</span>' :
@@ -482,7 +487,13 @@
         var box = $("rRank"); if (!box) return; if (box._h !== html) { box._h = html; box.innerHTML = html; }
     }
     // süre tablosu: her kişi bir sütun (çözümü olmasa da), her çözüm bir satır (en yeni üstte); kendi süreni dokunarak düzenle
+    var lastMem = null;
+    window.addEventListener("resize", function () { if (lastMem && room && room.doc && $("rTable")) renderTable(lastMem); });
     function renderTable(mem) {
+        lastMem = mem;
+        var box0 = $("rTable"), wide = (box0 && box0.clientWidth) || 360;
+        // kişi başına ~64px: sığmayacak kadar kalabalıksa tablo yana kaymasın, kişiler satır olsun
+        if (mem.length > Math.max(3, Math.floor((wide - 44) / 64))) return renderRows(mem, wide);
         var cols = mem.slice().sort(function (a, b) { return (b.me ? 1 : 0) - (a.me ? 1 : 0); });
         var max = Math.max.apply(null, cols.map(function (m) { return m.list.length; }).concat([0]));
         var bestOf = cols.map(function (m) { var v = m.list.map(K.val).filter(function (x) { return x != null && x !== K.DNF; }); return v.length ? Math.min.apply(null, v) : null; });
@@ -502,6 +513,33 @@
             '<tr><th class="n">ort.</th>' + cols.map(function (m) { return '<th class="' + (m.me ? "me" : "") + '" dir="ltr">' + fmt(m.st.mean) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.join("") + '</tbody></table>' +
             (!max ? '<p class="ok-empty" style="padding:12px">Henüz süre yok. İlk çözümü yap!</p>' : '') +
             (from ? '<p class="ok-empty" style="padding:8px 12px">Son ' + MAX_ROWS + ' çözüm gösteriliyor.</p>' : '');
+        var box = $("rTable");
+        if (box._h !== html) { box._h = html; box.innerHTML = html; Array.prototype.forEach.call(box.querySelectorAll("[data-ed]"), function (b) { b.onclick = function () { editSolve(+b.getAttribute("data-ed")); }; }); }
+    }
+
+    // kalabalık oda (dar ekran): her kişi bir satır — sıra, isim, Ao5, ort./Ao12 ve sığdığı kadar son çözüm
+    function renderRows(mem, wide) {
+        var max = Math.max.apply(null, mem.map(function (m) { return m.list.length; }).concat([0]));
+        var k = Math.max(1, Math.min(max, Math.floor((wide - 214) / 54)));
+        var a12 = mem.some(function (m) { return m.st.ao12 != null; }), host = room.doc.host;
+        var head = '<tr><th class="n">#</th><th class="nm">Kişi</th><th>Ao5</th><th>' + (a12 ? "Ao12" : "Ort.") + '</th>';
+        for (var i = max - 1; i >= max - k && max; i--) head += '<th class="r">' + (i + 1) + '.</th>';
+        head += '</tr>';
+        var body = mem.map(function (m, ri) {
+            var on = m.me || Date.now() - m.z < LIVE_MS;
+            var v = m.list.map(K.val).filter(function (x) { return x != null && x !== K.DNF; }), best = v.length ? Math.min.apply(null, v) : null;
+            var tr = '<tr class="' + (m.me ? "me" : "") + (on ? "" : " off") + '"><td class="n">' + (m.st.ao5 != null || m.st.mean != null ? ri + 1 : "–") + '</td>' +
+                '<td class="nm" title="' + esc(m.n) + (on ? "" : " · çevrimdışı") + '">' + esc(m.n) + (m.uid === host ? ' <small>👑</small>' : isMod(m.uid) ? ' <small>🛡️</small>' : '') + '</td>' +
+                '<td class="a" dir="ltr">' + fmt(m.st.ao5) + '</td><td dir="ltr">' + fmt(a12 ? m.st.ao12 : m.st.mean) + '</td>';
+            for (var i = max - 1; i >= max - k && max; i--) {
+                var r = m.list[i]; if (!r) { tr += '<td>·</td>'; continue; }
+                var val = K.val(r), ed = m.me && !r.bt && r.pen !== "skip";
+                tr += '<td class="' + (r.pen === "dnf" ? "dnf" : r.pen === "skip" ? "worst" : val === best ? "best" : "") + (ed ? " ed" : "") + '" dir="ltr"' + (ed ? ' data-ed="' + i + '" title="Süreyi düzenle"' : '') + '>' + K.fmtR(r) + '</td>';
+            }
+            return tr + '</tr>';
+        }).join("");
+        var html = '<table class="ok-t ok-tr"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>' +
+            (!max ? '<p class="ok-empty" style="padding:12px">Henüz süre yok. İlk çözümü yap!</p>' : '');
         var box = $("rTable");
         if (box._h !== html) { box._h = html; box.innerHTML = html; Array.prototype.forEach.call(box.querySelectorAll("[data-ed]"), function (b) { b.onclick = function () { editSolve(+b.getAttribute("data-ed")); }; }); }
     }

@@ -1935,6 +1935,29 @@
                     return '<span class="' + (x >= DNF ? "dnf" : bestOf[i] === x ? "best" : "") + '">' + fmt(x) + "</span>" + pen;
                 });
             }).join("") + '</tbody></table>' : '<p class="c-now-p">Henüz yarışmacı yok.</p>';
+        // dar ekranda kişiler sütun olarak sığmıyorsa tablo yana kaymasın: her yarışmacı bir satır olsun
+        var tw = ($("cTable") && $("cTable").clientWidth) || 360;
+        if (rows.length && rows.length * (host ? 104 : 72) + 52 > tw) {
+            var sl = slotsArr().filter(function (i) { return i <= cur || rows.some(function (r) { return r.t[i] != null; }); }).reverse();
+            sl = sl.slice(0, Math.max(1, Math.floor((tw - (host ? 250 : 190)) / 54)));
+            tHtml = '<table class="c-grid-t c-rows"><thead><tr><th class="c-rl">#</th><th class="c-nmh">Yarışmacı</th><th>Ao' + NS() + '</th>' +
+                sl.map(function (i) { return '<th class="' + (i === cur ? "cur" : "") + '">' + (i + 1) + '.</th>'; }).join("") + '</tr></thead><tbody>' +
+                rows.map(function (r, ri) {
+                    var me = r.uid === comp.uid, mb = function (cls, attr, name, label) { return '<button type="button" class="c-ab ' + cls + '" ' + attr + ' title="' + label + '" aria-label="' + label + '">' + ic(name) + '</button>'; };
+                    var acts = host ? (owner && r.uid !== d.host ? mb(isMod(r.uid) ? "mod on" : "mod", 'data-mod="' + esc(r.uid) + '"', isMod(r.uid) ? "modDel" : "modAdd", isMod(r.uid) ? "Moderatörlüğü al" : "Moderatör yap") +
+                        mb("own", 'data-tr="' + esc(r.uid) + '" data-n="' + esc(r.n) + '"', "transfer", "Odayı devret") : '') + (r.uid !== comp.uid && r.uid !== d.host ? mb("kick", 'data-k="' + esc(r.uid) + '"', "kick", "Odadan at") : '') : '';
+                    var role = r.uid === d.host ? '<span class="c-rico own" title="Oda sahibi">' + ic("owner") + '</span>' : isMod(r.uid) ? '<span class="c-rico mod" title="Moderatör">' + ic("mod") + '</span>' : '';
+                    var off = r.uid !== comp.uid && !onlineOf(r.uid) ? '<span class="c-off" title="Bağlantısı yok / uygulama arka planda">' + ic("offline") + '</span>' : '';
+                    return '<tr class="' + (me ? "me" : "") + '"><td class="c-rl">' + (r.a == null ? "–" : (ri + 1) + ".") + '</td>' +
+                        '<td class="c-nm"><div class="c-nmw"><span class="c-cx">' + esc(r.n) + '</span>' + role + off + (acts ? '<span class="c-acts">' + acts + '</span>' : '') + '</div></td>' +
+                        '<td><b class="' + (bestAo != null && r.a === bestAo ? "best" : "") + '">' + (r.a == null ? "-" : fmt(r.a)) + '</b></td>' +
+                        sl.map(function (i) {
+                            var x = r.t[i]; if (x == null) return '<td class="' + (i === cur ? "cur" : "") + '">' + (i === cur ? '<span class="c-wait">…</span>' : "-") + '</td>';
+                            var sus = host && window.RACompShare ? (r.sus || (r.sus = RACompShare.suspect(r.t, d.ev)))[i] : null;
+                            return '<td class="' + (i === cur ? "cur" : "") + '">' + (sus ? '<span class="c-sus" title="' + esc(sus) + '">⚠️ ' + fmt(x) + '</span>' : '<span class="' + (x >= DNF ? "dnf" : bestOf[i] === x ? "best" : "") + '">' + fmt(x) + '</span>') + '</td>';
+                        }).join("") + '</tr>';
+                }).join("") + '</tbody></table>';
+        }
         // tablo değişmediyse yeniden çizme (yoksa butona basarken buton yenilenip tıklama kayboluyor)
         if (comp.tableHtml !== tHtml) { comp.tableHtml = tHtml; $("cTable").innerHTML = tHtml; bindTable(); }
         $("cOut").textContent = out.length ? "Elenenler: " + out.map(function (p) { return p.name; }).join(", ") : "";
@@ -1947,6 +1970,7 @@
     }
     function ic(n) { return '<span class="ra-i ra-i-' + n + '">' + (window.RAIcons ? RAIcons.svg(n) : "") + '</span>'; }
     // Tablo düğmeleri tek bir dinleyiciyle (tablo yeniden çizilse de tıklama kaybolmaz)
+    window.addEventListener("resize", function () { if (comp && comp.doc && $("cTable")) { clearTimeout(bindTable.rt); bindTable.rt = setTimeout(renderComp, 150); } });
     function bindTable() {
         var t = $("cTable"); if (!t || t.raBound) return; t.raBound = 1;
         t.addEventListener("click", function (e) {

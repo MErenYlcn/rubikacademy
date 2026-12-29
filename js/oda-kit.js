@@ -324,7 +324,7 @@
         oM.onchange = function () { self.manual = oM.checked; try { localStorage.setItem(MODE_KEY, self.manual ? "manual" : "timer"); } catch (x) {} apply(); };
         function apply() { pad.hidden = self.manual; man.hidden = !self.manual; oI.parentNode.hidden = self.manual; if (self.manual) self.cancel(); }
         function submit(pen) {
-            if (opts.canStart && !opts.canStart()) { err.textContent = opts.blockedText ? opts.blockedText().replace(/<[^>]+>/g, "") : "Şu an süre girilemez."; return; }
+            if (opts.canStart && !opts.canStart()) { err.textContent = opts.blockedText ? opts.blockedText().replace(/<small>/g, " · ").replace(/<[^>]+>/g, "") : "Şu an süre girilemez."; return; }
             var ms = parseInput(inp.value);
             if (ms == null || ms <= 0) { if (pen === "dnf") ms = 0; else { err.textContent = "Süreyi anlayamadım (ör. 1234 ya da 12.34)."; return; } }
             if (ms > 3600000) { err.textContent = "Süre çok uzun."; return; }
