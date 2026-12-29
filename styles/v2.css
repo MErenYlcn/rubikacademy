@@ -568,3 +568,10 @@ html.ra-v2 body.v2-vid .vt { max-width: none !important; }
     html.ra-v2.ra-app.ra-app-nobar body .navbar:has(.ra-back) { padding-left: 66px !important; }
     html.ra-v2.ra-app-nobar body .ra-back { left: 16px !important; }
 }
+/* oda ekranları (Odalar, Ev Yarışması, Düello maçı) bilgisayarda tam ekran açılıyor:
+   sol menünün altında kalmasın, menünün sağından başlasın */
+@media (min-width: 900px) {
+    html.ra-v2.ra-app.ok-inroom body .ok-app,
+    html.ra-v2.ra-app.ok-inroom body .dv-wrap,
+    html.ra-v2.ra-app.ev-inroom:not(.c-stream) body #cRoom { left: 124px !important; }
+}
