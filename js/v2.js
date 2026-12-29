@@ -29,7 +29,6 @@
     }
     function chips() {
         if (document.getElementById("v2Chips")) return;
-        if (document.querySelector(".ab-wrap")) return;
         var hs = heads(); if (hs.length < 3) return;
         var bar = document.createElement("nav"); bar.id = "v2Chips"; bar.className = "v2-chips-bar"; bar.setAttribute("aria-label", "Bölümler");
         bar.innerHTML = hs.map(function (h, i) {

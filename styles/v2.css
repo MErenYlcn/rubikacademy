@@ -336,7 +336,3 @@ html.ra-v2 body .p-btn { border-radius: 99px !important; }
     html.ra-v2.ra-app body .navbar:not(:has(.ra-back)) { min-height: 0; }
     html.ra-v2 body .v2-chips-bar { top: 0; }
 }
-.v2-about .tx { flex: 1; min-width: 0; }
-.v2-about b { display: block; font-weight: 800; }
-.v2-about small { display: block; color: var(--text-soft); font-size: 12.5px; }
-.v2-about .go { margin-left: auto; font-weight: 800; }
