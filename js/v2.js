@@ -93,6 +93,21 @@
         kupler: ["/img/v2/kupler.jpg", "Gerwin Sturm", "https://commons.wikimedia.org/wiki/File:Rubik%27s_Cube_Collection_(4214513596).jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"]
     };
     var CUR_PH = { ev: "yarisma", rek: "yarisma", hafta: "masa", oda: "kupler", duel: "yarisma" };
+    // Videolar: küp düğmelerinin üstüne küçük bulmaca çizimi (js/puzzle-icons.js)
+    var VID_IC = { "3x3": "333", "2x2": "222", "4x4": "444", "5x5": "555", "6x6": "666", "7x7": "777", "3x3onehand": "333", pyraminx: "pyram", skewb: "skewb", square1: "sq1", megaminx: "minx", clock: "clock", fto: "fto" };
+    function vidIcons() {
+        function put() {
+            [].forEach.call(document.querySelectorAll(".vt-tab"), function (b) {
+                if (b.querySelector(".v2-vic")) return;
+                var id = VID_IC[b.getAttribute("data-v")]; if (!id) return;
+                var i = document.createElement("i"); i.className = "v2-vic"; i.innerHTML = PuzzleIcon(id);
+                if (b.getAttribute("data-v") === "3x3onehand") i.classList.add("v2-vic-1h");
+                b.insertBefore(i, b.firstChild);
+            });
+        }
+        if (window.PuzzleIcon) return put();
+        var s = document.createElement("script"); s.src = "/js/puzzle-icons.js?v=20261229a"; s.onload = put; document.head.appendChild(s);
+    }
     function arena() {
         var intro = document.querySelector("section.intro"); if (!intro || intro.querySelector(".v2-ph")) return;
         var nav = document.getElementById("yrNav"), vid = document.querySelector(".vt-tabs");
@@ -104,7 +119,7 @@
             document.body.classList.add("v2-yr", "v2-yr-" + cur); key = CUR_PH[cur];
             // gezinme şeridi başlığın içine, altına
             intro.appendChild(nav);
-        } else { document.body.classList.add("v2-vid"); key = "kupler"; }
+        } else { document.body.classList.add("v2-vid"); key = "kupler"; vidIcons(); }
         var p = PH[key];
         var ph = document.createElement("div"); ph.className = "v2-ph"; ph.setAttribute("aria-hidden", "true");
         ph.style.backgroundImage = "url('" + p[0] + "')";

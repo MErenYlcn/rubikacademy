@@ -489,7 +489,11 @@ html.ra-v2.dark-mode body.v2-yr :is(.dv-modes, .dv-fmt) input:checked + span :is
 /* Videolar: büyük küp seçici, afiş biçimli panel */
 html.ra-v2 body.v2-vid .vt-tabs { gap: 10px !important; padding: 2px 2px 8px !important; scrollbar-width: none; }
 html.ra-v2 body.v2-vid .vt-tabs::-webkit-scrollbar { display: none; }
-html.ra-v2 body.v2-vid .vt-tab { min-width: 76px; height: 76px; padding: 0 14px !important; border-radius: 22px !important; font: 800 19px var(--font-display) !important; letter-spacing: -.02em; display: grid; place-items: center; }
+html.ra-v2 body.v2-vid .vt-tab { min-width: 84px; height: auto; padding: 12px 12px 10px !important; border-radius: 22px !important; font: 800 15px var(--font-display) !important; letter-spacing: -.01em; display: flex; flex-direction: column; align-items: center; gap: 7px; white-space: nowrap; }
+html.ra-v2 body.v2-vid .vt-tab .v2-vic { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--surface-soft); }
+html.ra-v2 body.v2-vid .vt-tab .v2-vic svg { width: 36px; height: 36px; display: block; }
+html.ra-v2 body.v2-vid .vt-tab.on .v2-vic { background: rgba(255,255,255,.2); }
+html.ra-v2 body.v2-vid .vt-tab .v2-vic-1h::after { content: "1"; position: absolute; right: -5px; bottom: -5px; width: 19px; height: 19px; border-radius: 50%; background: var(--v2-ink); color: #fff; font: 800 11px/19px Inter, sans-serif; text-align: center; border: 2px solid var(--surface); }
 html.ra-v2 body.v2-vid .vt-tab.on { background: var(--v2-red) !important; border-color: transparent !important; color: #fff !important; }
 html.ra-v2 body.v2-vid .vt-panel.vt-panel {
     position: relative; overflow: hidden; margin-top: 16px !important; padding: 0 !important; border: 0 !important; border-radius: 28px !important;
@@ -513,6 +517,7 @@ html.ra-v2 body.v2-vid .vt-panel .vt-yt { justify-self: start; display: inline-f
     html.ra-v2 body:is(.v2-yr, .v2-vid) section.intro h1 { margin-top: 90px !important; }
     html.ra-v2 body:is(.v2-yr, .v2-vid) .v2-ph::after { background: linear-gradient(90deg, rgba(22,21,26,.92) 0%, rgba(22,21,26,.55) 55%, rgba(22,21,26,.15) 100%), linear-gradient(0deg, rgba(22,21,26,.6), transparent 40%); }
     html.ra-v2 body.v2-yr section.intro .yr-nav { margin: 24px 0 0 !important; padding: 2px 0 !important; }
+    html.ra-v2 body.v2-vid .vt-tabs { flex-wrap: wrap; overflow: visible !important; }
     html.ra-v2 body.v2-vid .vt-panel.vt-panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-content: center; }
     html.ra-v2 body.v2-vid .vt-panel::before { grid-row: 1 / span 5; border-radius: 28px 0 0 28px; aspect-ratio: auto; min-height: 300px; }
     html.ra-v2 body.v2-vid .vt-panel::after { left: calc(55% / 2); margin-top: 0; top: calc(50% - 12px); }
