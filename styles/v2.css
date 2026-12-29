@@ -286,6 +286,8 @@ html.ra-v2 body .ra-tabbar .v2-side-logo { display: none; }
     html.ra-v2.ra-app body .navbar .nav-logo { display: none !important; }
     html.ra-v2.ra-app body .navbar:has(.ra-back) { padding-left: 190px !important; }
     html.ra-v2 body .ra-back { left: 140px !important; }
+    /* geri düğmesi: üst çubuk masaüstünde yüksekliksiz kalınca düğme yukarı taşıyordu */
+    html.ra-v2.ra-app body .navbar:has(.ra-back) { min-height: 58px !important; }
     html.ra-v2.ra-app body .v2-wrap { padding-top: 8px; }
 }
 
@@ -555,4 +557,14 @@ html.ra-v2 body :is(.thx-hero, .method-header) p { color: #CFCBD6 !important; te
 @media (min-width: 701px) {
     html.ra-v2 body :is(.thx-hero, .method-header) { padding: 40px 220px 34px 40px !important; }
     html.ra-v2 body :is(.thx-hero, .method-header)::after { width: 140px; height: 140px; border-radius: 38px; background-size: 90px auto; top: 32px; right: 44px; }
+}
+
+/* Videolar: içerik başlıkla aynı genişlikte */
+html.ra-v2 body.v2-vid .vt { max-width: none !important; }
+/* menüsüz sayfalar (Sanal 3D Küp, yazdırma): bilgisayarda sol menü boşluğu bırakma */
+@media (min-width: 900px) {
+    html.ra-v2.ra-app.ra-app-nobar body { padding-left: 0 !important; }
+    html.ra-v2.ra-app.ra-app-nobar body .navbar { margin-left: 0 !important; padding-left: 16px !important; }
+    html.ra-v2.ra-app.ra-app-nobar body .navbar:has(.ra-back) { padding-left: 66px !important; }
+    html.ra-v2.ra-app-nobar body .ra-back { left: 16px !important; }
 }
