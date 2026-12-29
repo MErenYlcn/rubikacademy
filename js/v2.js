@@ -33,7 +33,8 @@
         var bar = document.createElement("nav"); bar.id = "v2Chips"; bar.className = "v2-chips-bar"; bar.setAttribute("aria-label", "Bölümler");
         bar.innerHTML = hs.map(function (h, i) {
             if (!h.id) h.id = "v2s-" + i;
-            return '<a href="#' + h.id + '" data-i="' + i + '">' + esc((h.textContent || "").trim()) + '</a>';
+            var cl = h.cloneNode(true), x = cl.querySelector(".v2-gc"); if (x) x.remove();
+            return '<a href="#' + h.id + '" data-i="' + i + '">' + esc((cl.textContent || "").trim()) + '</a>';
         }).join("");
         // ilk bölüm kutusunun hemen üstüne
         var first = hs[0], anchor = first.closest(".group, .subset-block, section") || first;
@@ -63,7 +64,15 @@
         var box = document.createElement("label"); box.className = "v2-search"; box.id = "v2Search";
         box.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
             '<input type="search" placeholder="Rehber, algoritma ya da araç ara…" aria-label="İçeriklerde ara"><span class="v2-search-n" aria-live="polite"></span>';
-        intro.parentNode.insertBefore(box, intro.nextSibling);
+        document.body.classList.add("v2-ic");
+        intro.appendChild(box);
+        // grup başlıklarına içerik sayısı, her grubun ilk kartı öne çıkan kart
+        [].forEach.call(document.querySelectorAll(".group"), function (g, gi) {
+            g.classList.add("v2-g" + (gi % 4));
+            var t = g.querySelector(".group-title"), its = g.querySelectorAll(".items > .item");
+            if (t && its.length && !t.querySelector(".v2-gc")) { var c = document.createElement("span"); c.className = "v2-gc"; c.textContent = its.length; t.appendChild(c); }
+            if (its.length > 2) its[0].classList.add("v2-feat");
+        });
         var inp = box.querySelector("input"), out = box.querySelector(".v2-search-n");
         inp.addEventListener("input", function () {
             var q = norm(inp.value), shown = 0;

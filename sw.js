@@ -52,7 +52,7 @@ var PRECACHE = [
     "/js/recog-trainer.js?v=20261206c",
     "/styles/common.css?v=20270141",
     "/js/i18n.js?v=20261229a",
-    "/js/common.js?v=20261229d",
+    "/js/common.js?v=20261229e",
     "/js/ra-icons.js?v=20270141",
     "/js/custom-algs.js?v=20270141",
     "/darkmode.js",
