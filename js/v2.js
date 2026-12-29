@@ -86,7 +86,35 @@
         });
     }
 
-    function run() { sideLogo(); search(); chips(); }
+    /* --- Yarışma sayfaları ve Videolar: fotoğraflı koyu başlık --- */
+    var PH = {
+        yarisma: ["/img/v2/yarisma.jpg", "Ivo Kruusamägi", "https://commons.wikimedia.org/wiki/File:Megaminx,_Estonian_Open_2011.jpg", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"],
+        masa: ["/img/v2/masa.jpg", "Matěj Baťha", "https://commons.wikimedia.org/wiki/File:Rubiks_cube_and_Cube21.jpg", "CC BY-SA 2.5", "https://creativecommons.org/licenses/by-sa/2.5/"],
+        kupler: ["/img/v2/kupler.jpg", "Gerwin Sturm", "https://commons.wikimedia.org/wiki/File:Rubik%27s_Cube_Collection_(4214513596).jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"]
+    };
+    var CUR_PH = { ev: "yarisma", rek: "yarisma", hafta: "masa", oda: "kupler", duel: "yarisma" };
+    function arena() {
+        var intro = document.querySelector("section.intro"); if (!intro || intro.querySelector(".v2-ph")) return;
+        var nav = document.getElementById("yrNav"), vid = document.querySelector(".vt-tabs");
+        if (!nav && !vid) return;
+        var key;
+        if (nav) {
+            var on = nav.querySelector("a.on"), href = on ? on.getAttribute("href") : "";
+            var cur = /haftalik/.test(href) ? "hafta" : /odalar/.test(href) ? "oda" : /duello/.test(href) ? "duel" : /rekorlar/.test(href) ? "rek" : "ev";
+            document.body.classList.add("v2-yr", "v2-yr-" + cur); key = CUR_PH[cur];
+            // gezinme şeridi başlığın içine, altına
+            intro.appendChild(nav);
+        } else { document.body.classList.add("v2-vid"); key = "kupler"; }
+        var p = PH[key];
+        var ph = document.createElement("div"); ph.className = "v2-ph"; ph.setAttribute("aria-hidden", "true");
+        ph.style.backgroundImage = "url('" + p[0] + "')";
+        intro.insertBefore(ph, intro.firstChild);
+        var cr = document.createElement("small"); cr.className = "v2-cr";
+        cr.innerHTML = 'Fotoğraf: <a href="' + p[2] + '" target="_blank" rel="noopener">' + esc(p[1]) + '</a> · <a href="' + p[4] + '" target="_blank" rel="noopener">' + p[3] + '</a>';
+        intro.appendChild(cr);
+    }
+
+    function run() { sideLogo(); arena(); search(); if (!document.body.classList.contains("v2-yr")) chips(); }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
     // sekme çubuğu ve sonradan çizilen bölümler (algoritma setleri JSON'dan gelir) için birkaç kez dene
     var tries = 0, t = setInterval(function () { run(); if (++tries > 12 || document.getElementById("v2Chips")) { sideLogo(); if (tries > 12) clearInterval(t); } }, 500);
