@@ -1936,10 +1936,11 @@
                 });
             }).join("") + '</tbody></table>' : '<p class="c-now-p">Henüz yarışmacı yok.</p>';
         // dar ekranda kişiler sütun olarak sığmıyorsa tablo yana kaymasın: her yarışmacı bir satır olsun
-        var tw = ($("cTable") && $("cTable").clientWidth) || 360;
+        // sekme gizliyken genişlik 0 gelir: odanın genişliğinden tahmin et (sekme açılınca gerçek genişlikle yeniden çizilir)
+        var tw = ($("cTable") && $("cTable").clientWidth) || Math.min(window.innerWidth || 360, 1180) - 48;
         if (rows.length && rows.length * (host ? 104 : 72) + 52 > tw) {
             var sl = slotsArr().filter(function (i) { return i <= cur || rows.some(function (r) { return r.t[i] != null; }); }).reverse();
-            sl = sl.slice(0, Math.max(1, Math.floor((tw - (host ? 250 : 190)) / 54)));
+            sl = sl.slice(0, Math.max(1, Math.floor((tw - (host ? 270 : 200)) / 54)));
             tHtml = '<table class="c-grid-t c-rows"><thead><tr><th class="c-rl">#</th><th class="c-nmh">Yarışmacı</th><th>Ao' + NS() + '</th>' +
                 sl.map(function (i) { return '<th class="' + (i === cur ? "cur" : "") + '">' + (i + 1) + '.</th>'; }).join("") + '</tr></thead><tbody>' +
                 rows.map(function (r, ri) {
