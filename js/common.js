@@ -265,13 +265,13 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
     window.addEventListener("load", bars);
     try { new MutationObserver(bars).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-skin"] }); } catch (e) {}
 })();
-/* Yeni tasarım önizlemesi: başında anahtar olmayan sayfalarda da aç (stil biraz geç gelir) */
+/* Yeni tasarım (herkes için): başında anahtar olmayan sayfalarda da aç (stil biraz geç gelir).
+   Eski tasarım arşivde: git geçmişi, "eski-tasarim" etiketi. */
 (function () {
     try {
-        var q = location.search.match(/[?&]tasarim=(yeni|eski)\b/); if (q) localStorage.setItem("ra-v2", q[1] === "yeni" ? "1" : "0");
-        var d = document.documentElement, on = localStorage.getItem("ra-v2") === "1";
+        try { localStorage.removeItem("ra-v2"); } catch (e) {}
+        var d = document.documentElement, on = true;
         if (on && !d.classList.contains("ra-v2")) { d.classList.add("ra-v2"); var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/styles/v2.css?v=20261229n"; document.head.appendChild(l); }
-        if (!on) d.classList.remove("ra-v2");
         if (on) { var sc = document.createElement("script"); sc.src = "/js/v2.js?v=20261229j"; sc.defer = true; document.head.appendChild(sc); }
     } catch (e) {}
 })();
@@ -284,7 +284,9 @@ window.RA_PLAY = {
     androidWeb: function () {
         var ua = navigator.userAgent || "", d = document.documentElement, sa = false;
         try { sa = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches; } catch (e) {}
-        return /Android/i.test(ua) && !/; wv\)/.test(ua) && !RA_PLAY.native() && !sa && !d.classList.contains("ra-app");
+        // yeni tasarım herkese ra-app sınıfını veriyor: gerçek uygulama / PWA oturumunu sessionStorage'dan anla
+        var app = false; try { app = !!sessionStorage.getItem("ra-app"); } catch (e) { app = d.classList.contains("ra-native"); }
+        return /Android/i.test(ua) && !/; wv\)/.test(ua) && !RA_PLAY.native() && !sa && !app && !d.classList.contains("ra-native");
     },
     // uygulamada Play Store uygulaması doğrudan açılır (WebView dış bağlantıyı Android'e verir)
     rateUrl: function () { return RA_PLAY.native() ? RA_PLAY.market : RA_PLAY.web; }
