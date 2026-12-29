@@ -33,8 +33,8 @@
     function drawMedal(x, cx, cy, r, n) {
         var m = MEDAL[Math.max(0, Math.min(2, n - 1))];
         x.save();
-        x.fillStyle = "#6c5ce7"; x.beginPath(); x.moveTo(cx - r * .62, cy - r * 1.55); x.lineTo(cx - r * .12, cy - r * 1.55); x.lineTo(cx + r * .2, cy - r * .55); x.lineTo(cx - r * .3, cy - r * .55); x.closePath(); x.fill();
-        x.fillStyle = "#ec4899"; x.beginPath(); x.moveTo(cx + r * .62, cy - r * 1.55); x.lineTo(cx + r * .12, cy - r * 1.55); x.lineTo(cx - r * .2, cy - r * .55); x.lineTo(cx + r * .3, cy - r * .55); x.closePath(); x.fill();
+        x.fillStyle = "#2F6BFF"; x.beginPath(); x.moveTo(cx - r * .62, cy - r * 1.55); x.lineTo(cx - r * .12, cy - r * 1.55); x.lineTo(cx + r * .2, cy - r * .55); x.lineTo(cx - r * .3, cy - r * .55); x.closePath(); x.fill();
+        x.fillStyle = "#D93344"; x.beginPath(); x.moveTo(cx + r * .62, cy - r * 1.55); x.lineTo(cx + r * .12, cy - r * 1.55); x.lineTo(cx - r * .2, cy - r * .55); x.lineTo(cx + r * .3, cy - r * .55); x.closePath(); x.fill();
         var g = x.createLinearGradient(cx - r, cy - r, cx + r, cy + r); g.addColorStop(0, m[0]); g.addColorStop(.55, m[1]); g.addColorStop(1, m[2]);
         x.fillStyle = g; x.beginPath(); x.arc(cx, cy + r * .15, r, 0, Math.PI * 2); x.fill();
         x.strokeStyle = "rgba(255,255,255,.65)"; x.lineWidth = Math.max(2, r * .09); x.beginPath(); x.arc(cx, cy + r * .15, r * .78, 0, Math.PI * 2); x.stroke();
@@ -42,58 +42,57 @@
         x.fillText(String(n), cx, cy + r * .2);
         x.restore();
     }
-    function shareBg(x, W, H, acc) {
-        x.fillStyle = "#0b0d14"; x.fillRect(0, 0, W, H);
-        [[W * 0.1, 80, 520, acc], [W * 0.95, H * 0.55, 560, "#e84393"], [W * 0.3, H, 480, acc]].forEach(function (b) {
-            var g = x.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]); g.addColorStop(0, b[3] + "55"); g.addColorStop(1, b[3] + "00");
+    // Açık tema: krem zemin, köşelerde yumuşak renk lekeleri, altta küp renklerinden şerit
+    var P = { bg: "#F5F2EC", card: "#FFFFFF", line: "#E7E2D8", ink: "#16151A", soft: "#6B6672", acc: "#2F6BFF", yel: "#FFC531" };
+    var STRIPE = ["#2F6BFF", "#0E9456", "#FFC531", "#D9570B", "#D93344", "#6E4FF0"];
+    function shareBg(x, W, H) {
+        x.fillStyle = P.bg; x.fillRect(0, 0, W, H);
+        [[W * 0.95, 40, 520, "#2F6BFF"], [0, H * 0.8, 520, "#FFC531"]].forEach(function (b) {
+            var g = x.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]); g.addColorStop(0, b[3] + "2A"); g.addColorStop(1, b[3] + "00");
             x.fillStyle = g; x.fillRect(0, 0, W, H);
         });
-        var bar = x.createLinearGradient(0, 0, W, 0); bar.addColorStop(0, acc); bar.addColorStop(1, "#e84393");
-        x.fillStyle = bar; x.fillRect(0, H - 12, W, 12);
-        return bar;
+        var w = W / STRIPE.length; STRIPE.forEach(function (c, i) { x.fillStyle = c; x.fillRect(i * w, H - 14, w + 1, 14); });
     }
     function shareHead(x, W, logo, kicker) {
-        if (logo) { x.fillStyle = "#151826"; roundRect(x, 60, 52, 76, 76, 20); x.fill(); x.drawImage(logo, 69, 61, 58, 58); }
-        x.textAlign = "left"; x.fillStyle = "#eef0f7"; x.font = "800 36px Inter, sans-serif"; x.fillText("Rubik Academy", logo ? 156 : 60, 102);
+        if (logo) { x.fillStyle = P.card; roundRect(x, 60, 52, 76, 76, 20); x.fill(); x.strokeStyle = P.line; x.lineWidth = 2; x.stroke(); x.drawImage(logo, 69, 61, 58, 58); }
+        x.textAlign = "left"; x.fillStyle = P.ink; x.font = "800 36px Inter, sans-serif"; x.fillText("Rubik Academy", logo ? 156 : 60, 102);
         x.font = "800 24px Inter, sans-serif"; var kw = x.measureText(kicker).width + 44;
-        x.fillStyle = "rgba(108,92,231,.22)"; roundRect(x, W - 60 - kw, 64, kw, 52, 26); x.fill();
-        x.strokeStyle = "rgba(162,155,254,.5)"; x.lineWidth = 2; x.stroke();
-        x.fillStyle = "#c9c3ff"; x.textAlign = "center"; x.fillText(kicker, W - 60 - kw / 2, 98);
+        x.fillStyle = P.ink; roundRect(x, W - 60 - kw, 64, kw, 52, 26); x.fill();
+        x.fillStyle = P.yel; x.textAlign = "center"; x.fillText(kicker, W - 60 - kw / 2, 98);
     }
     function shareImageR(d, r) {
         return loadLogo().then(function (logo) {
             var W = 1080, rowH = 112, top = 360, H = Math.max(1080, top + r.rows.length * rowH + 130);
             var c = document.createElement("canvas"); c.width = W; c.height = H;
-            var x = c.getContext("2d"), acc = (getComputedStyle(document.body).getPropertyValue("--ui-accent") || "#6c5ce7").trim();
-            if (!/^#[0-9a-f]{6}$/i.test(acc)) acc = "#6c5ce7";
-            var bar = shareBg(x, W, H, acc);
+            var x = c.getContext("2d");
+            shareBg(x, W, H);
             shareHead(x, W, logo, "EV YARIŞMASI");
-            x.textAlign = "left"; x.fillStyle = "#eef0f7";
+            x.textAlign = "left"; x.fillStyle = P.ink;
             x.fillText(fitText(x, d.name, W - 120, "900", 64, 40), 60, 220);
-            x.font = "800 34px Inter, sans-serif"; x.fillStyle = bar;
+            x.font = "800 34px Inter, sans-serif"; x.fillStyle = P.acc;
             x.fillText((r.f ? "FİNAL" : "Tur " + r.n) + " · " + evName(d.ev) + " · Ao" + rS(r) + " · " + r.rows.length + " yarışmacı", 60, 280);
             var aoW = 230;
             r.rows.forEach(function (row, i) {
                 var y = top + i * rowH, win = i === 0;
-                if (win) { var wg = x.createLinearGradient(60, 0, W - 60, 0); wg.addColorStop(0, acc); wg.addColorStop(1, "#a03a8a"); x.fillStyle = wg; }
-                else x.fillStyle = i % 2 ? "rgba(255,255,255,.045)" : "rgba(255,255,255,.075)";
-                roundRect(x, 60, y, W - 120, rowH - 14, 22); x.fill();
+                x.save(); if (!win) { x.shadowColor = "rgba(22,21,26,.06)"; x.shadowBlur = 12; x.shadowOffsetY = 3; }
+                x.fillStyle = win ? P.ink : P.card; roundRect(x, 60, y, W - 120, rowH - 14, 22); x.fill(); x.restore();
+                if (!win) { x.strokeStyle = P.line; x.lineWidth = 2; x.stroke(); }
                 var mid = y + (rowH - 14) / 2;
                 x.textAlign = "center";
                 if (i < 3) drawMedal(x, 116, mid + 4, 25, i + 1);
-                else { x.fillStyle = "#a4aabe"; x.font = "900 36px Inter, sans-serif"; x.fillText(i + 1, 116, mid + 13); }
-                // Ao5 kutusu (sağ) — isim ve süreler bu kutuya asla taşmaz
+                else { x.fillStyle = P.soft; x.font = "900 36px Inter, sans-serif"; x.fillText(i + 1, 116, mid + 13); }
+                // Ao kutusu (sağ): isim ve süreler bu kutuya asla taşmaz
                 var bx = W - 60 - 18 - aoW;
-                x.fillStyle = win ? "rgba(0,0,0,.22)" : "rgba(0,0,0,.28)"; roundRect(x, bx, y + 14, aoW, rowH - 42, 16); x.fill();
-                x.fillStyle = "#fff"; x.textAlign = "center";
+                x.fillStyle = win ? P.yel : "#F1EEE7"; roundRect(x, bx, y + 14, aoW, rowH - 42, 16); x.fill();
+                x.fillStyle = P.ink; x.textAlign = "center";
                 x.fillText(fitText(x, row.a == null ? "DNF" : fmt(row.a), aoW - 24, "900", 42, 26, "'JetBrains Mono', monospace"), bx + aoW / 2, mid + 15);
                 var nx = 166, nw = bx - 24 - nx;
-                x.textAlign = "left"; x.fillStyle = win ? "#fff" : "#eef0f7";
+                x.textAlign = "left"; x.fillStyle = win ? "#fff" : P.ink;
                 x.fillText(fitText(x, row.n, nw, "800", 34, 22), nx, y + 46);
-                x.fillStyle = win ? "rgba(255,255,255,.85)" : "#a4aabe";
+                x.fillStyle = win ? "#CFCBD6" : P.soft;
                 x.fillText(fitText(x, row.t.map(fmt).join(row.t.length > 5 ? " " : "  ·  "), nw, "600", 22, 14, "'JetBrains Mono', monospace"), nx, y + 80);
             });
-            x.textAlign = "center"; x.fillStyle = "#a4aabe"; x.font = "700 28px Inter, sans-serif"; x.fillText("rubikacademy.fun/icerikler/ev-yarismasi", W / 2, H - 50);
+            x.textAlign = "center"; x.fillStyle = P.soft; x.font = "700 28px Inter, sans-serif"; x.fillText("rubikacademy.fun/icerikler/ev-yarismasi", W / 2, H - 50);
             return new Promise(function (res) { c.toBlob(res, "image/png"); });
         });
     }
@@ -102,7 +101,7 @@
         return loadLogo().then(function (logo) {
             var W = 2000, H = 1414, c = document.createElement("canvas"); c.width = W; c.height = H;
             var x = c.getContext("2d"), place = Math.max(1, Math.min(3, o.place || 1)), m = MEDAL[place - 1];
-            var INK = "#111827", SOFT = "#6b7280", ACC = "#6c5ce7", GOLD = m[1];
+            var INK = "#111827", SOFT = "#6b7280", ACC = "#2F6BFF", GOLD = m[1];
             var CUBE = ["#e3262c", "#16a34a", "#2c6fe6", "#f6c719", "#ff7a1a", "#e5e7eb"];
             x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
             // ince çift çerçeve
@@ -238,28 +237,31 @@
     function pbCard(name, pb) {
         return loadLogo().then(function (logo) {
             var W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
-            var x = c.getContext("2d"), acc = "#6c5ce7";
-            shareBg(x, W, H, acc); shareHead(x, W, logo, "REKORLARIM");
-            x.textAlign = "center"; x.fillStyle = "#eef0f7"; x.font = "900 84px Inter, sans-serif";
+            var x = c.getContext("2d");
+            shareBg(x, W, H); shareHead(x, W, logo, "REKORLARIM");
+            x.textAlign = "center"; x.fillStyle = P.ink; x.font = "900 84px Inter, sans-serif";
             var nm = String(name || "Cuber"); while (x.measureText(nm).width > W - 160 && nm.length > 3) nm = nm.slice(0, -2);
             if (nm !== String(name || "Cuber")) nm += "…";
             x.fillText(nm, W / 2, 330);
-            x.fillStyle = "#a4aabe"; x.font = "700 34px Inter, sans-serif"; x.fillText("Ev yarışması kişisel rekorları", W / 2, 392);
+            x.fillStyle = P.soft; x.font = "700 34px Inter, sans-serif"; x.fillText("Ev yarışması kişisel rekorları", W / 2, 392);
             var y = 480;
-            [["333", "3x3"], ["222", "2x2"]].forEach(function (e) {
+            [["333", "3x3", P.acc], ["222", "2x2", "#0E9456"]].forEach(function (e) {
                 var p = pb && pb[e[0]]; if (!p) return;
-                x.fillStyle = "rgba(255,255,255,.06)"; roundRect(x, 80, y, W - 160, 560, 40); x.fill();
-                x.strokeStyle = "rgba(255,255,255,.1)"; x.lineWidth = 2; x.stroke();
-                x.fillStyle = "#c9c3ff"; x.font = "900 56px Inter, sans-serif"; x.fillText(e[1], W / 2, y + 96);
+                x.save(); x.shadowColor = "rgba(22,21,26,.08)"; x.shadowBlur = 30; x.shadowOffsetY = 8;
+                x.fillStyle = P.card; roundRect(x, 80, y, W - 160, 560, 40); x.fill(); x.restore();
+                x.strokeStyle = P.line; x.lineWidth = 2; x.stroke();
+                x.fillStyle = e[2]; roundRect(x, W / 2 - 90, y + 44, 180, 76, 38); x.fill();
+                x.fillStyle = "#fff"; x.font = "900 48px Inter, sans-serif"; x.fillText(e[1], W / 2, y + 99);
                 [["Tekil", p.s], ["Ao5", p.a5], ["Ao12", p.a12]].forEach(function (r, i) {
-                    var yy = y + 200 + i * 125;
-                    x.textAlign = "left"; x.fillStyle = "#a4aabe"; x.font = "800 40px Inter, sans-serif"; x.fillText(r[0], 150, yy);
-                    x.textAlign = "right"; x.fillStyle = r[1] ? "#ffffff" : "#5b6176"; x.font = "900 64px JetBrains Mono, monospace"; x.fillText(r[1] ? fmt(r[1]) : "-", W - 150, yy + 4);
+                    var yy = y + 220 + i * 120;
+                    if (i) { x.fillStyle = P.line; x.fillRect(150, yy - 78, W - 300, 2); }
+                    x.textAlign = "left"; x.fillStyle = P.soft; x.font = "800 40px Inter, sans-serif"; x.fillText(r[0], 150, yy);
+                    x.textAlign = "right"; x.fillStyle = r[1] ? P.ink : "#B9B3AA"; x.font = "900 64px JetBrains Mono, monospace"; x.fillText(r[1] ? fmt(r[1]) : "-", W - 150, yy + 4);
                     x.textAlign = "center";
                 });
                 y += 620;
             });
-            x.fillStyle = "#eef0f7"; x.font = "800 38px Inter, sans-serif"; x.fillText("Sen de yarış: rubikacademy.fun", W / 2, H - 120);
+            x.fillStyle = P.ink; x.font = "800 38px Inter, sans-serif"; x.fillText("Sen de yarış: rubikacademy.fun", W / 2, H - 120);
             return new Promise(function (res) { c.toBlob(res, "image/png"); });
         });
     }
