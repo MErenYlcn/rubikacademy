@@ -313,15 +313,18 @@ html.ra-v2 body .ra-tabbar .v2-side-logo { display: none; }
 /* algoritma vakaları: dikey kutucuk (diyagram üstte büyük) */
 html.ra-v2 body .case-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)) !important; gap: 12px !important; }
 html.ra-v2 body .case-card { position: relative; flex-direction: column !important; align-items: stretch !important; padding: 12px !important; gap: 10px !important; text-align: center; }
-html.ra-v2 body .case-card .case-diagram { width: 100% !important; display: grid !important; place-items: center; padding: 14px 0 !important; border-radius: 16px !important; margin: 0 !important; }
-html.ra-v2 body .case-card .case-diagram svg { width: 96px !important; height: 96px !important; }
+html.ra-v2 body .case-card .case-diagram { width: 100% !important; height: auto !important; min-height: 0 !important; overflow: visible !important; display: grid !important; place-items: center; padding: 14px 0 !important; border-radius: 16px !important; margin: 0 !important; }
+/* görsel kendi en-boy oranını korur (kare, uzun Square-1, geniş BLD vb.); kutu yüksekliği görsele göre */
+html.ra-v2 body .case-card .case-diagram svg { width: 96px !important; height: auto !important; max-width: 100%; max-height: 170px; }
+html.ra-v2 body .case-card .case-diagram svg.tall { width: 72px !important; }
+html.ra-v2 body .case-card .case-diagram img { max-width: 100%; height: auto; }
 html.ra-v2 body .case-card .case-body { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; width: 100%; }
 html.ra-v2 body .case-card .case-name { font: 800 15px var(--font-display) !important; }
 html.ra-v2 body .case-card .case-alg { font-size: 12.5px !important; line-height: 1.5 !important; word-break: break-word; }
 html.ra-v2 body .case-card .alg-menu { position: absolute !important; top: 10px; right: 10px; margin: 0 !important; }
 html.ra-v2 body .case-card .alg-more { width: 34px !important; height: 34px !important; border-radius: 12px !important; background: var(--surface) !important; }
 html.ra-v2 body .progress-summary { border-radius: 99px !important; padding: 12px 18px !important; }
-@media (max-width: 420px) { html.ra-v2 body .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; } html.ra-v2 body .case-card .case-diagram svg { width: 78px !important; height: 78px !important; } }
+@media (max-width: 420px) { html.ra-v2 body .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; } html.ra-v2 body .case-card .case-diagram svg { width: 80px !important; height: auto !important; } html.ra-v2 body .case-card .case-diagram svg.tall { width: 60px !important; } }
 
 /* profil: kapak, ortada fotoğraf */
 html.ra-v2 body .box:has(> .p-head) { position: relative; overflow: hidden; padding-top: 0 !important; text-align: center; }
