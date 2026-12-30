@@ -141,7 +141,8 @@ service cloud.firestore {
     // Admin paneli: tüm kullanıcıları ve alt koleksiyonlarını listeleyip okuyabilir
     // Roller: herkes okur (profil rozeti), yalnızca admin yazar
     match /roles/{uid} {
-      allow read: if true;
+      allow get: if true;            // tek tek okuma (profil rozeti) herkese açık
+      allow list: if isAdmin();      // tüm rolleri listelemek yalnız admin
       allow create, update: if isAdmin()
         && request.resource.data.keys().hasOnly(['role', 'perms'])
         && request.resource.data.role in ['uye', 'admin', 'gelistirici', 'tester', 'organizator', 'askida', 'silindi']
