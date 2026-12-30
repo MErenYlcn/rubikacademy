@@ -29,10 +29,10 @@
 <meta property="og:description" content="Tek elle (OH) 3x3 için OLL, PLL ve CMLL: R, U, F, D ve r ile rahat, simülasyonla doğrulanmış algoritmalar.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rubikacademy.fun/icerikler/algoritmalar/tek-el">
-<meta property="og:image" content="https://rubikacademy.fun/og/tek-el.png?v=20270141">
+<meta property="og:image" content="https://rubikacademy.fun/og/tek-el.png?v=20270142">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://rubikacademy.fun/og/tek-el.png?v=20270141">
+<meta name="twitter:image" content="https://rubikacademy.fun/og/tek-el.png?v=20270142">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,8 +40,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/styles/common.css?v=20270141">
-<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
+<link rel="stylesheet" href="/styles/common.css?v=20270142">
+<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270142">')}}catch(e){}</script>
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
 <style>
@@ -280,6 +280,8 @@ html.dark-mode .bottom h3 { color: #60a5fa; }
     transition: transform .12s, box-shadow .12s;
 }
 .set-tab:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow); }
+.hand-tabs { margin-bottom: 8px; }
+.hand-tabs .set-tab { font-size: 15px; }
 .set-tab.active { background: var(--ui-accent); color: var(--ui-accent-text); }
 .strip3 { margin: 4px auto 22px; }
 .strip3 .set-tabs-label { width: 100%; text-align: center; font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--text-soft); margin-bottom: 2px; }
@@ -365,10 +367,14 @@ a.set-tab { text-decoration: none; }
 
 <section class="nota-box">
     <h2 data-i18n="not_title">Tek el ipuçları</h2>
-    <p data-i18n="not_p">Küpü sağ elinle tut; istersen masaya ya da avucuna dayayabilirsin. En hızlı hamleler R ve U'dur. F ve D'yi bilek hareketiyle, r'yi R gibi ama iki katmanla yap. L ve B'den kaçınıldığı için algoritmalar ya sadece R ve U ile ya da bunlara F, D veya r eklenerek seçildi.</p>
+    <p id="notP" data-i18n="not_p">Küpü sağ elinle tut; istersen masaya ya da avucuna dayayabilirsin. En hızlı hamleler R ve U'dur. F ve D'yi bilek hareketiyle, r'yi R gibi ama iki katmanla yap. L ve B'den kaçınıldığı için algoritmalar ya sadece R ve U ile ya da bunlara F, D veya r eklenerek seçildi.</p>
     <p data-i18n="view_note">Diyagramlar üstten bakıştır, sarı üstte. Her kartta önce en kısa ve en rahat algoritma, altında farklı hamle türleriyle alternatifler yer alır.</p>
 </section>
 
+<div class="set-tabs hand-tabs" id="handTabs">
+    <button class="set-tab" data-hand="r" data-i18n="hand_r">✋ Sağ el</button>
+    <button class="set-tab" data-hand="l" data-i18n="hand_l">🤚 Sol el</button>
+</div>
 <div class="set-tabs" id="setTabs"></div>
 <p class="set-desc" id="setDesc"></p>
 
@@ -396,14 +402,14 @@ a.set-tab { text-decoration: none; }
 
 <!-- ÇEVİRİLER: /js/i18n.js içinde (PAGE_ID ile eşleşir). common.js'den ÖNCE yüklenmeli -->
 <script>var PAGE_ID = "oh_algos";</script>
-<script src="/js/i18n.js?v=20270141"></script>
+<script src="/js/i18n.js?v=20270142"></script>
 <script src="/js/common.js?v=20261215b"></script>
-<script src="/js/firebase-config.js?v=20270141"></script>
+<script src="/js/firebase-config.js?v=20270142"></script>
 <script src="/js/account.js?v=20261210a"></script>
 
 
-<script src="/js/custom-algs.js?v=20270141"></script>
-<script src="/js/alg-player.js?v=20270141"></script>
+<script src="/js/custom-algs.js?v=20270142"></script>
+<script src="/js/alg-player.js?v=20270142"></script>
 
 <script>
 /* ============================================================
@@ -423,6 +429,14 @@ var PROGRESS_TEXT = {
     ar: { learning: "أتعلم",       known: "أعرف" }
 };
 var DATA = null, currentSet = null;
+/* Sağ el / Sol el: sol el algoritmaları (lalg, lalts) sağ elinkilerin aynasıdır ve aynı kart durumunu çözdüğü simülasyonla doğrulandı */
+var hand = "r";
+try { if (localStorage.getItem("oh-hand") === "l") hand = "l"; } catch (e) {}
+function renderHand() {
+    document.querySelectorAll("#handTabs .set-tab").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-hand") === hand); });
+    var n = document.getElementById("notP");
+    if (n) { var k = hand === "l" ? "not_p_l" : "not_p"; n.setAttribute("data-i18n", k); n.textContent = T(k, n.textContent); }
+}
 
 function currentLang() { return localStorage.getItem("site-lang") || "tr"; }
 function progressText() { return PROGRESS_TEXT[currentLang()] || PROGRESS_TEXT.tr; }
@@ -499,7 +513,7 @@ function renderSet() {
     var set = DATA.sets.filter(function (s) { return s.id === currentSet; })[0] || DATA.sets[0];
     currentSet = set.id;
     try { localStorage.setItem("algo-set-" + PAGE_KEY, currentSet); } catch (e) {}
-    renderTabs();
+    renderTabs(); renderHand();
     var progress = loadProgress(), t = progressText(), html = "";
     var geom = (DATA.geoms && set.geom) ? DATA.geoms[set.geom] : DATA.geom;
     set.groups.forEach(function (group) {
@@ -507,11 +521,12 @@ function renderSet() {
         html += '<div class="subset-block"><h2 class="subset-heading" data-i18n="' + key + '">' + escapeHtml(T(key, group.subset)) + '</h2><div class="case-grid">';
         group.cases.forEach(function (c) {
             var st = progress[c.name] || "";
+            var alg = hand === "l" && c.lalg ? c.lalg : c.alg, alts = hand === "l" && c.lalg ? (c.lalts || []) : (c.alts || []);
             html += '<div class="case-card' + (st ? " state-" + st : "") + '" data-case="' + escapeHtml(c.name) + '" role="button" tabindex="0">' +
                 '<div class="case-diagram" dir="ltr">' + caseSvg(c.c, 96, geom) + '</div>' +
                 '<div class="case-body"><div class="case-name">' + escapeHtml(c.name) + '</div>' +
-                '<div class="case-alg" dir="ltr">' + escapeHtml(c.alg) + '</div>' +
-                (c.alts && c.alts.length ? '<div class="case-alts" dir="ltr">' + c.alts.map(function (a) { return '<div class="case-alt-line">' + escapeHtml(a) + '</div>'; }).join("") + '</div>' : '') +
+                '<div class="case-alg" dir="ltr">' + escapeHtml(alg) + '</div>' +
+                (alts.length ? '<div class="case-alts" dir="ltr">' + alts.map(function (a) { return '<div class="case-alt-line">' + escapeHtml(a) + '</div>'; }).join("") + '</div>' : '') +
                 '<div class="case-status">' + escapeHtml(st ? t[st] : "") + '</div></div></div>';
         });
         html += '</div></div>';
@@ -520,7 +535,7 @@ function renderSet() {
     updateSummary();
 }
 
-fetch("/icerikler/algoritmalar/oh.json?v=20261124c")
+fetch("/icerikler/algoritmalar/oh.json?v=20261230a")
     .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
     .then(function (data) {
         DATA = data;
@@ -542,6 +557,13 @@ fetch("/icerikler/algoritmalar/oh.json?v=20261124c")
             if (!card) return;
             e.preventDefault(); cycleCard(card);
         });
+        document.getElementById("handTabs").addEventListener("click", function (e) {
+            var b = e.target.closest(".set-tab");
+            if (!b || b.getAttribute("data-hand") === hand) return;
+            hand = b.getAttribute("data-hand");
+            try { localStorage.setItem("oh-hand", hand); } catch (e2) {}
+            renderSet();
+        });
         document.getElementById("setTabs").addEventListener("click", function (e) {
             var b = e.target.closest(".set-tab");
             if (!b) return;
@@ -556,7 +578,7 @@ fetch("/icerikler/algoritmalar/oh.json?v=20261124c")
     });
 
 // Dil değişince (common.js applyLanguage sonrası çağırır)
-function onLanguageApplied() { if (DATA) { renderTabs(); refreshProgressLabels(); } }
+function onLanguageApplied() { if (DATA) { renderTabs(); renderHand(); refreshProgressLabels(); } }
 </script>
 
 </body>

@@ -7,7 +7,7 @@
    Tutuş: sarı üstte (U), yeşil önde (F), turuncu sağda (R).
 ========================================================= */
 (function () {
-    var V = "20270141";
+    var V = "20270142";
     var FACES = "URFDLB";
     var COLOR = { U: "#f6c719", R: "#ff7a1a", F: "#179e4f", D: "#eef2f3", L: "#d12d28", B: "#2c6fe6" };
     /* Ekranda gösterilen renk: renk körlüğü teması açıksa seçili palete çevrilir */
