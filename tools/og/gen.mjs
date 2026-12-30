@@ -1,5 +1,5 @@
 /* Rubik Academy — sayfa paylaşım (Open Graph) görselleri üreticisi
-   Standart (Aurora, koyu) temada 1200x630 PNG üretir; her sayfanın kendi çizimi var.
+   Açık temada 1200x630 PNG üretir; her sayfanın kendi çizimi ve rengi var.
    Kullanım:  node tools/og/gen.mjs            (tümü)
               node tools/og/gen.mjs oll pll    (yalnız bunlar)
    Gerekenler: playwright (Chromium) — Inter ve Noto Color Emoji yazı tipleri kurulu olmalı. */
@@ -155,107 +155,180 @@ function clock() {
 // FTO (üçgen yüz, 9 parça)
 function fto() { return pyra().replace(/fill="#16a34a"/g, `fill="#a855f7"`).replace(/fill="#e8262c"/g, `fill="#f4f5f7"`).replace(/fill="#2563eb"/g, `fill="#f6c719"`); }
 // Emoji ya da kısa metin rozeti
-const emoji = (e, size = 230) => `<text x="200" y="${215 + size * 0.05}" font-size="${size}" text-anchor="middle" dominant-baseline="middle" font-family="Noto Color Emoji">${e}</text>`;
-const bigText = (t, size = 120, c = "#eef0f7") => `<text x="200" y="210" font-size="${size}" font-weight="900" text-anchor="middle" dominant-baseline="middle" font-family="Inter" fill="${c}" letter-spacing="-3">${t}</text>`;
-const withBadge = (main, e) => main + `<circle cx="318" cy="318" r="58" fill="#0b0d14" stroke="#6c5ce7" stroke-width="5"/><text x="318" y="323" font-size="62" text-anchor="middle" dominant-baseline="middle" font-family="Noto Color Emoji">${e}</text>`;
+/* ---------- simgeler (24'lük çizgi simgeler, kartın ortasında büyük) ---------- */
+const ICONS = {
+    lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/>',
+    trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 14v3.5M8.5 20.5h7M9.5 17.5h5v3h-5z"/>',
+    cap: '<path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.6v4.4c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4"/><path d="M22 9.5v5.5"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>',
+    medal: '<path d="M8 3h8l-2 6h-4z"/><circle cx="12" cy="15" r="5.5"/><path d="m12 12.6.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h.5M8 17h2M12 17h2"/>',
+    map: '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',
+    gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2.1 1.2M17.7 15.3l2.1 1.2M4.2 16.5l2.1-1.2M17.7 8.7l2.1-1.2"/><circle cx="12" cy="12" r="7"/>',
+    key: '<circle cx="8" cy="15" r="4.5"/><path d="m11.3 11.7 8.2-8.2M16.5 6.5l2.5 2.5M14 9l2 2"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 20.5c1-4 4.2-6 8-6s7 2 8 6"/>',
+    book: '<path d="M12 6.5c-2-1.6-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6-.1-8 1.5z"/><path d="M12 6.5V20.5"/>',
+    printer: '<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2.5"/><path d="M7 14h10v6.5H7z"/>',
+    hourglass: '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
+    users: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.7-3.4 3.3-5.3 6.5-5.3s5.8 1.9 6.5 5.3"/><circle cx="17" cy="9.5" r="2.7"/><path d="M17.5 14.8c2.3.3 3.6 1.9 4 4.2"/>',
+    swords: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/>',
+    gift: '<rect x="3.5" y="8.5" width="17" height="4" rx="1.2"/><path d="M5 12.5v8h14v-8M12 8.5v12"/><path d="M12 8.5C10.5 4.5 6.5 4.5 7 7c.3 1.4 3 1.5 5 1.5zM12 8.5c1.5-4 5.5-4 5-1.5-.3 1.4-3 1.5-5 1.5z"/>',
+    stopwatch: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M18.5 6.5l1.5-1.5"/>',
+    camera: '<path d="M4 7.5h3.2L9 5h6l1.8 2.5H20a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13.5" r="3.8"/>',
+    bt: '<path d="m7 7.5 10 9-5 4.5v-18l5 4.5-10 9"/>',
+    chat: '<path d="M4 5h16v11H10l-4.5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    trash: '<path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 14h10l1-14"/><path d="M10 10.5v6M14 10.5v6"/>',
+    doc: '<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 12h7M9 15.5h7M9 9h3"/>',
+    home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="m12 11.3.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/>',
+    live: '<circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/>',
+    pad: '<path d="M7 7.5h10a4.5 4.5 0 0 1 4.4 5.4l-.8 4a2.6 2.6 0 0 1-4.5 1.2L14 16h-4l-2.1 2.1a2.6 2.6 0 0 1-4.5-1.2l-.8-4A4.5 4.5 0 0 1 7 7.5z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17" cy="13" r=".6" fill="currentColor"/>',
+    idcard: '<rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.5" cy="11" r="2.3"/><path d="M5 16.3c.6-1.6 1.9-2.4 3.5-2.4s2.9.8 3.5 2.4M14.5 10h4.5M14.5 13.5h3"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+    replay: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5v4.5h4.5"/><path d="M10 9v6l5-3z" fill="currentColor"/>',
+    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    shield: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>'
+};
+// Kartın ortasında büyük simge (renk kartın yazı rengi)
+const icon = (n, size = 250) => { const s = size / 24, o = 200 - size / 2; return `<g transform="translate(${o},${o}) scale(${s})" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</g>`; };
+const bigText = (t, size = 120) => `<text x="200" y="212" font-size="${size}" font-weight="800" text-anchor="middle" dominant-baseline="middle" font-family="JetBrains Mono, monospace" fill="currentColor" letter-spacing="-4">${t}</text>`;
+// Çizimin sağ altına beyaz rozet + küçük simge
+const withBadge = (main, n) => main + `<circle cx="322" cy="322" r="62" fill="#fff" stroke="#16151A" stroke-width="6"/><g transform="translate(286,286) scale(3)" fill="none" stroke="#16151A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#16151A">${ICONS[n]}</g>`;
+
+/* ---------- sayfa renkleri ---------- */
+const BL = "#2F6BFF", GR = "#0E9456", OR = "#D9570B", PU = "#6E4FF0", RE = "#D93344", YE = "#FFC531", IN = "#16151A", CY = "#0EA5C6";
 
 /* ---------- sayfalar ---------- */
-const OLLtop = "XYXYYYXYX", PLLsides = "BGB RBR GRG OOO";
+// k: üst etiket, t/t2: başlık, s: açıklama, c: kart rengi, v: çizim
+const OLLtop = "XYXYYYXYX";
 const PAGES = {
-    "site": { k: "SPEEDCUBING AKADEMİSİ", t: "Küpü çöz.", t2: "Hızlan.", s: "Rehberler, 1.400+ algoritma, antrenörler ve her gün yeni bir karıştırma.", v: () => solved3() },
-    "icerikler": { k: "EĞİTİM İÇERİKLERİ", t: "İçerikler", s: "Başlangıç rehberinden ZBLL'e, antrenörlerden ev yarışmasına her şey.", v: () => cubeIso(3, "YRGBYOWGB", "GGOGGBGRG", "OOWOOYOBO") },
-    "algoritmalar": { k: "ALGORİTMALAR", t: "Algoritmalar", s: "OLL, PLL, F2L, ZBLL, 2x2, Pyraminx, Megaminx ve daha fazlası.", v: () => llDiagram("XYYYYYYYX", "XYX YXX XYX XXY") },
-    "oll": { k: "3x3 · SON KATMAN", t: "OLL", t2: "57 vaka", s: "Son katmanın üst yüzünü tek adımda sarı yap.", v: () => llDiagram("YXYXYXYXY", "XYX XYX XYX XYX") },
-    "pll": { k: "3x3 · SON KATMAN", t: "PLL", t2: "21 vaka", s: "Son katmanın parçalarını tek adımda yerine koy.", v: () => llDiagram(rep("Y", 9), "BBB RGR GRG OOO", arrow(170, 150, 170, 275) + arrow(255, 270, 255, 140)) },
-    "2look-oll": { k: "3x3 · BAŞLANGIÇ", t: "2-Look OLL", s: "Önce sarı artı, sonra köşeler: 10 algoritma.", v: () => llDiagram("XYXYYYXYX", "XXY XYX YXX XYX") },
-    "2look-pll": { k: "3x3 · BAŞLANGIÇ", t: "2-Look PLL", s: "Önce köşeler, sonra kenarlar: 6 algoritma.", v: () => llDiagram(rep("Y", 9), "BBB RRR GOG OGO", arrow(130, 195, 300, 195)) },
-    "coll": { k: "3x3 · İLERİ", t: "COLL", t2: "42 vaka", s: "Kenarlar yönlüyken köşeleri tek adımda çöz.", v: () => llDiagram("XYXYYYYYX", "YXB RXR XGY OXO") },
-    "wv": { k: "3x3 · İLERİ", t: "Winter Variation", t2: "27 vaka", s: "Son F2L çiftiyle köşeleri yönlendir, OLL'yi atla.", v: () => cubeIso(3, "XYXYYYXYY", "GGGGGGGGG", "OOOOOOOOO") },
-    "zbll": { k: "3x3 · İLERİ", t: "ZBLL", t2: "472 vaka", s: "Kenarlar yönlüyken son katmanı tek algoritmada bitir.", v: () => llDiagram(rep("Y", 9).replace(/^Y/, "X").replace(/Y$/, "X"), "YBO RRG BGY OOB") },
-    "cll": { k: "2x2", t: "CLL", t2: "42 vaka", s: "İlk katmandan sonra 2x2'yi tek adımda bitir.", v: () => ll2("YXXY", "XY RX YB XO") },
-    "eg1": { k: "2x2 · İLERİ", t: "EG-1", t2: "42 vaka", s: "Altta komşu köşe değişimiyle tek adımda bitir.", v: () => ll2("XYYX", "YX BX XR GY") },
-    "eg2": { k: "2x2 · İLERİ", t: "EG-2", t2: "42 vaka", s: "Altta çapraz köşe değişimiyle tek adımda bitir.", v: () => ll2("YXYX", "XB YR XY OX") },
-    "ortega-oll": { k: "2x2 · ORTEGA", t: "Ortega OLL", t2: "7 vaka", s: "2x2'nin üst yüzünü tek adımda yönlendir.", v: () => ll2("YXXX", "XY XY YX XX") },
-    "ortega-pbl": { k: "2x2 · ORTEGA", t: "Ortega PBL", t2: "5 vaka", s: "İki katmanı birlikte yerleştir: 2x2 tamam.", v: () => ll2("YYYY", "BG RO GB OR") },
-    "4x4": { k: "4x4", t: "4x4 Algoritmaları", s: "OLL ve PLL parity: 3x3 gibi çözerken çıkan iki durum.", v: () => faceGrid(4, (i, j) => (i === 0 && (j === 1 || j === 2)) ? "B" : "Y") },
-    "4x4-parity": { k: "4x4 · PARITY", t: "4x4 Parity", s: "OLL ve PLL parity algoritmaları ve tanıma.", v: () => faceGrid(4, (i, j) => (i === 0 && (j === 1 || j === 2)) ? "X" : "Y") },
-    "5x5": { k: "5x5", t: "5x5 Algoritmaları", s: "Son kenarda kanatlar ters kaldığında: kenar parity.", v: () => faceGrid(5, (i, j) => (i === 0 && j === 2) ? "R" : "Y") },
-    "3bld": { k: "GÖZÜ KAPALI", t: "3BLD", s: "Harf sistemi, M2 ve Old Pochmann ile göz bağlı çözüm.", v: () => withBadge(cubeIso(3, rep("Y", 9), rep("G", 9), rep("O", 9)) + ["A", "B", "C", "D"].map((L, i) => `<text x="${[200, 262, 200, 138][i]}" y="${[95, 128, 165, 128][i]}" font-family="Inter" font-weight="900" font-size="30" text-anchor="middle" dominant-baseline="middle" fill="#14171c">${L}</text>`).join(""), "🙈") },
-    "megaminx": { k: "MEGAMINX", t: "Megaminx", t2: "2-Look OLL / PLL", s: "Yıldız, köşe yönü, kenarlar ve köşeler: 37 algoritma.", v: () => mega() },
-    "pyraminx": { k: "PYRAMINX", t: "Pyraminx", s: "L3E ve L4E: son kenarları tek algoritmada çöz.", v: () => pyra() },
-    "skewb": { k: "SKEWB", t: "Skewb", s: "Sarah Beginner, Intermediate ve Advanced: 165 algoritma.", v: () => skewb() },
-    "square1": { k: "SQUARE-1", t: "Square-1", s: "Cubeshape, köşe/kenar yönü ve yerleştirme: 154 algoritma.", v: () => sq1() },
-    "roux": { k: "3x3 · ROUX", t: "Roux", s: "Bloklar, CMLL ve son 6 kenar (EO, UL/UR, 4c).", v: () => cubeIso(3, "XXXXXXXXX", "GGGXXXGGG", "OXOOXOOXO") },
-    "tek-el": { k: "TEK EL (OH)", t: "Tek El Algoritmaları", s: "Tek elle rahat çevrilen OLL, PLL ve CMLL.", v: () => withBadge(solved3(), "✋") },
-    "yazdir": { k: "YAZDIR", t: "Algoritma Kağıtları", s: "OLL, PLL, CLL ve daha fazlasını yazdırılabilir kağıt olarak al.", v: () => emoji("🖨️") },
-    "antrenor": { k: "ANTRENÖR", t: "Algoritma Antrenörü", s: "Karıştırmayı uygula, süreni ölç; zorlandığın vakalar daha sık gelsin.", v: () => withBadge(llDiagram("YXYXYXYXY", "XYX XYX XYX XYX"), "🎯") },
-    "akilli-kup": { k: "BLUETOOTH", t: "Çözüm Analizi", s: "Bluetooth küpünü bağla; Cross, F2L, OLL ve PLL sürelerini gör.", v: () => withBadge(cubeIso(3, "YRGBYOWGB", "GGOGGBGRG", "OOWOOYOBO"), "📶") },
-    "baslangic": { k: "BAŞLANGIÇ REHBERİ", t: "Küp Nasıl Çözülür?", s: "7 adım ve sadece 6 algoritmayla 3x3'ü baştan sona çöz.", v: () => cubeIso(3, "WWWWWWWWW", "GGGGGGXXX", "RRRRRRXXX") },
-    "cozucu": { k: "ÇÖZÜCÜ", t: "Küp Çözücü", s: "Renkleri gir ya da kamerayla tara; çözümü adım adım gör.", v: () => withBadge(cubeIso(3, "YRGBYOWGB", "GGOGGBGRG", "OOWOOYOBO"), "📷") },
-    "dersler": { k: "KURS", t: "Adım Adım", t2: "Dersler", s: "Sıfırdan CFOP'a 15 ders: açıklama, 3B örnek ve antrenörle pratik.", v: () => emoji("🎓") },
-    "tekrar": { k: "AKILLI KÜP", t: "Çözüm", t2: "Tekrarı", s: "Bluetooth küple yapılmış bir çözümü 3B küpte hamle hamle izle.", v: () => emoji("▶️") },
-    "rekorlar": { k: "SIRALAMA", t: "Rekor", t2: "Tablosu", s: "Ev yarışmalarının en hızlıları: 3x3 ve 2x2 tekil, Ao5 ve Ao12.", v: () => emoji("🥇") },
-    "ev-yarismasi": { k: "CANLI YAYIN YARIŞMASI", t: "Ev Yarışması", s: "8-16 kişilik canlı yarışma: aynı karıştırma, canlı sıralama, final turu.", v: () => emoji("🏆") },
-    "f2l": { k: "3x3 · F2L", t: "Sezgisel F2L", s: "Köşe-kenar çiftlerini birlikte yerleştir: ilk iki katman.", v: () => cubeIso(3, "XXXXXXXXX", "XXXGGGGGG", "XXXOOOOOO") },
-    "gunluk": { k: "HER GÜN", t: "Günün Karıştırması", s: "Herkes aynı karıştırmayı çözer; süreni gir, sıralamada yerini al.", v: () => emoji("📅") },
-    "keyhole": { k: "3x3 · F2L", t: "Keyhole Yöntemi", s: "Boş yuvayı kullanarak F2L çiftlerini kolayca yerleştir.", v: () => cubeIso(3, "XXXXXXXXX", "XXXGGXGGX", "XXXXOOXOO") },
-    "kocluklar": { k: "BİREBİR", t: "Koçluklar", s: "Uzman koçlarla 2x2, 3x3, tek el, Skewb ve Megaminx dersleri.", v: () => emoji("🎓") },
-    "kup-rehberi": { k: "REHBER", t: "Küp Seçme ve Bakım", s: "Hangi küpü almalı, nasıl yağlanır ve ayarlanır?", v: () => withBadge(solved3(), "🛠️") },
-    "profil": { k: "HESAP", t: "Profilim", s: "İlerlemen her cihazda: bildiğin algoritmalar, antrenör ve günlük sonuçlar.", v: () => emoji("👤") },
-    "sanal-kup": { k: "SANAL KÜP", t: "Sanal 3D Küp", s: "Küpün yanında değil mi? Tarayıcıda klavye ya da dokunarak çöz.", v: () => withBadge(cubeIso(3, "YRGBYOWGB", "GGOGGBGRG", "OOWOOYOBO"), "🕹️") },
-    "sozluk": { k: "SÖZLÜK", t: "Küp Sözlüğü", s: "Speedcubing terimleri ve notasyon tek yerde.", v: () => emoji("📖") },
-    "sss": { k: "YARDIM", t: "Sıkça Sorulan Sorular", s: "Rubik Academy ve küp çözme hakkında merak edilenler.", v: () => emoji("❓") },
-    "videolar": { k: "VİDEOLAR", t: "Video Eğitimleri", s: "2x2'den 7x7'ye, Clock'tan FTO'ya video anlatımlar.", v: () => withBadge(solved3(), "▶️") },
-    "v-2x2": { k: "VİDEO · 2x2", t: "2x2 Eğitimi", s: "2x2'yi adım adım video ile öğren.", v: () => cubeIso(2, "YYYY", "GGGG", "OOOO") },
-    "v-3x3": { k: "VİDEO · 3x3", t: "3x3 ve CFOP", s: "Başlangıçtan CFOP'a 3x3 video eğitimi.", v: () => solved3() },
-    "v-3x3onehand": { k: "VİDEO · TEK EL", t: "Tek El Eğitimi", s: "3x3'ü tek elle çözmeyi video ile öğren.", v: () => withBadge(solved3(), "✋") },
-    "v-4x4": { k: "VİDEO · 4x4", t: "4x4 Eğitimi", s: "Merkezler, kenar eşleme ve parity.", v: () => cubeIso(4, rep("Y", 16), rep("G", 16), rep("O", 16)) },
-    "v-5x5": { k: "VİDEO · 5x5", t: "5x5 Eğitimi", s: "Merkezler, kenarlar ve 3x3 aşaması.", v: () => cubeIso(5, rep("Y", 25), rep("G", 25), rep("O", 25)) },
-    "v-6x6": { k: "VİDEO · 6x6", t: "6x6 Eğitimi", s: "Büyük küplerde merkez ve kenar teknikleri.", v: () => cubeIso(6, rep("Y", 36), rep("G", 36), rep("O", 36), { gap: .1 }) },
-    "v-7x7": { k: "VİDEO · 7x7", t: "7x7 Eğitimi", s: "En büyük WCA küpünü adım adım çöz.", v: () => cubeIso(7, rep("Y", 49), rep("G", 49), rep("O", 49), { gap: .1 }) },
-    "v-clock": { k: "VİDEO · CLOCK", t: "Clock Eğitimi", s: "Rubik's Clock'u video ile öğren.", v: () => clock() },
-    "v-fto": { k: "VİDEO · FTO", t: "FTO Eğitimi", s: "Face-Turning Octahedron video eğitimi.", v: () => fto() },
-    "v-megaminx": { k: "VİDEO · MEGAMINX", t: "Megaminx Eğitimi", s: "12 yüzlü bulmacayı adım adım çöz.", v: () => mega() },
-    "v-pyraminx": { k: "VİDEO · PYRAMINX", t: "Pyraminx Eğitimi", s: "Pyraminx'i video ile öğren.", v: () => pyra() },
-    "v-skewb": { k: "VİDEO · SKEWB", t: "Skewb Eğitimi", s: "Skewb'i video ile öğren.", v: () => skewb() },
-    "v-square1": { k: "VİDEO · SQUARE-1", t: "Square-1 Eğitimi", s: "Square-1'i video ile öğren.", v: () => sq1() },
-    "fto-bencisco": { k: "FTO", t: "Bencisco Metodu", s: "FTO için adım adım Bencisco yöntemi.", v: () => fto() },
-    "fto-notasyon": { k: "FTO", t: "FTO Notasyonu", s: "FTO hamleleri ve rotasyonları.", v: () => fto() },
-    "yol-haritasi": { k: "ÖĞRENME YOLU", t: "Yol Haritası", s: "Küpünü seç, adımları sırayla takip et, ilerlemeni gör.", v: () => emoji("🗺️") },
-    "zkttimer": { k: "ZAMANLAYICI", t: "ZKT Timer", s: "Rubik Academy ZKT zamanlayıcısı.", v: () => bigText("12.34", 112) },
-    "404": { k: "HATA", t: "Sayfa bulunamadı", s: "Aradığın sayfa taşınmış ya da hiç olmamış olabilir.", v: () => bigText("404", 150, "#9a8cff") },
-    "yakinda": { k: "YAKINDA", t: "Çok yakında", s: "Bu içerik hazırlanıyor.", v: () => emoji("⏳") },
-    "gizlilik": { k: "GİZLİLİK", t: "Gizlilik", s: "Hangi verileri neden tuttuğumuz ve nasıl silebileceğin.", v: () => emoji("🔒") },
-    "ayarlar": { k: "AYARLAR", t: "Ayarlar", s: "Tema, dil, renk körlüğü paleti ve hesap ayarları.", v: () => emoji("⚙️") },
-    "giris": { k: "HESAP", t: "Giriş yap", s: "Google ya da e-posta ile giriş yap; ilerlemen her cihazda.", v: () => emoji("🔑") }
+    "site": { k: "ÜCRETSİZ KÜP AKADEMİSİ", t: "Küpü çöz.", t2: "Hızlan.", s: "Rehberler, 2.200+ algoritma, antrenörler ve canlı ev yarışmaları.", c: IN, v: () => solved3() },
+    "icerikler": { k: "EĞİTİM İÇERİKLERİ", t: "İçerikler", s: "Başlangıç rehberinden ZBLL'e, antrenörlerden ev yarışmasına her şey.", c: BL, v: () => cubeIso(3, "YRGBYOWGB", "GGOGGBGRG", "OOWOOYOBO") },
+    "algoritmalar": { k: "ALGORİTMALAR", t: "Algoritmalar", s: "OLL, PLL, F2L, ZBLL, 2x2, Pyraminx, Megaminx ve daha fazlası.", c: PU, v: () => llDiagram("XYYYYYYYX", "XYX YXX XYX XXY") },
+    "oll": { k: "3x3 · SON KATMAN", t: "OLL", t2: "57 vaka", s: "Son katmanın üst yüzünü tek adımda sarı yap.", c: YE, v: () => llDiagram("YXYXYXYXY", "XYX XYX XYX XYX") },
+    "pll": { k: "3x3 · SON KATMAN", t: "PLL", t2: "21 vaka", s: "Son katmanın parçalarını tek adımda yerine koy.", c: BL, v: () => llDiagram(rep("Y", 9), "BBB RGR GRG OOO", arrow(170, 150, 170, 275) + arrow(255, 270, 255, 140)) },
+    "2look-oll": { k: "3x3 · BAŞLANGIÇ", t: "2-Look OLL", s: "Önce sarı artı, sonra köşeler: 10 algoritma.", c: YE, v: () => llDiagram("XYXYYYXYX", "XXY XYX YXX XYX") },
+    "2look-pll": { k: "3x3 · BAŞLANGIÇ", t: "2-Look PLL", s: "Önce köşeler, sonra kenarlar: 6 algoritma.", c: GR, v: () => llDiagram(rep("Y", 9), "BBB RRR GOG OGO", arrow(130, 195, 300, 195)) },
+    "coll": { k: "3x3 · İLERİ", t: "COLL", t2: "42 vaka", s: "Kenarlar yönlüyken köşeleri tek adımda çöz.", c: OR, v: () => llDiagram("XYXYYYYYX", "YXB RXR XGY OXO") },
+    "wv": { k: "3x3 · İLERİ", t: "Winter Variation", t2: "27 vaka", s: "Son F2L çiftiyle köşeleri yönlendir, OLL'yi atla.", c: CY, v: () => cubeIso(3, "XYXYYYXYY", "GGGGGGGGG", "OOOOOOOOO") },
+    "zbll": { k: "3x3 · İLERİ", t: "ZBLL", t2: "472 vaka", s: "Kenarlar yönlüyken son katmanı tek algoritmada bitir.", c: IN, v: () => llDiagram(rep("Y", 9).replace(/^Y/, "X").replace(/Y$/, "X"), "YBO RRG BGY OOB") },
+    "ileri-f2l": { k: "3x3 · F2L", t: "İleri F2L", s: "Zor yuvalar, ters çiftler ve döndürmesiz F2L algoritmaları.", c: GR, v: () => cubeIso(3, "XXXXXXXXX", "GGXGGGGGG", "XOOOOOOOO") },
+    "cll": { k: "2x2", t: "CLL", t2: "42 vaka", s: "İlk katmandan sonra 2x2'yi tek adımda bitir.", c: RE, v: () => ll2("YXXY", "XY RX YB XO") },
+    "tcll": { k: "2x2 · İLERİ", t: "TCLL", t2: "TCLL+ ve TCLL−", s: "Alttaki köşe bükülmüşken 2x2'yi tek adımda bitir.", c: PU, v: () => ll2("XYYX", "YB XR GX OY") },
+    "eg1": { k: "2x2 · İLERİ", t: "EG-1", t2: "42 vaka", s: "Altta komşu köşe değişimiyle tek adımda bitir.", c: OR, v: () => ll2("XYYX", "YX BX XR GY") },
+    "eg2": { k: "2x2 · İLERİ", t: "EG-2", t2: "42 vaka", s: "Altta çapraz köşe değişimiyle tek adımda bitir.", c: BL, v: () => ll2("YXYX", "XB YR XY OX") },
+    "ortega-oll": { k: "2x2 · ORTEGA", t: "Ortega OLL", t2: "7 vaka", s: "2x2'nin üst yüzünü tek adımda yönlendir.", c: YE, v: () => ll2("YXXX", "XY XY YX XX") },
+    "ortega-pbl": { k: "2x2 · ORTEGA", t: "Ortega PBL", t2: "5 vaka", s: "İki katmanı birlikte yerleştir: 2x2 tamam.", c: GR, v: () => ll2("YYYY", "BG RO GB OR") },
+    "4x4": { k: "4x4", t: "4x4 Algoritmaları", s: "OLL ve PLL parity: 3x3 gibi çözerken çıkan iki durum.", c: BL, v: () => faceGrid(4, (i, j) => (i === 0 && (j === 1 || j === 2)) ? "B" : "Y") },
+    "4x4-parity": { k: "4x4 · PARITY", t: "4x4 Parity", s: "OLL ve PLL parity algoritmaları ve tanıma.", c: PU, v: () => faceGrid(4, (i, j) => (i === 0 && (j === 1 || j === 2)) ? "X" : "Y") },
+    "5x5": { k: "5x5", t: "5x5 Algoritmaları", s: "Son kenarda kanatlar ters kaldığında: kenar parity.", c: OR, v: () => faceGrid(5, (i, j) => (i === 0 && j === 2) ? "R" : "Y") },
+    "3bld": { k: "GÖZÜ KAPALI", t: "3BLD", s: "Harf sistemi, M2 ve Old Pochmann ile göz bağlı çözüm.", c: IN, v: () => withBadge(cubeIso(3, rep("Y", 9), rep("G", 9), rep("O", 9)) + ["A", "B", "C", "D"].map((L, i) => `<text x="${[200, 262, 200, 138][i]}" y="${[95, 128, 165, 128][i]}" font-family="Inter" font-weight="900" font-size="30" text-anchor="middle" dominant-baseline="middle" fill="#14171c">${L}</text>`).join(""), "eye") },
+    "megaminx": { k: "MEGAMINX", t: "Megaminx", t2: "2-Look OLL / PLL", s: "Yıldız, köşe yönü, kenarlar ve köşeler: 37 algoritma.", c: "#F5EFFF", v: () => mega() },
+    "pyraminx": { k: "PYRAMINX", t: "Pyraminx", s: "L3E ve L4E: son kenarları tek algoritmada çöz.", c: "#E7F7EE", v: () => pyra() },
+    "skewb": { k: "SKEWB", t: "Skewb", s: "Sarah Beginner, Intermediate ve Advanced: 165 algoritma.", c: "#EEF3FF", v: () => skewb() },
+    "square1": { k: "SQUARE-1", t: "Square-1", s: "Cubeshape, köşe/kenar yönü ve yerleştirme: 154 algoritma.", c: RE, v: () => sq1() },
+    "fto": { k: "FTO · L3T", t: "FTO", t2: "Algoritmaları", s: "Son üç üçgen: 1, 2 ve 3-Look L3T algoritmaları.", c: "#F3EAFE", v: () => fto() },
+    "cpp": { k: "SQUARE-1 · ARAÇ", t: "CPP İzleyici", s: "Köşeleri dizerken pariteyi adım adım takip et.", c: OR, v: () => withBadge(sq1(), "eye") },
+    "csp": { k: "SQUARE-1 · ARAÇ", t: "CSP İzleyici", s: "Cubeshape parity'yi çözüme başlamadan önce gör.", c: PU, v: () => withBadge(sq1(), "compass") },
+    "roux": { k: "3x3 · ROUX", t: "Roux", s: "Bloklar, CMLL ve son 6 kenar (EO, UL/UR, 4c).", c: CY, v: () => cubeIso(3, "XXXXXXXXX", "GGGXXXGGG", "OXOOXOOXO") },
+    "tek-el": { k: "TEK EL (OH)", t: "Tek El Algoritmaları", s: "Tek elle rahat çevrilen OLL, PLL ve CMLL.", c: OR, v: () => withBadge(solved3(), "target") },
+    "yazdir": { k: "YAZDIR", t: "Algoritma Kağıtları", s: "OLL, PLL, CLL ve daha fazlasını yazdırılabilir kağıt olarak al.", c: "#FFFFFF", v: () => icon("printer") },
+    "antrenor": { k: "ANTRENÖR", t: "Algoritma Antrenörü", s: "Karıştırmayı uygula, süreni ölç; zorlandığın vakalar daha sık gelsin.", c: OR, v: () => withBadge(llDiagram("YXYXYXYXY", "XYX XYX XYX XYX"), "target") },
+    "akilli-kup": { k: "BLUETOOTH", t: "Çözüm Analizi", s: "Bluetooth küpünü bağla; Cross, F2L, OLL ve PLL sürelerini gör.", c: BL, v: () => withBadge(cubeIso(3, "YRGBYOWGB", "GGOGGBGRG", "OOWOOYOBO"), "bt") },
+    "tekrar": { k: "AKILLI KÜP", t: "Çözüm", t2: "Tekrarı", s: "Bluetooth küple yapılmış bir çözümü 3B küpte hamle hamle izle.", c: BL, v: () => icon("replay") },
+    "baslangic": { k: "BAŞLANGIÇ REHBERİ", t: "Küp Nasıl Çözülür?", s: "7 adım ve sadece 6 algoritmayla 3x3'ü baştan sona çöz.", c: GR, v: () => cubeIso(3, "WWWWWWWWW", "GGGGGGXXX", "RRRRRRXXX") },
+    "oll-tanima": { k: "TANIMA REHBERİ", t: "OLL Tanıma", s: "Üstteki sarı şekil ve köşe sayısıyla 57 OLL'i bir bakışta tanı.", c: YE, v: () => withBadge(llDiagram(OLLtop, "YXY XXX XXX XXX"), "eye") },
+    "pll-tanima": { k: "TANIMA REHBERİ", t: "PLL Tanıma", s: "İki yan yüze bakarak 21 PLL'i bir bakışta tanı: far, blok, çizgi.", c: BL, v: () => withBadge(llDiagram(rep("Y", 9), "BGB RBR GRG OOO"), "eye") },
+    "cozucu": { k: "ÇÖZÜCÜ", t: "Küp Çözücü", s: "Renkleri gir ya da kamerayla tara; çözümü adım adım gör.", c: RE, v: () => withBadge(cubeIso(3, "YRGBYOWGB", "GGOGGBGRG", "OOWOOYOBO"), "camera") },
+    "dersler": { k: "KURS", t: "Adım Adım", t2: "Dersler", s: "Sıfırdan CFOP'a 15 ders: açıklama, 3B örnek ve antrenörle pratik.", c: GR, v: () => icon("cap") },
+    "rekorlar": { k: "SIRALAMA", t: "Rekor", t2: "Tablosu", s: "Ev yarışmalarının en hızlıları: 3x3 ve 2x2 tekil, Ao5 ve Ao12.", c: YE, v: () => icon("medal") },
+    "ev-yarismasi": { k: "CANLI YARIŞMA", t: "Ev Yarışması", s: "8-16 kişilik canlı yarışma: aynı karıştırma, canlı sıralama, final turu.", c: PU, v: () => icon("home") },
+    "haftalik": { k: "HER HAFTA SONU", t: "Hafta Sonu", t2: "Yarışması", s: "Cumartesi açılır, pazar akşamı biter: istediğin saatte 5 çözüm yap.", c: OR, v: () => icon("trophy") },
+    "odalar": { k: "8-16 KİŞİ", t: "Odalar", s: "Kendi odanı kur: 2x2'den 5x5'e, Pyraminx, Skewb, Megaminx.", c: BL, v: () => icon("users") },
+    "duello": { k: "BLUETOOTH · CANLI", t: "Düello", s: "Akıllı küple canlı kapışma: 1v1, 2v2 ve 3v3 takım maçları.", c: RE, v: () => icon("swords") },
+    "cekilis": { k: "ÇEKİLİŞ", t: "Küp Çekilişi", s: "Üye ol, çekilişe katıl, küp kazan! Kazanan çekiliş günü canlı belli olur.", c: "#E0559B", v: () => icon("gift") },
+    "f2l": { k: "3x3 · F2L", t: "Sezgisel F2L", s: "Köşe-kenar çiftlerini birlikte yerleştir: ilk iki katman.", c: GR, v: () => cubeIso(3, "XXXXXXXXX", "XXXGGGGGG", "XXXOOOOOO") },
+    "gunluk": { k: "HER GÜN", t: "Günün Karıştırması", s: "Herkes aynı karıştırmayı çözer; süreni gir, sıralamada yerini al.", c: CY, v: () => icon("calendar") },
+    "keyhole": { k: "3x3 · F2L", t: "Keyhole Yöntemi", s: "Boş yuvayı kullanarak F2L çiftlerini kolayca yerleştir.", c: CY, v: () => cubeIso(3, "XXXXXXXXX", "XXXGGXGGX", "XXXXOOXOO") },
+    "kocluklar": { k: "BİREBİR", t: "Koçluklar", s: "Uzman koçlarla 2x2, 3x3, tek el, Skewb ve Megaminx dersleri.", c: GR, v: () => icon("users") },
+    "kup-rehberi": { k: "REHBER", t: "Küp Seçme ve Bakım", s: "Hangi küpü almalı, nasıl yağlanır ve ayarlanır?", c: OR, v: () => withBadge(solved3(), "gear") },
+    "profil": { k: "HESAP", t: "Profilim", s: "İlerlemen her cihazda: bildiğin algoritmalar, rekorların ve yarışmaların.", c: BL, v: () => icon("user") },
+    "sanal-kup": { k: "SANAL KÜP", t: "Sanal 3D Küp", s: "Küpün yanında değil mi? Tarayıcıda klavye ya da dokunarak çöz.", c: PU, v: () => withBadge(cubeIso(3, "YRGBYOWGB", "GGOGGBGRG", "OOWOOYOBO"), "pad") },
+    "sozluk": { k: "SÖZLÜK", t: "Küp Sözlüğü", s: "Speedcubing terimleri ve notasyon tek yerde.", c: YE, v: () => icon("book") },
+    "sss": { k: "YARDIM", t: "Sıkça Sorulan", t2: "Sorular", s: "Rubik Academy ve küp çözme hakkında merak edilenler.", c: CY, v: () => icon("help") },
+    "videolar": { k: "VİDEOLAR", t: "Video Eğitimleri", s: "2x2'den 7x7'ye, Clock'tan FTO'ya video anlatımlar.", c: RE, v: () => icon("play") },
+    "v-2x2": { k: "VİDEO · 2x2", t: "2x2 Eğitimi", s: "2x2'yi adım adım video ile öğren.", c: RE, v: () => cubeIso(2, "YYYY", "GGGG", "OOOO") },
+    "v-3x3": { k: "VİDEO · 3x3", t: "3x3 ve CFOP", s: "Başlangıçtan CFOP'a 3x3 video eğitimi.", c: RE, v: () => solved3() },
+    "v-3x3onehand": { k: "VİDEO · TEK EL", t: "Tek El Eğitimi", s: "3x3'ü tek elle çözmeyi video ile öğren.", c: RE, v: () => withBadge(solved3(), "play") },
+    "v-4x4": { k: "VİDEO · 4x4", t: "4x4 Eğitimi", s: "Merkezler, kenar eşleme ve parity.", c: RE, v: () => cubeIso(4, rep("Y", 16), rep("G", 16), rep("O", 16)) },
+    "v-5x5": { k: "VİDEO · 5x5", t: "5x5 Eğitimi", s: "Merkezler, kenarlar ve 3x3 aşaması.", c: RE, v: () => cubeIso(5, rep("Y", 25), rep("G", 25), rep("O", 25)) },
+    "v-6x6": { k: "VİDEO · 6x6", t: "6x6 Eğitimi", s: "Büyük küplerde merkez ve kenar teknikleri.", c: RE, v: () => cubeIso(6, rep("Y", 36), rep("G", 36), rep("O", 36), { gap: .1 }) },
+    "v-7x7": { k: "VİDEO · 7x7", t: "7x7 Eğitimi", s: "En büyük WCA küpünü adım adım çöz.", c: RE, v: () => cubeIso(7, rep("Y", 49), rep("G", 49), rep("O", 49), { gap: .1 }) },
+    "v-clock": { k: "VİDEO · CLOCK", t: "Clock Eğitimi", s: "Rubik's Clock'u video ile öğren.", c: "#FDECEE", v: () => clock() },
+    "v-fto": { k: "VİDEO · FTO", t: "FTO Eğitimi", s: "Face-Turning Octahedron video eğitimi.", c: "#FDECEE", v: () => fto() },
+    "v-megaminx": { k: "VİDEO · MEGAMINX", t: "Megaminx Eğitimi", s: "12 yüzlü bulmacayı adım adım çöz.", c: "#FDECEE", v: () => mega() },
+    "v-pyraminx": { k: "VİDEO · PYRAMINX", t: "Pyraminx Eğitimi", s: "Pyraminx'i video ile öğren.", c: "#FDECEE", v: () => pyra() },
+    "v-skewb": { k: "VİDEO · SKEWB", t: "Skewb Eğitimi", s: "Skewb'i video ile öğren.", c: "#FDECEE", v: () => skewb() },
+    "v-square1": { k: "VİDEO · SQUARE-1", t: "Square-1 Eğitimi", s: "Square-1'i video ile öğren.", c: "#FDECEE", v: () => sq1() },
+    "fto-bencisco": { k: "FTO", t: "Bencisco Metodu", s: "FTO için adım adım Bencisco yöntemi.", c: PU, v: () => fto() },
+    "fto-notasyon": { k: "FTO", t: "FTO Notasyonu", s: "FTO hamleleri ve rotasyonları.", c: CY, v: () => fto() },
+    "yol-haritasi": { k: "ÖĞRENME YOLU", t: "Yol Haritası", s: "Küpünü seç, adımları sırayla takip et, ilerlemeni gör.", c: GR, v: () => icon("map") },
+    "zkttimer": { k: "ZAMANLAYICI", t: "ZKT Timer", s: "Çözüm sürelerini kaydet, ortalamanı ve gelişimini takip et.", c: IN, v: () => bigText("12.34", 112) },
+    "timer": { k: "ZAMANLAYICI", t: "Timer", s: "Karıştırma, süre, Ao5 ve Ao12: tarayıcıda hızlı zamanlayıcı.", c: OR, v: () => icon("stopwatch") },
+    "kronometre": { k: "ZAMANLAYICI", t: "Kronometre", s: "Basit ve hızlı küp kronometresi: dokun, başlat, durdur.", c: YE, v: () => bigText("9.87", 120) },
+    "kamera-timer": { k: "KAMERA", t: "Kamera Timer", s: "Kameran ellerini görür; küpü bırakınca süre kendiliğinden durur.", c: RE, v: () => icon("camera") },
+    "kup-arena": { k: "OYUN", t: "Küp Arena", s: "Küp çözerek savaş, sandık aç, yeni kartlar topla.", c: PU, v: () => icon("pad") },
+    "kup-arena-baglan": { k: "KÜP ARENA", t: "RA ID ile bağlan", s: "Rubik Academy hesabını Küp Arena'ya bağla.", c: PU, v: () => icon("idcard") },
+    "404": { k: "HATA", t: "Sayfa bulunamadı", s: "Aradığın sayfa taşınmış ya da hiç olmamış olabilir.", c: "#FFFFFF", v: () => bigText("404", 150) },
+    "yakinda": { k: "YAKINDA", t: "Çok yakında", s: "Bu içerik hazırlanıyor.", c: YE, v: () => icon("hourglass") },
+    "gizlilik": { k: "GİZLİLİK", t: "Gizlilik", t2: "Politikası", s: "Hangi verileri neden tuttuğumuz ve nasıl silebileceğin.", c: IN, v: () => icon("lock") },
+    "kosullar": { k: "KOŞULLAR", t: "Kullanım", t2: "Koşulları", s: "Kısaca: saygılı ol, dürüst yarış, kuralları bozanı şikayet et.", c: BL, v: () => icon("doc") },
+    "hesap-silme": { k: "HESAP", t: "Hesap ve", t2: "Veri Silme", s: "Hesabını ve tüm verilerini nasıl kalıcı olarak silebileceğin.", c: RE, v: () => icon("trash") },
+    "geri-bildirim": { k: "BİZE YAZ", t: "Geri Bildirim", s: "Hata mı buldun, bir fikrin mi var? Doğrudan bize ilet.", c: GR, v: () => icon("chat") },
+    "tesekkurler": { k: "TEŞEKKÜRLER", t: "Teşekkürler", s: "Rubik Academy'yi mümkün kılan açık kaynak projeler ve topluluk.", c: "#E0559B", v: () => icon("heart") },
+    "ayarlar": { k: "AYARLAR", t: "Ayarlar", s: "Tema, dil, renk körlüğü paleti ve hesap ayarları.", c: "#FFFFFF", v: () => icon("gear") },
+    "giris": { k: "HESAP", t: "Giriş yap", s: "Google ya da e-posta ile giriş yap; ilerlemen her cihazda.", c: YE, v: () => icon("key") },
+    "yonetim": { k: "YÖNETİM", t: "Yönetim Paneli", s: "Rubik Academy yönetim paneli.", c: IN, v: () => icon("shield") }
 };
 
+// Açık renkli kartta koyu, koyu kartta beyaz çizim
+function lum(h) { h = h.replace("#", ""); const n = parseInt(h, 16); const r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
+const FONT = `<link rel="preconnect" href="https://fonts.gstatic.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@800&display=block" rel="stylesheet">`;
 function html(p) {
     const title = p.t2 ? `${p.t}<br><span class="g">${p.t2}</span>` : p.t;
-    const tl = (p.t + (p.t2 || "")).length;
-    const ts = tl > 26 ? 66 : tl > 18 ? 76 : 88;
-    return `<!doctype html><html><head><meta charset="utf-8"><style>
+    const tl = Math.max(p.t.length, (p.t2 || "").length);
+    const ts = tl > 18 ? 68 : tl > 13 ? 80 : 96;
+    const light = lum(p.c) > 0.62, fg = light ? "#16151A" : "#FFFFFF";
+    const glow = (lum(p.c) < 0.2 || lum(p.c) > 0.85) ? "#2F6BFF" : p.c;
+    const STR = ["#2F6BFF", "#0E9456", "#FFC531", "#D9570B", "#D93344", "#6E4FF0"];
+    return `<!doctype html><html><head><meta charset="utf-8">${FONT}<style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{font-family:Inter,"Noto Color Emoji",sans-serif;background:#0b0d14;color:#eef0f7;position:relative}
-.bg{position:absolute;inset:0;background:radial-gradient(620px 420px at 86% 30%,rgba(108,92,231,.42),transparent 70%),radial-gradient(520px 360px at 6% 100%,rgba(236,72,153,.22),transparent 70%),radial-gradient(400px 300px at 50% -10%,rgba(124,108,255,.18),transparent 70%)}
-.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.2px,transparent 1.3px);background-size:26px 26px;mask-image:linear-gradient(90deg,#000 0,transparent 70%)}
-.wrap{position:absolute;inset:0;display:flex;align-items:center;padding:0 70px 0 80px;gap:40px}
+body{font-family:Inter,sans-serif;background:#F5F2EC;color:#16151A;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(560px 420px at 100% 0%,${glow}2E,transparent 70%),radial-gradient(520px 360px at 0% 110%,#FFC53126,transparent 70%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(22,21,26,.07) 1.3px,transparent 1.4px);background-size:26px 26px;mask-image:linear-gradient(90deg,#000 0,transparent 60%)}
+.wrap{position:absolute;inset:0 0 14px;display:flex;align-items:center;padding:0 64px 0 76px;gap:44px}
 .l{flex:1;min-width:0}
 .brand{display:flex;align-items:center;gap:14px;font-weight:800;font-size:27px;letter-spacing:-.3px}
-.brand img{width:52px;height:52px;border-radius:14px;background:#151826;padding:6px}
-.k{display:inline-block;margin-top:44px;padding:8px 16px;border-radius:999px;background:rgba(108,92,231,.18);border:1.5px solid rgba(154,140,255,.45);color:#b8adff;font-weight:800;font-size:19px;letter-spacing:1.6px}
-h1{margin-top:20px;font-size:${ts}px;line-height:1.02;font-weight:900;letter-spacing:-2.5px}
-h1 .g{background:linear-gradient(90deg,#9a8cff,#ec4899);-webkit-background-clip:text;color:transparent}
-p{margin-top:20px;font-size:26px;line-height:1.4;color:#a4aabe;max-width:620px}
-.url{position:absolute;left:80px;bottom:46px;font-weight:800;font-size:22px;color:#cfd3e4}
-.card{width:420px;height:420px;border-radius:44px;background:linear-gradient(160deg,#171a29,#10121c);border:2px solid rgba(255,255,255,.08);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(108,92,231,.15) inset;display:grid;place-items:center;flex:none}
-.card svg{width:380px;height:380px}
-.bar{position:absolute;left:0;right:0;bottom:0;height:9px;background:linear-gradient(90deg,#6c5ce7,#9a8cff 45%,#ec4899)}
+.brand img{width:54px;height:54px;border-radius:15px;background:#fff;padding:6px;border:2px solid #E7E2D8}
+.k{display:inline-block;margin-top:40px;padding:9px 16px;border-radius:999px;background:#16151A;color:#FFC531;font-weight:800;font-size:18px;letter-spacing:1.8px}
+h1{margin-top:20px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:${ts}px;line-height:.98;font-weight:800;letter-spacing:-.035em}
+h1 .g{color:${(light || lum(p.c) < 0.2) ? "#2F6BFF" : (p.c === "#FFC531" ? "#2F6BFF" : p.c)}}
+p{margin-top:20px;font-size:25px;line-height:1.42;color:#5E5966;max-width:600px;font-weight:500}
+.url{position:absolute;left:76px;bottom:44px;font-weight:800;font-size:21px;color:#16151A;display:flex;align-items:center;gap:10px}
+.url i{width:10px;height:10px;border-radius:3px;background:${glow};transform:rotate(45deg)}
+.card{position:relative;width:420px;height:420px;border-radius:52px;background:${p.c};color:${fg};display:grid;place-items:center;flex:none;transform:rotate(3deg);
+ box-shadow:0 30px 60px -24px rgba(22,21,26,.35),0 0 0 ${lum(p.c) > .9 ? "2px #E7E2D8" : "0 transparent"}}
+.card::before{content:"";position:absolute;inset:18px;border-radius:38px;border:2px dashed ${light ? "rgba(22,21,26,.12)" : "rgba(255,255,255,.18)"}}
+.card svg{width:360px;height:360px;transform:rotate(-3deg)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:14px;display:flex}.bar b{flex:1}
 </style></head><body><div class="bg"></div><div class="dots"></div>
 <div class="wrap"><div class="l"><div class="brand"><img src="${LOGO}">Rubik Academy</div><div class="k">${p.k}</div><h1>${title}</h1><p>${p.s}</p></div>
 <div class="card"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>${p.v()}</svg></div></div>
-<div class="url">rubikacademy.fun</div><div class="bar"></div></body></html>`;
+<div class="url"><i></i>rubikacademy.fun</div><div class="bar">${STR.map(c => `<b style="background:${c}"></b>`).join("")}</div></body></html>`;
 }
 
 const only = process.argv.slice(2);
@@ -263,7 +336,8 @@ const b = await pw.chromium.launch(fs.existsSync("/opt/pw-browsers/chromium") ? 
 const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
 for (const [slug, p] of Object.entries(PAGES)) {
     if (only.length && !only.includes(slug)) continue;
-    await pg.setContent(html(p), { waitUntil: "load" });
+    await pg.setContent(html(p), { waitUntil: "networkidle" });
+    await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(80);
     await pg.screenshot({ path: path.join(OUT, slug + ".png") });
     console.log("✓", slug);

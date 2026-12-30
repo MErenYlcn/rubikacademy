@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<script>try{var dv=document.documentElement;dv.classList.add("ra-v2");document.write('<link rel="stylesheet" href="/styles/v2.css?v=20261229n">');if(!dv.classList.contains("ra-app")){dv.classList.add("ra-app");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
 <meta property="og:title" content="Rubik Academy - Ayarlar">
 <meta property="og:description" content="Tema, dil, renk körlüğü paleti ve hesap ayarları.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rubikacademy.fun/ayarlar">
-<meta property="og:image" content="https://rubikacademy.fun/og/ayarlar.png?v=20270142">
+<meta property="og:image" content="https://rubikacademy.fun/og/ayarlar.png?v=20261229a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://rubikacademy.fun/og/ayarlar.png?v=20270142">
+<meta name="twitter:image" content="https://rubikacademy.fun/og/ayarlar.png?v=20261229a">
 <meta name="twitter:card" content="summary_large_image">
 <script>window.RA_ACCOUNT_EAGER = true;</script>
 <title>Rubik Academy - Ayarlar</title>
@@ -25,8 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles/common.css?v=20270142">
-<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270142">')}}catch(e){}</script>
+<link rel="stylesheet" href="/styles/common.css?v=20270141">
+<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 <style>
 .set-wrap { max-width: 540px; margin: 0 auto; }
@@ -38,6 +39,8 @@
 #setRoot .set-opt { padding: 12px 12px; font-size: 15.5px; border-radius: 12px; }
 #setRoot .set-h { font-size: 12px; margin: 2px 8px 8px; }
 .srow { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 13px 12px; border-radius: 12px; border: 0; background: transparent; color: var(--text); font: 700 15px Inter, sans-serif; cursor: pointer; text-decoration: none; }
+.srow[hidden] { display: none; }
+.v2-only { display: none; }
 .srow:hover { background: var(--surface-soft); }
 .srow .ico { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
 .srow .go { margin-left: auto; color: var(--text-soft); }
@@ -86,6 +89,8 @@ html[dir="rtl"] .srow { text-align: right; } html[dir="rtl"] .srow .go { margin-
 <div class="set-card"><h2 id="hShortcuts">Kısayollar</h2>
     
     
+    <a class="srow" id="btnRate" hidden href="https://play.google.com/store/apps/details?id=fun.rubikacademy.app"><span class="ico">⭐</span><span>Uygulamayı puanla<small class="rsub">Google Play'de puan ve yorum bırak</small></span><span class="go">→</span></a>
+    <a class="srow" id="btnPlay" hidden href="https://play.google.com/store/apps/details?id=fun.rubikacademy.app" target="_blank" rel="noopener"><span class="ico">📲</span><span>Google Play'den indir<small class="rsub">Bildirimler, widget'lar ve akıllı küp desteğiyle Android uygulaması</small></span><span class="go">→</span></a>
     <a class="srow" href="/icerikler/sss"><span class="ico">❓</span><span>Yardım (SSS)</span><span class="go">→</span></a>
     <a class="srow" href="/gizlilik"><span class="ico">🔒</span><span>Gizlilik</span><span class="go">→</span></a>
 </div>
@@ -105,10 +110,10 @@ html[dir="rtl"] .srow { text-align: right; } html[dir="rtl"] .srow .go { margin-
 </div>
 </div>
 <footer><span data-i18n="footer">© 2026 Rubik Academy. Tüm hakları saklıdır.</span></footer>
-<script src="/js/i18n.js?v=20270142"></script>
-<script src="/js/common.js?v=20261215b"></script>
-<script src="/js/firebase-config.js?v=20270142"></script>
-<script src="/js/account.js?v=20261210a"></script>
+<script src="/js/i18n.js?v=20261229a"></script>
+<script src="/js/common.js?v=20261229o"></script>
+<script src="/js/firebase-config.js?v=20270141"></script>
+<script src="/js/account.js?v=20261229a"></script>
 <script>
 /* Uygulamada: yarışırken Rahatsız Etmeyin (RAAppNative.dnd) aç / kapat */
 (function () {
@@ -214,7 +219,11 @@ html[dir="rtl"] .srow { text-align: right; } html[dir="rtl"] .srow .go { margin-
 
     // Uygulama olarak yükle (PWA)
     var deferredPrompt = null;
-    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; $("btnInstall").hidden = false; });
+    // Android'de tarayıcıdan girene PWA yerine Play Store uygulaması önerilir; uygulamanın içindekine "puanla"
+    var RP = window.RA_PLAY, playOn = !!(RP && RP.androidWeb());
+    if (playOn) $("btnPlay").hidden = false;
+    if (RP && RP.native()) { $("btnRate").hidden = false; $("btnRate").href = RP.rateUrl(); }
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; if (!playOn) $("btnInstall").hidden = false; });
     $("btnInstall").onclick = function () {
         if (!deferredPrompt) return;
         deferredPrompt.prompt();

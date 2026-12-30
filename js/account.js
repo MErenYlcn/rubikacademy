@@ -9,7 +9,7 @@
    Site girişsiz de eskisi gibi çalışır; veriler o cihazda kalır.
 ========================================================= */
 (function () {
-    var V = "20270142";
+    var V = "20270141";
     var cfg = window.RA_FIREBASE || {};
     var SIGNED_KEY = "ra-auth-v1";      // bu cihazda giriş yapılmış mı (SDK'yı erken yüklemek için)
     var META_KEY = "ra-sync-meta-v1";   // { uid, h: {anahtar: özet}, t: {anahtar: zaman} }
@@ -175,12 +175,12 @@
 
     /* ---------- navbar butonu + hesap menüsü ---------- */
     var MENU_TXT = {
-        tr: { profile: "Profilim", settings: "Ayarlar", help: "Yardım", logout: "Çıkış yap" },
-        en: { profile: "My profile", settings: "Settings", help: "Help", logout: "Sign out" },
-        fr: { profile: "Mon profil", settings: "Paramètres", help: "Aide", logout: "Déconnexion" },
-        ru: { profile: "Мой профиль", settings: "Настройки", help: "Помощь", logout: "Выйти" },
-        de: { profile: "Mein Profil", settings: "Einstellungen", help: "Hilfe", logout: "Abmelden" },
-        ar: { profile: "ملفي", settings: "الإعدادات", help: "مساعدة", logout: "تسجيل الخروج" }
+        tr: { profile: "Profilim", settings: "Ayarlar", help: "Yardım", logout: "Çıkış yap", rate: "Uygulamayı puanla" },
+        en: { profile: "My profile", settings: "Settings", help: "Help", logout: "Sign out", rate: "Rate the app" },
+        fr: { profile: "Mon profil", settings: "Paramètres", help: "Aide", logout: "Déconnexion", rate: "Noter l'app" },
+        ru: { profile: "Мой профиль", settings: "Настройки", help: "Помощь", logout: "Выйти", rate: "Оценить приложение" },
+        de: { profile: "Mein Profil", settings: "Einstellungen", help: "Hilfe", logout: "Abmelden", rate: "App bewerten" },
+        ar: { profile: "ملفي", settings: "الإعدادات", help: "مساعدة", logout: "تسجيل الخروج", rate: "قيّم التطبيق" }
     };
     function mt(k) { return (MENU_TXT[lang()] || MENU_TXT.tr)[k] || MENU_TXT.tr[k]; }
     var navBtn = null, navWrap = null, navMenu = null;
@@ -188,6 +188,8 @@
         return '<a class="acc-mi" href="/icerikler/profil">👤 ' + esc(mt("profile")) + '</a>' +
             '<a class="acc-mi" href="/ayarlar">⚙️ ' + esc(mt("settings")) + '</a>' +
             '<a class="acc-mi" href="/icerikler/sss">❓ ' + esc(mt("help")) + '</a>' +
+            // uygulamanın içinden girenlere: Play Store'da puan ver
+            (window.RA_PLAY && RA_PLAY.native() ? '<a class="acc-mi" href="' + esc(RA_PLAY.rateUrl()) + '">⭐ ' + esc(mt("rate")) + '</a>' : '') +
             '<button type="button" class="acc-mi danger" data-act="logout">🚪 ' + esc(mt("logout")) + '</button>';
     }
     function bindAccMenu() {

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<script>try{var dv=document.documentElement;dv.classList.add("ra-v2");document.write('<link rel="stylesheet" href="/styles/v2.css?v=20261229n">');if(!dv.classList.contains("ra-app")){dv.classList.add("ra-app");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
 
@@ -28,10 +29,10 @@
 <meta property="og:description" content="Evden canlı küp yarışması: kodla katıl, 5 çözüm yaz, sıralamayı paylaş.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rubikacademy.fun/icerikler/ev-yarismasi">
-<meta property="og:image" content="https://rubikacademy.fun/og/ev-yarismasi.png?v=20270142">
+<meta property="og:image" content="https://rubikacademy.fun/og/ev-yarismasi.png?v=20261229a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://rubikacademy.fun/og/ev-yarismasi.png?v=20270142">
+<meta name="twitter:image" content="https://rubikacademy.fun/og/ev-yarismasi.png?v=20261229a">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,8 +40,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/styles/common.css?v=20270142">
-<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270142">')}}catch(e){}</script>
+<link rel="stylesheet" href="/styles/common.css?v=20270141">
+<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
 <style>
@@ -79,6 +80,31 @@
 
 /* çözüm alanı */
 .ak-solve { text-align: center; }
+.c-join-btns { display: flex; gap: 6px; }
+.c-rw-b { text-align: center; }
+.c-rw-top { display: flex; justify-content: space-between; align-items: center; font: 800 12px Inter, sans-serif; letter-spacing: .3px; color: var(--text-soft); }
+.c-rw-x { background: none; border: 0; padding: 4px 2px; font: 700 13px Inter, sans-serif; color: var(--text-soft); cursor: pointer; }
+.c-rw-card { width: 168px; aspect-ratio: 1; margin: 16px auto 14px; display: grid; place-items: center; border-radius: 34px;
+    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 60%, transparent), transparent 65%), linear-gradient(155deg, color-mix(in srgb, var(--c) 45%, var(--surface)), color-mix(in srgb, var(--c) 12%, var(--surface)));
+    border: 2px solid color-mix(in srgb, var(--c) 50%, transparent); box-shadow: 0 14px 34px color-mix(in srgb, var(--c) 32%, transparent);
+    animation: cRwIn .45s cubic-bezier(.2, .9, .25, 1.15) both; }
+.c-rw-art { width: 104px; height: 104px; filter: drop-shadow(0 5px 7px rgba(0,0,0,.28)); animation: cRwPop .6s .08s cubic-bezier(.2, .9, .25, 1.4) both; }
+.c-rw-h { margin: 0 0 6px; font: 900 22px/1.2 Inter, sans-serif; color: var(--text); animation: cRwUp .4s .12s both; }
+.c-rw-p { margin: 0 auto 16px; max-width: 300px; min-height: 2.9em; font: 600 15px/1.45 Inter, sans-serif; color: var(--text-soft); animation: cRwUp .4s .18s both; }
+.c-rw-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 16px; }
+.c-rw-dots i { width: 7px; height: 7px; border-radius: 99px; background: var(--border); transition: width .25s; }
+.c-rw-dots i.past { background: var(--text-soft); opacity: .5; }
+.c-rw-dots i.on { width: 22px; background: var(--c); }
+.c-rw .ra-ask-a { justify-content: center; }
+.c-rw .ra-ask-a .btn { min-width: 110px; }
+@keyframes cRwIn { from { opacity: 0; transform: translateX(28px) scale(.9); } }
+@keyframes cRwPop { from { opacity: 0; transform: scale(.3) rotate(-14deg); } }
+@keyframes cRwUp { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .c-rw-card, .c-rw-art, .c-rw-h, .c-rw-p { animation: none; } }
+.c-set { display: block; margin: 12px 0 0; font: 700 13px Inter, sans-serif; color: var(--text-soft); }
+.c-set small { font-weight: 600; }
+.c-set input:not([type=radio]) { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font: 600 15px Inter, sans-serif; }
+.c-set-r { display: flex; gap: 16px; margin-top: 6px; color: var(--text); font-weight: 700; }
 #cScrBig .obt-done { opacity: .3; transition: opacity .15s; }
 #cScrBig .obt-cur { color: var(--ui-accent); text-decoration: underline; text-underline-offset: 4px; }
 .c-dnfbar { position: fixed; top: calc(66px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 1950; padding: 10px 18px; border: 0; border-radius: 999px; background: #e5484d; color: #fff; font: 600 15px/1.2 inherit; box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; }
@@ -406,6 +432,56 @@ table.c-grid-t { width: 100%; border-collapse: collapse; font-size: 14px; }
 .c-grid-t tr.c-avg td b { font-size: 15px; }
 .c-grid-t tr.cur td { background: rgba(108, 92, 231, .10); }
 .c-grid-t tr.cur td.c-rl { color: var(--primary); }
+
+/* kısa telefon ekranı: yarış bölmesi kaydırmadan sığsın */
+@media (max-height: 720px) and (max-width: 999px) {
+    html.ev-inroom:not(.c-stream) .c-room { padding-top: 8px !important; }
+    html.ev-inroom:not(.c-stream) .ev-pane { gap: 8px; }
+    html.ev-inroom:not(.c-stream) .c-scrcard { padding: 10px 12px; }
+    html.ev-inroom:not(.c-stream) .c-play { gap: 8px; }
+    html.ev-inroom:not(.c-stream) .c-org { padding-top: 8px !important; padding-bottom: 8px !important; }
+}
+/* dar telefon: oda sahibi düğmeleri tek satır ("Oda sahibi" etiketi yerine sığsın) */
+@media (max-width: 440px) {
+    html.ev-inroom:not(.c-stream) #cOrg:has(#cEnd:not([hidden])) #cOrgWho { display: none; }
+    html.ev-inroom:not(.c-stream) #cOrg .btn.sm { white-space: nowrap; }
+}
+/* kalabalık oda, dar ekran: her yarışmacı bir satır (yana kaydırma yok) */
+.c-table:has(> .c-rows) { overflow-x: hidden !important; }
+.c-grid-t.c-rows { table-layout: fixed; width: 100%; }
+.c-grid-t.c-rows th, .c-grid-t.c-rows td { padding: 9px 4px; overflow: hidden; text-overflow: ellipsis; width: 54px; }
+.c-grid-t.c-rows th.c-nmh, .c-grid-t.c-rows td.c-nm { width: auto; }
+.c-grid-t.c-rows thead th { color: var(--text-soft); font-size: 11.5px; vertical-align: middle; }
+.c-grid-t.c-rows .c-rl { width: 30px; padding-left: 8px; }
+.c-grid-t.c-rows th.c-nmh { text-align: start; }
+.c-grid-t.c-rows td.c-nm { text-align: start; font: 800 13.5px Inter, sans-serif; }
+.c-grid-t.c-rows .c-nmw { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.c-grid-t.c-rows .c-cx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-grid-t.c-rows .c-rico { display: inline-flex; flex-shrink: 0; }
+.c-grid-t.c-rows .c-rico .ra-i { width: 15px; height: 15px; }
+.c-grid-t.c-rows .c-acts { margin: 0 0 0 auto; gap: 4px; flex-shrink: 0; }
+.c-grid-t.c-rows .c-ab { width: 26px; height: 26px; border-radius: 8px; }
+.c-grid-t.c-rows .c-ab .ra-i { width: 15px; height: 15px; }
+.c-grid-t.c-rows tr.me td { background: var(--ui-accent-soft); }
+.c-grid-t.c-rows td.c-nm { white-space: normal; }
+.c-grid-t.c-rows td.c-aot { width: 62px; vertical-align: top; padding-top: 12px; }
+.c-grid-t.c-rows .c-rl { vertical-align: top; padding-top: 12px; }
+.c-grid-t.c-rows .c-svs { display: grid; gap: 3px; margin-top: 6px; }
+.c-sv { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 1px 4px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font: 700 12px "JetBrains Mono", monospace; color: var(--text); white-space: nowrap; min-width: 0; overflow: hidden; }
+.c-sv i { font: 800 9.5px Inter, sans-serif; font-style: normal; color: var(--text-soft); }
+.c-sv i::after { content: "."; }
+.c-sv.best { color: #16a34a; font-weight: 900; }
+.c-sv.dnf { color: #dc2626; }
+.c-sv.cur { box-shadow: inset 0 0 0 1.5px var(--ui-accent); }
+.c-sv.fut { opacity: .45; }
+.c-grid-t.c-rows .c-ab.more { margin-inline-start: auto; flex-shrink: 0; font: 900 15px/1 Inter, sans-serif; letter-spacing: 1px; color: var(--text-soft); }
+.c-grid-t.c-rows .c-ab.more.on { background: var(--text); color: var(--background); border-color: var(--text); }
+.c-grid-t.c-rows tr.c-actrow td { padding: 0 8px 10px 38px; background: var(--surface-soft); white-space: normal; }
+.c-grid-t.c-rows .c-acts-x { justify-content: flex-start; margin: 0; padding-top: 8px; }
+.c-grid-t.c-rows .c-acts-x { flex-wrap: wrap; }
+.c-grid-t.c-rows .c-acts-x .c-ab { width: auto; height: 34px; padding: 0 10px; gap: 6px; font: 800 12.5px Inter, sans-serif; }
+.c-grid-t.c-rows .c-acts-x .c-ab::after { content: attr(aria-label); }
+.c-grid-t.c-rows td.cur, .c-grid-t.c-rows th.cur { background: rgba(108, 92, 231, .08); }
 .c-grid-t .best { color: #16a34a; font-weight: 900; }
 .c-grid-t .dnf { color: #dc2626; }
 .c-wait { color: var(--text-soft); animation: cBlink 1.2s infinite; }
@@ -671,6 +747,18 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
     html.ev-inroom:not(.c-stream) .c-scrbig { font-size: clamp(17px, 1.5vw, 24px) !important; }
     html.ev-inroom:not(.c-stream) .c-netg { grid-template-columns: repeat(4, 28px); grid-template-rows: repeat(3, 28px); }
     html.ev-inroom:not(.c-stream) .ev-pill { max-width: none; }
+    /* süs öğeleri (::before/::after) ızgarada boş satır açıp yüksekliği yemesin */
+    html.ev-inroom:not(.c-stream) #cRoom > .c-room::before, html.ev-inroom:not(.c-stream) #cRoom > .c-room::after { display: none !important; content: none !important; }
+    html.ev-inroom:not(.c-stream) #cRoom > .c-room { grid-auto-rows: 0; row-gap: 0; }
+}
+/* kısa dizüstü ekranı: orta bölme (karıştırma + süre) kaydırmadan sığsın */
+@media (min-width: 1000px) and (max-height: 820px) {
+    html.ev-inroom:not(.c-stream) .c-scrcard { flex-direction: row; text-align: start; padding: 12px 14px; }
+    html.ev-inroom:not(.c-stream) .c-scrbig { font-size: clamp(16px, 1.3vw, 21px) !important; line-height: 1.45 !important; }
+    html.ev-inroom:not(.c-stream) .c-netg { grid-template-columns: repeat(4, 22px); grid-template-rows: repeat(3, 22px); }
+    html.ev-inroom:not(.c-stream) .ev-pane { gap: 8px; }
+    html.ev-inroom:not(.c-stream) #cRoom > .c-room { padding-top: 12px; padding-bottom: 12px; }
+    html.ev-inroom:not(.c-stream) #cOrg .btn.sm { white-space: nowrap; }
 }
 </style>
 
@@ -723,7 +811,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 </section>
 
 <section class="box c-joincard" id="cJoinCard">
-    <div class="c-join-h"><h2>🎟️ Yarışmaya katıl</h2><button type="button" class="btn sm c-refresh" id="cRefresh" title="Listeyi yenile">🔄 Yenile</button></div>
+    <div class="c-join-h"><h2>🎟️ Yarışmaya katıl</h2><span class="c-join-btns"><button type="button" class="btn sm" id="cRules">📜 Kurallar</button><button type="button" class="btn sm c-refresh" id="cRefresh" title="Listeyi yenile">🔄 Yenile</button></span></div>
     <div class="ak-join c-join-big"><input id="cJoinIn" maxlength="5" placeholder="KOD" autocomplete="off" autocapitalize="characters" enterkeyhint="go"><button type="button" class="btn primary" id="cJoin">Katıl</button></div>
     <div class="ak-login" id="cLoginNote" hidden>🔒 Yarışmaya katılmak için <button type="button" class="c-linkbtn" id="cLoginBtn">giriş yap</button>.</div>
     <div class="c-resume" id="cResume" hidden></div>
@@ -788,6 +876,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
                 <button type="button" class="ev-ib" id="cMenuBtn" aria-label="Yarışma menüsü" aria-haspopup="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
                 <div class="ev-dd" id="cMenu" hidden>
                     <button type="button" id="cCopy">🔗 Davet bağlantısı</button>
+                    <button type="button" id="cSettings" hidden>⚙️ Yarışma ayarları</button>
                     <button type="button" class="c-refresh" id="cRoomRefresh">🔄 Yenile</button>
                     <button type="button" id="cStream" title="Kendi süren büyük, altta diğerlerinin süreleri: ekran paylaşımı / yayın için">📺 Yayın modu</button>
                 </div>
@@ -926,19 +1015,19 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 
 <script>var PAGE_ID = "ev_yarismasi";</script>
 <script src="/js/yaris-nav.js?v=20261208c" data-cur="ev"></script>
-<script src="/js/i18n.js?v=20270142"></script>
-<script src="/js/common.js?v=20261215b"></script>
-<script src="/js/firebase-config.js?v=20270142"></script>
-<script src="/js/account.js?v=20261210a"></script>
-<script src="/js/vendor/cubejs/cube.js?v=20270142"></script>
+<script src="/js/i18n.js?v=20261229a"></script>
+<script src="/js/common.js?v=20261229o"></script>
+<script src="/js/firebase-config.js?v=20270141"></script>
+<script src="/js/account.js?v=20261229a"></script>
+<script src="/js/vendor/cubejs/cube.js?v=20270141"></script>
 <script>window.AK_PAGE = "ev";</script>
-<script src="/js/magnet-timer.js?v=20270142"></script>
-<script src="/js/ra-icons.js?v=20270142"></script>
-<script src="/js/comp-share.js?v=20270142"></script>
-<script src="/js/report.js?v=20270142"></script>
-<script src="/js/hw-timer.js?v=20270142"></script>
+<script src="/js/magnet-timer.js?v=20270141"></script>
+<script src="/js/ra-icons.js?v=20270141"></script>
+<script src="/js/comp-share.js?v=20261229a"></script>
+<script src="/js/report.js?v=20270141"></script>
+<script src="/js/hw-timer.js?v=20270141"></script>
 <script src="/js/karistirma.js?v=20270142"></script>
-<script src="/js/akilli-kup.js?v=20270146"></script>
+<script src="/js/akilli-kup.js?v=20261229f"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
 <script>
 /* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */
@@ -952,6 +1041,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
     function chatVisible() { return room.getAttribute("data-tab") === "c" || matchMedia("(min-width: 1000px)").matches; }
     function setTab(t) {
         room.setAttribute("data-tab", t);
+        if (t === "r") try { window.dispatchEvent(new Event("resize")); } catch (e) {} // sıralama tablosu gerçek genişliğe göre çizilsin
         Array.prototype.forEach.call(tabs, function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); b.setAttribute("aria-selected", b.getAttribute("data-tab") === t ? "true" : "false"); });
         if (t === "c") { seen = others(); badge.hidden = true; if (list) list.scrollTop = list.scrollHeight; }
     }

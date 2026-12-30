@@ -5,7 +5,7 @@
    OdaBT.attach({ box, timer, scramble(): string, canSolve(): bool, onStart(), onDone(ms) })
 ========================================================= */
 (function () {
-    var LIB_URL = "/js/vendor/smartcube-bluetooth.min.js?v=20270142";
+    var LIB_URL = "/js/vendor/smartcube-bluetooth.min.js?v=20270141";
     var MAC_KEY = "trainer-bt-mac-v1", FACES = "URFDLB";
     function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
     function supported() { return !!(navigator.bluetooth && navigator.bluetooth.requestDevice); }

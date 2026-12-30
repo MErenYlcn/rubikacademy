@@ -265,6 +265,32 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
     window.addEventListener("load", bars);
     try { new MutationObserver(bars).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-skin"] }); } catch (e) {}
 })();
+/* Yeni tasarım (herkes için): başında anahtar olmayan sayfalarda da aç (stil biraz geç gelir).
+   Eski tasarım arşivde: git geçmişi, "eski-tasarim" etiketi. */
+(function () {
+    try {
+        try { localStorage.removeItem("ra-v2"); } catch (e) {}
+        var d = document.documentElement, on = true;
+        if (on && !d.classList.contains("ra-v2")) { d.classList.add("ra-v2"); var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/styles/v2.css?v=20261229n"; document.head.appendChild(l); }
+        if (on) { var sc = document.createElement("script"); sc.src = "/js/v2.js?v=20261229k"; sc.defer = true; document.head.appendChild(sc); }
+    } catch (e) {}
+})();
+/* Google Play: Android'de tarayıcıdan girenlere "Play'den indir", uygulamanın içinden girenlere "puanla" */
+window.RA_PLAY = {
+    web: "https://play.google.com/store/apps/details?id=fun.rubikacademy.app",
+    market: "market://details?id=fun.rubikacademy.app",
+    native: function () { try { return !!window.RAAppNative || /RubikAcademyApp\//.test(navigator.userAgent || "") || sessionStorage.getItem("ra-app") === "native"; } catch (e) { return !!window.RAAppNative; } },
+    // yalnız Android'de sıradan tarayıcı sekmesi: uygulama, ana ekrana eklenmiş site (PWA) ve WebView'ler hariç
+    androidWeb: function () {
+        var ua = navigator.userAgent || "", d = document.documentElement, sa = false;
+        try { sa = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches; } catch (e) {}
+        // yeni tasarım herkese ra-app sınıfını veriyor: gerçek uygulama / PWA oturumunu sessionStorage'dan anla
+        var app = false; try { app = !!sessionStorage.getItem("ra-app"); } catch (e) { app = d.classList.contains("ra-native"); }
+        return /Android/i.test(ua) && !/; wv\)/.test(ua) && !RA_PLAY.native() && !sa && !app && !d.classList.contains("ra-native");
+    },
+    // uygulamada Play Store uygulaması doğrudan açılır (WebView dış bağlantıyı Android'e verir)
+    rateUrl: function () { return RA_PLAY.native() ? RA_PLAY.market : RA_PLAY.web; }
+};
 /* =========================================================
    UYGULAMA MODU (Android uygulaması / ana ekrana eklenmiş site)
    Algılama: ?source=twa|pwa, android-app:// yönlendireni ya da display-mode: standalone → oturum boyunca hatırlanır.
@@ -273,7 +299,7 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
    Zamanlayıcı / yarışma odası / yayın ekranı gibi tam ekran sayfalarda sekme çubuğu çıkmaz.
 ========================================================= */
 (function () {
-    var on = false;
+    var on = false, d0 = document.documentElement;
     try {
         // Android uygulaması / TWA her cihazda uygulama modudur
         var nativeApp = /[?&]source=(twa|app)\b/.test(location.search) || !!window.RAAppNative, ref = /^android-app:\/\//.test(document.referrer || "");
@@ -287,7 +313,7 @@ try { if (!localStorage.getItem("ra-zkt1")) { localStorage.setItem("ra-zkt1", "1
         else if (sa && mobile) sessionStorage.setItem("ra-app", "1");
         else if (!mobile && sessionStorage.getItem("ra-app") === "1") sessionStorage.removeItem("ra-app"); // masaüstünde önceden kalmış PWA bayrağını temizle
         var v = sessionStorage.getItem("ra-app");
-        on = v === "1" || v === "native";
+        on = v === "1" || v === "native" || d0.classList.contains("ra-v2"); // yeni tasarım önizlemesi: telefonda alt sekmeler, bilgisayarda soldaki kenar menüsü
     } catch (e) {}
     window.RA_APP = on;
     if (!on) { document.documentElement.classList.remove("ra-app", "ra-native"); return; }

@@ -85,7 +85,26 @@ function pzClock() {
     }
     return h;
 }
+    // Square-1: üstte 4 köşe (uçurtma) + 4 kenar (kama), yanlarda üst katman dilimleri, ince orta katman
+    function pzSq1() {
+        var h = PZ_HULL, m = 0.366, n = 0.634, c = [0.5, 0.5];
+        var top = PZ_FACES[0], P = function (a, b) { return pzAt(top, a, b); };
+        [[[0, 0], [m, 0], c, [0, m]], [[1, 0], [1, m], c, [n, 0]], [[1, 1], [n, 1], c, [1, n]], [[0, 1], [0, n], c, [m, 1]]].forEach(function (q) {
+            h += pzPoly(q.map(function (x) { return P(x[0], x[1]); }), PZ_COL.top, 0.86);
+        });
+        [[[m, 0], [n, 0], c], [[1, m], [1, n], c], [[n, 1], [m, 1], c], [[0, n], [0, m], c]].forEach(function (q) {
+            h += pzPoly(q.map(function (x) { return P(x[0], x[1]); }), PZ_COL.top, 0.8);
+        });
+        [1, 2].forEach(function (k) {
+            var f = PZ_FACES[k], col = PZ_COL[f[3]], Q = function (a, b) { return pzAt(f, a, b); };
+            [[0, m], [m, n], [n, 1]].forEach(function (u) { h += pzPoly([Q(u[0], 0), Q(u[1], 0), Q(u[1], 0.4), Q(u[0], 0.4)], col, 0.84); });
+            h += pzPoly([Q(0, 0.44), Q(1, 0.44), Q(1, 0.56), Q(0, 0.56)], col, 0.9);
+            [[0, 0.5], [0.5, 1]].forEach(function (u) { h += pzPoly([Q(u[0], 0.6), Q(u[1], 0.6), Q(u[1], 1), Q(u[0], 1)], col, 0.86); });
+        });
+        return h;
+    }
     var MAP = { "222": function () { return pzCube(2); }, "333": function () { return pzCube(3); }, "444": function () { return pzCube(4); }, "555": function () { return pzCube(5); },
+        "666": function () { return pzCube(6); }, "777": function () { return pzCube(7); }, sq1: pzSq1,
         pyram: pzPyra, skewb: pzSkewb, minx: pzMega, fto: pzFto, clock: pzClock };
     window.PuzzleIcon = function (id) { return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + (MAP[id] || MAP["333"])() + '</svg>'; };
 })();

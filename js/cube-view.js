@@ -8,7 +8,7 @@
 ========================================================= */
 (function () {
     "use strict";
-    var V = "20270142", lib = null;
+    var V = "20270141", lib = null;
     function loadLib() { if (!lib) lib = import("/js/vendor/cubing/twisty.js?v=" + V).catch(function (e) { lib = null; throw e; }); return lib; }
     var COL = { U: "#ffffff", R: "#e53935", F: "#43a047", D: "#fdd835", L: "#fb8c00", B: "#1e88e5" };
     var PUZ = { "222": "2x2x2", "333": "3x3x3", "444": "4x4x4", "555": "5x5x5", pyram: "pyraminx", skewb: "skewb", minx: "megaminx", fto: "fto", clock: "clock" };

@@ -8,7 +8,7 @@
 ========================================================= */
 (function () {
     var DNF = 99999999;
-    var LIB_URL = "/js/vendor/smartcube-bluetooth.min.js?v=20270142";
+    var LIB_URL = "/js/vendor/smartcube-bluetooth.min.js?v=20270141";
     var MAC_KEY = "trainer-bt-mac-v1", HIST_KEY = "smart-solves-v1";
     var FACES = "URFDLB";
     function $(id) { return document.getElementById(id); }
@@ -615,6 +615,40 @@
         if (l.indexOf(comp.doc.host) < 0) l.push(comp.doc.host);
         compPatch({ host: uid, hName: String(name || "").slice(0, 24), mods: l.join(",") }).then(compPoll);
     }
+    // Bir turda 2 DNF alan o tur için diskalifiye olur: kalan çözümleri DNF yazılır (tur ortalaması DNF),
+    // odada kalır ve sonraki turda normal devam eder. Kendi ekranı hemen yazar; oda yöneticisi yedek olarak yazar.
+    var DQ_DNF = 2;
+    function dnfCount(t) { return t.filter(function (x) { return x >= DNF; }).length; }
+    function dqFill(t, tt) {
+        t = t.slice(); tt = (tt || []).slice(0, t.length);
+        while (tt.length < t.length) tt.push("0");
+        while (t.length < NS()) { t.push(DNF); tt.push(String(Date.now())); }
+        return { t: t, tt: tt };
+    }
+    function isDq(t) { return dnfCount(t) >= DQ_DNF; }
+    function selfDq() {
+        if (!comp || !comp.doc || comp.watch || comp.doc.st !== "run" || !eligible(comp.uid)) return;
+        var t = myTimes();
+        if (!isDq(t)) return;
+        if (t.length < NS()) {
+            var f = dqFill(t, myTT());
+            comp.local = { rnd: comp.doc.round, t: f.t, tt: f.tt };
+            mePatch({ t: f.t.join(","), tt: f.tt.join(","), rnd: comp.doc.round }).then(compPoll);
+            if (phase !== "solving") setScramble("");
+            renderComp();
+        }
+        if (comp.dqSaid !== comp.doc.round) { comp.dqSaid = comp.doc.round; say("⛔ Bu turda <b>" + DQ_DNF + " DNF</b> aldın. Bu tur için diskalifiye oldun; kalan çözümlerin DNF sayıldı.<br>Odada kalıyorsun, <b>sonraki turda</b> normal devam edersin."); }
+    }
+    function autoDq() {
+        if (!comp || !comp.doc || comp.watch || comp.doc.st !== "run" || !isHost() || comp.dqBusy) return;
+        var todo = comp.players.filter(function (p) { var t = timesOf(p); return p.uid !== comp.uid && eligible(p.uid) && isDq(t) && t.length < NS(); });
+        if (!todo.length) return;
+        comp.dqBusy = true;
+        Promise.all(todo.map(function (p) {
+            var f = dqFill(timesOf(p), p.rnd === comp.doc.round ? String(p.tt || "").split(",").filter(Boolean) : []);
+            return api(cPath("/p/" + p.uid) + "?updateMask.fieldPaths=t&updateMask.fieldPaths=tt&updateMask.fieldPaths=rnd&updateMask.fieldPaths=ts", { method: "PATCH", body: JSON.stringify({ fields: { t: val(f.t.join(",")), tt: val(f.tt.join(",")), rnd: val(comp.doc.round), ts: { timestampValue: new Date().toISOString() } } }) });
+        })).then(function () { comp && (comp.dqBusy = false); compPoll(); }, function () { comp && (comp.dqBusy = false); });
+    }
     function banned(uid) { return String((comp && comp.doc && comp.doc.ban) || "").split(",").indexOf(uid) >= 0; }
     var betaOk = true, betaP = Promise.resolve(true); // ev yarışması herkese açık (oda kurmak: organizatör / geliştirici)
     var SLOT_MS = window.__evSlotMs || 60000; // 1 dk içinde süre girilmezse DNF
@@ -700,6 +734,7 @@
         if (d.st === "lobby" || !d.st) return "Organizatör turu başlatınca karıştırmalar gelecek.";
         if (d.st === "end") return "Tur bitti. Sonuçları gör; organizatör yeni turu başlatacak.";
         if (!eligible(comp.uid)) return "Bu turda yoksun (bir sonraki tura kalmadın).";
+        if (isDq(myTimes())) return "⛔ Bu turda " + DQ_DNF + " DNF aldın: bu tur için diskalifiye oldun. Sonraki turu bekle.";
         var n = myTimes().length;
         if (n >= NS()) return "✅ " + NS() + " çözümün tamam. Diğerleri bekleniyor…";
         return "⌨️ Karıştırmayı uygula, kendi timer'ınla çöz ve süreni aşağıya yaz. (" + (n + 1) + ". çözüm)";
@@ -966,6 +1001,7 @@
                     comp.tableHtml = ""; renderComp();
                 }, function () {});
             }
+            autoDq(); selfDq();
             if (!comp.live || comp.chatPoll) { comp.pn = (comp.pn || 0) + 1; if (comp.pn % 2 === 1) chatLoad(); else renderChat(); }
             chatUi();
             comp.mode = baseMode();
@@ -1057,16 +1093,18 @@
         try { var cst = JSON.parse(localStorage.getItem(STATS_KEY) || "{}") || {}; cst.inp = cst.inp || {}; var ik = comp.mode === "timer" ? "mag" : comp.mode === "bt" ? "bt" : "man"; cst.inp[ik] = (cst.inp[ik] || 0) + 1; localStorage.setItem(STATS_KEY, JSON.stringify(cst)); } catch (e) {}
         mePatch({ name: myName(), mode: comp.mode, t: t.join(","), tt: tt.join(","), rnd: comp.doc.round }).then(compPoll);
         renderComp();
+        if (isDq(t)) { selfDq(); return; }
         // akıllı küp: sıradaki karıştırma takibe alınır (son süre ekranda kalır)
         if (comp.mode === "bt") { var nl = scrList()[t.length]; if (nl && t.length < NS()) setScramble(nl, true); }
     }
     function compSetDnf(i, on) {
         var t = myTimes(); if (i < 0 || i >= t.length) return;
+        if (isDq(t) && t.length >= NS() && comp.dqSaid === comp.doc.round) return; // tur için diskalifiye: süreler kilitli
         if (on) { if (t[i] < DNF) comp.orig[i] = t[i]; t[i] = DNF; }
         else if (comp.orig[i]) t[i] = comp.orig[i]; else return;
         comp.local = { rnd: comp.doc.round, t: t, tt: myTT() };
         mePatch({ t: t.join(","), rnd: comp.doc.round }).then(compPoll);
-        renderComp();
+        renderComp(); selfDq();
     }
     function setMode(m) {
         if (!comp || phase === "solving") return;
@@ -1542,6 +1580,97 @@
         comp.startedByMe = (d.round || 0) + 1;
         compPatch({ round: (d.round || 0) + 1, st: "prep", pa: Date.now() + (first ? FIRST_PREP_MS : PREP_MS), scr: s.join("|"), fin: fin ? 1 : 0, adv: adv }).then(compPoll);
     }
+    // Oda sahibi yarışma sürerken de ayarları değiştirebilir: ad, katılımcı sınırı; kategori yalnız lobide (karıştırmalar ona göre üretilir)
+    function openCompSettings() {
+        if (!comp || !comp.doc || !isOwner()) return;
+        var d = comp.doc, c0 = comp, n = comp.players.length, minCap = Math.max(8, n), lobby = d.st === "lobby";
+        var msg = '<b>⚙️ Yarışma ayarları</b>' +
+            '<label class="c-set">Yarışma adı<input id="cSetName" maxlength="40" value="' + esc(d.name || "") + '"></label>' +
+            '<label class="c-set">Katılımcı sınırı <small>(' + minCap + '–24' + (n > 8 ? ', şu an ' + n + ' kişi' : '') + ')</small><input id="cSetCap" type="number" inputmode="numeric" min="' + minCap + '" max="24" step="1" value="' + (d.cap || 8) + '"></label>' +
+            '<div class="c-set">Kategori' + (lobby ? '' : ' <small>(yalnız lobide değişir)</small>') + '<div class="c-set-r">' +
+            ['333', '222'].map(function (e) { return '<label><input type="radio" name="cSetEv" value="' + e + '"' + ((d.ev === "222" ? "222" : "333") === e ? " checked" : "") + (lobby ? "" : " disabled") + '> ' + (e === "222" ? "2x2" : "3x3") + '</label>'; }).join("") + '</div></div>' +
+            '<div class="ak-msg" id="cSetErr"></div>';
+        ask(msg, "Kaydet").then(function (ok) {
+            if (!ok || comp !== c0) return;
+            var box = document.querySelector(".ra-ask"); if (!box) return;
+            var name = (box.querySelector("#cSetName").value || "").trim().slice(0, 40) || d.name;
+            var cap = Math.round(+box.querySelector("#cSetCap").value || d.cap);
+            var evEl = box.querySelector('input[name="cSetEv"]:checked'), ev = lobby && evEl ? evEl.value : d.ev;
+            if (!(cap >= minCap && cap <= 24)) { say("Katılımcı sınırı " + minCap + " ile 24 arasında olmalı" + (n > 8 ? " (odada " + n + " kişi var)" : "") + "."); return; }
+            var f = {};
+            if (name !== d.name) f.name = name;
+            if (cap !== d.cap) f.cap = cap;
+            if (lobby && ev !== d.ev && (ev === "333" || ev === "222")) f.ev = ev;
+            if (!Object.keys(f).length) return;
+            compPatch(f).then(function (r) {
+                if (!r.ok) throw new Error(r.status);
+                Object.keys(f).forEach(function (k) { comp.doc[k] = f[k]; });
+                if (f.ev) { try { applyInput(); } catch (e) {} }
+                renderComp(); compPoll();
+            }).catch(function (e) { say("Kaydedilemedi (" + esc(e.message) + ")."); });
+        });
+    }
+    // Tanıtım ve kurallar: ilk girişte bir kez, sonra "📜 Kurallar" düğmesiyle
+    // Kural kartlarının küçük çizimleri (64x64)
+    var RULE_ART = {
+        code: '<rect x="6" y="16" width="52" height="32" rx="7" fill="#fff" opacity=".95"/><circle cx="6" cy="32" r="5" fill="var(--c)"/><circle cx="58" cy="32" r="5" fill="var(--c)"/>' +
+            [0, 1, 2, 3, 4].map(function (k) { return '<rect x="' + (13 + k * 8) + '" y="26" width="6" height="12" rx="2" fill="' + ["#4f7cff", "#8b5cf6", "#22c55e", "#f59e0b", "#ef4444"][k] + '"/>'; }).join(""),
+        scr: (function () { var c = ["#fff", "#ef4444", "#22c55e", "#f59e0b", "#3b82f6", "#facc15", "#f97316", "#fff", "#22c55e"], o = '<rect x="10" y="10" width="44" height="44" rx="9" fill="#111827"/>';
+            for (var k = 0; k < 9; k++) o += '<rect x="' + (14 + (k % 3) * 13.3) + '" y="' + (14 + Math.floor(k / 3) * 13.3) + '" width="11" height="11" rx="3" fill="' + c[k] + '"/>'; return o; })(),
+        avg: [18, 30, 24, 40, 27].map(function (h, k) { var x = 8 + k * 10.5, dim = k === 0 || k === 3; return '<rect x="' + x + '" y="' + (54 - h) + '" width="8" height="' + h + '" rx="3" fill="#fff" opacity="' + (dim ? ".35" : ".95") + '"/>'; }).join("") +
+            '<path d="M8 42 L44 18" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>',
+        time: '<rect x="27" y="6" width="10" height="7" rx="2" fill="#fff"/><circle cx="32" cy="36" r="21" fill="#fff"/><circle cx="32" cy="36" r="16" fill="none" stroke="var(--c)" stroke-width="6" stroke-dasharray="75 101" transform="rotate(-90 32 36)" stroke-linecap="round"/><line x1="32" y1="36" x2="32" y2="24" stroke="#111827" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#111827"/>',
+        cube: '<path d="M32 12 L52 23 L32 34 L12 23Z" fill="#fff"/><path d="M12 23 L32 34 L32 56 L12 45Z" fill="#16a34a"/><path d="M32 34 L52 23 L52 45 L32 56Z" fill="#dc2626"/><path d="M22 18.5 L42 29.5 M42 18.5 L22 29.5 M12 34 L32 45 M22 28.5 L22 50.5 M32 45 L52 34 M42 28.5 L42 50.5" stroke="#111827" stroke-width="1.6" opacity=".55"/>' +
+            '<path d="M50 6 a8 8 0 0 1 8 8 M50 1 a13 13 0 0 1 13 13" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+        cup: '<path d="M18 10 H46 V24 a14 14 0 0 1 -28 0Z" fill="#fde047"/><path d="M18 14 H10 a8 8 0 0 0 8 12 M46 14 H54 a8 8 0 0 1 -8 12" fill="none" stroke="#fde047" stroke-width="4"/><rect x="28" y="37" width="8" height="9" fill="#facc15"/><rect x="20" y="46" width="24" height="8" rx="3" fill="#fff"/><path d="M32 15 l2.6 5.3 5.8.8 -4.2 4.1 1 5.8 -5.2-2.7 -5.2 2.7 1-5.8 -4.2-4.1 5.8-.8Z" fill="#fff"/>',
+        s30: '<circle cx="32" cy="32" r="24" fill="#fff"/><circle cx="32" cy="32" r="17" fill="var(--c)"/><circle cx="32" cy="32" r="10" fill="#fff"/><text x="32" y="37" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="14" fill="var(--c)">30</text>',
+        s20: '<path d="M32 6 C40 18 50 24 48 40 A16 16 0 0 1 16 40 C14 30 22 26 24 16 C28 22 30 24 32 6Z" fill="#fde047"/><path d="M32 22 C37 30 42 34 41 43 A9 9 0 0 1 23 43 C22 37 27 34 28 28 C30 32 31 31 32 22Z" fill="#fff"/><text x="32" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="12" fill="var(--c)">20</text>',
+        dq: '<rect x="8" y="12" width="22" height="40" rx="5" fill="#fff"/><rect x="34" y="12" width="22" height="40" rx="5" fill="#fff"/><text x="19" y="37" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="9" fill="var(--c)">DNF</text><text x="45" y="37" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="9" fill="var(--c)">DNF</text>' +
+            '<circle cx="48" cy="48" r="12" fill="#111827"/><path d="M43 43 L53 53 M53 43 L43 53" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>',
+        fair: '<path d="M32 6 L52 14 V30 C52 44 43 53 32 58 C21 53 12 44 12 30 V14Z" fill="#fff"/><path d="M22 32 L29 39 L43 24" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    };
+    var RULES = [
+        ["code", "#4f7cff", "Kodla katıl", "Yayındaki 5 harfli kodu gir, yarışmaya katıl."],
+        ["scr", "#8b5cf6", "Aynı karıştırma", "Herkes aynı karıştırmayı kendi evinde çözer."],
+        ["avg", "#06b6d4", "Ao5 · Ao12", "Her tur 5 ya da 12 çözüm. En iyi ve en kötü süre atılır."],
+        ["time", "#f59e0b", "1:00 süre", "İlk süre girilince geri sayım başlar. Girmezsen DNF."],
+        ["dq", "#e11d48", "2 DNF = tur dışı", "Bir turda 2 DNF alan o turdan çıkar, sonraki turda devam eder."],
+        ["cube", "#22c55e", "Akıllı küp", "Süre ilk hamlede başlar, +0.30 sn eklenir. Yalnız DNF yapılabilir."],
+        ["cup", "#eab308", "Final", "En iyiler finale kalır. Birinci şampiyon olur."],
+        ["s30", "#3b82f6", "Sub-30", "Turlar için 30 saniye altı ortalama önerilir."],
+        ["s20", "#ef4444", "Sub-20", "Finaller için 20 saniye altı ortalama önerilir."],
+        ["fair", "#14b8a6", "Dürüst ol", "Karıştırmayı tam uygula, süreni olduğu gibi gir."]
+    ];
+    var rulesBox = null;
+    function showRules() {
+        try { localStorage.setItem("ra-ev-rules", "1"); } catch (e) {}
+        if (!rulesBox) {
+            rulesBox = document.createElement("div"); rulesBox.className = "ra-ask c-rw"; rulesBox.setAttribute("role", "dialog"); rulesBox.setAttribute("aria-modal", "true");
+            document.body.appendChild(rulesBox);
+        }
+        var k = 0, n = RULES.length;
+        function close() { rulesBox.classList.remove("open"); document.removeEventListener("keydown", kd); }
+        function kd(e) { if (e.key === "Escape") close(); else if (e.key === "ArrowRight" || e.key === "Enter") { e.preventDefault(); go(1); } else if (e.key === "ArrowLeft") go(-1); }
+        function go(d) { if (k + d >= n) { close(); return; } k = Math.max(0, k + d); paint(); }
+        function paint() {
+            var t = RULES[k];
+            rulesBox.innerHTML = '<div class="ra-ask-b c-rw-b">' +
+                '<div class="c-rw-top"><span>Ev yarışması · ' + (k + 1) + ' / ' + n + '</span><button type="button" class="c-rw-x" data-r="x" aria-label="Kapat">Atla</button></div>' +
+                '<div class="c-rw-card" style="--c:' + t[1] + '"><svg class="c-rw-art" viewBox="0 0 64 64" aria-hidden="true">' + RULE_ART[t[0]] + '</svg></div>' +
+                '<h3 class="c-rw-h">' + t[2] + '</h3><p class="c-rw-p">' + t[3] + '</p>' +
+                '<div class="c-rw-dots">' + RULES.map(function (r, i) { return '<i' + (i === k ? ' class="on" style="--c:' + t[1] + '"' : i < k ? ' class="past"' : '') + '></i>'; }).join("") + '</div>' +
+                '<div class="ra-ask-a">' + (k ? '<button type="button" class="btn" data-r="-1">Geri</button>' : '') +
+                '<button type="button" class="btn primary" data-r="1">' + (k === n - 1 ? "Anladım, başla" : "Devam →") + '</button></div></div>';
+            setTimeout(function () { var o = rulesBox.querySelector('[data-r="1"]'); if (o) try { o.focus(); } catch (x) {} }, 30);
+        }
+        rulesBox.onclick = function (e) {
+            var b = e.target.closest("[data-r]");
+            if (b) { var r = b.getAttribute("data-r"); if (r === "x") close(); else go(+r); }
+        };
+        if (rulesBox.kd) document.removeEventListener("keydown", rulesBox.kd);
+        rulesBox.kd = kd; document.addEventListener("keydown", kd);
+        paint(); rulesBox.classList.add("open");
+    }
     var PREP_MS = window.__evPrepMs || 60000, FIRST_PREP_MS = window.__evPrepMs || 60000;
     function prepLeft() { return comp && comp.doc && comp.doc.st === "prep" ? Math.max(0, (comp.doc.pa || 0) - Date.now()) : null; }
     // Hazırlık bitince (ya da "Hemen başlat" ile) oda sahibi / moderatör turu başlatır
@@ -1806,6 +1935,34 @@
                     return '<span class="' + (x >= DNF ? "dnf" : bestOf[i] === x ? "best" : "") + '">' + fmt(x) + "</span>" + pen;
                 });
             }).join("") + '</tbody></table>' : '<p class="c-now-p">Henüz yarışmacı yok.</p>';
+        // dar ekranda kişiler sütun olarak sığmıyorsa tablo yana kaymasın: her yarışmacı bir satır olsun
+        // sekme gizliyken genişlik 0 gelir: odanın genişliğinden tahmin et (sekme açılınca gerçek genişlikle yeniden çizilir)
+        var tw = ($("cTable") && $("cTable").clientWidth) || Math.min(window.innerWidth || 360, 1180) - 48;
+        if (rows.length && rows.length * (host ? 104 : 72) + 52 > tw) {
+            // her kişi bir satır: isim, altında bütün çözümleri (1., 2., … sırayla; şu anki işaretli), sağda Ao
+            var sl = slotsArr();
+            tHtml = '<table class="c-grid-t c-rows"><thead><tr><th class="c-rl">#</th><th class="c-nmh">Yarışmacı · çözümler</th><th>Ao' + NS() + '</th></tr></thead><tbody>' +
+                rows.map(function (r, ri) {
+                    var me = r.uid === comp.uid, mb = function (cls, attr, name, label) { return '<button type="button" class="c-ab ' + cls + '" ' + attr + ' title="' + label + '" aria-label="' + label + '">' + ic(name) + '</button>'; };
+                    var acts = host ? (owner && r.uid !== d.host ? mb(isMod(r.uid) ? "mod on" : "mod", 'data-mod="' + esc(r.uid) + '"', isMod(r.uid) ? "modDel" : "modAdd", isMod(r.uid) ? "Moderatörlüğü al" : "Moderatör yap") +
+                        mb("own", 'data-tr="' + esc(r.uid) + '" data-n="' + esc(r.n) + '"', "transfer", "Odayı devret") : '') + (r.uid !== comp.uid && r.uid !== d.host ? mb("kick", 'data-k="' + esc(r.uid) + '"', "kick", "Odadan at") : '') : '';
+                    var role = r.uid === d.host ? '<span class="c-rico own" title="Oda sahibi">' + ic("owner") + '</span>' : isMod(r.uid) ? '<span class="c-rico mod" title="Moderatör">' + ic("mod") + '</span>' : '';
+                    var off = r.uid !== comp.uid && !onlineOf(r.uid) ? '<span class="c-off" title="Bağlantısı yok / uygulama arka planda">' + ic("offline") + '</span>' : '';
+                    // dar ekranda işlemler tek "⋯" düğmesinin arkasında: dokununca kişinin altında açılır
+                    var narrow = tw < 560, open = acts && narrow && comp.actsOpen === r.uid;
+                    var actCell = !acts ? '' : narrow ? '<button type="button" class="c-ab more' + (open ? " on" : "") + '" data-more="' + esc(r.uid) + '" title="İşlemler" aria-label="İşlemler" aria-expanded="' + (open ? "true" : "false") + '">⋯</button>' : '<span class="c-acts">' + acts + '</span>';
+                    var extra = open ? '<tr class="c-actrow"><td colspan="3"><div class="c-acts c-acts-x">' + acts + '</div></td></tr>' : '';
+                    var chips = sl.map(function (i) {
+                        var x = r.t[i];
+                        if (x == null) return '<span class="c-sv' + (i === cur ? " cur" : " fut") + '"><i>' + (i + 1) + '</i>' + (i === cur ? "…" : "–") + '</span>';
+                        var sus = host && window.RACompShare ? (r.sus || (r.sus = RACompShare.suspect(r.t, d.ev)))[i] : null;
+                        return '<span class="c-sv' + (i === cur ? " cur" : "") + (x >= DNF ? " dnf" : bestOf[i] === x ? " best" : "") + (sus ? " sus" : "") + '"' + (sus ? ' title="' + esc(sus) + '"' : '') + '><i>' + (i + 1) + '</i>' + (sus ? "⚠️" : "") + fmt(x) + '</span>';
+                    }).join("");
+                    return '<tr class="' + (me ? "me" : "") + '"><td class="c-rl">' + (r.a == null ? "–" : (ri + 1) + ".") + '</td>' +
+                        '<td class="c-nm"><div class="c-nmw"><span class="c-cx">' + esc(r.n) + '</span>' + role + off + actCell + '</div><div class="c-svs" style="grid-template-columns:repeat(' + Math.min(sl.length, 6) + ',minmax(0,1fr))">' + chips + '</div></td>' +
+                        '<td class="c-aot"><b class="' + (bestAo != null && r.a === bestAo ? "best" : "") + '">' + (r.a == null ? "-" : fmt(r.a)) + '</b></td></tr>' + extra;
+                }).join("") + '</tbody></table>';
+        }
         // tablo değişmediyse yeniden çizme (yoksa butona basarken buton yenilenip tıklama kayboluyor)
         if (comp.tableHtml !== tHtml) { comp.tableHtml = tHtml; $("cTable").innerHTML = tHtml; bindTable(); }
         $("cOut").textContent = out.length ? "Elenenler: " + out.map(function (p) { return p.name; }).join(", ") : "";
@@ -1818,10 +1975,12 @@
     }
     function ic(n) { return '<span class="ra-i ra-i-' + n + '">' + (window.RAIcons ? RAIcons.svg(n) : "") + '</span>'; }
     // Tablo düğmeleri tek bir dinleyiciyle (tablo yeniden çizilse de tıklama kaybolmaz)
+    window.addEventListener("resize", function () { if (comp && comp.doc && $("cTable")) { clearTimeout(bindTable.rt); bindTable.rt = setTimeout(renderComp, 150); } });
     function bindTable() {
         var t = $("cTable"); if (!t || t.raBound) return; t.raBound = 1;
         t.addEventListener("click", function (e) {
             var b = e.target.closest && e.target.closest("button"); if (!b || !comp) return;
+            if (b.hasAttribute("data-more")) { var u = b.getAttribute("data-more"); comp.actsOpen = comp.actsOpen === u ? null : u; renderComp(); return; }
             if (b.hasAttribute("data-edit")) { startEdit(); try { $("cTypeIn").focus(); } catch (x) {} }
             else if (b.hasAttribute("data-mod")) { if (isOwner()) toggleMod(b.getAttribute("data-mod")); }
             else if (b.hasAttribute("data-tr")) { if (isOwner()) transferTo(b.getAttribute("data-tr"), b.getAttribute("data-n")); }
@@ -1842,6 +2001,7 @@
         if ($("cFinish")) $("cFinish").hidden = !(d.st === "end" && !d.fin);
         if ($("cCloseRoom")) { $("cCloseRoom").hidden = !owner; $("cCloseRoom").disabled = false; }
         if ($("cStream") && !$("cStream").raB) { $("cStream").raB = 1; $("cStream").onclick = function () { setStream(!streamOn()); }; }
+        if ($("cSettings")) { $("cSettings").hidden = !owner; if (!$("cSettings").raB) { $("cSettings").raB = 1; $("cSettings").onclick = function () { $("cMenu").hidden = true; openCompSettings(); }; } }
         $("cShowRes").hidden = !hist().length;
         $("cHint").textContent = comp.watch ? "👁 İzleyici modundasın: tablo canlı güncellenir." : d.st === "lobby" ? (host ? (devRole ? "Turu başlatabilirsin (geliştirici: tek başına da olur)." : "Yarışmacılar katılınca turu başlat (en az 2 kişi).") : "Organizatörün turu başlatması bekleniyor.") : d.st === "run" ? "Herkes " + NS() + " çözümü bitirince tur kendiliğinden biter." : d.st === "prep" ? "Hazırlık: yeni katılımcılar şimdi girebilir." : (d.fin ? "Final bitti." : "Tur bitti.");
         renderModeUi();
@@ -1932,6 +2092,12 @@
         if ($("cLoginBtn")) $("cLoginBtn").onclick = function () { Account.openLogin && Account.openLogin(); };
         // Yenile: sayfayı yenilemeden listeyi / odayı güncelle
         var spin = function (b, txt) { b.classList.add("spin"); b.textContent = "🔄 Yenileniyor…"; setTimeout(function () { b.classList.remove("spin"); b.textContent = txt || "✓ Yenilendi"; setTimeout(function () { b.textContent = "🔄 Yenile"; }, 1500); }, 900); };
+        if ($("cRules")) {
+            $("cRules").onclick = showRules;
+            // ilk girişte bir kez açılır
+            var seen = false; try { seen = !!localStorage.getItem("ra-ev-rules"); } catch (e) {}
+            if (!seen && !/[?&]ev=/.test(location.search)) setTimeout(showRules, 600);
+        }
         if ($("cRefresh")) $("cRefresh").onclick = function () {
             spin(this); initCompRole(); betaP.then(function (ok) { if (ok && !comp) { loadLive(); showResume(); } });
         };

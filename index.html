@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+<script>try{var dv=document.documentElement;dv.classList.add("ra-v2");document.write('<link rel="stylesheet" href="/styles/v2.css?v=20261229n">');if(!dv.classList.contains("ra-app")){dv.classList.add("ra-app");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
 
@@ -18,10 +19,10 @@
 <meta property="og:description" content="Rubik küp çözmeyi adım adım öğren! Başlangıçtan profesyonel seviyeye kadar en iyi eğitimler.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rubikacademy.fun/">
-<meta property="og:image" content="https://rubikacademy.fun/og/site.png?v=20270142">
+<meta property="og:image" content="https://rubikacademy.fun/og/site.png?v=20261229a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://rubikacademy.fun/og/site.png?v=20270142">
+<meta name="twitter:image" content="https://rubikacademy.fun/og/site.png?v=20261229a">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,12 +30,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <!-- ORTAK STİLLER (tüm sitede aynı) -->
-<link rel="stylesheet" href="/styles/common.css?v=20270142">
-<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270142">')}}catch(e){}</script>
+<link rel="stylesheet" href="/styles/common.css?v=20270141">
+<script>try{var s=sessionStorage.getItem("ra-app"),m=matchMedia("(pointer: coarse)").matches&&matchMedia("(max-width: 1024px)").matches;if(window.RAAppNative||/[?&]source=(twa|app)\b/.test(location.search)||s==="native"||m&&(s==="1"||/[?&]source=pwa\b/.test(location.search)||matchMedia("(display-mode: standalone)").matches)){var h=document.documentElement;h.classList.add("ra-app");if(window.RAAppNative)h.classList.add("ra-native");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
 <script>try{var d=document.documentElement,k=localStorage.getItem("site-skin");if(localStorage.getItem("theme")!=="light")d.classList.add("dark-mode");if(k&&k!=="standart"){d.setAttribute("data-skin",k);var f={rubik:"Rubik:wght@500;600;700;800;900",neon:"Space+Grotesk:wght@500;600;700",gunbatimi:"Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900"}[k];if(f)document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+f+'&display=swap">')}}catch(e){}</script>
 
 <!-- BU SAYFAYA ÖZEL STİLLER -->
 <style>
+.v2home { display: none; } /* yeni tasarım önizlemesi: yalnız html.ra-v2 (styles/v2.css) */
 /* ===== Ana sayfa (2026 yenileme) ===== */
 :root { --hb: color-mix(in srgb, var(--text) 11%, transparent); --hsh: 0 14px 34px -22px rgba(15, 23, 42, .45); }
 html.dark-mode { --hb: color-mix(in srgb, var(--text) 9%, transparent); --hsh: 0 14px 34px -22px rgba(0, 0, 0, .8); }
@@ -63,6 +65,11 @@ section.h-sec { padding: 64px 0; }
 .h-hero p.h-lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--text-soft); line-height: 1.65; max-width: 540px; margin: 0 0 28px; }
 .h-btns { display: flex; gap: 12px; flex-wrap: wrap; }
 .h-btns .btn { padding: 15px 24px; font-size: 15.5px; white-space: nowrap; }
+.h-play { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 14px; border-radius: 14px; background: #111; color: #fff; text-decoration: none; border: 1.5px solid rgba(255,255,255,.18); }
+.h-play[hidden] { display: none; }
+.h-play svg { width: 26px; height: 26px; }
+.h-play small { display: block; font: 700 10px/1.1 Inter, sans-serif; letter-spacing: .6px; opacity: .8; }
+.h-play b { display: block; font: 800 18px/1.1 Inter, sans-serif; letter-spacing: -.2px; }
 html:not(.dark-mode) .h-glow { opacity: .55; }
 .h-glow { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(700px 420px at 50% 35%, color-mix(in srgb, var(--ui-accent) 28%, transparent), transparent 70%), radial-gradient(500px 360px at 10% 90%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%); }
 /* kişisel özet */
@@ -238,6 +245,41 @@ html:not(.dark-mode) .h-glow { opacity: .55; }
 </header>
 
 
+<!-- YENİ TASARIM ÖNİZLEMESİ (yalnız html.ra-v2'de görünür) -->
+<section class="v2home" aria-label="Ana sayfa">
+<div class="v2-wrap">
+    <div class="v2-top" id="v2Top" hidden><div class="v2-av" id="v2Av">A</div><div class="v2-hi"><small id="v2Greet">Merhaba</small><b id="v2Name"></b></div></div>
+    <div class="v2-hero">
+        <div class="v2-art"><svg viewBox="-85 -95 170 185" aria-hidden="true"><g stroke="#16151A" stroke-width="2.4" stroke-linejoin="round"><polygon points="0,-90 77.9,-45 77.9,45 0,90 -77.9,45 -77.9,-45" fill="#16151A" stroke="#16151A" stroke-width="4.8" stroke-linejoin="round"/><polygon points="0,-88.5 23.4,-75 0,-61.5 -23.4,-75" fill="#FFD43B"/><polygon points="-76.6,-42.8 -53.3,-29.3 -53.3,-2.3 -76.6,-15.8" fill="#17B26A"/><polygon points="1.3,0.8 24.7,-12.8 24.7,14.3 1.3,27.8" fill="#FF7A1A"/><polygon points="26,-73.5 49.4,-60 26,-46.5 2.6,-60" fill="#17B26A"/><polygon points="-50.7,-27.8 -27.3,-14.3 -27.3,12.8 -50.7,-0.8" fill="#17B26A"/><polygon points="27.3,-14.3 50.7,-27.8 50.7,-0.8 27.3,12.8" fill="#2F6BFF"/><polygon points="52,-58.5 75.3,-45 52,-31.5 28.6,-45" fill="#FFD43B"/><polygon points="-24.7,-12.8 -1.3,0.8 -1.3,27.8 -24.7,14.3" fill="#FF7A1A"/><polygon points="53.3,-29.3 76.6,-42.8 76.6,-15.8 53.3,-2.3" fill="#FF7A1A"/><polygon points="-26,-73.5 -2.6,-60 -26,-46.5 -49.4,-60" fill="#2F6BFF"/><polygon points="-76.6,-12.8 -53.3,0.8 -53.3,27.8 -76.6,14.3" fill="#17B26A"/><polygon points="1.3,30.8 24.7,17.3 24.7,44.3 1.3,57.8" fill="#FF7A1A"/><polygon points="0,-58.5 23.4,-45 0,-31.5 -23.4,-45" fill="#FFD43B"/><polygon points="-50.7,2.3 -27.3,15.8 -27.3,42.8 -50.7,29.3" fill="#17B26A"/><polygon points="27.3,15.8 50.7,2.3 50.7,29.3 27.3,42.8" fill="#FF7A1A"/><polygon points="26,-43.5 49.4,-30 26,-16.5 2.6,-30" fill="#FF7A1A"/><polygon points="-24.7,17.3 -1.3,30.8 -1.3,57.8 -24.7,44.3" fill="#F0434F"/><polygon points="53.3,0.8 76.6,-12.8 76.6,14.3 53.3,27.8" fill="#FFD43B"/><polygon points="-52,-58.5 -28.6,-45 -52,-31.5 -75.3,-45" fill="#F0434F"/><polygon points="-76.6,17.3 -53.3,30.8 -53.3,57.8 -76.6,44.3" fill="#17B26A"/><polygon points="1.3,60.8 24.7,47.3 24.7,74.3 1.3,87.8" fill="#FF7A1A"/><polygon points="-26,-43.5 -2.6,-30 -26,-16.5 -49.4,-30" fill="#FFD43B"/><polygon points="-50.7,32.3 -27.3,45.8 -27.3,72.8 -50.7,59.3" fill="#FF7A1A"/><polygon points="27.3,45.8 50.7,32.3 50.7,59.3 27.3,72.8" fill="#FF7A1A"/><polygon points="0,-28.5 23.4,-15 0,-1.5 -23.4,-15" fill="#FF7A1A"/><polygon points="-24.7,47.3 -1.3,60.8 -1.3,87.8 -24.7,74.3" fill="#17B26A"/><polygon points="53.3,30.8 76.6,17.3 76.6,44.3 53.3,57.8" fill="#2F6BFF"/></g></svg></div>
+        <div class="v2-k">Rubik Academy</div>
+        <h1>Küpü çöz.<br><em>Hızlan.</em><br>Rekorunu kır.</h1>
+        <p data-i18n="heroP">İlk çözümünden ZBLL'e kadar her şey burada: adım adım rehberler, 2.200'den fazla algoritma, antrenörler ve ev yarışmaları.</p>
+        <div class="v2-btns">
+            <a class="v2-btn y" href="/icerikler/baslangic">Hemen başla →</a>
+            <a class="v2-btn g" href="/icerikler/algoritmalar/antrenor">Antrenöre git</a>
+            <a class="v2-btn p" id="v2Play" hidden href="https://play.google.com/store/apps/details?id=fun.rubikacademy.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M1.3.9a1.5 1.5 0 0 0-.1.6v21c0 .2 0 .4.1.6l11.2-11.1z"/><path fill="#00f076" d="m13.5 11 3.3-3.3L3.5.2a1.5 1.5 0 0 0-1-.2z"/><path fill="#ffc900" d="m22 13.3-3.9 2.2-3.5-3.5 3.5-3.5 3.9 2.2a1.5 1.5 0 0 1 0 2.6z"/><path fill="#f83b52" d="m13.5 13-11 11c.3 0 .6 0 .9-.2l13.3-7.5z"/></svg>Google Play</a>
+        </div>
+    </div>
+    <div class="v2-me" id="v2Me" hidden></div>
+    <div class="v2-sec"><h2>Ne yapmak istersin?</h2><a href="/icerikler">Tümü</a></div>
+    <div class="v2-tiles">
+        <a class="v2-tile blue" href="/icerikler/dersler"><b>Öğren</b><span>Dersler ve rehberler</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 30c14-6 26-6 38 2v54c-12-8-24-8-38-2z" fill="#fff" stroke="#16151A" stroke-width="4" stroke-linejoin="round"/><path d="M88 30c-14-6-26-6-38 2v54c12-8 24-8 38-2z" fill="#FFD43B" stroke="#16151A" stroke-width="4" stroke-linejoin="round"/><path d="M60 46h16M60 56h16M22 46h16M22 56h12" stroke="#16151A" stroke-width="4" stroke-linecap="round"/></svg></a>
+        <a class="v2-tile org" href="/icerikler/algoritmalar/antrenor"><b>Antrenör</b><span>2.200+ algoritma</span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="38" fill="#fff" stroke="#16151A" stroke-width="4"/><circle cx="50" cy="52" r="25" fill="#F0434F" stroke="#16151A" stroke-width="4"/><circle cx="50" cy="52" r="11" fill="#fff" stroke="#16151A" stroke-width="4"/><path d="M50 52 84 18" stroke="#16151A" stroke-width="5" stroke-linecap="round"/><path d="m78 12 10 0 0 10" fill="none" stroke="#16151A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="v2-tile grn" href="/icerikler/yarismalar"><b>Yarış</b><span>Ev yarışması, düello</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 18h44v22a22 22 0 0 1-44 0z" fill="#FFD43B" stroke="#16151A" stroke-width="4" stroke-linejoin="round"/><path d="M28 26H16c0 14 6 20 14 20M72 26h12c0 14-6 20-14 20" fill="none" stroke="#16151A" stroke-width="4"/><path d="M44 62h12v12H44z" fill="#fff" stroke="#16151A" stroke-width="4"/><rect x="32" y="74" width="36" height="12" rx="3" fill="#fff" stroke="#16151A" stroke-width="4"/><path d="m50 28 3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#fff" stroke="#16151A" stroke-width="2.5" stroke-linejoin="round"/></svg></a>
+        <a class="v2-tile pur" href="/icerikler/sanal-kup"><b>Sanal Küp</b><span>Dokun ve çöz</span><svg viewBox="-85 -95 170 185" aria-hidden="true"><g stroke="#16151A" stroke-width="4" stroke-linejoin="round"><polygon points="0,-90 77.9,-45 77.9,45 0,90 -77.9,45 -77.9,-45" fill="#16151A" stroke="#16151A" stroke-width="8" stroke-linejoin="round"/><polygon points="0,-88.5 23.4,-75 0,-61.5 -23.4,-75" fill="#FFD43B"/><polygon points="-76.6,-42.8 -53.3,-29.3 -53.3,-2.3 -76.6,-15.8" fill="#17B26A"/><polygon points="1.3,0.8 24.7,-12.8 24.7,14.3 1.3,27.8" fill="#FF7A1A"/><polygon points="26,-73.5 49.4,-60 26,-46.5 2.6,-60" fill="#FFD43B"/><polygon points="-50.7,-27.8 -27.3,-14.3 -27.3,12.8 -50.7,-0.8" fill="#17B26A"/><polygon points="27.3,-14.3 50.7,-27.8 50.7,-0.8 27.3,12.8" fill="#FF7A1A"/><polygon points="52,-58.5 75.3,-45 52,-31.5 28.6,-45" fill="#FFD43B"/><polygon points="-24.7,-12.8 -1.3,0.8 -1.3,27.8 -24.7,14.3" fill="#17B26A"/><polygon points="53.3,-29.3 76.6,-42.8 76.6,-15.8 53.3,-2.3" fill="#FF7A1A"/><polygon points="-26,-73.5 -2.6,-60 -26,-46.5 -49.4,-60" fill="#FFD43B"/><polygon points="-76.6,-12.8 -53.3,0.8 -53.3,27.8 -76.6,14.3" fill="#17B26A"/><polygon points="1.3,30.8 24.7,17.3 24.7,44.3 1.3,57.8" fill="#FF7A1A"/><polygon points="0,-58.5 23.4,-45 0,-31.5 -23.4,-45" fill="#FFD43B"/><polygon points="-50.7,2.3 -27.3,15.8 -27.3,42.8 -50.7,29.3" fill="#17B26A"/><polygon points="27.3,15.8 50.7,2.3 50.7,29.3 27.3,42.8" fill="#FF7A1A"/><polygon points="26,-43.5 49.4,-30 26,-16.5 2.6,-30" fill="#FFD43B"/><polygon points="-24.7,17.3 -1.3,30.8 -1.3,57.8 -24.7,44.3" fill="#17B26A"/><polygon points="53.3,0.8 76.6,-12.8 76.6,14.3 53.3,27.8" fill="#FF7A1A"/><polygon points="-52,-58.5 -28.6,-45 -52,-31.5 -75.3,-45" fill="#FFD43B"/><polygon points="-76.6,17.3 -53.3,30.8 -53.3,57.8 -76.6,44.3" fill="#17B26A"/><polygon points="1.3,60.8 24.7,47.3 24.7,74.3 1.3,87.8" fill="#FF7A1A"/><polygon points="-26,-43.5 -2.6,-30 -26,-16.5 -49.4,-30" fill="#FFD43B"/><polygon points="-50.7,32.3 -27.3,45.8 -27.3,72.8 -50.7,59.3" fill="#17B26A"/><polygon points="27.3,45.8 50.7,32.3 50.7,59.3 27.3,72.8" fill="#FF7A1A"/><polygon points="0,-28.5 23.4,-15 0,-1.5 -23.4,-15" fill="#FFD43B"/><polygon points="-24.7,47.3 -1.3,60.8 -1.3,87.8 -24.7,74.3" fill="#17B26A"/><polygon points="53.3,30.8 76.6,17.3 76.6,44.3 53.3,57.8" fill="#FF7A1A"/></g></svg></a>
+        <a class="v2-tile ink" href="/icerikler/akilli-kup"><b>Akıllı Küp</b><span>Bluetooth ile analiz</span><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="20" width="56" height="66" rx="14" fill="#2F6BFF" stroke="#fff" stroke-width="4"/><path d="m38 40 24 18-12 10V30l12 10-24 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="v2-tile red" href="/icerikler/cozucu"><b>Küp Çözücü</b><span>Kamerayla tara</span><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="30" width="76" height="54" rx="12" fill="#fff" stroke="#16151A" stroke-width="4"/><path d="M34 30l6-10h20l6 10" fill="#FFD43B" stroke="#16151A" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="57" r="17" fill="#2F6BFF" stroke="#16151A" stroke-width="4"/><circle cx="50" cy="57" r="7" fill="#fff" stroke="#16151A" stroke-width="3"/></svg></a>
+    </div>
+    <div class="v2-sec"><h2>Öğrenme yolu</h2><a href="/icerikler/yol-haritasi">Yol haritası</a></div>
+    <div class="v2-path">
+        <a class="v2-step" href="/icerikler/baslangic#tanit"><span class="n">1</span><span><b>Küpü tanı</b><small>Merkezler, köşeler, kenarlar ve notasyon</small></span><span class="go">›</span></a>
+        <a class="v2-step" href="/icerikler/baslangic"><span class="n">2</span><span><b>İlk çözümünü yap</b><small>7 adım ve 6 algoritmayla baştan sona</small></span><span class="go">›</span></a>
+        <a class="v2-step" href="/icerikler/algoritmalar"><span class="n">3</span><span><b>Algoritmaları öğren</b><small>2-Look OLL/PLL, sonra F2L ve tam set</small></span><span class="go">›</span></a>
+        <a class="v2-step" href="/icerikler/algoritmalar/antrenor"><span class="n">4</span><span><b>Hızını geliştir</b><small>Antrenörle tekrar et, yarışmalarda ölç</small></span><span class="go">›</span></a>
+    </div>
+</div>
+</section>
+
 <!-- GİRİŞ -->
 <section class="h-hero">
     <div class="h-glow" aria-hidden="true"></div>
@@ -249,9 +291,13 @@ html:not(.dark-mode) .h-glow { opacity: .55; }
                 <span class="gradient-text" data-i18n="heroTitleGradient">Hızlan.</span><br>
                 <span data-i18n="heroTitle2">Rekorunu kır.</span>
             </h1>
-            <p class="h-lead" data-i18n="heroP">İlk çözümünden ZBLL'e kadar her şey burada: adım adım rehberler, 1.400'den fazla algoritma, antrenörler ve ev yarışmaları.</p>
+            <p class="h-lead" data-i18n="heroP">İlk çözümünden ZBLL'e kadar her şey burada: adım adım rehberler, 2.200'den fazla algoritma, antrenörler ve ev yarışmaları.</p>
             <div class="h-btns">
                 <a href="/icerikler/baslangic" class="btn btn-primary" data-i18n="heroBtn">Hemen başla →</a>
+                <a href="https://play.google.com/store/apps/details?id=fun.rubikacademy.app" class="h-play" id="hPlay" hidden target="_blank" rel="noopener" aria-label="Google Play'den indir">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#00f076" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#ffc900" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#f83b52" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+                    <span><small>HEMEN İNDİR</small><b>Google Play</b></span>
+                </a>
             </div>
             <div class="h-me" id="hMe" hidden></div>
         </div>
@@ -304,11 +350,12 @@ html:not(.dark-mode) .h-glow { opacity: .55; }
 
 <!-- ÇEVİRİLER: /js/i18n.js içinde (PAGE_ID ile eşleşir). common.js'den ÖNCE yüklenmeli -->
 <script>var PAGE_ID = "index";</script>
-<script src="/js/i18n.js?v=20270142"></script>
-<script src="/js/common.js?v=20261215b"></script>
-<script src="/js/firebase-config.js?v=20270142"></script>
-<script src="/js/account.js?v=20261210a"></script>
-<script src="/js/home.js?v=20270142"></script>
+<script src="/js/i18n.js?v=20261229a"></script>
+<script src="/js/common.js?v=20261229o"></script>
+<script src="/js/firebase-config.js?v=20270141"></script>
+<script src="/js/account.js?v=20261229a"></script>
+<script>try { if (window.RA_PLAY && RA_PLAY.androidWeb()) { document.getElementById("hPlay").hidden = false; document.getElementById("v2Play").hidden = false; } } catch (e) {}</script>
+<script src="/js/home.js?v=20261229b"></script>
 
 
 
