@@ -242,7 +242,7 @@
         st.pll = t;
         var r = buildResult(t);
         lastResult = r;
-        if (tab === "analysis") saveHist(r);
+        if (tab === "analysis") { saveHist(r); window.raPracticed && window.raPracticed(); }
         renderStages(st); renderResult(r); renderHist(); renderHint();
         setLast(Math.round(t), false);
         if (tab === "comp") miniHide(); else miniShow("done"); // yarışmada süre kutuda görünür: mini ekran hemen kapanır
@@ -1089,6 +1089,7 @@
         while (tt.length < t.length - 1) tt.push(0);
         tt.push(Date.now());
         comp.local = { rnd: comp.doc.round, t: t, tt: tt };
+        window.raPracticed && window.raPracticed();
         // giriş yöntemi sayacı (admin istatistiği): mıknatıs timer mı, elle mi
         try { var cst = JSON.parse(localStorage.getItem(STATS_KEY) || "{}") || {}; cst.inp = cst.inp || {}; var ik = comp.mode === "timer" ? "mag" : comp.mode === "bt" ? "bt" : "man"; cst.inp[ik] = (cst.inp[ik] || 0) + 1; localStorage.setItem(STATS_KEY, JSON.stringify(cst)); } catch (e) {}
         mePatch({ name: myName(), mode: comp.mode, t: t.join(","), tt: tt.join(","), rnd: comp.doc.round }).then(compPoll);

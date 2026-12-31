@@ -48,9 +48,18 @@
     });
   }
 
+  // Seri, profil son güncellendiğinde kaydedilir: son çözüm günü dün ya da bugün değilse seri bitmiştir
+  function streakNow(sk) {
+    if (!sk || !sk.l || !window.raStreak) return (sk && sk.c) || 0;
+    var today = raStreak.dayNum(raStreak.dayKey(new Date()));
+    return today - raStreak.dayNum(sk.l) <= 1 ? (sk.c || 0) : 0;
+  }
   function statTiles(st) {
     st = st || {};
-    var rows = [["Bilinen case", st.known || 0], ["Öğrenilen", st.learning || 0], ["Trainer çözüm", st.solves || 0], ["Günlük en iyi", fmt(st.best)], ["Günlük gün", st.daily || 0]];
+    var rows = [["Bilinen case", st.known || 0], ["Öğrenilen", st.learning || 0], ["Trainer çözüm", st.solves || 0]];
+    var sk = st.streak;
+    if (sk) rows.unshift(["🔥 Günlük seri", streakNow(sk)], ["En uzun seri", sk.b || 0]);
+    if (st.daily) rows.push(["Günlük en iyi", fmt(st.best)], ["Günlük gün", st.daily]);
     return '<div class="stat-tiles">' + rows.map(function (r) { return '<div class="stat-tile"><b>' + esc(r[1]) + "</b><span>" + r[0] + "</span></div>"; }).join("") + "</div>";
   }
   // Ev yarışması: odalar, turlar, şampiyonluk ve küp başına kişisel rekorlar (en iyi tekil, Ao5, Ao12)

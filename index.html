@@ -83,6 +83,10 @@ html:not(.dark-mode) .h-glow { opacity: .55; }
 .h-chip span { font-size: 12px; color: var(--text-soft); line-height: 1.35; }
 .h-chip.todo { background: var(--ui-accent-soft); }
 .h-chip.ok b { color: #16a34a; }
+.h-me-row:has(.ra-streak), html.ra-v2 .v2-chips:has(.ra-streak) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ra-streak.on b { color: #f97316; }
+.h-me-hint, .v2-hint { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 10px 14px; border-radius: 14px; font: 700 13px/1.35 Inter, sans-serif; text-decoration: none; color: var(--text); background: color-mix(in srgb, #f97316 12%, var(--surface, #fff)); border: 1px dashed color-mix(in srgb, #f97316 55%, transparent); }
+.h-me-hint span, .v2-hint span { margin-inline-start: auto; }
 /* kaldığın yerden devam: son açılan algoritma seti */
 .h-me-cont { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px; border-radius: 15px; text-decoration: none; color: var(--text); background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 14%, var(--surface)), color-mix(in srgb, var(--ui-accent) 10%, var(--surface))); border: 1.5px solid color-mix(in srgb, var(--primary) 30%, var(--hb)); transition: transform .2s, border-color .2s; min-width: 0; }
 .h-me-cont:hover { transform: translateY(-2px); border-color: var(--primary); }
@@ -350,12 +354,12 @@ html:not(.dark-mode) .h-glow { opacity: .55; }
 
 <!-- ÇEVİRİLER: /js/i18n.js içinde (PAGE_ID ile eşleşir). common.js'den ÖNCE yüklenmeli -->
 <script>var PAGE_ID = "index";</script>
-<script src="/js/i18n.js?v=20261229a"></script>
-<script src="/js/common.js?v=20261229o"></script>
+<script src="/js/i18n.js?v=20261231a"></script>
+<script src="/js/common.js?v=20261231a"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
-<script src="/js/account.js?v=20261229a"></script>
+<script src="/js/account.js?v=20261231a"></script>
 <script>try { if (window.RA_PLAY && RA_PLAY.androidWeb()) { document.getElementById("hPlay").hidden = false; document.getElementById("v2Play").hidden = false; } } catch (e) {}</script>
-<script src="/js/home.js?v=20261229b"></script>
+<script src="/js/home.js?v=20261231a"></script>
 
 
 

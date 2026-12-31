@@ -93,7 +93,7 @@
     }
     function addSolve(r) {
         if (!mine || mine.length >= N) return;
-        mine.push(r); lastStatus = mine.length >= N ? "bitti" : "hazır";
+        mine.push(r); window.raPracticed && window.raPracticed(); lastStatus = mine.length >= N ? "bitti" : "hazır";
         writeMe(lastStatus); render();
         if (mine.length >= N) setTimeout(celebrate, 400);
     }

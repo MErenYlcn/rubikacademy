@@ -412,6 +412,11 @@
             return JSON.stringify(o);
         }
         if (k === "site-prefs-v1") return (b.t || 0) >= (a.t || 0) ? cl : loc; // en son seçilen tema geçerli
+        if (k === "activity-days-v1") { // günlük seri: iki cihazın günleri birleşir, aynı günde çok olan sayı
+            for (x in b) o[x] = b[x];
+            for (x in a) o[x] = Math.max(+a[x] || 0, +o[x] || 0);
+            return JSON.stringify(o);
+        }
         // diğerleri: birleşim, çakışmada bu cihaz
         for (x in b) o[x] = b[x];
         for (x in a) o[x] = a[x];
@@ -713,6 +718,8 @@
         var cubes = parse(lsGet("ra-bt-cubes-v1")), cl = isObj(cubes) ? Object.keys(cubes).sort(function (a, b) { return cubes[b] - cubes[a]; }).slice(0, 5) : [];
         var out = { known: known, learning: learning, sets: sets, solves: solves, best: best, daily: dcount, dlist: dlist.slice(0, 20), comp: comp, cnt: cnt };
         if (cl.length) out.cubes = cl;
+        // günlük seri (profilde görünür): c = o anki seri, b = en uzun, l = son çözüm günü (seri bayatladıysa profil sıfır gösterir)
+        if (window.raStreak) { var sk = window.raStreak.info(); if (sk.days) out.streak = { c: sk.cur, b: sk.best, l: sk.last }; }
         return out;
     }
     // Ao12 süre listesinden (DNF = -1) art arda 5 çözümün en iyi Ao5'i (WCA: en iyi ve en kötü atılır)
@@ -732,7 +739,7 @@
         if (L) for (var i = L.length - 1; j.length > 7900 && i >= 0; i--) { delete L[i].t; j = JSON.stringify(st); }
         while (j.length > 7900 && L && L.length > 5) { L.pop(); j = JSON.stringify(st); }
         while (j.length > 7900 && st.dlist && st.dlist.length) { st.dlist.pop(); j = JSON.stringify(st); }
-        return j.length > 8000 ? JSON.stringify({ known: st.known, learning: st.learning, solves: st.solves, best: st.best, daily: st.daily }) : j;
+        return j.length > 8000 ? JSON.stringify({ known: st.known, learning: st.learning, solves: st.solves, best: st.best, daily: st.daily, streak: st.streak }) : j;
     }
     function localProfile() { var p = parse(lsGet(PROF_KEY)); return isObj(p) ? p : {}; }
     // Ev yarışması onayı (double check): 1 onaylı, 0 bekliyor, -1 reddedildi.

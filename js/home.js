@@ -28,6 +28,18 @@
         var r = json("daily-results-v1") || {};
         return Object.keys(r).some(function (k) { return k.split(":")[0] === t; });
     }
+    /* Günlük seri: 🔥 kutucuğu + bugün henüz çözülmediyse küçük hatırlatma */
+    function streak() { return window.raStreak ? raStreak.info() : null; }
+    function streakChip(cls) {
+        var s = streak(); if (!s) return "";
+        return '<a class="' + cls + ' ra-streak' + (s.today ? " on" : "") + '" href="/icerikler/algoritmalar/antrenor" title="' + esc(T("meBest", "En uzun seri") + ": " + s.best) + '"><b>' + (s.cur ? "🔥 " : "") + s.cur + '</b><span>' + esc(T("meStreak", "günlük seri")) + '</span></a>';
+    }
+    function streakHint(cls) {
+        var s = streak(); if (!s || s.today) return "";
+        var msg = s.cur ? T("meStreakKeep", "Bugün bir çözüm yap, serin bozulmasın!") : T("meStreakStart", "Bugün bir çözüm yap, serin başlasın!");
+        return '<a class="' + cls + '" href="/icerikler/algoritmalar/antrenor">⏱️ ' + esc(msg) + ' <span aria-hidden="true">→</span></a>';
+    }
+    window.addEventListener("ra-streak", function () { try { renderMe(); } catch (e) {} });
     /* "Kaldığın yerden devam et": yalnızca algoritma sayfaları (/icerikler/algoritmalar/<set>) */
     function contCard(last) {
         if (!last || !last.p || !/^\/icerikler\/algoritmalar\/[^\/]+$/.test(last.p) || /\/antrenor$/.test(last.p)) return "";
@@ -49,7 +61,8 @@
             '<div class="h-me-row">' +
             '<a class="h-chip" href="/icerikler/algoritmalar"><b>' + knownCount() + '</b><span>' + esc(T("meKnown", "bildiğin algoritma")) + '</span></a>' +
             '<a class="h-chip" href="/icerikler/algoritmalar/antrenor"><b>' + trainerSolves() + '</b><span>' + esc(T("meSolves", "antrenör çözümü")) + '</span></a>' +
-            '</div>' +
+            streakChip("h-chip") +
+            '</div>' + streakHint("h-me-hint") +
             contCard(last);
         box.hidden = false;
         renderV2({ name: name, last: last });
@@ -77,7 +90,7 @@
         }
         box.innerHTML = cont + '<div class="v2-chips">' +
             '<a class="v2-chip" href="/icerikler/algoritmalar"><b>' + knownCount() + '</b><span>bildiğin algoritma</span></a>' +
-            '<a class="v2-chip" href="/icerikler/algoritmalar/antrenor"><b>' + trainerSolves() + '</b><span>antrenör çözümü</span></a></div>';
+            '<a class="v2-chip" href="/icerikler/algoritmalar/antrenor"><b>' + trainerSolves() + '</b><span>antrenör çözümü</span></a>' + streakChip("v2-chip") + '</div>' + streakHint("v2-hint");
         box.hidden = false;
     }
 
