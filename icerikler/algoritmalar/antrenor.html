@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>try{document.documentElement.setAttribute("data-cvd",localStorage.getItem("cvd-theme")||"");if((localStorage.getItem("theme")||"dark")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
-<script>try{var dv=document.documentElement;dv.classList.add("ra-v2");document.write('<link rel="stylesheet" href="/styles/v2.css?v=20261230b">');if(!dv.classList.contains("ra-app")){dv.classList.add("ra-app");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
+<script>try{var dv=document.documentElement;dv.classList.add("ra-v2");document.write('<link rel="stylesheet" href="/styles/v2.css?v=20261231d">');if(!dv.classList.contains("ra-app")){dv.classList.add("ra-app");document.write('<link rel="stylesheet" href="/styles/app.css?v=20270141">')}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
 
@@ -1617,11 +1617,24 @@ var PZ_FACES = [ // [köşe, u, v, renk] — 100x100 görünümde izometrik küp
 ];
 function pzAt(f, a, b) { return [f[0][0] + f[1][0] * a + f[2][0] * b, f[0][1] + f[1][1] * a + f[2][1] * b]; }
 var PZ_HULL = '<polygon points="12,30 50,8 88,30 88,74 50,96 12,74" fill="' + PZ_COL.base + '" stroke="' + PZ_COL.base + '" stroke-width="3" stroke-linejoin="round"/>';
+// Stickerless küp: renkli plastik parçalar, ince yarıklar, yuvarlak köşeler ve hafif parlama
+var PZ_SL = { top: "#ffd500", left: "#00a94a", right: "#d92a20" };
+function pzQ(f, a, b) { var p = pzAt(f, a, b); return p[0].toFixed(1) + "," + p[1].toFixed(1); }
+function pzTile(f, a0, b0, a1, b1, r) {
+    return "M" + pzQ(f, a0 + r, b0) + "L" + pzQ(f, a1 - r, b0) + "Q" + pzQ(f, a1, b0) + " " + pzQ(f, a1, b0 + r) +
+        "L" + pzQ(f, a1, b1 - r) + "Q" + pzQ(f, a1, b1) + " " + pzQ(f, a1 - r, b1) + "L" + pzQ(f, a0 + r, b1) +
+        "Q" + pzQ(f, a0, b1) + " " + pzQ(f, a0, b1 - r) + "L" + pzQ(f, a0, b0 + r) + "Q" + pzQ(f, a0, b0) + " " + pzQ(f, a0 + r, b0) + "Z";
+}
 function pzCube(n) {
-    var h = PZ_HULL, k = n > 3 ? 0.8 : 0.84;
+    var g = n > 4 ? 0.012 : 0.016, t = 1 / n, r = t * 0.16;
+    var h = '<defs><linearGradient id="pzHl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>' +
+        '<polygon points="12,30 50,8 88,30 88,74 50,96 12,74" fill="#141318" stroke="#141318" stroke-width="1" stroke-linejoin="round"/>';
     PZ_FACES.forEach(function (f) {
-        for (var i = 0; i < n; i++) for (var j = 0; j < n; j++)
-            h += pzPoly([pzAt(f, i / n, j / n), pzAt(f, (i + 1) / n, j / n), pzAt(f, (i + 1) / n, (j + 1) / n), pzAt(f, i / n, (j + 1) / n)], PZ_COL[f[3]], k);
+        var fill = PZ_SL[f[3]];
+        for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
+            var d = pzTile(f, i * t + g, j * t + g, (i + 1) * t - g, (j + 1) * t - g, r);
+            h += '<path d="' + d + '" fill="' + fill + '"/><path d="' + d + '" fill="url(#pzHl)"/>';
+        }
     });
     return h;
 }
