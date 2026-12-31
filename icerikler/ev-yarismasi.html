@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#0b0d14">
 
 <link rel="canonical" href="https://rubikacademy.fun/icerikler/ev-yarismasi">
-<meta name="description" content="Evden katılınan canlı küp yarışması: 8-24 kişilik 3x3 / 2x2 yarışması, Ao5 ya da Ao12 turları, final ve paylaşılabilir sonuçlar.">
+<meta name="description" content="Evden katılınan canlı küp yarışması: 8-24 kişilik 3x3 / 2x2 / 4x4 yarışması, Ao5 ya da Ao12 turları, final ve paylaşılabilir sonuçlar.">
 <meta property="og:title" content="Ev Yarışması — Rubik Academy">
 <meta property="og:description" content="Evden canlı küp yarışması: kodla katıl, 5 çözüm yaz, sıralamayı paylaş.">
 <meta property="og:type" content="website">
@@ -826,7 +826,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
         <h2>🥇 Rekor tablosu</h2>
         <div class="rk-segs">
             <div class="rk-seg" id="rkEv" role="tablist" aria-label="Küp">
-                <button type="button" class="on" data-ev="333" role="tab" aria-selected="true">3x3</button><button type="button" data-ev="222" role="tab" aria-selected="false">2x2</button>
+                <button type="button" class="on" data-ev="333" role="tab" aria-selected="true">3x3</button><button type="button" data-ev="222" role="tab" aria-selected="false">2x2</button><button type="button" data-ev="444" role="tab" aria-selected="false">4x4</button>
             </div>
             <div class="rk-seg" id="rkKind" role="tablist" aria-label="Tür">
                 <button type="button" class="on" data-k="s" role="tab" aria-selected="true">Tekil</button><button type="button" data-k="a5" role="tab" aria-selected="false">Ao5</button><button type="button" data-k="a12" role="tab" aria-selected="false">Ao12</button>
@@ -861,7 +861,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
                 <label class="c-lab" for="cName">Yarışma adı</label>
                 <input id="cName" class="c-in" maxlength="40" placeholder="Yarışma adı (ör. Cumartesi ev yarışması)">
                 <label class="c-lab">Küp</label>
-                <div class="ak-fmt" role="radiogroup" aria-label="Küp"><label><input type="radio" name="cEv" value="333" checked><span>3x3<small>Rubik küp</small></span></label><label><input type="radio" name="cEv" value="222"><span>2x2<small>Pocket küp</small></span></label></div>
+                <div class="ak-fmt" role="radiogroup" aria-label="Küp"><label><input type="radio" name="cEv" value="333" checked><span>3x3<small>Rubik küp</small></span></label><label><input type="radio" name="cEv" value="222"><span>2x2<small>Pocket küp</small></span></label><label><input type="radio" name="cEv" value="444"><span>4x4<small>Rubik's Revenge</small></span></label></div>
                 <label class="c-lab" for="cCapN">Katılım sınırı (8-24 kişi)</label>
                 <div class="c-cap"><span>8</span><input type="range" id="cCapR" min="8" max="24" step="1" value="8" aria-label="Katılım sınırı"><span>24</span><input type="number" id="cCapN" class="c-capn" min="8" max="24" step="1" value="8" inputmode="numeric" aria-label="Kişi sayısı"></div>
                 <button type="button" class="btn primary" id="cCreate">➕ Yarışma oluştur</button></div>
@@ -1018,16 +1018,16 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <script src="/js/i18n.js?v=20261231a"></script>
 <script src="/js/common.js?v=20261231a"></script>
 <script src="/js/firebase-config.js?v=20270141"></script>
-<script src="/js/account.js?v=20261231a"></script>
+<script src="/js/account.js?v=20261231e"></script>
 <script src="/js/vendor/cubejs/cube.js?v=20270141"></script>
 <script>window.AK_PAGE = "ev";</script>
 <script src="/js/magnet-timer.js?v=20270141"></script>
 <script src="/js/ra-icons.js?v=20270141"></script>
-<script src="/js/comp-share.js?v=20261229a"></script>
+<script src="/js/comp-share.js?v=20261231e"></script>
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
 <script src="/js/karistirma.js?v=20270142"></script>
-<script src="/js/akilli-kup.js?v=20261231a"></script>
+<script src="/js/akilli-kup.js?v=20261231e"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
 <script>
 /* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */

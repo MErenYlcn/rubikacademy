@@ -60,7 +60,7 @@
         var recs = '<div class="evh-card"><h3>🥇 Rekorlar · 3x3</h3>' + recRow("Tekil", d.s333[0]) + recRow("Ao5", d.a5_333[0]) + '</div>' +
             '<div class="evh-card"><h3>🥇 Rekorlar · 2x2</h3>' + recRow("Tekil", d.s222[0]) + recRow("Ao5", d.a5_222[0]) + '</div>';
         var champs = '<div class="evh-card"><h3>🏆 Son şampiyonlar</h3>' + (ch.length ? ch.slice(0, mode === "compact" ? 3 : 4).map(function (c) {
-            return '<a class="evh-rec" href="' + (c.uid ? "/icerikler/profil?u=" + encodeURIComponent(c.uid) : "#") + '"><span class="k">' + (c.ev === "222" ? "2x2" : "3x3") + '</span><span class="n">' + esc(c.name) + '<small>' + esc(c.comp || "") + ' · ' + ago(c.ts) + '</small></span><span class="t" dir="ltr">' + (c.a == null || c.a >= 99999999 ? "DNF" : fmt(c.a)) + '</span></a>';
+            return '<a class="evh-rec" href="' + (c.uid ? "/icerikler/profil?u=" + encodeURIComponent(c.uid) : "#") + '"><span class="k">' + (c.ev === "222" ? "2x2" : c.ev === "444" ? "4x4" : "3x3") + '</span><span class="n">' + esc(c.name) + '<small>' + esc(c.comp || "") + ' · ' + ago(c.ts) + '</small></span><span class="t" dir="ltr">' + (c.a == null || c.a >= 99999999 ? "DNF" : fmt(c.a)) + '</span></a>';
         }).join("") : '<div class="evh-empty">İlk şampiyon sen ol!</div>') + '</div>';
         if (mode === "rekor") recs = "";
         el.innerHTML = '<div class="evh ' + mode + '">' + (canClose ? '<button type="button" class="evh-x" aria-label="Kapat (24 saat)" title="24 saat gizle">✕</button>' : '') + '<div class="evh-top"><h2>🏠 Ev Yarışması & Rekorlar<small>' +

@@ -8,7 +8,7 @@
     if (window.RACompShare) return;
     var DNF = 99999999;
     function fmt(ms) { if (ms == null || isNaN(ms)) return "-"; if (ms >= DNF) return "DNF"; var s = ms / 1000; if (s < 60) return s.toFixed(2); var m = Math.floor(s / 60); return m + ":" + (s - m * 60).toFixed(2).padStart(5, "0"); }
-    function evName(e) { return e === "222" ? "2x2" : "3x3"; }
+    function evName(e) { return e === "222" ? "2x2" : e === "444" ? "4x4" : "3x3"; }
     function rS(r) { return (r && r.s) || 5; }
     function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
     function shareTextR(d, r) {
@@ -180,10 +180,10 @@
     }
     function downloadCert(o) { return certImage(o).then(function (b) { return save(b, certFile(o)); }); }
     // Şüpheli süre kontrolü (yalnız yöneticiye uyarı; süreyi değiştirmez)
-    //  - dünya rekoru seviyesinde süre: 3x3 < 4.00, 2x2 < 0.70
+    //  - dünya rekoru seviyesinde süre: 3x3 < 4.00, 2x2 < 0.70, 4x4 < 16.00
     //  - kişinin bu turdaki diğer (DNF olmayan) sürelerinin ortancasının yarısından hızlı (en az 3 süre daha varsa)
     function suspect(times, ev) {
-        var out = {}, lim = ev === "222" ? 700 : 4000;
+        var out = {}, lim = ev === "222" ? 700 : ev === "444" ? 16000 : 4000;
         var ok = (times || []).map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return o.x != null && o.x > 0 && o.x < DNF; });
         ok.forEach(function (o) {
             if (o.x < lim) { out[o.i] = "Dünya rekoru seviyesinde süre (" + fmt(o.x) + ")"; return; }
@@ -207,7 +207,7 @@
         var p = fn().catch(function () { delete memo[key]; return []; }); memo[key] = { t: Date.now(), p: p }; return p;
     }
     function fv(f, k) { var x = f[k]; return x == null ? null : x.integerValue != null ? +x.integerValue : x.stringValue != null ? x.stringValue : x.timestampValue != null ? x.timestampValue : null; }
-    // Rekor tablosu: kind "s" (tekil), "a5", "a12"; ev "333" | "222"
+    // Rekor tablosu: kind "s" (tekil), "a5", "a12"; ev "333" | "222" | "444"
     function records(ev, kind, n) {
         var f = kind === "s" ? "s" + ev : kind + "_" + ev;
         return cached("rec:" + f + ":" + (n || 10), function () {
@@ -244,22 +244,25 @@
             if (nm !== String(name || "Cuber")) nm += "…";
             x.fillText(nm, W / 2, 330);
             x.fillStyle = P.soft; x.font = "700 34px Inter, sans-serif"; x.fillText("Ev yarışması kişisel rekorları", W / 2, 392);
-            var y = 480;
-            [["333", "3x3", P.acc], ["222", "2x2", "#0E9456"]].forEach(function (e) {
-                var p = pb && pb[e[0]]; if (!p) return;
+            var EVS = [["333", "3x3", P.acc], ["222", "2x2", "#0E9456"], ["444", "4x4", "#D9570B"]].filter(function (e) { return pb && pb[e[0]]; });
+            // 3 küp varsa kartlar sıkışır (hikâye boyutuna sığsın)
+            var three = EVS.length > 2, ch = three ? 410 : 560, step = three ? 440 : 620, top0 = three ? 30 : 44, row0 = three ? 180 : 220, rowG = three ? 95 : 120;
+            var y = three ? 450 : 480;
+            EVS.forEach(function (e) {
+                var p = pb[e[0]];
                 x.save(); x.shadowColor = "rgba(22,21,26,.08)"; x.shadowBlur = 30; x.shadowOffsetY = 8;
-                x.fillStyle = P.card; roundRect(x, 80, y, W - 160, 560, 40); x.fill(); x.restore();
+                x.fillStyle = P.card; roundRect(x, 80, y, W - 160, ch, 40); x.fill(); x.restore();
                 x.strokeStyle = P.line; x.lineWidth = 2; x.stroke();
-                x.fillStyle = e[2]; roundRect(x, W / 2 - 90, y + 44, 180, 76, 38); x.fill();
-                x.fillStyle = "#fff"; x.font = "900 48px Inter, sans-serif"; x.fillText(e[1], W / 2, y + 99);
+                x.fillStyle = e[2]; roundRect(x, W / 2 - 90, y + top0, 180, 76, 38); x.fill();
+                x.fillStyle = "#fff"; x.font = "900 48px Inter, sans-serif"; x.fillText(e[1], W / 2, y + top0 + 55);
                 [["Tekil", p.s], ["Ao5", p.a5], ["Ao12", p.a12]].forEach(function (r, i) {
-                    var yy = y + 220 + i * 120;
+                    var yy = y + row0 + i * rowG;
                     if (i) { x.fillStyle = P.line; x.fillRect(150, yy - 78, W - 300, 2); }
                     x.textAlign = "left"; x.fillStyle = P.soft; x.font = "800 40px Inter, sans-serif"; x.fillText(r[0], 150, yy);
                     x.textAlign = "right"; x.fillStyle = r[1] ? P.ink : "#B9B3AA"; x.font = "900 64px JetBrains Mono, monospace"; x.fillText(r[1] ? fmt(r[1]) : "-", W - 150, yy + 4);
                     x.textAlign = "center";
                 });
-                y += 620;
+                y += step;
             });
             x.fillStyle = P.ink; x.font = "800 38px Inter, sans-serif"; x.fillText("Sen de yarış: rubikacademy.fun", W / 2, H - 120);
             return new Promise(function (res) { c.toBlob(res, "image/png"); });

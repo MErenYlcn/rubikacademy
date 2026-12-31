@@ -772,7 +772,7 @@
                 cur.fill = cur.fill || {};
                 if (!cur.fill[code] && !d.gone && (ok === 1 || (ok === 0 && (Date.parse(d.createTime) || 0) < COMP_OK_FROM))) {
                     var RR = []; try { RR = JSON.parse((f.R && f.R.stringValue) || "[]") || []; } catch (x) {}
-                    var ev = f.ev && f.ev.stringValue === "222" ? "222" : "333", DN2 = 99999999, uts = Date.parse(d.updateTime) || Date.now();
+                    var ev = f.ev && (f.ev.stringValue === "222" || f.ev.stringValue === "444") ? f.ev.stringValue : "333", DN2 = 99999999, uts = Date.parse(d.updateTime) || Date.now();
                     RR.forEach(function (r) {
                         var k = code + ":" + r.n; if (cur.r[k]) return;
                         var j = -1; (r.rows || []).forEach(function (x, q) { if (x.u === me) j = q; }); if (j < 0) return;
@@ -809,7 +809,7 @@
         });
     }
     // Rekor tablosu (records/{uid}): ev yarışması kişisel rekorları, herkes okur (icerikler/rekorlar)
-    var REC_F = [["s333", "333", "s"], ["a5_333", "333", "a5"], ["a12_333", "333", "a12"], ["s222", "222", "s"], ["a5_222", "222", "a5"], ["a12_222", "222", "a12"]];
+    var REC_F = [["s333", "333", "s"], ["a5_333", "333", "a5"], ["a12_333", "333", "a12"], ["s222", "222", "s"], ["a5_222", "222", "a5"], ["a12_222", "222", "a12"], ["s444", "444", "s"], ["a5_444", "444", "a5"], ["a12_444", "444", "a12"]];
     // Yöneticinin sildiği rekor değerleri: "alan:ms" listesi (records/{uid}.xs), cihazda ra-rec-x
     function recXList() { var a = parse(lsGet("ra-rec-x")); return Array.isArray(a) ? a : []; }
     function recX(field, v) { return typeof v === "number" && recXList().indexOf(field + ":" + Math.round(v)) >= 0; }
