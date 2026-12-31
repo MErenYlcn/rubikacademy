@@ -188,7 +188,7 @@
         return '<h4>Rol</h4><div class="a-ctrl"><select id="roleSel">' + opts + '</select>' +
             '<button class="a-btn main sm" id="roleSave">Kaydet</button><span class="a-msg" id="roleMsg" style="margin:0"></span></div>';
     }
-    var PERMS = [["oda", "🏠 Ev yarışması odası açabilir"], ["odaTek", "▶️ Odada turu tek başına başlatabilir"], ["cekilis", "🎁 Çekiliş açabilir / yönetebilir"]];
+    var PERMS = [["oda", "🏠 Ev yarışması odası açabilir"], ["odaTek", "▶️ Odada turu tek başına başlatabilir"], ["cekilis", "🎁 Çekiliş açabilir / yönetebilir"], ["yayin", "📺 Ev yarışmasında yayın modunu kullanabilir"]];
     function permBox(perms) {
         return '<h4>İzinler <span class="a-note">(rolden bağımsız, profile bağlı)</span></h4><div class="a-ctrl" style="flex-direction:column;align-items:flex-start;gap:4px">' +
             PERMS.map(function (p) { return '<label><input type="checkbox" class="permChk" value="' + p[0] + '"' + (perms.indexOf(p[0]) >= 0 ? ' checked' : '') + '> ' + p[1] + '</label>'; }).join("") +

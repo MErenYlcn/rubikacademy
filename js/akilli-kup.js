@@ -582,11 +582,14 @@
     // Geliştirici (ve admin) turu tek başına başlatabilir (deneme için); diğerleri en az 2 kişi bekler
     var devRole = false;
     function minPlayers() { return devRole ? 1 : 2; }
+    // Yayın modu yalnız yetkili kişilerde: admin, geliştirici ya da profiline "yayin" izni verilenler
+    var canStream = false;
+    function streamBtn() { if ($("cStream")) $("cStream").hidden = !canStream; if (!canStream && streamOn()) setStream(false); }
     function checkDev() {
-        devRole = false;
+        devRole = false; canStream = false; streamBtn();
         if (!signedIn()) return;
-        if (Account.isAdmin && Account.isAdmin()) { devRole = true; return; }
-        Account.getAccess(Account.user().uid).then(function (a) { devRole = a.role === "gelistirici" || a.has("odaTek"); if (comp) renderComp(); }, function () {});
+        if (Account.isAdmin && Account.isAdmin()) { devRole = true; canStream = true; streamBtn(); return; }
+        Account.getAccess(Account.user().uid).then(function (a) { devRole = a.role === "gelistirici" || a.has("odaTek"); canStream = a.role === "gelistirici" || a.has("yayin"); streamBtn(); if (comp) renderComp(); }, function () {});
     }
     function isOrgUser() {
         if (!signedIn()) return Promise.resolve(false);
@@ -1476,12 +1479,41 @@
         e.textContent = ms == null ? "Geçersiz süre" : "= " + fmt(ms);
     }
     /* --- sonuçlar --- */
-    // YAYIN MODU (yarışma sayfasında): yayıncı kendi süresini büyük gösterir, altta bu turda diğerlerinin süreleri küçük.
-    // Ekran paylaşımı / OBS pencere yakalama için; site menüsü, sohbet ve tablo gizlenir.
+    // YAYIN MODU (yalnız yetkililer): tam ekran; üstte karıştırma, altta dev süre (kamerada düz okunsun diye aynalı).
+    // Site menüsü, sohbet, tablo gizlenir; süre giriş kontrolleri ortada küçük kalır.
+    var bigT = 0, MIR_KEY = "ra-c-stream-mirror";
+    function mirrorOn() { try { return localStorage.getItem(MIR_KEY) !== "0"; } catch (e) { return true; } }
+    function streamBig() {
+        var el = $("cBigT");
+        if (!el) {
+            el = document.createElement("div"); el.id = "cBigT"; el.className = "c-bigt"; el.setAttribute("aria-hidden", "true");
+            el.innerHTML = '<span id="cBigTv">0.00</span>'; document.body.appendChild(el);
+            var m = document.createElement("button"); m.type = "button"; m.className = "c-strip-x c-mir-x"; m.id = "cMirX";
+            m.onclick = function () { var on = !mirrorOn(); try { localStorage.setItem(MIR_KEY, on ? "1" : "0"); } catch (e) {} syncBig(); };
+            document.body.appendChild(m);
+        }
+        if (!$("cStreamX")) { var x = document.createElement("button"); x.type = "button"; x.className = "c-strip-x"; x.id = "cStreamX"; x.textContent = "✕ Yayın modundan çık"; x.onclick = function () { setStream(false); }; document.body.appendChild(x); }
+        return el;
+    }
+    // Etkin timer'ın (mıknatıs / kablolu / Bluetooth / akıllı küp) ekranındaki süre; elle girişte son girilen süre
+    function syncBig() {
+        var el = streamBig(), v = $("cBigTv"), src = null, cls = "";
+        ["cMagT", "cHwT", "cCubeT"].forEach(function (id) { var t = $(id), w = t && t.closest(".c-mag"); if (!src && t && w && !w.hidden && !$("cType").hidden) src = t; });
+        var txt;
+        if (src) { txt = src.textContent; var box = src.closest(".c-mag-box"); cls = box ? (box.className.match(/\b(white|orange|green|running|done|wait)\b/) || [""])[0] : ""; }
+        else { var t = myTimes(), last = t.length ? t[t.length - 1] : null; txt = last == null ? "0.00" : fmt(last); cls = last == null ? "wait" : "done"; }
+        if (v.textContent !== txt) v.textContent = txt;
+        var c = "c-bigt" + (cls ? " " + cls : "") + (mirrorOn() ? " mir" : "");
+        if (el.className !== c) el.className = c;
+        $("cMirX").textContent = mirrorOn() ? "↔ Ayna: açık" : "↔ Ayna: kapalı";
+    }
     function streamOn() { return document.documentElement.classList.contains("c-stream"); }
     function setStream(on) {
+        if (on && !canStream) on = false;
         document.documentElement.classList.toggle("c-stream", !!on);
         try { sessionStorage.setItem("ra-c-stream", on ? "1" : ""); } catch (e) {}
+        clearInterval(bigT); bigT = 0;
+        if (on) { syncBig(); bigT = setInterval(syncBig, 40); }
         if (on && comp) streamStrip(rankRows());
         if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
         if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
@@ -1490,7 +1522,6 @@
         var el = $("cStrip");
         if (!el) {
             el = document.createElement("div"); el.id = "cStrip"; el.className = "c-strip"; document.body.appendChild(el);
-            var x = document.createElement("button"); x.type = "button"; x.className = "c-strip-x"; x.id = "cStreamX"; x.textContent = "✕ Yayın modundan çık"; x.onclick = function () { setStream(false); }; document.body.appendChild(x);
         }
         if (!streamOn() || !comp || !comp.doc) return;
         var d = comp.doc, me = rows.filter(function (r) { return r.uid === comp.uid; })[0], others = rows.filter(function (r) { return r.uid !== comp.uid; });

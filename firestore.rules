@@ -148,7 +148,7 @@ service cloud.firestore {
         && request.resource.data.role in ['uye', 'admin', 'gelistirici', 'tester', 'organizator', 'askida', 'silindi']
         && (!('perms' in request.resource.data) || (request.resource.data.perms is list
             && request.resource.data.perms.size() <= 10
-            && request.resource.data.perms.toSet().hasOnly(['oda', 'odaTek', 'cekilis'])));
+            && request.resource.data.perms.toSet().hasOnly(['oda', 'odaTek', 'cekilis', 'yayin'])));
       // Hesabını silen üye kendi rol kaydını da siler (askıya alınmış / silinmişse silemez)
       allow delete: if isAdmin() || (request.auth != null && request.auth.uid == uid && !(resource.data.role in ['askida', 'silindi']));
     }

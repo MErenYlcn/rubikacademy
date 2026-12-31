@@ -653,19 +653,27 @@ body.c-in-room .nav-bar { margin-bottom: 10px; }
     .ak-tab { padding: 9px 12px; font-size: 13.5px; }
 }
 
-/* YAYIN MODU: kendi süren büyük, altta diğerleri */
-.c-strip, .c-strip-x { display: none; }
-html.c-stream body { overflow: hidden; }
+/* YAYIN MODU (yalnız yetkililer): tam ekran · üstte karıştırma · altta dev süre (kamerada düz okunsun diye aynalı) */
+.c-strip, .c-strip-x, .c-bigt { display: none; }
+html.c-stream, html.c-stream body { overflow: hidden; height: 100%; }
 html.c-stream .navbar, html.c-stream footer, html.c-stream .ra-tabbar, html.c-stream .c-chat, html.c-stream .c-rescard, html.c-stream .c-org, html.c-stream .ak-room-foot,
-html.c-stream #cJoinCard, html.c-stream .ra-ad, html.c-stream [class*="ra-ad"], html.c-stream .back-link, html.c-stream .page-head, html.c-stream #raEvHub, html.c-stream .c-watch-badge, html.c-stream .c-net, html.c-stream .ra-pushmod, html.c-stream .ra-toast { display: none !important; }
+html.c-stream #cJoinCard, html.c-stream .ra-ad, html.c-stream [class*="ra-ad"], html.c-stream .back-link, html.c-stream .page-head, html.c-stream #raEvHub, html.c-stream .c-watch-badge, html.c-stream .c-net, html.c-stream .ra-pushmod, html.c-stream .ra-toast,
+html.c-stream .ev-tabs, html.c-stream .ev-ph, html.c-stream .ev-pane[data-pane="r"], html.c-stream .ev-pane[data-pane="c"], html.c-stream #cMine, html.c-stream #cScrs, html.c-stream .c-strip,
+html.c-stream .c-mag-t, html.c-stream .c-mag-h, html.c-stream .c-mag-cube, html.c-stream .bg-glow { display: none !important; }
 html.c-stream #cRoom > :first-child { display: none !important; }
-html.c-stream main, html.c-stream .container, html.c-stream .wrap { max-width: none !important; padding-top: 0 !important; margin-top: 0 !important; }
-html.c-stream .c-room { min-height: calc(100vh - 168px); display: flex; flex-direction: column; justify-content: center; gap: 10px; padding-bottom: 170px; }
-html.c-stream .c-scrbig { font-size: clamp(16px, 2.2vw, 30px) !important; }
-html.c-stream .c-mag-t, html.c-stream #cTypeIn { font-size: clamp(90px, 20vw, 260px) !important; line-height: 1 !important; }
-html.c-stream #cTypeIn { width: 100% !important; max-width: 7ch; text-align: center; }
-html.c-stream .c-mag-box { padding: 26px !important; }
-html.c-stream .c-now { font-size: clamp(18px, 2.4vw, 32px); }
+html.c-stream #cRoom { position: fixed; inset: 0; z-index: 940; background: var(--background); display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) 16px 0; box-sizing: border-box; height: 52vh; overflow: hidden; }
+html.c-stream .c-room { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 !important; max-width: none !important; margin: 0 !important; }
+html.c-stream .ev-pane[data-pane="p"] { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+html.c-stream .c-scrcard { flex-shrink: 0; text-align: center; padding: 14px 18px !important; width: 100%; max-width: none !important; box-sizing: border-box; }
+html.c-stream body nav.ra-tabbar, html.c-stream body #raTabbar { display: none !important; }
+html.c-stream .c-scrbig { font-size: clamp(22px, 3.4vw, 46px) !important; line-height: 1.35 !important; font-weight: 800; }
+html.c-stream .c-play { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+html.c-stream .c-mag-box { padding: 10px 14px !important; }
+html.c-stream .c-now { font-size: clamp(15px, 1.8vw, 22px); text-align: center; }
+html.c-stream .c-bigt { display: flex; align-items: center; justify-content: center; position: fixed; left: 0; right: 0; bottom: 0; height: 48vh; z-index: 945; background: var(--background); border-top: 2px solid var(--border); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; }
+html.c-stream .c-bigt span { display: inline-block; font: 900 min(25vw, 38vh) "JetBrains Mono", ui-monospace, monospace; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--text); transition: color .15s; }
+html.c-stream .c-bigt.mir span { transform: scaleX(-1); }
+html.c-stream .c-bigt.wait span { color: var(--text-soft); opacity: .55; } html.c-stream .c-bigt.orange span { color: #ff8a1f; } html.c-stream .c-bigt.green span { color: #22c55e; } html.c-stream .c-bigt.done span { color: var(--ui-accent); }
 html.c-stream .c-strip { display: grid; grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(11, 13, 20, .94); color: #eef0f7; border-top: 2px solid rgba(162, 155, 254, .45); font-family: Inter, sans-serif; }
 .c-strip-me b { display: block; font-size: 22px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .c-strip-me span { display: block; font: 800 15px "JetBrains Mono", monospace; color: #c9c3ff; margin-top: 2px; }
@@ -682,6 +690,8 @@ html.c-stream .c-strip { display: grid; grid-template-columns: minmax(180px, 260
 .c-so .t span.e { opacity: .35; } .c-so .t span.dnf { color: #f87171; }
 html.c-stream .c-strip-x { display: block; position: fixed; top: 10px; right: 10px; z-index: 950; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, .15); background: rgba(255, 255, 255, .85); color: #111; font: 800 12.5px Inter, sans-serif; cursor: pointer; opacity: .35; }
 html.c-stream .c-strip-x:hover { opacity: 1; }
+html.c-stream .c-strip-x { top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); }
+html.c-stream .c-mir-x { right: auto; left: 10px; }
 @media (max-width: 640px) { html.c-stream .c-strip { grid-template-columns: 1fr; gap: 6px; } .c-strip-me b { font-size: 17px; } }
 
 /* =========================================================
@@ -878,7 +888,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
                     <button type="button" id="cCopy">🔗 Davet bağlantısı</button>
                     <button type="button" id="cSettings" hidden>⚙️ Yarışma ayarları</button>
                     <button type="button" class="c-refresh" id="cRoomRefresh">🔄 Yenile</button>
-                    <button type="button" id="cStream" title="Kendi süren büyük, altta diğerlerinin süreleri: ekran paylaşımı / yayın için">📺 Yayın modu</button>
+                    <button type="button" id="cStream" hidden title="Tam ekran: üstte karıştırma, altta kamerada okunacak aynalı dev süre">📺 Yayın modu</button>
                 </div>
             </div>
         </div>
@@ -1027,7 +1037,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
 <script src="/js/karistirma.js?v=20270142"></script>
-<script src="/js/akilli-kup.js?v=20261231e"></script>
+<script src="/js/akilli-kup.js?v=20261231f"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
 <script>
 /* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */
