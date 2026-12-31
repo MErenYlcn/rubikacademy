@@ -1503,6 +1503,7 @@
         if (src) { txt = src.textContent; var box = src.closest(".c-mag-box"); cls = box ? (box.className.match(/\b(white|orange|green|running|done|wait)\b/) || [""])[0] : ""; }
         else { var t = myTimes(), last = t.length ? t[t.length - 1] : null; txt = last == null ? "0.00" : fmt(last); cls = last == null ? "wait" : "done"; }
         if (v.textContent !== txt) v.textContent = txt;
+        var rb = $("cRoom") && $("cRoom").getBoundingClientRect().bottom, tp = Math.round(rb || 0) + "px"; if (rb && el.style.top !== tp) el.style.top = tp; // süre: üst bölümün altındaki tüm alan
         var c = "c-bigt" + (cls ? " " + cls : "") + (mirrorOn() ? " mir" : "");
         if (el.className !== c) el.className = c;
         $("cMirX").textContent = mirrorOn() ? "↔ Ayna: açık" : "↔ Ayna: kapalı";
