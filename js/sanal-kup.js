@@ -163,6 +163,7 @@
                 mode = "free";
                 var ts = loadTimes(); ts.push({ t: Math.round(t), n: count, d: Date.now() }); ts = ts.slice(-50);
                 try { localStorage.setItem(TIMES_KEY, JSON.stringify(ts)); } catch (e) {}
+                window.raPracticed && window.raPracticed();
                 renderTimes();
                 setStatus("st_done", { t: fmt(t), n: count, tps: (count / (t / 1000)).toFixed(2) });
             }

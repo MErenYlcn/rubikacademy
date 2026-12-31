@@ -412,6 +412,11 @@
             return JSON.stringify(o);
         }
         if (k === "site-prefs-v1") return (b.t || 0) >= (a.t || 0) ? cl : loc; // en son seçilen tema geçerli
+        if (k === "activity-days-v1") { // günlük seri: iki cihazın günleri birleşir, aynı günde çok olan sayı
+            for (x in b) o[x] = b[x];
+            for (x in a) o[x] = Math.max(+a[x] || 0, +o[x] || 0);
+            return JSON.stringify(o);
+        }
         // diğerleri: birleşim, çakışmada bu cihaz
         for (x in b) o[x] = b[x];
         for (x in a) o[x] = a[x];
@@ -713,6 +718,8 @@
         var cubes = parse(lsGet("ra-bt-cubes-v1")), cl = isObj(cubes) ? Object.keys(cubes).sort(function (a, b) { return cubes[b] - cubes[a]; }).slice(0, 5) : [];
         var out = { known: known, learning: learning, sets: sets, solves: solves, best: best, daily: dcount, dlist: dlist.slice(0, 20), comp: comp, cnt: cnt };
         if (cl.length) out.cubes = cl;
+        // günlük seri (profilde görünür): c = o anki seri, b = en uzun, l = son çözüm günü (seri bayatladıysa profil sıfır gösterir)
+        if (window.raStreak) { var sk = window.raStreak.info(); if (sk.days) out.streak = { c: sk.cur, b: sk.best, l: sk.last }; }
         return out;
     }
     // Ao12 süre listesinden (DNF = -1) art arda 5 çözümün en iyi Ao5'i (WCA: en iyi ve en kötü atılır)
@@ -732,7 +739,7 @@
         if (L) for (var i = L.length - 1; j.length > 7900 && i >= 0; i--) { delete L[i].t; j = JSON.stringify(st); }
         while (j.length > 7900 && L && L.length > 5) { L.pop(); j = JSON.stringify(st); }
         while (j.length > 7900 && st.dlist && st.dlist.length) { st.dlist.pop(); j = JSON.stringify(st); }
-        return j.length > 8000 ? JSON.stringify({ known: st.known, learning: st.learning, solves: st.solves, best: st.best, daily: st.daily }) : j;
+        return j.length > 8000 ? JSON.stringify({ known: st.known, learning: st.learning, solves: st.solves, best: st.best, daily: st.daily, streak: st.streak }) : j;
     }
     function localProfile() { var p = parse(lsGet(PROF_KEY)); return isObj(p) ? p : {}; }
     // Ev yarışması onayı (double check): 1 onaylı, 0 bekliyor, -1 reddedildi.
@@ -765,7 +772,7 @@
                 cur.fill = cur.fill || {};
                 if (!cur.fill[code] && !d.gone && (ok === 1 || (ok === 0 && (Date.parse(d.createTime) || 0) < COMP_OK_FROM))) {
                     var RR = []; try { RR = JSON.parse((f.R && f.R.stringValue) || "[]") || []; } catch (x) {}
-                    var ev = f.ev && f.ev.stringValue === "222" ? "222" : "333", DN2 = 99999999, uts = Date.parse(d.updateTime) || Date.now();
+                    var ev = f.ev && (f.ev.stringValue === "222" || f.ev.stringValue === "444") ? f.ev.stringValue : "333", DN2 = 99999999, uts = Date.parse(d.updateTime) || Date.now();
                     RR.forEach(function (r) {
                         var k = code + ":" + r.n; if (cur.r[k]) return;
                         var j = -1; (r.rows || []).forEach(function (x, q) { if (x.u === me) j = q; }); if (j < 0) return;
@@ -802,7 +809,7 @@
         });
     }
     // Rekor tablosu (records/{uid}): ev yarışması kişisel rekorları, herkes okur (icerikler/rekorlar)
-    var REC_F = [["s333", "333", "s"], ["a5_333", "333", "a5"], ["a12_333", "333", "a12"], ["s222", "222", "s"], ["a5_222", "222", "a5"], ["a12_222", "222", "a12"]];
+    var REC_F = [["s333", "333", "s"], ["a5_333", "333", "a5"], ["a12_333", "333", "a12"], ["s222", "222", "s"], ["a5_222", "222", "a5"], ["a12_222", "222", "a12"], ["s444", "444", "s"], ["a5_444", "444", "a5"], ["a12_444", "444", "a12"]];
     // Yöneticinin sildiği rekor değerleri: "alan:ms" listesi (records/{uid}.xs), cihazda ra-rec-x
     function recXList() { var a = parse(lsGet("ra-rec-x")); return Array.isArray(a) ? a : []; }
     function recX(field, v) { return typeof v === "number" && recXList().indexOf(field + ":" + Math.round(v)) >= 0; }

@@ -247,6 +247,7 @@
         if (L.length > ri) return; // bu turda zaten gönderdi
         while (L.length < ri) L.push(DNF);
         L[ri] = ms;
+        if (ms > 0 && ms < DNF && window.raPracticed) window.raPracticed();
         var f = {}; f["l" + duel.me] = L.join(","); f["x" + duel.me] = "bitti"; duel.lastX = "bitti";
         d["l" + duel.me] = f["l" + duel.me]; // hemen göster
         clearTimeout(xT); xT = 0; xPending = null;

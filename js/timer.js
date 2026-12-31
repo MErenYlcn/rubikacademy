@@ -316,7 +316,7 @@
     }
     function commitSolve(r, prev, before) {
         var list = solves(); before = before || T.stats(list, set.statRows);
-        list.unshift(r); saveData();
+        list.unshift(r); saveData(); window.raPracticed && window.raPracticed();
         var after = T.stats(list, set.statRows), v = T.val(r);
         lastShown = fmtS(r);
         var pb = [];

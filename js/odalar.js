@@ -277,7 +277,7 @@
     function status(s) { if (s === lastStatus) return; lastStatus = s; writeMe(s); }
     function addSolve(r) {
         if (!room || !room.list) return;
-        room.list.push(r); lastStatus = "";
+        room.list.push(r); lastStatus = ""; if (r && r.pen !== "skip") window.raPracticed && window.raPracticed();
         if (room.doc) { var me = K.uid(); room.doc.M = room.doc.M || {}; room.doc.M[me] = myEntry(""); }
         render(); writeMe("");
     }

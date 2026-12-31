@@ -438,6 +438,63 @@ window.RA_PLAY = {
         (document.head || document.documentElement).appendChild(pk);
     } catch (e) {}
 })();
+// Günlük seri: sitede herhangi bir zamanlayıcıda / antrenörde / yarışmada çözüm bitince window.raPracticed() çağrılır.
+// activity-days-v1 = { "YYYY-MM-DD" (yerel gün): o gün yapılan çözüm sayısı } — hesaba senkronlanır (account.js).
+(function () {
+    var KEY = "activity-days-v1", RE = /^\d{4}-\d{2}-\d{2}$/;
+    function pad(x) { return (x < 10 ? "0" : "") + x; }
+    function dk(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+    function dn(k) { var p = k.split("-"); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); }
+    function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+    function info(o) {
+        o = o || load();
+        var d = new Date(), today = dk(d), cur = 0;
+        if (!o[today]) d.setDate(d.getDate() - 1);
+        while (o[dk(d)]) { cur++; d.setDate(d.getDate() - 1); }
+        var keys = Object.keys(o).filter(function (k) { return RE.test(k) && o[k]; }).sort(), best = 0, run = 0, prev = null;
+        keys.forEach(function (k) { var t = dn(k); run = prev != null && t === prev + 1 ? run + 1 : 1; if (run > best) best = run; prev = t; });
+        return { cur: cur, best: Math.max(best, cur), today: !!o[today], last: keys.length ? keys[keys.length - 1] : "", days: keys.length };
+    }
+    var TX = {
+        tr: ["🔥 Seri başladı! Yarın da çöz, serin büyüsün.", "🔥 {n} günlük seri!", "🔥 Giriş yaparsan günlük serin kaydedilir."],
+        en: ["🔥 Streak started! Solve again tomorrow to grow it.", "🔥 {n}-day streak!", "🔥 Sign in to keep your daily streak."],
+        de: ["🔥 Serie gestartet! Löse morgen wieder, damit sie wächst.", "🔥 {n} Tage in Folge!", "🔥 Melde dich an, um deine Serie zu speichern."],
+        ru: ["🔥 Серия началась! Собери завтра снова.", "🔥 Серия: {n} дн.!", "🔥 Войди, чтобы сохранить серию."],
+        ar: ["🔥 بدأت سلسلتك! حُلّ غدًا أيضًا لتكبر.", "🔥 سلسلة {n} أيام!", "🔥 سجّل الدخول لحفظ سلسلتك اليومية."],
+        fr: ["🔥 Série lancée ! Résous encore demain.", "🔥 Série de {n} jours !", "🔥 Connecte-toi pour garder ta série."]
+    };
+    function toast(msg) {
+        try {
+            var el = document.createElement("div");
+            el.className = "ra-streak-toast"; el.setAttribute("role", "status"); el.textContent = msg;
+            el.style.cssText = "position:fixed;left:50%;bottom:calc(" + (innerWidth <= 860 ? 104 : 22) + "px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:2147483000;background:#1f1b2e;color:#fff;font:800 15px/1.3 system-ui,sans-serif;padding:12px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center";
+            document.body.appendChild(el);
+            requestAnimationFrame(function () { el.style.opacity = "1"; el.style.transform = "translate(-50%,0)"; });
+            setTimeout(function () { el.style.opacity = "0"; setTimeout(function () { el.remove(); }, 300); }, 3600);
+        } catch (e) {}
+    }
+    function signed() { try { return localStorage.getItem("ra-auth-v1") === "1"; } catch (e) { return false; } }
+    window.raPracticed = function () {
+        try {
+            var lg = (localStorage.getItem("site-lang") || "tr"), tx = TX[lg] || TX.tr;
+            if (!signed()) {
+                var sk = "ra-streak-hint", t0 = dk(new Date());
+                if (sessionStorage.getItem(sk) !== t0) { sessionStorage.setItem(sk, t0); toast(tx[2]); }
+                return;
+            }
+            var o = load(), t = dk(new Date()), first = !o[t];
+            o[t] = (o[t] || 0) + 1;
+            var ks = Object.keys(o).sort(); while (ks.length > 400) delete o[ks.shift()];
+            localStorage.setItem(KEY, JSON.stringify(o));
+            if (first) {
+                var i = info(o);
+                toast(i.cur <= 1 ? tx[0] : tx[1].replace("{n}", i.cur));
+                try { window.dispatchEvent(new CustomEvent("ra-streak", { detail: i })); } catch (e) {}
+            }
+        } catch (e) {}
+    };
+    window.raStreak = { info: info, dayKey: dk, dayNum: dn };
+})();
 (function () {
     var PRIV = /^(algo-progress-|algo-set-|recog-|roadmap-|trainer-stats-v1$|daily-results-v1$|daily-sent-v1$|daily-name-v1$|custom-algs-v1$|timer-solves-v1$|smart-solves-v1$|vcube-times-v1$|activity-days-v1$|comp-stats-v1$|lessons-v1$|ra-profile-v1$|ra-last-page$|ra-sync-meta-v1$|ra-rec-(x|xc|pin|last)$)/;
     var ls; try { ls = window.localStorage; if (!ls) return; } catch (e) { return; }

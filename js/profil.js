@@ -48,9 +48,19 @@
     });
   }
 
+  // Seri, profil son güncellendiğinde kaydedilir: son çözüm günü dün ya da bugün değilse seri bitmiştir
+  function streakNow(sk) {
+    if (!sk || !sk.l || !window.raStreak) return (sk && sk.c) || 0;
+    var today = raStreak.dayNum(raStreak.dayKey(new Date()));
+    return today - raStreak.dayNum(sk.l) <= 1 ? (sk.c || 0) : 0;
+  }
+  function evNm(e) { return e === "222" ? "2x2" : e === "444" ? "4x4" : "3x3"; }
   function statTiles(st) {
     st = st || {};
-    var rows = [["Bilinen case", st.known || 0], ["Öğrenilen", st.learning || 0], ["Trainer çözüm", st.solves || 0], ["Günlük en iyi", fmt(st.best)], ["Günlük gün", st.daily || 0]];
+    var rows = [["Bilinen case", st.known || 0], ["Öğrenilen", st.learning || 0], ["Trainer çözüm", st.solves || 0]];
+    var sk = st.streak;
+    if (sk) rows.unshift(["🔥 Günlük seri", streakNow(sk)], ["En uzun seri", sk.b || 0]);
+    if (st.daily) rows.push(["Günlük en iyi", fmt(st.best)], ["Günlük gün", st.daily]);
     return '<div class="stat-tiles">' + rows.map(function (r) { return '<div class="stat-tile"><b>' + esc(r[1]) + "</b><span>" + r[0] + "</span></div>"; }).join("") + "</div>";
   }
   // Ev yarışması: odalar, turlar, şampiyonluk ve küp başına kişisel rekorlar (en iyi tekil, Ao5, Ao12)
@@ -59,7 +69,7 @@
     if (!c) return '<p class="p-note">Henüz ev yarışmasına katılmadı.</p>';
     var tiles = [["Oda", c.rooms || 0], ["Tur", c.rounds || 0], ["Final", c.finals || 0], ["🏆 Şampiyonluk", c.wins || 0]];
     var html = '<div class="stat-tiles">' + tiles.map(function (r) { return '<div class="stat-tile"><b>' + esc(r[1]) + "</b><span>" + r[0] + "</span></div>"; }).join("") + "</div>";
-    var evs = [["333", "3x3"], ["222", "2x2"]].filter(function (e) { return c.pb && c.pb[e[0]]; });
+    var evs = [["333", "3x3"], ["222", "2x2"], ["444", "4x4"]].filter(function (e) { return c.pb && c.pb[e[0]]; });
     if (evs.length) html += '<div class="p-pb">' + evs.map(function (e) {
       var pb = c.pb[e[0]];
       return '<div class="p-pb-row"><b>' + e[1] + '</b><span>Tekil <i dir="ltr">' + fmt(pb.s) + '</i></span><span>Ao5 <i dir="ltr">' + fmt(pb.a5) + '</i></span><span>Ao12 <i dir="ltr">' + fmt(pb.a12) + '</i></span></div>';
@@ -71,7 +81,7 @@
     var certs = groups.map(function (g) { var f = g.rounds.filter(function (e) { return e.f && !e.pd && e.rk >= 1 && e.rk <= 3; })[0]; return f ? { g: g, e: f } : null; }).filter(Boolean);
     html += '<h3 class="p-sub">🎓 ' + (isMe ? "Sertifikalarım" : "Sertifikalar") + '</h3>' + (certs.length ? '<div class="p-certs">' + certs.map(function (x) {
       var o = { name: myName || "", comp: x.g.nm || x.g.c, ev: x.e.ev, place: x.e.rk, a: x.e.a, n: x.e.n || 5, ts: x.e.ts };
-      return '<div class="p-cert p' + x.e.rk + '"><span class="p-cert-m">' + ["🥇", "🥈", "🥉"][x.e.rk - 1] + '</span><span class="p-cert-t"><b>' + esc(o.comp) + '</b><small>' + (x.e.ev === "222" ? "2x2" : "3x3") + ' finali · ' + x.e.rk + '. · Ao' + o.n + ' ' + fmt(o.a) + '</small></span>' +
+      return '<div class="p-cert p' + x.e.rk + '"><span class="p-cert-m">' + ["🥇", "🥈", "🥉"][x.e.rk - 1] + '</span><span class="p-cert-t"><b>' + esc(o.comp) + '</b><small>' + evNm(x.e.ev) + ' finali · ' + x.e.rk + '. · Ao' + o.n + ' ' + fmt(o.a) + '</small></span>' +
         (isMe && window.RACompShare ? '<button type="button" class="p-btn sm" data-cert="' + encodeURIComponent(JSON.stringify(o)) + '">İndir</button>' : '') + '</div>';
     }).join("") + '</div>' : '<p class="p-note">' + (isMe ? "Bir ev yarışmasının finalinde ilk 3'e girince sertifikan burada çıkar." : "Henüz final derecesi yok.") + '</p>');
     if (list.length) html += progressChart(list.filter(function (e) { return !e.pd; })) + '<h3 class="p-sub">Yarışma geçmişi</h3><div class="p-clist">' + groups.map(function (g) {
@@ -86,7 +96,7 @@
         return '<div class="p-rnd"><b>' + (e.f ? "Final" : "Tur " + e.r) + '</b><span>' + (e.rk ? e.rk + "." + (e.p ? "/" + e.p : "") : "-") + '</span><span>Ao' + (e.n || 5) + ' <i dir="ltr">' + fmt(e.a) + '</i></span>' + ts + '</div>';
       }).join("");
       var pend = g.rounds.some(function (e) { return e.pd; });
-      return '<div class="p-comp' + (fin && fin.rk === 1 && !pend ? " win" : "") + '"><div class="p-comp-h"><div class="p-c1"><b>' + esc(g.nm || g.c) + (pend ? ' <span class="p-pend" title="Yönetici süreleri kontrol edince rekorlara ve sertifikalara işlenir">⏳ Onay bekliyor</span>' : '') + '</b><small>' + esc(dt) + ' · ' + (g.ev === "222" ? "2x2" : "3x3") + ' · ' + g.rounds.length + ' tur</small></div>' +
+      return '<div class="p-comp' + (fin && fin.rk === 1 && !pend ? " win" : "") + '"><div class="p-comp-h"><div class="p-c1"><b>' + esc(g.nm || g.c) + (pend ? ' <span class="p-pend" title="Yönetici süreleri kontrol edince rekorlara ve sertifikalara işlenir">⏳ Onay bekliyor</span>' : '') + '</b><small>' + esc(dt) + ' · ' + evNm(g.ev) + ' · ' + g.rounds.length + ' tur</small></div>' +
         '<div class="p-comp-s">' + place + '<span>En iyi Ao <i dir="ltr">' + fmt(g.bestA) + '</i></span><span>Tekil <i dir="ltr">' + fmt(bestS) + '</i></span></div></div>' +
         '<details class="p-rnds"><summary>Turlar</summary>' + rounds + '</details></div>';
     }).join("") + "</div>";
@@ -105,7 +115,7 @@
   }
   // Gelişim grafiği: her turun ortalaması (eskiden yeniye); her küp türü kendi ölçeğinde ayrı grafik
   function progressChart(list) {
-    var html = ["333", "222"].map(function (ev, k) {
+    var html = ["333", "222", "444"].map(function (ev, k) {
       var pts = list.filter(function (e) { return (e.ev || "333") === ev && typeof e.a === "number" && e.ts; }).sort(function (a, b) { return a.ts - b.ts; });
       if (pts.length < 2) return "";
       var W = 640, H = 200, P = { l: 70, r: 14, t: 16, b: 30 };
@@ -119,7 +129,7 @@
       var dt = function (t) { return new Date(t).toLocaleDateString("tr-TR", { day: "numeric", month: "short" }); };
       var first = pts[0].a, last = pts[pts.length - 1].a, diff = first - last;
       var trend = Math.abs(diff) >= 50 ? (diff > 0 ? '<b class="up">▼ ' + fmt(diff) + ' hızlandın</b>' : '<b class="down">▲ ' + fmt(-diff) + ' yavaşladın</b>') : '<b>≈ aynı</b>';
-      return '<div class="p-chart"><div class="p-chart-h"><span class="s' + k + '">' + (ev === "222" ? "2x2" : "3x3") + ' tur ortalaması</span>' + trend + '</div><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (ev === "222" ? "2x2" : "3x3") + ' tur ortalamalarının zamanla değişimi">' + grid +
+      return '<div class="p-chart"><div class="p-chart-h"><span class="s' + k + '">' + evNm(ev) + ' tur ortalaması</span>' + trend + '</div><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + evNm(ev) + ' tur ortalamalarının zamanla değişimi">' + grid +
         '<path d="' + d + '" class="s' + k + '"/>' + dots +
         '<text x="' + P.l + '" y="' + (H - 6) + '">' + dt(pts[0].ts) + '</text><text x="' + (W - P.r) + '" y="' + (H - 6) + '" text-anchor="end">' + dt(pts[pts.length - 1].ts) + '</text></svg></div>';
     }).join("");

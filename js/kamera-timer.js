@@ -273,7 +273,7 @@
         cancelAnimationFrame(tickId);
         $("ktBig").textContent = fmt(ms);
         times.unshift({ t: ms, scr: scr, pen: "", d: Date.now(), ev: opts.ev });
-        saveTimes(); renderTimes();
+        saveTimes(); renderTimes(); window.raPracticed && window.raPracticed();
         newScramble();
     }
     function cancelSolve() {
