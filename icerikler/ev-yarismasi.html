@@ -661,17 +661,20 @@ html.c-stream #cJoinCard, html.c-stream .ra-ad, html.c-stream [class*="ra-ad"], 
 html.c-stream .ev-tabs, html.c-stream .ev-ph, html.c-stream .ev-pane[data-pane="r"], html.c-stream .ev-pane[data-pane="c"], html.c-stream #cMine, html.c-stream #cScrs, html.c-stream .c-strip,
 html.c-stream .c-mag-t, html.c-stream .c-mag-h, html.c-stream .c-mag-cube, html.c-stream .bg-glow { display: none !important; }
 html.c-stream #cRoom > :first-child { display: none !important; }
-html.c-stream #cRoom { position: fixed; inset: 0; z-index: 940; background: var(--background); display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) 16px 0; box-sizing: border-box; height: 52vh; overflow: hidden; }
+html.c-stream #cRoom { position: fixed; inset: 0; z-index: 940; background: var(--background); display: flex; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) 16px 0; box-sizing: border-box; height: 40vh; overflow: hidden; }
 html.c-stream .c-room { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 !important; max-width: none !important; margin: 0 !important; }
+html.c-stream .c-room, html.c-stream .ev-pane[data-pane="p"], html.c-stream .c-play { width: 100% !important; max-width: none !important; grid-template-columns: none !important; }
 html.c-stream .ev-pane[data-pane="p"] { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
-html.c-stream .c-scrcard { flex-shrink: 0; text-align: center; padding: 14px 18px !important; width: 100%; max-width: none !important; box-sizing: border-box; }
+html.c-stream .c-scrcard { flex-shrink: 0; text-align: center; padding: 10px 14px !important; width: 100%; max-width: none !important; box-sizing: border-box; }
 html.c-stream body nav.ra-tabbar, html.c-stream body #raTabbar { display: none !important; }
-html.c-stream .c-scrbig { font-size: clamp(22px, 3.4vw, 46px) !important; line-height: 1.35 !important; font-weight: 800; }
+html.c-stream .c-scrbig { font-size: clamp(15px, 2.1vw, 28px) !important; line-height: 1.4 !important; font-weight: 800; }
 html.c-stream .c-play { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
-html.c-stream .c-mag-box { padding: 10px 14px !important; }
-html.c-stream .c-now { font-size: clamp(15px, 1.8vw, 22px); text-align: center; }
-html.c-stream .c-bigt { display: flex; align-items: center; justify-content: center; position: fixed; left: 0; right: 0; bottom: 0; height: 48vh; z-index: 945; background: var(--background); border-top: 2px solid var(--border); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; }
-html.c-stream .c-bigt span { display: inline-block; font: 900 min(25vw, 38vh) "JetBrains Mono", ui-monospace, monospace; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--text); transition: color .15s; }
+html.c-stream .c-mag-box { padding: 6px 12px !important; }
+html.c-stream .c-mag-s { font-size: 12.5px !important; }
+html.c-stream .c-entry { max-width: 380px; width: 100%; margin: 0 auto; }
+html.c-stream .c-now { font-size: clamp(12px, 1.3vw, 15px); text-align: center; opacity: .8; }
+html.c-stream .c-bigt { display: flex; align-items: center; justify-content: center; position: fixed; left: 0; right: 0; bottom: 0; height: 60vh; z-index: 945; background: var(--background); border-top: 2px solid var(--border); padding: 0 8vw calc(56px + env(safe-area-inset-bottom)); box-sizing: border-box; overflow: hidden; }
+html.c-stream .c-bigt span { display: inline-block; font: 900 min(17vw, 34vh) "JetBrains Mono", ui-monospace, monospace; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--text); transition: color .15s; }
 html.c-stream .c-bigt.mir span { transform: scaleX(-1); }
 html.c-stream .c-bigt.wait span { color: var(--text-soft); opacity: .55; } html.c-stream .c-bigt.orange span { color: #ff8a1f; } html.c-stream .c-bigt.green span { color: #22c55e; } html.c-stream .c-bigt.done span { color: var(--ui-accent); }
 html.c-stream .c-strip { display: grid; grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(11, 13, 20, .94); color: #eef0f7; border-top: 2px solid rgba(162, 155, 254, .45); font-family: Inter, sans-serif; }
