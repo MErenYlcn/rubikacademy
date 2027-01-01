@@ -1548,6 +1548,8 @@
             m.onclick = function () { var on = !mirrorOn(); try { localStorage.setItem(MIR_KEY, on ? "1" : "0"); } catch (e) {} syncBig(); };
             document.body.appendChild(m);
         }
+        // yayın modunda sıralama tablosu gizli: son süreyi düzeltme düğmesi sol üstte
+        if (!$("cStrEdit") && document.querySelector(".c-play")) { var ed = document.createElement("button"); ed.type = "button"; ed.id = "cStrEdit"; ed.className = "btn sm c-str-edit"; ed.hidden = true; ed.textContent = "✏️ Son süreyi düzelt"; ed.onclick = function () { startEdit(); }; document.querySelector(".c-play").appendChild(ed); }
         if (!$("cStreamX")) { var x = document.createElement("button"); x.type = "button"; x.className = "c-strip-x"; x.id = "cStreamX"; x.textContent = "✕ Yayın modundan çık"; x.onclick = function () { setStream(false); }; document.body.appendChild(x); }
         return el;
     }
@@ -1559,6 +1561,7 @@
         if (src) { txt = src.textContent; var box = src.closest(".c-mag-box"); cls = box ? (box.className.match(/\b(white|orange|green|running|done|wait)\b/) || [""])[0] : ""; }
         else { var t = myTimes(), last = t.length ? t[t.length - 1] : null; txt = last == null ? "0.00" : fmt(last); cls = last == null ? "wait" : "done"; }
         if (v.textContent !== txt) v.textContent = txt;
+        var se = $("cStrEdit"); if (se) { var canEd = !!(comp && comp.doc && !comp.watch && comp.doc.st === "run" && myTimes().length && comp.editIdx == null && !cubeMode()); if (se.hidden === canEd) se.hidden = !canEd; }
         var rb = $("cRoom") && $("cRoom").getBoundingClientRect().bottom, tp = Math.round(rb || 0) + "px"; if (rb && el.style.top !== tp) el.style.top = tp; // süre: üst bölümün altındaki tüm alan
         var c = "c-bigt" + (cls ? " " + cls : "") + (mirrorOn() ? " mir" : "");
         if (el.className !== c) el.className = c;
