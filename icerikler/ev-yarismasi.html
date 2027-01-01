@@ -706,8 +706,9 @@ html.c-stream .c-play { min-height: 0; display: flex; flex-direction: column; ga
 html.c-stream .c-mag-box { padding: 6px 12px !important; }
 html.c-stream .c-mag-s { font-size: 12.5px !important; }
 html.c-stream .c-entry { max-width: 380px; width: 100%; margin: 0 auto; }
-.c-str-edit { display: none; }
-html.c-stream .c-str-edit:not([hidden]) { display: inline-flex; align-self: flex-start; font-size: 12.5px; padding: 6px 10px; }
+.c-str-edit[hidden] { display: none !important; }
+.c-str-edit { display: inline-flex; margin: 8px auto 0; font-size: 13px; padding: 6px 12px; }
+html.c-stream .c-str-edit { align-self: flex-start; margin: 4px 0 0; font-size: 12.5px; padding: 6px 10px; }
 html.c-stream .c-now { font-size: 12px; text-align: start; opacity: .8; margin: 0; }
 html.c-stream .c-bigt { display: flex; align-items: center; justify-content: center; position: fixed; left: 0; right: 0; top: 45vh; bottom: 0; z-index: 945; background: var(--background); border-top: 2px solid var(--border); padding: 0 8vw calc(56px + env(safe-area-inset-bottom)); box-sizing: border-box; overflow: hidden; border-top: 0; }
 html.c-stream .c-bigt span { display: inline-block; font: 900 min(17vw, 42vh) "JetBrains Mono", ui-monospace, monospace; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--text); transition: color .15s; }
@@ -1077,7 +1078,7 @@ html.ev-inroom:not(.c-stream) .ev-pane[data-pane="r"], html.ev-inroom:not(.c-str
 <script src="/js/report.js?v=20270141"></script>
 <script src="/js/hw-timer.js?v=20270141"></script>
 <script src="/js/karistirma.js?v=20270142"></script>
-<script src="/js/akilli-kup.js?v=20270101b"></script>
+<script src="/js/akilli-kup.js?v=20270101c"></script>
 <script src="/js/rekorlar.js?v=20261210a"></script>
 <script>
 /* Yarışma odası: tam ekran görünüm, sekmeler, menü ve okunmamış sohbet rozeti (yarışma mantığı akilli-kup.js'te) */

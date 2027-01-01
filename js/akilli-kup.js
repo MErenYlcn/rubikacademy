@@ -1527,6 +1527,14 @@
         var n = myTimes().length; if (!n || comp.doc.st !== "run") return;
         comp.editIdx = n - 1; $("cTypeIn").value = ""; renderComp(); setTimeout(function () { $("cTypeIn").focus(); }, 30);
     }
+    // Son süreyi düzelt: süre girişinin altında herkes için (tabloda ✏️ dar ekranda yoktu; yayın modunda tablo gizli)
+    function editBtn() {
+        var ed = $("cStrEdit"), host = document.querySelector(".c-entry");
+        if (!ed && host) { ed = document.createElement("button"); ed.type = "button"; ed.id = "cStrEdit"; ed.className = "btn sm c-str-edit"; ed.hidden = true; ed.textContent = "✏️ Son süreyi düzelt"; ed.onclick = function () { startEdit(); }; host.appendChild(ed); }
+        if (!ed) return;
+        var can = !!(comp && comp.doc && !comp.watch && comp.doc.st === "run" && myP() && eligible(comp.uid) && myTimes().length && comp.editIdx == null && !cubeMode());
+        if (ed.hidden === can) ed.hidden = !can;
+    }
     function typePreview() {
         var v = $("cTypeIn").value.trim(), e = $("cTypeErr");
         if (!v) { e.textContent = ""; return; }
@@ -1548,8 +1556,6 @@
             m.onclick = function () { var on = !mirrorOn(); try { localStorage.setItem(MIR_KEY, on ? "1" : "0"); } catch (e) {} syncBig(); };
             document.body.appendChild(m);
         }
-        // yayın modunda sıralama tablosu gizli: son süreyi düzeltme düğmesi sol üstte
-        if (!$("cStrEdit") && document.querySelector(".c-play")) { var ed = document.createElement("button"); ed.type = "button"; ed.id = "cStrEdit"; ed.className = "btn sm c-str-edit"; ed.hidden = true; ed.textContent = "✏️ Son süreyi düzelt"; ed.onclick = function () { startEdit(); }; document.querySelector(".c-play").appendChild(ed); }
         if (!$("cStreamX")) { var x = document.createElement("button"); x.type = "button"; x.className = "c-strip-x"; x.id = "cStreamX"; x.textContent = "✕ Yayın modundan çık"; x.onclick = function () { setStream(false); }; document.body.appendChild(x); }
         return el;
     }
@@ -1561,7 +1567,7 @@
         if (src) { txt = src.textContent; var box = src.closest(".c-mag-box"); cls = box ? (box.className.match(/\b(white|orange|green|running|done|wait)\b/) || [""])[0] : ""; }
         else { var t = myTimes(), last = t.length ? t[t.length - 1] : null; txt = last == null ? "0.00" : fmt(last); cls = last == null ? "wait" : "done"; }
         if (v.textContent !== txt) v.textContent = txt;
-        var se = $("cStrEdit"); if (se) { var canEd = !!(comp && comp.doc && !comp.watch && comp.doc.st === "run" && myTimes().length && comp.editIdx == null && !cubeMode()); if (se.hidden === canEd) se.hidden = !canEd; }
+        editBtn();
         var rb = $("cRoom") && $("cRoom").getBoundingClientRect().bottom, tp = Math.round(rb || 0) + "px"; if (rb && el.style.top !== tp) el.style.top = tp; // süre: üst bölümün altındaki tüm alan
         var c = "c-bigt" + (cls ? " " + cls : "") + (mirrorOn() ? " mir" : "");
         if (el.className !== c) el.className = c;
@@ -1980,6 +1986,7 @@
         };
         if ($("cGoNow")) $("cGoNow").onclick = function () { this.disabled = true; checkPrep(true); };
         var c = $("cEditCancel"); if (c) c.onclick = function () { comp.editIdx = null; renderComp(); };
+        editBtn();
         // üst: büyük karıştırma + görsel
         var sc = show >= 0 ? list[show] : "";
         $("cScrHead").textContent = head;
@@ -2077,7 +2084,8 @@
                         var x = r.t[i];
                         if (x == null) return '<span class="c-sv' + (i === cur ? " cur" : " fut") + '"><i>' + (i + 1) + '</i>' + (i === cur ? "…" : "–") + '</span>';
                         var sus = host && window.RACompShare ? (r.sus || (r.sus = RACompShare.suspect(r.t, d.ev)))[i] : null;
-                        return '<span class="c-sv' + (i === cur ? " cur" : "") + (x >= DNF ? " dnf" : bestOf[i] === x ? " best" : "") + (sus ? " sus" : "") + '"' + (sus ? ' title="' + esc(sus) + '"' : '') + '><i>' + (i + 1) + '</i>' + (sus ? "⚠️" : "") + fmt(x) + '</span>';
+                        var pen2 = me && !comp.watch && d.st === "run" && i === r.t.length - 1 && comp.editIdx == null && !cubeMode() ? '<button type="button" class="c-pen" data-edit="1" title="Son süreyi düzenle" aria-label="Son süreyi düzenle">✏️</button>' : "";
+                        return '<span class="c-sv' + (i === cur ? " cur" : "") + (x >= DNF ? " dnf" : bestOf[i] === x ? " best" : "") + (sus ? " sus" : "") + '"' + (sus ? ' title="' + esc(sus) + '"' : '') + '><i>' + (i + 1) + '</i>' + (sus ? "⚠️" : "") + fmt(x) + pen2 + '</span>';
                     }).join("");
                     return '<tr class="' + (me ? "me" : "") + '"><td class="c-rl">' + (r.a == null ? "–" : (ri + 1) + ".") + '</td>' +
                         '<td class="c-nm"><div class="c-nmw"><span class="c-cx">' + esc(r.n) + '</span>' + role + off + actCell + '</div><div class="c-svs" style="grid-template-columns:repeat(' + Math.min(sl.length, 6) + ',minmax(0,1fr))">' + chips + '</div></td>' +
