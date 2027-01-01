@@ -54,7 +54,7 @@
     var today = raStreak.dayNum(raStreak.dayKey(new Date()));
     return today - raStreak.dayNum(sk.l) <= 1 ? (sk.c || 0) : 0;
   }
-  function evNm(e) { return e === "222" ? "2x2" : e === "444" ? "4x4" : "3x3"; }
+  function evNm(e) { return e === "222" ? "2x2" : e === "444" ? "4x4" : e === "333oh" ? "3x3 OH" : "3x3"; }
   function statTiles(st) {
     st = st || {};
     var rows = [["Bilinen case", st.known || 0], ["Öğrenilen", st.learning || 0], ["Trainer çözüm", st.solves || 0]];
@@ -69,7 +69,7 @@
     if (!c) return '<p class="p-note">Henüz ev yarışmasına katılmadı.</p>';
     var tiles = [["Oda", c.rooms || 0], ["Tur", c.rounds || 0], ["Final", c.finals || 0], ["🏆 Şampiyonluk", c.wins || 0]];
     var html = '<div class="stat-tiles">' + tiles.map(function (r) { return '<div class="stat-tile"><b>' + esc(r[1]) + "</b><span>" + r[0] + "</span></div>"; }).join("") + "</div>";
-    var evs = [["333", "3x3"], ["222", "2x2"], ["444", "4x4"]].filter(function (e) { return c.pb && c.pb[e[0]]; });
+    var evs = [["333", "3x3"], ["222", "2x2"], ["444", "4x4"], ["333oh", "3x3 OH"]].filter(function (e) { return c.pb && c.pb[e[0]]; });
     if (evs.length) html += '<div class="p-pb">' + evs.map(function (e) {
       var pb = c.pb[e[0]];
       return '<div class="p-pb-row"><b>' + e[1] + '</b><span>Tekil <i dir="ltr">' + fmt(pb.s) + '</i></span><span>Ao5 <i dir="ltr">' + fmt(pb.a5) + '</i></span><span>Ao12 <i dir="ltr">' + fmt(pb.a12) + '</i></span></div>';
@@ -93,10 +93,10 @@
         : last && last.rk ? '<span class="p-place">Tur ' + last.r + ' · ' + last.rk + '.' + (last.p ? ' / ' + last.p : '') + '</span>' : '<span class="p-place">—</span>';
       var rounds = g.rounds.map(function (e) {
         var ts = Array.isArray(e.t) && e.t.length ? ' <span class="p-ctimes" dir="ltr">' + e.t.map(function (x) { return '<span class="' + (x < 0 ? "dnf" : x === e.s ? "pb" : "") + '">' + (x < 0 ? "DNF" : fmt(x)) + '</span>'; }).join("") + '</span>' : '';
-        return '<div class="p-rnd"><b>' + (e.f ? "Final" : "Tur " + e.r) + '</b><span>' + (e.rk ? e.rk + "." + (e.p ? "/" + e.p : "") : "-") + '</span><span>Ao' + (e.n || 5) + ' <i dir="ltr">' + fmt(e.a) + '</i></span>' + ts + '</div>';
+        return '<div class="p-rnd"><b>' + (g.evs.length > 1 ? evNm(e.ev) + " · " : "") + (e.f ? "Final" : "Tur " + (e.i || e.r)) + '</b><span>' + (e.rk ? e.rk + "." + (e.p ? "/" + e.p : "") : "-") + '</span><span>Ao' + (e.n || 5) + ' <i dir="ltr">' + fmt(e.a) + '</i></span>' + ts + '</div>';
       }).join("");
       var pend = g.rounds.some(function (e) { return e.pd; });
-      return '<div class="p-comp' + (fin && fin.rk === 1 && !pend ? " win" : "") + '"><div class="p-comp-h"><div class="p-c1"><b>' + esc(g.nm || g.c) + (pend ? ' <span class="p-pend" title="Yönetici süreleri kontrol edince rekorlara ve sertifikalara işlenir">⏳ Onay bekliyor</span>' : '') + '</b><small>' + esc(dt) + ' · ' + evNm(g.ev) + ' · ' + g.rounds.length + ' tur</small></div>' +
+      return '<div class="p-comp' + (fin && fin.rk === 1 && !pend ? " win" : "") + '"><div class="p-comp-h"><div class="p-c1"><b>' + esc(g.nm || g.c) + (pend ? ' <span class="p-pend" title="Yönetici süreleri kontrol edince rekorlara ve sertifikalara işlenir">⏳ Onay bekliyor</span>' : '') + '</b><small>' + esc(dt) + ' · ' + g.evs.map(evNm).join(" + ") + ' · ' + g.rounds.length + ' tur</small></div>' +
         '<div class="p-comp-s">' + place + '<span>En iyi Ao <i dir="ltr">' + fmt(g.bestA) + '</i></span><span>Tekil <i dir="ltr">' + fmt(bestS) + '</i></span></div></div>' +
         '<details class="p-rnds"><summary>Turlar</summary>' + rounds + '</details></div>';
     }).join("") + "</div>";
@@ -106,7 +106,8 @@
   function groupComps(list) {
     var by = {}, out = [];
     list.forEach(function (e) {
-      var g = by[e.c]; if (!g) { g = by[e.c] = { c: e.c, nm: e.nm, ev: e.ev, ts: 0, rounds: [], bestA: null }; out.push(g); }
+      var g = by[e.c]; if (!g) { g = by[e.c] = { c: e.c, nm: e.nm, ev: e.ev, evs: [], ts: 0, rounds: [], bestA: null }; out.push(g); }
+      if (g.evs.indexOf(e.ev || "333") < 0) g.evs.push(e.ev || "333");
       g.rounds.push(e); g.ts = Math.max(g.ts, e.ts || 0);
       if (typeof e.a === "number" && (g.bestA == null || e.a < g.bestA)) g.bestA = e.a;
     });
@@ -115,7 +116,7 @@
   }
   // Gelişim grafiği: her turun ortalaması (eskiden yeniye); her küp türü kendi ölçeğinde ayrı grafik
   function progressChart(list) {
-    var html = ["333", "222", "444"].map(function (ev, k) {
+    var html = ["333", "222", "444", "333oh"].map(function (ev, k) {
       var pts = list.filter(function (e) { return (e.ev || "333") === ev && typeof e.a === "number" && e.ts; }).sort(function (a, b) { return a.ts - b.ts; });
       if (pts.length < 2) return "";
       var W = 640, H = 200, P = { l: 70, r: 14, t: 16, b: 30 };

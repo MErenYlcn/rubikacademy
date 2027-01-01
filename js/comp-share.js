@@ -8,11 +8,12 @@
     if (window.RACompShare) return;
     var DNF = 99999999;
     function fmt(ms) { if (ms == null || isNaN(ms)) return "-"; if (ms >= DNF) return "DNF"; var s = ms / 1000; if (s < 60) return s.toFixed(2); var m = Math.floor(s / 60); return m + ":" + (s - m * 60).toFixed(2).padStart(5, "0"); }
-    function evName(e) { return e === "222" ? "2x2" : e === "444" ? "4x4" : "3x3"; }
+    function evName(e) { return e === "222" ? "2x2" : e === "444" ? "4x4" : e === "333oh" ? "3x3 OH" : "3x3"; }
+    function rLab(r) { return r.f ? "Final" : "Tur " + (r.i || r.n); }
     function rS(r) { return (r && r.s) || 5; }
     function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
     function shareTextR(d, r) {
-        return "🏠 " + d.name + " · " + (r.f ? "Final" : "Tur " + r.n) + " (" + evName(d.ev) + " Ao" + rS(r) + ")\n" + r.rows.map(function (x, i) {
+        return "🏠 " + d.name + " · " + rLab(r) + " (" + evName(r.e || d.ev) + " Ao" + rS(r) + ")\n" + r.rows.map(function (x, i) {
             return (i + 1) + ". " + x.n + " — " + (x.a == null ? "-" : fmt(x.a)) + "  (" + x.t.map(fmt).join(", ") + ")";
         }).join("\n") + "\nrubikacademy.fun/icerikler/ev-yarismasi";
     }
@@ -70,7 +71,7 @@
             x.textAlign = "left"; x.fillStyle = P.ink;
             x.fillText(fitText(x, d.name, W - 120, "900", 64, 40), 60, 220);
             x.font = "800 34px Inter, sans-serif"; x.fillStyle = P.acc;
-            x.fillText((r.f ? "FİNAL" : "Tur " + r.n) + " · " + evName(d.ev) + " · Ao" + rS(r) + " · " + r.rows.length + " yarışmacı", 60, 280);
+            x.fillText((r.f ? "FİNAL" : "Tur " + (r.i || r.n)) + " · " + evName(r.e || d.ev) + " · Ao" + rS(r) + " · " + r.rows.length + " yarışmacı", 60, 280);
             var aoW = 230;
             r.rows.forEach(function (row, i) {
                 var y = top + i * rowH, win = i === 0;
@@ -154,7 +155,7 @@
     function certInfo(d, r, i) {
         var row = r.rows[i]; if (!row) return null;
         var ok = (row.t || []).filter(function (t) { return t > 0 && t < DNF; });
-        return { name: row.n, comp: d.name, ev: d.ev, place: i + 1, a: row.a, b: ok.length ? Math.min.apply(null, ok) : null, n: rS(r), ts: d.ts ? Date.parse(d.ts) : Date.now() };
+        return { name: row.n, comp: d.name, ev: r.e || d.ev, place: i + 1, a: row.a, b: ok.length ? Math.min.apply(null, ok) : null, n: rS(r), ts: d.ts ? Date.parse(d.ts) : Date.now() };
     }
     function save(blob, name) {
         // Android uygulaması: WebView'de indirme yok → Android'in kaydet/paylaş menüsü
@@ -180,10 +181,10 @@
     }
     function downloadCert(o) { return certImage(o).then(function (b) { return save(b, certFile(o)); }); }
     // Şüpheli süre kontrolü (yalnız yöneticiye uyarı; süreyi değiştirmez)
-    //  - dünya rekoru seviyesinde süre: 3x3 < 4.00, 2x2 < 0.70, 4x4 < 16.00
+    //  - dünya rekoru seviyesinde süre: 3x3 < 4.00, 2x2 < 0.70, 4x4 < 16.00, 3x3 OH < 6.00
     //  - kişinin bu turdaki diğer (DNF olmayan) sürelerinin ortancasının yarısından hızlı (en az 3 süre daha varsa)
     function suspect(times, ev) {
-        var out = {}, lim = ev === "222" ? 700 : ev === "444" ? 16000 : 4000;
+        var out = {}, lim = ev === "222" ? 700 : ev === "444" ? 16000 : ev === "333oh" ? 6000 : 4000;
         var ok = (times || []).map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return o.x != null && o.x > 0 && o.x < DNF; });
         ok.forEach(function (o) {
             if (o.x < lim) { out[o.i] = "Dünya rekoru seviyesinde süre (" + fmt(o.x) + ")"; return; }
@@ -207,7 +208,7 @@
         var p = fn().catch(function () { delete memo[key]; return []; }); memo[key] = { t: Date.now(), p: p }; return p;
     }
     function fv(f, k) { var x = f[k]; return x == null ? null : x.integerValue != null ? +x.integerValue : x.stringValue != null ? x.stringValue : x.timestampValue != null ? x.timestampValue : null; }
-    // Rekor tablosu: kind "s" (tekil), "a5", "a12"; ev "333" | "222" | "444"
+    // Rekor tablosu: kind "s" (tekil), "a5", "a12"; ev "333" | "222" | "444" | "333oh"
     function records(ev, kind, n) {
         var f = kind === "s" ? "s" + ev : kind + "_" + ev;
         return cached("rec:" + f + ":" + (n || 10), function () {
@@ -229,7 +230,7 @@
             return l.filter(function (o) { return o.fin && o.st === "end" && (o.ok === 1 || (o.ok !== -1 && (o.created || 0) < Date.UTC(2026, 10, 12, 8, 0))); }).map(function (o) {
                 var R = []; try { R = JSON.parse(o.R || "[]"); } catch (e) {}
                 var fin = R.filter(function (r) { return r.f; }).pop() || R[R.length - 1]; if (!fin || !fin.rows || !fin.rows.length) return null;
-                return { code: o.code, comp: o.name, ev: o.ev, name: fin.rows[0].n, uid: fin.rows[0].u, a: fin.rows[0].a, n: rS(fin), ts: o.up, rows: fin.rows.length };
+                return { code: o.code, comp: o.name, ev: fin.e || o.ev, name: fin.rows[0].n, uid: fin.rows[0].u, a: fin.rows[0].a, n: rS(fin), ts: o.up, rows: fin.rows.length };
             }).filter(Boolean).slice(0, n || 6);
         });
     }
@@ -244,16 +245,16 @@
             if (nm !== String(name || "Cuber")) nm += "…";
             x.fillText(nm, W / 2, 330);
             x.fillStyle = P.soft; x.font = "700 34px Inter, sans-serif"; x.fillText("Ev yarışması kişisel rekorları", W / 2, 392);
-            var EVS = [["333", "3x3", P.acc], ["222", "2x2", "#0E9456"], ["444", "4x4", "#D9570B"]].filter(function (e) { return pb && pb[e[0]]; });
-            // 3 küp varsa kartlar sıkışır (hikâye boyutuna sığsın)
-            var three = EVS.length > 2, ch = three ? 410 : 560, step = three ? 440 : 620, top0 = three ? 30 : 44, row0 = three ? 180 : 220, rowG = three ? 95 : 120;
-            var y = three ? 450 : 480;
+            var EVS = [["333", "3x3", P.acc], ["222", "2x2", "#0E9456"], ["444", "4x4", "#D9570B"], ["333oh", "3x3 OH", "#7C3AED"]].filter(function (e) { return pb && pb[e[0]]; });
+            // 3-4 küp varsa kartlar sıkışır (hikâye boyutuna sığsın)
+            var four = EVS.length > 3, three = EVS.length > 2, ch = four ? 318 : three ? 410 : 560, step = four ? 338 : three ? 440 : 620, top0 = four ? 22 : three ? 30 : 44, row0 = four ? 140 : three ? 180 : 220, rowG = four ? 70 : three ? 95 : 120;
+            var y = four ? 440 : three ? 450 : 480;
             EVS.forEach(function (e) {
                 var p = pb[e[0]];
                 x.save(); x.shadowColor = "rgba(22,21,26,.08)"; x.shadowBlur = 30; x.shadowOffsetY = 8;
                 x.fillStyle = P.card; roundRect(x, 80, y, W - 160, ch, 40); x.fill(); x.restore();
                 x.strokeStyle = P.line; x.lineWidth = 2; x.stroke();
-                x.fillStyle = e[2]; roundRect(x, W / 2 - 90, y + top0, 180, 76, 38); x.fill();
+                x.fillStyle = e[2]; roundRect(x, W / 2 - 120, y + top0, 240, 76, 38); x.fill();
                 x.fillStyle = "#fff"; x.font = "900 48px Inter, sans-serif"; x.fillText(e[1], W / 2, y + top0 + 55);
                 [["Tekil", p.s], ["Ao5", p.a5], ["Ao12", p.a12]].forEach(function (r, i) {
                     var yy = y + row0 + i * rowG;

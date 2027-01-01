@@ -796,9 +796,9 @@
         var rounds = R.map(function (r, ri) {
             var acts = window.RACompShare && (r.rows || []).length && !edit ? '<span class="cp-acts"><button class="a-btn sm" data-rimg="' + esc(o.code) + '|' + ri + '" title="Sonuç görselini indir">🖼️</button><button class="a-btn sm" data-rtxt="' + esc(o.code) + '|' + ri + '" title="Sonuç metnini kopyala">📝</button>' +
                 (r.f && st === "ok" ? (r.rows || []).slice(0, 3).map(function (x, i) { return '<button class="a-btn sm" data-rcert="' + esc(o.code) + '|' + ri + '|' + i + '" title="Sertifika: ' + esc(x.n) + '">🎓' + (i + 1) + '</button>'; }).join("") : '') + '</span>' : '';
-            return '<div class="cp-round"><div class="cp-rh"><b>' + (r.f ? "🏆 Final" : "Tur " + r.n) + '</b><small>' + (r.rows || []).length + ' kişi · Ao' + (r.s || 5) + '</small>' + acts + '</div>' +
+            return '<div class="cp-round"><div class="cp-rh"><b>' + (r.e ? evLbl(r.e) + " · " : "") + (r.f ? "🏆 Final" : "Tur " + (r.i || r.n)) + '</b><small>' + (r.rows || []).length + ' kişi · Ao' + (r.s || 5) + '</small>' + acts + '</div>' +
                 '<table class="cp-t"><tbody>' + (r.rows || []).map(function (x, i) {
-                    var sus = window.RACompShare ? RACompShare.suspect(x.t, o.ev) : {}, sk = Object.keys(sus);
+                    var sus = window.RACompShare ? RACompShare.suspect(x.t, r.e || o.ev) : {}, sk = Object.keys(sus);
                     var tl = (x.t || []).map(function (t, k) {
                         var cls = (sus[k] ? "s" : "") + (x._ed && x._ed[k] ? " e" : "");
                         return edit ? '<button class="cp-tm ' + cls + '" data-ed="' + esc(o.code) + '|' + ri + '|' + esc(x.u) + '|' + k + '" title="' + esc(sus[k] || "Düzelt / DNF") + '">' + tFmt(t) + '</button>' : '<span class="' + cls + '">' + tFmt(t) + '</span>';
@@ -819,8 +819,8 @@
                 (nOk < P.length ? '<button class="a-btn sm" data-chkall="' + esc(o.code) + '">Hepsini doğru say</button>' : '') + '</div><div class="cv-list">' + P.map(function (p) {
                 var any = false, lines = R.map(function (r, ri) {
                     var j = -1; (r.rows || []).forEach(function (x, q) { if (x.u === p.u) j = q; }); if (j < 0) return "";
-                    var x = r.rows[j], sus = window.RACompShare ? RACompShare.suspect(x.t, o.ev) : {}; if (Object.keys(sus).length) any = true;
-                    return '<div class="cv-r"><span class="cv-rn">' + (r.f ? "Final" : "Tur " + r.n) + '</span><span class="cv-rk">' + (["🥇", "🥈", "🥉"][j] || (j + 1) + ".") + '</span><span class="cv-ts">' + (x.t || []).map(function (t, k) {
+                    var x = r.rows[j], sus = window.RACompShare ? RACompShare.suspect(x.t, r.e || o.ev) : {}; if (Object.keys(sus).length) any = true;
+                    return '<div class="cv-r"><span class="cv-rn">' + (r.e ? evLbl(r.e) + " · " : "") + (r.f ? "Final" : "Tur " + (r.i || r.n)) + '</span><span class="cv-rk">' + (["🥇", "🥈", "🥉"][j] || (j + 1) + ".") + '</span><span class="cv-ts">' + (x.t || []).map(function (t, k) {
                         return '<button class="cp-tm ' + (sus[k] ? "s" : "") + (x._ed && x._ed[k] ? " e" : "") + '" data-ed="' + esc(o.code) + '|' + ri + '|' + esc(p.u) + '|' + k + '" title="' + esc(sus[k] || "Düzelt / DNF") + '">' + tFmt(t) + '</button>';
                     }).join("") + '</span><span class="cv-a">Ao' + (r.s || 5) + ' <b>' + (x.a == null ? "—" : tFmt(x.a)) + '</b></span></div>';
                 }).join("");
@@ -1559,9 +1559,10 @@
     }
 
     /* ---------- rekor tablosu yönetimi: şüpheli dereceler ---------- */
-    var REC_LIM = { s333: 4000, a5_333: 5500, a12_333: 6000, s222: 600, a5_222: 1000, a12_222: 1200, s444: 16000, a5_444: 20000, a12_444: 21000 };
-    var REC_LBL = { s333: "3x3 tekil", a5_333: "3x3 Ao5", a12_333: "3x3 Ao12", s222: "2x2 tekil", a5_222: "2x2 Ao5", a12_222: "2x2 Ao12", s444: "4x4 tekil", a5_444: "4x4 Ao5", a12_444: "4x4 Ao12" };
-    function evLbl(e) { return e === "222" ? "2x2" : e === "444" ? "4x4" : "3x3"; }
+    var REC_LIM = { s333: 4000, a5_333: 5500, a12_333: 6000, s222: 600, a5_222: 1000, a12_222: 1200, s444: 16000, a5_444: 20000, a12_444: 21000, s333oh: 6000, a5_333oh: 8000, a12_333oh: 9000 };
+    var REC_LBL = { s333: "3x3 tekil", a5_333: "3x3 Ao5", a12_333: "3x3 Ao12", s222: "2x2 tekil", a5_222: "2x2 Ao5", a12_222: "2x2 Ao12", s444: "4x4 tekil", a5_444: "4x4 Ao5", a12_444: "4x4 Ao12", s333oh: "3x3 OH tekil", a5_333oh: "3x3 OH Ao5", a12_333oh: "3x3 OH Ao12" };
+    var EVK = ["333", "222", "444", "333oh"];
+    function evLbl(e) { return e === "222" ? "2x2" : e === "444" ? "4x4" : e === "333oh" ? "3x3 OH" : "3x3"; }
     /* Rekor düzenleyici: kişinin onaylı yarışmalarındaki bütün sonuçları aday olarak listelenir.
        pin  = "alan:ms" (elle seçilen rekor; 0 = rekor yok) · xc = sayılmayan yarışmalar ("KOD,KOD")
        Kişinin sitesi bunları okuyup rekorlarını ve profil istatistiklerini buna göre yazar (account.js). */
@@ -1572,7 +1573,7 @@
             return docs.map(function (d) {
                 var f = d.fields || {}, R = []; try { R = JSON.parse(aval(f.R) || "[]") || []; } catch (e) {}
                 var ok = aval(f.ok), created = Date.parse(d.createTime) || 0;
-                return { code: d.name.split("/").pop(), name: aval(f.name) || "Ev yarışması", ev: aval(f.ev) === "222" || aval(f.ev) === "444" ? aval(f.ev) : "333", R: R, ts: Date.parse(d.updateTime) || 0,
+                return { code: d.name.split("/").pop(), name: aval(f.name) || "Ev yarışması", ev: EVK.indexOf(aval(f.ev)) >= 0 ? aval(f.ev) : "333", plan: aval(f.plan) || "", R: R, ts: Date.parse(d.updateTime) || 0,
                     counted: ok === 1 || (ok !== -1 && ok == null && created < COMP_OK_FROM) };
             }).filter(function (c) { return c.counted && c.R.length; });
         }, function (e) { _recComps = null; throw e; }));
@@ -1582,9 +1583,10 @@
         comps.forEach(function (c) {
             c.R.forEach(function (r) {
                 var row = (r.rows || []).filter(function (x) { return x.u === uid; })[0]; if (!row) return;
-                var lbl = (r.f ? "Final" : "Tur " + r.n), ok = (row.t || []).filter(function (t) { return t > 0 && t < DN; });
-                if (ok.length) out.push({ c: c, f: "s" + c.ev, v: Math.round(Math.min.apply(null, ok)), l: lbl });
-                if (row.a != null && row.a > 0 && row.a < DN) out.push({ c: c, f: ((r.s || 5) === 12 ? "a12_" : "a5_") + c.ev, v: Math.round(row.a), l: lbl });
+                // programlı yarışmada her turun kendi etkinliği var (r.e)
+                var rev = EVK.indexOf(r.e) >= 0 ? r.e : c.ev, lbl = (r.e ? evLbl(r.e) + " · " : "") + (r.f ? "Final" : "Tur " + (r.i || r.n)), ok = (row.t || []).filter(function (t) { return t > 0 && t < DN; });
+                if (ok.length) out.push({ c: c, f: "s" + rev, v: Math.round(Math.min.apply(null, ok)), l: lbl });
+                if (row.a != null && row.a > 0 && row.a < DN) out.push({ c: c, f: ((r.s || 5) === 12 ? "a12_" : "a5_") + rev, v: Math.round(row.a), l: lbl });
             });
         });
         return out;
@@ -1646,7 +1648,7 @@
                 var f = x.document.fields || {}, o = { uid: x.document.name.split("/").pop(), name: gv(f, "name") || "?", xs: gv(f, "xs") || "", flags: [], pins: {}, xc: String(gv(f, "xc") || "").split(",").filter(Boolean) };
                 String(gv(f, "pin") || "").split(",").forEach(function (p) { var q = p.split(":"); if (q.length === 2) o.pins[q[0]] = +q[1] || 0; });
                 Object.keys(REC_LIM).forEach(function (k) { o[k] = +gv(f, k) || 0; if (o[k] && o[k] < REC_LIM[k]) o.flags.push(REC_LBL[k] + " çok hızlı"); });
-                [["333", "s333", "a5_333"], ["222", "s222", "a5_222"], ["444", "s444", "a5_444"]].forEach(function (e) { if (o[e[2]] && o[e[1]] && o[e[2]] < o[e[1]]) o.flags.push(e[0] + " Ao5 tekilden hızlı"); });
+                [["333", "s333", "a5_333"], ["222", "s222", "a5_222"], ["444", "s444", "a5_444"], ["333oh", "s333oh", "a5_333oh"]].forEach(function (e) { if (o[e[2]] && o[e[1]] && o[e[2]] < o[e[1]]) o.flags.push(e[0] + " Ao5 tekilden hızlı"); });
                 return o;
             });
             var onlyBad = $id("aRecBad") && $id("aRecBad").checked;
@@ -1661,7 +1663,8 @@
                 var vals = '<div class="rec-g"><i></i><i>Tekil</i><i>Ao5</i><i>Ao12</i>' +
                     '<b>3x3</b>' + cell("s333") + cell("a5_333") + cell("a12_333") +
                     '<b>2x2</b>' + cell("s222") + cell("a5_222") + cell("a12_222") +
-                    '<b>4x4</b>' + cell("s444") + cell("a5_444") + cell("a12_444") + '</div>';
+                    '<b>4x4</b>' + cell("s444") + cell("a5_444") + cell("a12_444") +
+                    '<b>OH</b>' + cell("s333oh") + cell("a5_333oh") + cell("a12_333oh") + '</div>';
                 return '<div class="a-row2" data-ru="' + esc(o.uid) + '"><div style="min-width:0;flex:1"><b>' + esc(o.name) + '</b>' + (o.flags.length ? ' <span class="pill l">⚠ ' + esc(o.flags.join(", ")) + '</span>' : '') + (o.xc.length ? ' <span class="pill">' + o.xc.length + ' yarışma sayılmıyor</span>' : '') + vals + '<div class="rec-ed" hidden></div></div>' +
                     '<button class="a-btn sm" data-red="' + esc(o.uid) + '" title="Rekor seç / yarışma sayma">✏️</button><a class="a-btn sm" href="/icerikler/profil?u=' + encodeURIComponent(o.uid) + '" target="_blank" rel="noopener">👤</a></div>';
             }).join("");
