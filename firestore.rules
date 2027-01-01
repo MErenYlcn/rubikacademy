@@ -172,7 +172,7 @@ service cloud.firestore {
               && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role in ['organizator', 'gelistirici'])
           || hasPerm('oda'));
       }
-      function ck() { return ['host', 'hName', 'name', 'cap', 'ev', 'round', 'fin', 'st', 'scr', 'adv', 'R', 'ts', 'mods', 'ban', 'pa', 'ok', 'okBy', 'okTs', 'okNote']; }
+      function ck() { return ['host', 'hName', 'name', 'cap', 'ev', 'plan', 'round', 'fin', 'st', 'scr', 'adv', 'R', 'ts', 'mods', 'ban', 'pa', 'ok', 'okBy', 'okTs', 'okNote']; }
       // Onay (double check): ok = 1 onaylandı, -1 reddedildi; yalnız admin yazar. Onay/ret verilmiş odanın sonuçları (R) da yalnız admin'ce değişir.
       function okSafe() {
         return isAdmin() || (!chgC().hasAny(['ok', 'okBy', 'okTs', 'okNote']) && !(('ok' in resource.data) && chgC().hasAny(['R'])));
@@ -186,7 +186,8 @@ service cloud.firestore {
         && !('ok' in request.resource.data) && !('okBy' in request.resource.data) && !('okTs' in request.resource.data) && !('okNote' in request.resource.data)
         && request.resource.data.host == request.auth.uid
         && request.resource.data.cap is int && request.resource.data.cap >= 8 && request.resource.data.cap <= 24
-        && request.resource.data.ev in ['333', '222', '444']
+        && request.resource.data.ev in ['333', '222', '444', '333oh']
+        && (!('plan' in request.resource.data) || (request.resource.data.plan is string && request.resource.data.plan.size() <= 200))
         && request.resource.data.name is string && request.resource.data.name.size() <= 40;
       // Sahip/admin her şeyi değiştirir (devretme ve moderatör atama dahil); moderatör yalnız tur alanlarını
       allow update: if request.auth != null
@@ -397,19 +398,19 @@ service cloud.firestore {
       // xs: yöneticinin sildiği değerler ("alan:ms" virgüllü). Sahibi xs'i değiştiremez; cihazı bu değerleri bir daha rekor yazmaz.
       // pin: yöneticinin sabitlediği rekorlar ("alan:ms", 0 = rekor yok); xc: sayılmayan yarışmalar ("KOD,KOD"). Sahibi bunları değiştiremez.
       allow create, update: if request.auth != null && request.auth.uid == uid && !suspended(uid)
-        && request.resource.data.keys().hasOnly(['name', 's333', 'a5_333', 'a12_333', 's222', 'a5_222', 'a12_222', 's444', 'a5_444', 'a12_444', 'n', 'w', 'ts', 'xs', 'pin', 'xc'])
+        && request.resource.data.keys().hasOnly(['name', 's333', 'a5_333', 'a12_333', 's222', 'a5_222', 'a12_222', 's444', 'a5_444', 'a12_444', 's333oh', 'a5_333oh', 'a12_333oh', 'n', 'w', 'ts', 'xs', 'pin', 'xc'])
         && request.resource.data.get('xs', '') == (resource == null ? '' : resource.data.get('xs', ''))
         && request.resource.data.get('pin', '') == (resource == null ? '' : resource.data.get('pin', ''))
         && request.resource.data.get('xc', '') == (resource == null ? '' : resource.data.get('xc', ''))
         && request.resource.data.name is string && request.resource.data.name.size() <= 24
         && okT('s333') && okT('a5_333') && okT('a12_333') && okT('s222') && okT('a5_222') && okT('a12_222')
         // 4x4 alanları isteğe bağlı (eski sürüm uygulamalar bunları göndermez)
-        && okT4('s444') && okT4('a5_444') && okT4('a12_444')
+        && okT4('s444') && okT4('a5_444') && okT4('a12_444') && okT4('s333oh') && okT4('a5_333oh') && okT4('a12_333oh')
         && request.resource.data.n is int && request.resource.data.w is int
         && request.resource.data.ts is timestamp;
       // Yönetici rekor değerlerini, sabitlenen rekorları (pin) ve sayılmayan yarışmaları (xc) değiştirir
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s333', 'a5_333', 'a12_333', 's222', 'a5_222', 'a12_222', 's444', 'a5_444', 'a12_444', 'xs', 'pin', 'xc'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s333', 'a5_333', 'a12_333', 's222', 'a5_222', 'a12_222', 's444', 'a5_444', 'a12_444', 's333oh', 'a5_333oh', 'a12_333oh', 'xs', 'pin', 'xc'])
         && request.resource.data.get('xs', '') is string && request.resource.data.get('xs', '').size() <= 3000
         && request.resource.data.get('pin', '') is string && request.resource.data.get('pin', '').size() <= 300
         && request.resource.data.get('xc', '') is string && request.resource.data.get('xc', '').size() <= 1500;

@@ -70,6 +70,7 @@
     }
     // WCA resmi karıştırması (rastgele durum, js/karistirma.js); worker yoksa / 15 sn'de gelmezse eski üretici
     function officialScr(ev) {
+        if (ev === "333oh") ev = "333";
         var fb = function () { return ev === "222" ? genScramble222() : ev === "444" ? genScramble444() : genScramble(); };
         if (!(window.Karistirma && Karistirma.ok(ev))) return Promise.resolve(fb());
         return Promise.race([Karistirma.next(ev), new Promise(function (r) { setTimeout(r, 15000); })]).then(function (x) { return x || fb(); }, fb);
@@ -740,9 +741,36 @@
         var n = myTimes().length;
         return n < NS() && n <= syncInfo().min;
     }
-    function evKey(e) { return e === "222" || e === "444" ? e : "333"; }
-    function evName(e) { return e === "222" ? "2x2" : e === "444" ? "4x4" : "3x3"; }
-    function roundLabel(d) { return (d.fin ? "🏆 Final" : "Tur " + (d.round || 1)) + (comp && d === comp.doc && NS() === 12 ? " · Ao12" : ""); }
+    var EVS = ["333", "222", "444", "333oh"];
+    function evKey(e) { return EVS.indexOf(e) >= 0 ? e : "333"; }
+    function evName(e) { return e === "222" ? "2x2" : e === "444" ? "4x4" : e === "333oh" ? "3x3 OH" : "3x3"; }
+    /* PROGRAM (çok etkinlikli yarışma): d.plan = "333:2,333oh:1,444:2" → sırayla etkinlik ve tur sayısı.
+       Her turda d.ev o turun etkinliğine geçer; her etkinliğin son turu o etkinliğin finalidir (R kaydında f:1, e: etkinlik, i: etkinlikteki tur no).
+       d.fin yalnız programın son turunda 1 olur (o tur bitince yarışma biter). plan yoksa eski tek etkinlikli akış. */
+    function parsePlan(d) {
+        if (!d || !d.plan) return null;
+        var p = String(d.plan).split(",").filter(Boolean).map(function (x) { var q = x.split(":"); return { e: evKey(q[0]), n: Math.max(1, Math.min(4, +q[1] || 1)) }; });
+        return p.length ? p : null;
+    }
+    function planTotal(p) { return p ? p.reduce(function (a, x) { return a + x.n; }, 0) : 0; }
+    // k. tur (1'den): { e, i (etkinlikteki tur), n (etkinliğin tur sayısı), last (programın son turu) }
+    function planAt(p, k) {
+        var c = 0;
+        for (var j = 0; j < p.length; j++) { if (k <= c + p[j].n) return { e: p[j].e, i: k - c, n: p[j].n, j: j, last: k === planTotal(p) }; c += p[j].n; }
+        return null;
+    }
+    // Program şeridi: biten turlar soluk, şu anki vurgulu
+    function planPills(p, d) {
+        var k = 0, cur = d.st === "lobby" ? 0 : (d.round || 0), out = [];
+        p.forEach(function (x) { for (var i = 1; i <= x.n; i++) { k++; out.push('<span class="' + (k < cur || (k === cur && d.st === "end") ? "done" : k === cur ? "cur" : "") + (i === x.n ? " f" : "") + '">' + evName(x.e) + ' · ' + (i === x.n ? "Final" : "Tur " + i) + '</span>'); } });
+        return out.join('<i>›</i>');
+    }
+    function rLabel(r) { return (r.e ? evName(r.e) + " · " : "") + (r.f ? "Final" : "Tur " + (r.i || r.n)); }
+    function roundLabel(d) {
+        var p = parsePlan(d), x = p && planAt(p, d.round || 1), ao = comp && d === comp.doc && NS() === 12 ? " · Ao12" : "";
+        if (x) return (x.i === x.n ? "🏆 Final" : "Tur " + x.i + "/" + x.n) + ao;
+        return (d.fin ? "🏆 Final" : "Tur " + (d.round || 1)) + ao;
+    }
     function slotsArr() { var a = []; for (var i = 0; i < NS(); i++) a.push(i); return a; }
     function compHint() {
         var d = comp.doc || {};
@@ -864,18 +892,46 @@
             });
         });
     }
+    var planRows = [{ e: "333", n: 2 }];
+    function renderPlan() {
+        var box = $("cPlan"); if (!box) return;
+        var tot = planTotal(planRows);
+        box.innerHTML = planRows.map(function (r, i) {
+            return '<div class="c-pr" data-i="' + i + '"><span class="c-pr-n">' + (i + 1) + '</span><div class="c-pr-ev" role="radiogroup" aria-label="Etkinlik">' +
+                EVS.map(function (e) { return '<button type="button" data-e="' + e + '" class="' + (r.e === e ? "on" : "") + '" aria-pressed="' + (r.e === e) + '">' + evName(e) + '</button>'; }).join("") + '</div>' +
+                '<div class="c-pr-r"><button type="button" data-d="-1" aria-label="Tur azalt"' + (r.n <= 1 ? " disabled" : "") + '>−</button><b>' + r.n + ' tur</b><button type="button" data-d="1" aria-label="Tur artır"' + (r.n >= 4 || tot >= 12 ? " disabled" : "") + '>+</button></div>' +
+                '<button type="button" class="c-pr-x" aria-label="Etkinliği kaldır"' + (planRows.length <= 1 ? " disabled" : "") + '>✕</button></div>';
+        }).join("") + '<button type="button" class="c-plan-add" id="cPlanAdd"' + (planRows.length >= 6 || tot >= 12 ? " disabled" : "") + '>＋ Etkinlik ekle</button>';
+        var tl = [], k = 0;
+        planRows.forEach(function (r) { for (var i = 1; i <= r.n; i++) { k++; tl.push('<span' + (i === r.n ? ' class="f"' : '') + '>' + evName(r.e) + ' · ' + (i === r.n ? "🏆 Final" : "Tur " + i) + '</span>'); } });
+        if ($("cPlanTl")) $("cPlanTl").innerHTML = tl.join('<i>→</i>') + ' <i>(' + k + ' tur)</i>';
+    }
+    function bindPlan() {
+        var box = $("cPlan"); if (!box || box.raB) return; box.raB = 1;
+        box.addEventListener("click", function (e) {
+            var b = e.target.closest("button"); if (!b || b.disabled) return;
+            if (b.id === "cPlanAdd") { var last = planRows[planRows.length - 1]; planRows.push({ e: EVS.filter(function (x) { return !planRows.some(function (r) { return r.e === x; }); })[0] || last.e, n: 1 }); renderPlan(); return; }
+            var row = b.closest(".c-pr"); if (!row) return; var r = planRows[+row.getAttribute("data-i")];
+            if (b.hasAttribute("data-e")) r.e = b.getAttribute("data-e");
+            else if (b.hasAttribute("data-d")) r.n = Math.max(1, Math.min(4, r.n + +b.getAttribute("data-d")));
+            else if (b.classList.contains("c-pr-x")) planRows.splice(+row.getAttribute("data-i"), 1);
+            renderPlan();
+        });
+        renderPlan();
+    }
     function createCompNow() {
             var c = code5(), u = Account.user(), cap = Math.max(8, Math.min(24, Math.round(+($("cCapN") && $("cCapN").value) || +($("cCapR") && $("cCapR").value) || 8)));
-            var evc = evKey((document.querySelector('input[name="cEv"]:checked') || {}).value);
+            var pl = planRows.length ? planRows : [{ e: "333", n: 1 }], evc = pl[0].e;
             var name = ($("cName").value || "").trim().slice(0, 40) || (myName() + " ev yarışması");
-            var f = { host: u.uid, hName: myName(), name: name, cap: cap, ev: evc, round: 0, fin: 0, st: "lobby", scr: "", adv: "", R: "[]", mods: "" };
+            var f = { host: u.uid, hName: myName(), name: name, cap: cap, ev: evc, round: 0, fin: 0, st: "lobby", scr: "", adv: "", R: "[]", mods: "", plan: pl.map(function (x) { return x.e + ":" + x.n; }).join(",") };
+            var evTxt = pl.map(function (x) { return evName(x.e); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(" + ");
             cMsg("Oluşturuluyor…");
             api("/comps?documentId=" + c, { method: "POST", body: JSON.stringify({ fields: cBody(f) }) }).then(function (r) {
                 if (!r.ok) throw new Error(r.status);
                 // Yeni yarışma duyurusu: sitedeki herkese site içi bildirim (5 dk içinde), bildirim abonelerine telefon bildirimi.
                 // Kurallar yarışma başına tek duyuruya ve yalnız oda sahibine izin verir (belge adı comp-KOD).
                 api("/broadcasts?documentId=comp-" + c, { method: "POST", body: JSON.stringify({ fields: {
-                    text: { stringValue: ("🏠 Yeni ev yarışması: " + name + " (" + evName(evc) + "). Katılmak için Ev Yarışması sayfasına gel, kod: " + c).slice(0, 200) },
+                    text: { stringValue: ("🏠 Yeni ev yarışması: " + name + " (" + evTxt + "). Katılmak için Ev Yarışması sayfasına gel, kod: " + c).slice(0, 200) },
                     pushed: { booleanValue: false }, ts: { timestampValue: new Date().toISOString() } } }) }).catch(function () {});
                 joinComp(c);
             }).catch(function (e) { cMsg("Oluşturulamadı (" + esc(e.message) + "). Kurallar yayımlandı mı?", 1); });
@@ -1030,7 +1086,7 @@
             }
             if (isHost() && d.st === "run") autoEnd();
             // yönetici: sıradaki turun karıştırmalarını arka planda hazırla
-            if (isHost() && (d.st === "lobby" || d.st === "end") && window.Karistirma) Karistirma.warm(evKey(d.ev));
+            if (isHost() && (d.st === "lobby" || d.st === "end") && window.Karistirma) { var wp = parsePlan(d), wx = wp && planAt(wp, (d.round || 0) + 1), we = wx ? wx.e : evKey(d.ev); Karistirma.warm(we === "333oh" ? "333" : we); }
             checkPrep();
             checkTimeout();
             if (d.st === "end" && comp.shownR !== d.round + ":" + d.fin) { comp.shownR = d.round + ":" + d.fin; showRoundResults(lastRound()); }
@@ -1570,8 +1626,9 @@
             if (i < 0) return;
             var row = r.rows[i], ok = (row.t || []).filter(function (x) { return x < DNF; });
             var k = comp.code + ":" + r.n, old = st.r[k] || {};
-            st.r[k] = { nm: String(d.name || "").slice(0, 40), ev: evKey(d.ev), n: rS(r), s: ok.length ? Math.min.apply(null, ok) : null, a: row.a != null && row.a < DNF ? Math.round(row.a) : null, rk: i + 1, p: r.rows.length, f: r.f ? 1 : 0, t: (row.t || []).slice(0, 12).map(function (x) { return x >= DNF ? -1 : Math.round(x); }), ts: old.ts || Date.now() };
+            st.r[k] = { nm: String(d.name || "").slice(0, 40), ev: evKey(r.e || d.ev), n: rS(r), s: ok.length ? Math.min.apply(null, ok) : null, a: row.a != null && row.a < DNF ? Math.round(row.a) : null, rk: i + 1, p: r.rows.length, f: r.f ? 1 : 0, t: (row.t || []).slice(0, 12).map(function (x) { return x >= DNF ? -1 : Math.round(x); }), ts: old.ts || Date.now() };
             // onay (double check): admin onaylayana kadar rekorlara / profile işlenmez
+            if (r.i) st.r[k].i = r.i;
             if (rS(r) === 12) { var b5 = bestAo5(row.t || []); if (b5 != null) st.r[k].b5 = Math.round(b5); }
             var okv = d.ok === 1 ? 1 : d.ok === -1 ? -1 : old.ok; if (okv != null) st.r[k].ok = okv;
             if (!st.rooms[comp.code]) st.rooms[comp.code] = st.r[k].ts;
@@ -1587,7 +1644,9 @@
         if (!isHost() || comp.ending) return;
         comp.ending = true;
         var d = comp.doc, h = hist().filter(function (x) { return x.n !== d.round; });
-        h.push({ n: d.round, f: d.fin ? 1 : 0, s: NS(), rows: rankRows().map(function (r) { return { u: r.uid, n: r.n, t: r.t, a: r.a }; }) });
+        var p = parsePlan(d), x = p && planAt(p, d.round), rec = { n: d.round, f: d.fin ? 1 : 0, s: NS() };
+        if (x) { rec.e = x.e; rec.i = x.i; rec.f = x.i === x.n ? 1 : 0; }
+        h.push(Object.assign(rec, { rows: rankRows().map(function (r) { return { u: r.uid, n: r.n, t: r.t, a: r.a }; }) }));
         compPatch({ st: "end", R: JSON.stringify(h) }).then(function () { comp && (comp.ending = false); compPoll(); });
     }
     function startRound(fin, topN, sn) {
@@ -1606,24 +1665,26 @@
     }
     function doStartRound(fin, topN, sn) {
         var d = comp.doc, adv = "";
-        var lr = lastRound();
+        var lr = lastRound(), p = parsePlan(d), nx = p && planAt(p, (d.round || 0) + 1), ev = evKey(d.ev);
+        if (p && !nx) return; // program bitti
+        if (nx) { fin = nx.last; ev = nx.e; if (nx.i === 1) topN = 0; } // yeni etkinlik: herkes yarışır
         if (topN && lr) adv = lr.rows.filter(function (r) { return r.a != null && r.a < DNF; }).slice(0, topN).map(function (r) { return r.u; }).join(",");
-        var ev = evKey(d.ev), c0 = comp, ps = [];
+        var c0 = comp, ps = [];
         for (var i = 0; i < (sn === 12 ? 12 : 5); i++) ps.push(officialScr(ev));
         comp.starting = true;
         Promise.all(ps).then(function (s) {
             if (comp !== c0) return;
             comp.starting = false;
             if ((comp.doc.round || 0) !== (d.round || 0) || comp.doc.st !== d.st) return; // bu arada başka yönetici başlattı
-            sendRound(d, fin, adv, s);
+            sendRound(d, fin, adv, s, ev);
         });
     }
-    function sendRound(d, fin, adv, s) {
+    function sendRound(d, fin, adv, s, ev) {
         closeFinal();
         // Her turdan önce hazırlık (bu sürede odaya katılım açık): 1 dk
         var first = d.st === "lobby";
         comp.startedByMe = (d.round || 0) + 1;
-        compPatch({ round: (d.round || 0) + 1, st: "prep", pa: Date.now() + (first ? FIRST_PREP_MS : PREP_MS), scr: s.join("|"), fin: fin ? 1 : 0, adv: adv }).then(compPoll);
+        compPatch({ round: (d.round || 0) + 1, st: "prep", pa: Date.now() + (first ? FIRST_PREP_MS : PREP_MS), scr: s.join("|"), fin: fin ? 1 : 0, adv: adv, ev: evKey(ev || d.ev) }).then(function () { if (comp && ev && ev !== comp.doc.ev) { comp.doc.ev = ev; try { applyInput(); } catch (e) {} } compPoll(); });
     }
     // Oda sahibi yarışma sürerken de ayarları değiştirebilir: ad, katılımcı sınırı; kategori yalnız lobide (karıştırmalar ona göre üretilir)
     function openCompSettings() {
@@ -1632,8 +1693,9 @@
         var msg = '<b>⚙️ Yarışma ayarları</b>' +
             '<label class="c-set">Yarışma adı<input id="cSetName" maxlength="40" value="' + esc(d.name || "") + '"></label>' +
             '<label class="c-set">Katılımcı sınırı <small>(' + minCap + '–24' + (n > 8 ? ', şu an ' + n + ' kişi' : '') + ')</small><input id="cSetCap" type="number" inputmode="numeric" min="' + minCap + '" max="24" step="1" value="' + (d.cap || 8) + '"></label>' +
+            (parsePlan(d) ? '<div class="c-set">Program<div class="c-set-r">' + parsePlan(d).map(function (x) { return '<span>' + evName(x.e) + ' × ' + x.n + '</span>'; }).join(" → ") + '</div></div>' :
             '<div class="c-set">Kategori' + (lobby ? '' : ' <small>(yalnız lobide değişir)</small>') + '<div class="c-set-r">' +
-            ['333', '222', '444'].map(function (e) { return '<label><input type="radio" name="cSetEv" value="' + e + '"' + (evKey(d.ev) === e ? " checked" : "") + (lobby ? "" : " disabled") + '> ' + evName(e) + '</label>'; }).join("") + '</div></div>' +
+            EVS.map(function (e) { return '<label><input type="radio" name="cSetEv" value="' + e + '"' + (evKey(d.ev) === e ? " checked" : "") + (lobby ? "" : " disabled") + '> ' + evName(e) + '</label>'; }).join("") + '</div></div>') +
             '<div class="ak-msg" id="cSetErr"></div>';
         ask(msg, "Kaydet").then(function (ok) {
             if (!ok || comp !== c0) return;
@@ -1645,7 +1707,7 @@
             var f = {};
             if (name !== d.name) f.name = name;
             if (cap !== d.cap) f.cap = cap;
-            if (lobby && ev !== d.ev && (ev === "333" || ev === "222" || ev === "444")) f.ev = ev;
+            if (lobby && !parsePlan(d) && ev !== d.ev && EVS.indexOf(ev) >= 0) f.ev = ev;
             if (!Object.keys(f).length) return;
             compPatch(f).then(function (r) {
                 if (!r.ok) throw new Error(r.status);
@@ -1798,7 +1860,7 @@
     // Tur sonuçlarında rekor işaretleri: site rekoru (rekor tablosunun 1.'sinden hızlı) ve kişisel rekor (yalnız kendin için)
     function markRecords(r) {
         if (!window.RACompShare || !r || !r.rows) return;
-        var d = comp.doc, ev = evKey(d.ev), ak = rS(r) === 12 ? "a12" : "a5", me = signedIn() ? Account.user().uid : "";
+        var d = comp.doc, ev = evKey(r.e || d.ev), ak = rS(r) === 12 ? "a12" : "a5", me = signedIn() ? Account.user().uid : "";
         var pb = {}; // bu yarışma dışındaki kişisel en iyiler
         try { var cs = JSON.parse(localStorage.getItem(STATS_KEY) || "{}") || {}; Object.keys(cs.r || {}).forEach(function (k) { var e = cs.r[k]; if (k.split(":")[0] === comp.code || e.ev !== ev) return; if (e.s != null && (pb.s == null || e.s < pb.s)) pb.s = e.s; if ((e.n === 12) === (ak === "a12") && e.a != null && (pb.a == null || e.a < pb.a)) pb.a = e.a; }); } catch (x) {}
         Promise.all([RACompShare.records(ev, "s", 1), RACompShare.records(ev, ak, 1)]).then(function (v) {
@@ -1817,19 +1879,28 @@
     function showRoundResults(r) {
         if (!r) return;
         var d = comp.doc, host = isHost(), latest = d.st === "end" && r.n === d.round;
-        var champ = r.f && r.rows[0] ? '<p class="ak-fin-k">🏆 Şampiyon: <b>' + esc(r.rows[0].n) + '</b></p>' : "";
+        var p = parsePlan(d), nx = p && !d.fin ? planAt(p, (d.round || 0) + 1) : null;
+        var champ = r.f && r.rows[0] ? '<p class="ak-fin-k">🏆 ' + (r.e ? evName(r.e) + " şampiyonu" : "Şampiyon") + ': <b>' + esc(r.rows[0].n) + '</b></p>' : "";
+        var advSel = '<label>Sonraki tura geçenler <select id="cAdv"><option value="0">Herkes</option><option value="16">İlk 16</option><option value="12">İlk 12</option><option value="8">İlk 8</option><option value="4">İlk 4</option><option value="2">İlk 2</option></select></label>';
+        var fmtSel = '<label class="c-finfmt">Tur formatı <select id="cFinFmt"><option value="5">Ao5 (5 çözüm)</option><option value="12">Ao12 (12 çözüm)</option></select></label>';
+        // Programlı yarışma: sıradaki tur belli (etkinlik değişiyorsa herkes yarışır)
+        var planNext = nx ? '<div class="c-next"><p class="c-next-t">Sıradaki: <b>' + evName(nx.e) + ' · ' + (nx.i === nx.n ? "🏆 Final" : "Tur " + nx.i) + '</b>' + (nx.i === 1 && r.e && r.e !== nx.e ? ' <small>(yeni etkinlik: herkes yarışır)</small>' : '') + '</p>' +
+            (nx.i > 1 ? advSel : '') + fmtSel +
+            '<div class="ak-fin-b"><button type="button" class="btn primary" id="cPlanR">▶ ' + evName(nx.e) + ' · ' + (nx.i === nx.n ? "Finali" : "Tur " + nx.i + "'i") + ' başlat</button></div>' +
+            '<div class="ak-fin-b" style="margin-top:6px"><button type="button" class="btn" id="cFinishR">🏁 Yarışmayı burada bitir</button></div></div>' : "";
         $("akFinal").classList.add("show");
         $("akFinalBox").innerHTML = '<button type="button" class="ak-x" id="akFinClose" aria-label="Kapat">✕</button>' +
-            '<h3>🏁 ' + (r.f ? "Final" : "Tur " + r.n) + ' sonuçları</h3>' + champ +
+            '<h3>🏁 ' + (r.e ? rLabel(r) : (r.f ? "Final" : "Tur " + r.n)) + ' sonuçları</h3>' + champ +
             '<div class="c-res"><table><thead><tr><th>#</th><th>Yarışmacı</th><th>Ao' + rS(r) + '</th><th>Süreler</th></tr></thead><tbody>' +
             r.rows.map(function (x, i) { return '<tr data-ri="' + i + '"' + (i === 0 ? ' class="win"' : '') + '><td>' + (i + 1) + '</td><td>' + esc(x.n) + '<span class="c-recb"></span></td><td class="mono"><b>' + (x.a == null ? "-" : fmt(x.a)) + '</b></td><td class="mono small">' + x.t.map(fmt).join(", ") + '</td></tr>'; }).join("") +
             '</tbody></table></div>' +
             '<div class="ak-fin-b"><button type="button" class="btn primary" id="cShareImg">🖼️ Görsel paylaş</button><button type="button" class="btn" id="cShareTxt">📝 Metin paylaş</button></div>' +
-            (host && latest && !r.f ? '<div class="c-next"><label>Sonraki tura geçenler <select id="cAdv"><option value="0">Herkes</option><option value="16">İlk 16</option><option value="12">İlk 12</option><option value="8">İlk 8</option><option value="4">İlk 4</option><option value="2">İlk 2</option></select></label>' +
+            (host && latest && p ? planNext : "") +
+            (host && latest && !p && !r.f ? '<div class="c-next"><label>Sonraki tura geçenler <select id="cAdv"><option value="0">Herkes</option><option value="16">İlk 16</option><option value="12">İlk 12</option><option value="8">İlk 8</option><option value="4">İlk 4</option><option value="2">İlk 2</option></select></label>' +
                 '<div class="ak-fin-b"><button type="button" class="btn" id="cNextR">▶ Yeni tur başlat</button><button type="button" class="btn primary" id="cFinalR">🏆 Final turu başlat</button></div>' +
                 '<label class="c-finfmt">Tur formatı <select id="cFinFmt"><option value="5">Ao5 (5 çözüm)</option><option value="12">Ao12 (12 çözüm)</option></select></label>' +
                 '<div class="ak-fin-b" style="margin-top:6px"><button type="button" class="btn" id="cFinishR">🏁 Final olmadan yarışmayı bitir</button></div></div>' : "") +
-            (latest && r.f ? '<p class="ak-fin-s">Yarışma bitti 🎉</p>' : "") +
+            (latest && d.fin && (r.f || p) ? '<p class="ak-fin-s">Yarışma bitti 🎉</p>' : "") +
             (d.ok === 1 ? '' : '<p class="ak-fin-s c-pend">⏳ Sonuçlar yönetici kontrolünden (double check) sonra rekorlara, profillere ve sertifikalara işlenir.</p>') +
             (r.f && r.rows.length && d.ok === 1 ? '<div class="ak-fin-b c-certs"><span>🎓 Sertifika:</span>' + r.rows.slice(0, 3).map(function (x, i) { return '<button type="button" class="btn' + (signedIn() && x.u === Account.user().uid ? ' primary' : '') + '" data-cert="' + i + '">' + ["🥇", "🥈", "🥉"][i] + ' ' + esc(x.n) + '</button>'; }).join("") + '</div>' : "") +
             '<div class="ak-fin-b" style="margin-top:8px"><button type="button" class="btn" id="akFinClose2">Kapat</button></div><div class="ak-msg" id="akShareMsg"></div>';
@@ -1855,6 +1926,7 @@
         if ($("cNextR")) $("cNextR").onclick = function () { startRound(false, +$("cAdv").value, +(($("cFinFmt") || {}).value || 5)); };
         if ($("cFinalR")) $("cFinalR").onclick = function () { startRound(true, +$("cAdv").value, +(($("cFinFmt") || {}).value || 5)); };
         if ($("cFinishR")) $("cFinishR").onclick = finishComp;
+        if ($("cPlanR")) $("cPlanR").onclick = function () { startRound(false, +(($("cAdv") || {}).value || 0), +(($("cFinFmt") || {}).value || 5)); };
         markRecords(r);
         Array.prototype.forEach.call($("akFinalBox").querySelectorAll("[data-cert]"), function (b) {
             b.onclick = function () { var o = RACompShare.certInfo(comp.doc, r, +b.getAttribute("data-cert")); if (o) { o.ts = Date.now(); RACompShare.downloadCert(o); } };
@@ -1877,14 +1949,15 @@
         var d = comp.doc, list = scrList(), si = syncInfo(), n = myTimes().length, h = "", show = -1, head = "";
         var bar = function (k) { var c = doneCount(k); return '<div class="c-prog"><i style="width:' + (si.total ? Math.round(c / si.total * 100) : 0) + '%"></i></div><small class="c-prog-t">' + c + ' / ' + si.total + ' kişi ' + k + '. çözümü bitirdi</small>'; };
         var player = !comp.watch && myP() && eligible(comp.uid);
-        if (d.st === "lobby" || !d.st) { head = "⏳ Hazırlık"; h = '<p class="c-now-p">Organizatör turu başlatınca karıştırma yukarıda görünecek.</p>'; }
+        var pp = parsePlan(d), progHtml = pp ? '<div class="c-prog-plan">' + planPills(pp, d) + '</div>' : "";
+        if (d.st === "lobby" || !d.st) { head = "⏳ Hazırlık"; h = '<p class="c-now-p">Organizatör turu başlatınca karıştırma yukarıda görünecek.</p>' + progHtml; }
         else if (d.st === "prep") {
             var pl = Math.ceil((prepLeft() || 0) / 1000), mm = Math.floor(pl / 60) + ":" + ("0" + pl % 60).slice(-2);
             head = "⏳ " + roundLabel(d) + " · hazırlık";
             h = '<div class="c-now-h">' + roundLabel(d) + ' <b>' + mm + '</b> sonra başlıyor</div><p class="c-now-p">Hazırlık süresi: odaya katılım şu an açık. Tur başlayınca (1-' + NS() + '. çözümler) kimse katılamaz.</p>' +
                 (isHost() ? '<button type="button" class="btn primary sm" id="cGoNow" style="margin-top:10px">▶ Hemen başlat</button>' : '');
         }
-        else if (d.st === "end") { head = "🏁 " + roundLabel(d) + " bitti"; h = '<p class="c-now-p">' + (d.fin ? "Yarışma bitti, sonuçlara bak! 🏆" : "Organizatör yeni turu başlatacak.") + '</p>'; }
+        else if (d.st === "end") { head = "🏁 " + roundLabel(d) + " bitti"; h = '<p class="c-now-p">' + (d.fin ? "Yarışma bitti, sonuçlara bak! 🏆" : "Organizatör yeni turu başlatacak.") + '</p>' + progHtml; }
         else if (!player) { show = Math.min(si.min, NS() - 1); head = roundLabel(d) + " · " + (si.min + 1 > NS() ? "bitti" : (si.min + 1) + ". çözüm"); h = comp.watch ? '<p class="c-now-p">👁 Canlı izliyorsun.</p>' + (si.min < NS() ? bar(si.min + 1) : "") : '<p class="c-now-p">Bu turda yoksun; tabloyu izleyebilirsin.</p>'; }
         else if (comp.editIdx != null) { show = Math.min(n, NS() - 1); head = roundLabel(d) + " · " + Math.min(n + 1, NS()) + ". çözüm"; h = '<div class="c-st">✏️ ' + (comp.editIdx + 1) + '. çözümü düzenle · şu an <b>' + fmt(myTimes()[comp.editIdx]) + '</b> · <button type="button" class="c-linkbtn" id="cEditCancel">Vazgeç</button></div>'; }
         else if (n >= NS()) { head = roundLabel(d) + " · " + NS() + " çözüm tamam"; h = '<div class="c-st">✅ ' + NS() + ' çözümün tamam · diğerleri bekleniyor</div>' + bar(NS()); }
@@ -2040,7 +2113,7 @@
         var who = owner ? '<span class="c-role own">' + ic("owner") + 'Oda sahibi</span>' : '<span class="c-role mod">' + ic("mod") + 'Moderatör</span>';
         if ($("cOrgWho").innerHTML !== who) $("cOrgWho").innerHTML = who;
         $("cStart").hidden = d.st !== "lobby"; $("cStart").disabled = comp.players.length < minPlayers();
-        if ($("cStartFin")) { $("cStartFin").hidden = d.st !== "lobby"; $("cStartFin").disabled = $("cStart").disabled; }
+        if ($("cStartFin")) { $("cStartFin").hidden = d.st !== "lobby" || !!parsePlan(d); $("cStartFin").disabled = $("cStart").disabled; }
         if ($("cFmtWrap")) $("cFmtWrap").hidden = d.st !== "lobby";
         $("cEnd").hidden = d.st !== "run";
         if ($("cFinish")) $("cFinish").hidden = !(d.st === "end" && !d.fin);
@@ -2128,7 +2201,7 @@
     function initComp() {
         initCompRole();
         loadLive(); clearInterval(liveT); liveT = setInterval(function () { if (!comp && document.visibilityState === "visible") loadLive(); }, 180000); // 15 okuma: 3 dakikada bir
-        $("cCreate").onclick = createComp;
+        $("cCreate").onclick = createComp; bindPlan();
         if ($("cCapR")) $("cCapR").oninput = function () { if ($("cCapN")) $("cCapN").value = this.value; if ($("cCapV")) $("cCapV").textContent = this.value; };
         if ($("cCapN")) $("cCapN").oninput = $("cCapN").onchange = function (e) { var v = Math.round(+this.value); if (v >= 8 && v <= 24) $("cCapR").value = v; else if (e.type === "change") { v = Math.max(8, Math.min(24, v || 8)); this.value = v; $("cCapR").value = v; } };
         $("cJoin").onclick = function () { joinComp($("cJoinIn").value); };

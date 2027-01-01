@@ -682,7 +682,7 @@
             for (var rk in cs.r) {
                 var e = cs.r[rk]; if (!isObj(e)) continue;
                 var okd = compOk(e); if (okd < 0) continue; // reddedilen yarışma hiç sayılmaz
-                comp.list.push({ c: rk.split(":")[0], r: +rk.split(":")[1] || 0, nm: e.nm || "", ev: e.ev, n: e.n || 5, s: e.s, a: e.a, rk: e.rk, p: e.p, f: e.f ? 1 : 0, t: Array.isArray(e.t) ? e.t.slice(0, 12) : undefined, ts: e.ts || 0, pd: okd ? undefined : 1 });
+                comp.list.push({ c: rk.split(":")[0], r: +rk.split(":")[1] || 0, i: e.i || undefined, nm: e.nm || "", ev: e.ev, n: e.n || 5, s: e.s, a: e.a, rk: e.rk, p: e.p, f: e.f ? 1 : 0, t: Array.isArray(e.t) ? e.t.slice(0, 12) : undefined, ts: e.ts || 0, pd: okd ? undefined : 1 });
                 if (!okd) { comp.pending = (comp.pending || 0) + 1; continue; } // onay bekliyor: rekor sayılmaz
                 if (recXc().indexOf(rk.split(":")[0]) >= 0) continue; // yönetici bu yarışmayı saymıyor (records/{uid}.xc)
                 comp.rounds++;
@@ -772,13 +772,14 @@
                 cur.fill = cur.fill || {};
                 if (!cur.fill[code] && !d.gone && (ok === 1 || (ok === 0 && (Date.parse(d.createTime) || 0) < COMP_OK_FROM))) {
                     var RR = []; try { RR = JSON.parse((f.R && f.R.stringValue) || "[]") || []; } catch (x) {}
-                    var ev = f.ev && (f.ev.stringValue === "222" || f.ev.stringValue === "444") ? f.ev.stringValue : "333", DN2 = 99999999, uts = Date.parse(d.updateTime) || Date.now();
+                    var EVK = ["222", "444", "333oh"], ev = f.ev && EVK.indexOf(f.ev.stringValue) >= 0 ? f.ev.stringValue : "333", DN2 = 99999999, uts = Date.parse(d.updateTime) || Date.now();
                     RR.forEach(function (r) {
                         var k = code + ":" + r.n; if (cur.r[k]) return;
                         var j = -1; (r.rows || []).forEach(function (x, q) { if (x.u === me) j = q; }); if (j < 0) return;
                         var row = r.rows[j], okT = (row.t || []).filter(function (t) { return t > 0 && t < DN2; });
-                        cur.r[k] = { nm: String(nm || "").slice(0, 40), ev: ev, n: r.s === 12 ? 12 : 5, s: okT.length ? Math.min.apply(null, okT) : null, a: row.a != null && row.a < DN2 ? Math.round(row.a) : null,
+                        cur.r[k] = { nm: String(nm || "").slice(0, 40), ev: r.e && (r.e === "333" || EVK.indexOf(r.e) >= 0) ? r.e : ev, n: r.s === 12 ? 12 : 5, s: okT.length ? Math.min.apply(null, okT) : null, a: row.a != null && row.a < DN2 ? Math.round(row.a) : null,
                             rk: j + 1, p: r.rows.length, f: r.f ? 1 : 0, t: (row.t || []).slice(0, 12).map(function (t) { return t >= DN2 ? -1 : Math.round(t); }), ts: uts, ok: 1, nmAt: Date.now() };
+                        if (r.i) cur.r[k].i = r.i;
                     });
                     cur.fill[code] = 1; changed = true;
                 }
@@ -809,7 +810,7 @@
         });
     }
     // Rekor tablosu (records/{uid}): ev yarışması kişisel rekorları, herkes okur (icerikler/rekorlar)
-    var REC_F = [["s333", "333", "s"], ["a5_333", "333", "a5"], ["a12_333", "333", "a12"], ["s222", "222", "s"], ["a5_222", "222", "a5"], ["a12_222", "222", "a12"], ["s444", "444", "s"], ["a5_444", "444", "a5"], ["a12_444", "444", "a12"]];
+    var REC_F = [["s333", "333", "s"], ["a5_333", "333", "a5"], ["a12_333", "333", "a12"], ["s222", "222", "s"], ["a5_222", "222", "a5"], ["a12_222", "222", "a12"], ["s444", "444", "s"], ["a5_444", "444", "a5"], ["a12_444", "444", "a12"], ["s333oh", "333oh", "s"], ["a5_333oh", "333oh", "a5"], ["a12_333oh", "333oh", "a12"]];
     // Yöneticinin sildiği rekor değerleri: "alan:ms" listesi (records/{uid}.xs), cihazda ra-rec-x
     function recXList() { var a = parse(lsGet("ra-rec-x")); return Array.isArray(a) ? a : []; }
     function recX(field, v) { return typeof v === "number" && recXList().indexOf(field + ":" + Math.round(v)) >= 0; }
