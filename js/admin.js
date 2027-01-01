@@ -834,6 +834,7 @@
                 (sus ? '<p class="cp-dirty" style="color:#d97706">⚠️ ' + sus + ' kişide şüpheli süre var, kontrol et.</p>' : '') +
                 '<div class="a-ctrl"><button class="a-btn main" data-ok="' + esc(o.code) + '">' + (o._editing ? "💾 Kaydet" : "✓ Onayla, rekorlara ekle") + '</button><button class="a-btn danger" data-rej="' + esc(o.code) + '">✗ Reddet (hiç sayılmasın)</button>' +
                 (o._dirty ? '<button class="a-btn" data-undo="' + esc(o.code) + '">↺ Düzeltmeleri geri al</button>' : '') +
+                (R.length > 1 ? '<button class="a-btn" data-rdrop="' + esc(o.code) + '" title="Bozulan son turu sayma; bir önceki tur final olur">🗑️ Son turu çıkar (' + esc((R[R.length - 1].e ? evLbl(R[R.length - 1].e) + " · " : "") + (R[R.length - 1].f ? "Final" : "Tur " + (R[R.length - 1].i || R[R.length - 1].n))) + ')</button>' : '') +
                 (o._editing ? '<button class="a-btn" data-edstop="' + esc(o.code) + '">Vazgeç</button>' : '') + '</div></div>'
             : (st === "ok" || st === "rej") ? '<div class="cp-rev"><p class="a-note">' + (st === "ok" ? "✓ Onaylandı" : "✗ Reddedildi") + (o.okTs ? " · " + esc(dateFmt(Date.parse(o.okTs) || 0)) : (o.ok ? "" : " · eski yarışma")) + (o.okNote ? " · " + esc(o.okNote) : "") + '</p>' +
                 // biten yarışma her zaman düzenlenebilir: süre düzelt / DNF / diskalifiye → kaydedince yarışmacıların profil ve rekorları güncellenir
@@ -888,6 +889,16 @@
                 (o2._dirty = o2._dirty || []).push(nm + " diskalifiye");
                 redrawComp(box, o2); return;
             }
+            // son turu çıkar (ör. bozulan final): bir önceki tur final sayılır; onaylayınca/kaydedince kesinleşir
+            if (b.hasAttribute("data-rdrop")) {
+                e.preventDefault(); var od = B[b.getAttribute("data-rdrop")]; if (!od || od._R.length < 2) return;
+                var lr = od._R[od._R.length - 1], lbl = function (r) { return (r.e ? evLbl(r.e) + " · " : "") + (r.f ? "Final" : "Tur " + (r.i || r.n)); };
+                if (!confirm(lbl(lr) + " çıkarılsın mı? Hiç sayılmaz; bir önceki tur final olur ve birincisi şampiyon sayılır (onaylayınca kesinleşir).")) return;
+                if (!od._orig) od._orig = JSON.stringify(od._R);
+                od._R.pop(); od._R[od._R.length - 1].f = 1;
+                (od._dirty = od._dirty || []).push(lbl(lr) + " çıkarıldı (hiç sayılmaz)");
+                redrawComp(box, od); return;
+            }
             if (b.hasAttribute("data-chk")) { e.preventDefault(); var c1 = g("data-chk"), oc1 = B[c1[0]]; if (!oc1) return; oc1._chk = oc1._chk || {}; oc1._chk[c1[1]] = !oc1._chk[c1[1]]; redrawComp(box, oc1); return; }
             if (b.hasAttribute("data-chkall")) { e.preventDefault(); var oc2 = B[b.getAttribute("data-chkall")]; if (!oc2) return; oc2._chk = oc2._chk || {}; oc2._R.forEach(function (r) { (r.rows || []).forEach(function (x) { oc2._chk[x.u] = 1; }); }); redrawComp(box, oc2); return; }
             if (b.hasAttribute("data-undo")) { var o3 = B[b.getAttribute("data-undo")]; if (o3 && o3._orig) { o3._R = JSON.parse(o3._orig); o3._orig = null; o3._dirty = null; redrawComp(box, o3); } return; }
@@ -901,7 +912,8 @@
                 if (yes && !confirm(o4._dirty ? o4._dirty.length + " düzeltmeyle onaylansın mı? Sonuçlar rekorlara ve profillere işlenir." : "Sonuçlar olduğu gibi onaylansın mı? Rekorlara ve profillere işlenir.")) return;
                 // düzeltme yapılmadıysa R'ye dokunma (yarışma hâlâ odadaysa sonuç ezilmesin)
                 var f = { ok: yes ? 1 : -1, okBy: (Account.user && Account.user() && Account.user().uid) || "admin", okTs: { ts: 1 }, okNote: String(note || "").slice(0, 300) };
-                if (o4._dirty) f.R = JSON.stringify(o4._R.map(function (r) { return { n: r.n, f: r.f, s: r.s, rows: r.rows.map(function (x) { return { u: x.u, n: x.n, t: x.t, a: x.a }; }) }; }));
+                // programlı yarışmada turun etkinliği (e) ve etkinlikteki tur no (i) korunur
+                if (o4._dirty) f.R = JSON.stringify(o4._R.map(function (r) { var q = { n: r.n, f: r.f, s: r.s }; if (r.e) q.e = r.e; if (r.i) q.i = r.i; q.rows = r.rows.map(function (x) { return { u: x.u, n: x.n, t: x.t, a: x.a }; }); return q; }));
                 b.disabled = true;
                 compPatchAdmin(code, f).then(function (ok) {
                     if (!ok) { b.disabled = false; alert("Kaydedilemedi. Güncel Firebase kurallarını yayınladın mı?"); return; }

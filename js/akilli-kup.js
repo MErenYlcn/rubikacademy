@@ -1002,7 +1002,7 @@
         setScramble(""); loadLive(); setTimeout(showResume, 300);
     }
     function parsePlayers(d) {
-        return ((d && d.documents) || []).map(function (x) { var o = parseDoc(x); o.uid = x.name.split("/").pop(); return o; });
+        return ((d && d.documents) || []).map(function (x) { var o = parseDoc(x); o.uid = x.name.split("/").pop(); if (x.updateTime) o.up = x.updateTime; return o; });
     }
     // Canlı dinleme varsa yalnız ondan gelen veri kullanılır; yoksa REST ile yavaş yoklama (yedek)
     function compPoll() {
@@ -1062,18 +1062,23 @@
                 comp.wT = Date.now();
                 if (isHost()) apiAny(cPath("/w?pageSize=60"), { method: "GET" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (wd) {
                     if (!comp) return; comp.seen = {};
-                    (wd.documents || []).forEach(function (x) { comp.seen[x.name.split("/").pop()] = Date.parse(((x.fields || {}).ts || {}).timestampValue || "") || 0; });
+                    // Kimsenin telefon saatine güvenmeden: kayıtların sunucu yazılma anı (updateTime), en yeni kayda göre
+                    // ne kadar eski olduğu ölçülür ve bu cihazın saatine çevrilir. (Saati ileri olan oda sahibi herkesi
+                    // "bağlantısı koptu" sanıp odadan atabiliyordu; saati geri olan yarışmacı da sürekli atılıyordu.)
+                    var docs = wd.documents || [], ref = 0, nowL = Date.now();
+                    docs.forEach(function (x) { ref = Math.max(ref, Date.parse(x.updateTime || "") || 0); });
+                    docs.forEach(function (x) { var u = Date.parse(x.updateTime || "") || 0; comp.seen[x.name.split("/").pop()] = u && ref ? nowL - (ref - u) : 0; });
                     comp.players.forEach(function (p) { if (comp.seen[p.uid] == null) comp.seen[p.uid] = 0; });
                     // Odadan otomatik çıkarma:
                     //  - Chrome'u / sekmeyi kapatan: kalp atışı kaydı silinir → 15 sn içinde geri gelmezse çıkarılır
                     //  - arka plana alan ya da bağlantısı kopan: kalp atışı 75 sn'den eskiyse çıkarılır
-                    comp.ever = comp.ever || {}; comp.gone = comp.gone || {};
+                    comp.ever = comp.ever || {}; comp.gone = comp.gone || {}; comp.noHb = comp.noHb || {};
                     if (isOwner() || isHost()) comp.players.forEach(function (p) {
                         if (p.uid === comp.uid || p.uid === comp.doc.host) return;
                         var t = comp.seen[p.uid], now = Date.now(), kick = false;
-                        if (t > 0) { comp.ever[p.uid] = 1; delete comp.gone[p.uid]; kick = now - t > FRESH_MS; }
+                        if (t > 0) { comp.ever[p.uid] = 1; delete comp.gone[p.uid]; delete comp.noHb[p.uid]; kick = now - t > FRESH_MS; }
                         else if (comp.ever[p.uid]) { if (!comp.gone[p.uid]) comp.gone[p.uid] = now; else kick = now - comp.gone[p.uid] > 15000; }
-                        else if (p.ts && now - (Date.parse(p.ts) || now) > 180000) kick = true; // hiç kaydı yok ve 3 dk'dır ses yok
+                        else if (p.ts && now - (Date.parse(p.up || p.ts) || now) > 180000 && (comp.noHb[p.uid] = (comp.noHb[p.uid] || 0) + 1) >= 2) kick = true; // hiç kaydı yok ve 3 dk'dır ses yok (iki kontrol üst üste)
                         if (kick) { delete comp.gone[p.uid]; delete comp.ever[p.uid]; api(cPath("/p/" + p.uid), { method: "DELETE" }).catch(function () {}); }
                     });
                     comp.tableHtml = ""; renderComp();
