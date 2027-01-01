@@ -677,14 +677,21 @@
         });
         return first;
     }
-    function slotLeft() { var si = syncInfo(); if (!comp.doc || comp.doc.st !== "run" || si.min >= NS()) return null; var st = slotStart(si.min); return st == null ? null : SLOT_MS - (Date.now() - st); }
+    // Geçen süre: ilk gönderimden beri, ama bu cihazın o çözümü açık gördüğü andan uzun olamaz.
+    // (Bir yarışmacının telefon saati geri ya da eski bir kaydı varsa "süre çoktan doldu" sanılıp herkese DNF yazılıyordu.)
+    function slotWaited(k) {
+        var st0 = slotStart(k); if (st0 == null) return null;
+        var key = comp.doc.round + ":" + k, seen = comp.slotSeen || (comp.slotSeen = {});
+        if (!seen[key]) seen[key] = Date.now();
+        return Math.min(Date.now() - st0, Date.now() - seen[key]);
+    }
+    function slotLeft() { var si = syncInfo(); if (!comp.doc || comp.doc.st !== "run" || si.min >= NS()) return null; var w = slotWaited(si.min); return w == null ? null : SLOT_MS - w; }
     function onlineOf(uid) { var t = comp.seen && comp.seen[uid]; return t == null ? true : Date.now() - t < FRESH_MS; }
     // Süre dolunca: yarışmacı kendine DNF yazar; oda sahibi/moderatör gelmeyenlere (arka planda kalan, düşen) DNF yazar
     function checkTimeout() {
         if (!comp || !comp.doc || comp.doc.st !== "run") return;
         var si = syncInfo(), k = si.min; if (k >= NS()) return;
-        var st0 = slotStart(k); if (st0 == null) return;
-        var waited = Date.now() - st0;
+        var waited = slotWaited(k); if (waited == null) return;
         if (!comp.watch && myP() && eligible(comp.uid) && myTimes().length === k && comp.editIdx == null && waited > SLOT_MS) {
             $("cTypeIn") && ($("cTypeIn").value = "");
             compDone(DNF); cMsg("");
