@@ -126,6 +126,7 @@ html.ra-v2 .h-hero, html.ra-v2 section.h-sec { display: none !important; }
 .v2-sec a { margin-left: auto; font: 700 13.5px Inter, sans-serif; color: var(--ui-accent); text-decoration: none; }
 
 .v2-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.v2-tiles > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .v2-tile { position: relative; overflow: hidden; min-height: 138px; border-radius: 24px; padding: 15px; color: #fff; text-decoration: none; display: block; transition: transform .15s ease; }
 .v2-tile:hover { transform: translateY(-2px); }
 .v2-tile:active { transform: scale(.98); }
@@ -153,6 +154,7 @@ html.ra-v2.dark-mode .v2-tile.ink { background: #25232B; }
     .v2-hero::before { right: 20px; top: 20px; width: 480px; height: 480px; }
     .v2-me { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: stretch; }
     .v2-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .v2-tiles > :last-child:nth-child(odd) { grid-column: span 2; }
     .v2-tile { min-height: 170px; padding: 20px; }
     .v2-tile b { font-size: 23px; }
     .v2-tile svg { width: 116px; }

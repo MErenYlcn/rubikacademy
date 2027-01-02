@@ -242,7 +242,6 @@ const PAGES = {
     "baslangic": { k: "BAŞLANGIÇ REHBERİ", t: "Küp Nasıl Çözülür?", s: "7 adım ve sadece 6 algoritmayla 3x3'ü baştan sona çöz.", c: GR, v: () => cubeIso(3, "WWWWWWWWW", "GGGGGGXXX", "RRRRRRXXX") },
     "oll-tanima": { k: "TANIMA REHBERİ", t: "OLL Tanıma", s: "Üstteki sarı şekil ve köşe sayısıyla 57 OLL'i bir bakışta tanı.", c: YE, v: () => withBadge(llDiagram(OLLtop, "YXY XXX XXX XXX"), "eye") },
     "pll-tanima": { k: "TANIMA REHBERİ", t: "PLL Tanıma", s: "İki yan yüze bakarak 21 PLL'i bir bakışta tanı: far, blok, çizgi.", c: BL, v: () => withBadge(llDiagram(rep("Y", 9), "BGB RBR GRG OOO"), "eye") },
-    "cozucu": { k: "ÇÖZÜCÜ", t: "Küp Çözücü", s: "Renkleri gir ya da kamerayla tara; çözümü adım adım gör.", c: RE, v: () => withBadge(cubeIso(3, "YRGBYOWGB", "GGOGGBGRG", "OOWOOYOBO"), "camera") },
     "dersler": { k: "KURS", t: "Adım Adım", t2: "Dersler", s: "Sıfırdan CFOP'a 15 ders: açıklama, 3B örnek ve antrenörle pratik.", c: GR, v: () => icon("cap") },
     "rekorlar": { k: "SIRALAMA", t: "Rekor", t2: "Tablosu", s: "Ev yarışmalarının en hızlıları: 3x3 ve 2x2 tekil, Ao5 ve Ao12.", c: YE, v: () => icon("medal") },
     "ev-yarismasi": { k: "CANLI YARIŞMA", t: "Ev Yarışması", s: "8-16 kişilik canlı yarışma: aynı karıştırma, canlı sıralama, final turu.", c: PU, v: () => icon("home") },

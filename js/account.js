@@ -1527,7 +1527,7 @@
     // Algoritma sayfalarındaki üyelik isteyen tıklamalar (sayfanın kendi dinleyicilerinden önce yakalanır)
     var GATES = [[".alg-edit-btn", "edit"], ["#raMarkAll button", "mark"], [".case-card[data-case]", "mark"]];
     // Üyelere özel sayfalara giden bağlantılar: sayfaya gitmeden önce kart gösterilir
-    var LOCKED = [[/\/algoritmalar\/yazdir/, "print"],[/\/icerikler\/cozucu/, "solver"], [/\/icerikler\/akilli-kup/, "analysis"]];
+    var LOCKED = [[/\/algoritmalar\/yazdir/, "print"], [/\/icerikler\/akilli-kup/, "analysis"]];
     function gate(e) {
         if (member() || pageLock) return;
         var t = e.target; if (!t || !t.closest) return;
